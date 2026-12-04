@@ -1,6 +1,9 @@
 import dynamic from "next/dynamic";
 import PageWrapper from "@/components/PageWrapper";
 import { GuidesContentSkeleton } from "@/components/ui/LazySkeletons";
+import { fetchPatchNotes } from "@/app/patch-notes/patch-notes-lib";
+import { GUIDE_LANES, guideEditionStatus, latestOfficialGuidePatch } from "./guide-role-selection.js";
+import { getApprovedGuide } from "./[slug]/GuideRevision";
 import {
   hydrateGuideIndexItems,
   fetchChampionIndexFromApi,
@@ -13,22 +16,32 @@ const GuidesIndexClient = dynamic(() => import("./GuidesIndexClient"), {
 });
 
 export default async function GuidesPage() {
-  const [guideItems, championIndex, tierlistBulk] = await Promise.all([
+  const [guideItems, championIndex, tierlistBulk, patchNotes] = await Promise.all([
     fetchGuideSummariesFromApi(),
     fetchChampionIndexFromApi(),
     fetchTierlistBulk(),
+    fetchPatchNotes({ next: { revalidate: 300 }, signal: AbortSignal.timeout(5000) }).catch(() => []),
   ]);
 
-  const hydratedItems = hydrateGuideIndexItems(guideItems, championIndex, tierlistBulk);
+  const latestPatch = latestOfficialGuidePatch(patchNotes);
+  const items = hydrateGuideIndexItems(guideItems, championIndex, tierlistBulk).map((item) => {
+    if (!item.hasGuide) return item;
+    const hasCurrentEdition = latestPatch && GUIDE_LANES.some((lane) =>
+      guideEditionStatus(getApprovedGuide(item.slug, lane)?.page.reviewedPatch, latestPatch) === "current",
+    );
+    // A reviewed role edition can still contain only recommendations, not measured full builds.
+    const buildStatus = !latestPatch ? "См. гайд" : hasCurrentEdition ? "По роли" : "Не подтверждены";
+    return { ...item, buildStatus };
+  });
 
   return (
     <PageWrapper
       title="Гайды по чемпионам"
       paragraphs={[
-        "Каталог всех собранных гайдов. Открывай чемпиона и переходи в его полную страницу со сборками, рунами, прокачкой и матчапами.",
+        "Патч записи не подтверждает сборку. Актуальные рекомендации, если они есть, открываются в гайде по позиции.",
       ]}
     >
-      <GuidesIndexClient items={hydratedItems} />
+      <GuidesIndexClient items={items} />
     </PageWrapper>
   );
 }

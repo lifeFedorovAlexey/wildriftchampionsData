@@ -60,15 +60,18 @@ function normalizeGuideSummaryItems(items = []) {
   const bySlug = new Map();
 
   for (const item of Array.isArray(items) ? items : []) {
-    const normalizedSlug = mapToRiotSlug(String(item?.slug || "").trim());
-    if (!normalizedSlug || bySlug.has(normalizedSlug)) continue;
-    bySlug.set(normalizedSlug, {
-      ...item,
-      slug: normalizedSlug,
-    });
+    const sourceSlug = String(item?.slug || "").trim();
+    const normalizedSlug = mapToRiotSlug(sourceSlug);
+    if (!normalizedSlug) continue;
+
+    const canonical = sourceSlug === normalizedSlug;
+    const existing = bySlug.get(normalizedSlug);
+    // The API still returns historical aliases; an alias must never shadow the canonical row.
+    if (existing && (existing.canonical || !canonical)) continue;
+    bySlug.set(normalizedSlug, { item: { ...item, slug: normalizedSlug }, canonical });
   }
 
-  return Array.from(bySlug.values());
+  return Array.from(bySlug.values(), ({ item }) => item);
 }
 
 export async function fetchGuideFromApi(slug) {

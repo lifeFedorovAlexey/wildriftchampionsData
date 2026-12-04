@@ -22,6 +22,7 @@ type GuideListItem = {
   title?: string | null;
   iconUrl?: string | null;
   patch?: string | null;
+  buildStatus?: string;
   tier?: string | null;
   recommendedRole?: string | null;
   roles: string[];
@@ -226,8 +227,15 @@ export default function GuidesIndexClient({
                 <div className={styles.stats}>
                   {item.patch ? (
                     <div className={styles.stat}>
-                      <span className={styles.statLabel}>Патч</span>
+                      <span className={styles.statLabel}>Патч записи</span>
                       <strong className={styles.statValue}>{item.patch}</strong>
+                    </div>
+                  ) : null}
+
+                  {item.buildStatus ? (
+                    <div className={styles.stat}>
+                      <span className={styles.statLabel}>Сборки</span>
+                      <strong className={styles.statValue}>{item.buildStatus}</strong>
                     </div>
                   ) : null}
 
