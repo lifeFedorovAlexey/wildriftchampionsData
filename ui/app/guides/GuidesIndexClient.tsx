@@ -238,13 +238,6 @@ export default function GuidesIndexClient({
                       <strong className={styles.statValue}>{item.buildStatus}</strong>
                     </div>
                   ) : null}
-
-                  {item.tier ? (
-                    <div className={styles.stat}>
-                      <span className={styles.statLabel}>Тир</span>
-                      <strong className={styles.statValue}>{item.tier}</strong>
-                    </div>
-                  ) : null}
                 </div>
               </div>
             </>
