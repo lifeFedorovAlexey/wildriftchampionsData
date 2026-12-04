@@ -189,7 +189,7 @@ test("fetchGuideSummariesFromApi normalizes legacy guide slugs", async () => {
     new Response(
       JSON.stringify({
         items: [
-          { slug: "wukong", name: "Wukong", roles: [], availableLanes: ["adc", "mid"] },
+          { slug: "monkeyking", name: "Wukong", roles: [], availableLanes: ["adc", "mid"] },
           { slug: "ahri", name: "Ahri", roles: [] },
         ],
       }),
@@ -203,6 +203,25 @@ test("fetchGuideSummariesFromApi normalizes legacy guide slugs", async () => {
       ["wukong", "ahri"],
     );
     assert.deepEqual(result[0].availableLanes, ["adc", "mid"]);
+  } finally {
+    global.fetch = previousFetch;
+  }
+});
+
+test("fetchGuideSummariesFromApi prefers canonical rows in either API order", async () => {
+  const previousFetch = global.fetch;
+  const alias = { slug: "monkeyking", name: "Wukong", patch: "7.0g", roles: ["ВОИН"] };
+  const canonical = { slug: "wukong", name: "Wukong", patch: "7.3g", roles: ["Лес", "Барон"] };
+
+  try {
+    for (const items of [[alias, canonical], [canonical, alias]]) {
+      global.fetch = async () => Response.json({ items });
+      const summaries = await fetchGuideSummariesFromApi();
+      assert.deepEqual(summaries, [canonical]);
+      const [card] = hydrateGuideIndexItems(summaries, [{ slug: "wukong", roles: [] }]);
+      assert.equal(card.patch, "7.3g");
+      assert.deepEqual(card.laneKeys, ["jungle", "top"]);
+    }
   } finally {
     global.fetch = previousFetch;
   }
