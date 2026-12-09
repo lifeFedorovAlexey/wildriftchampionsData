@@ -182,6 +182,7 @@ export const archiveOpinions = [
   ["sylas","rebengga","6uV4STwjxfw",38,"Считает, что усиление Q по миньонам и лечение W помогут Сайласу на линии и в разменах."],
   ["kaisa","rebengga","6uV4STwjxfw",79,"Ожидает, что совокупные нерфы скорости атаки предметов ослабят Кай’Су, хотя сам чемпион напрямую не менялся."],
   ["reksai","rebengga","6uV4STwjxfw",70,"Допускает Рек’Сай на линию Барона, но подчёркивает, что это гипотеза."],
+  ["vayne","inq","H4dVig2KdMw",1518,"В этой конкретной игре INQ возражает против Вейн с Лулу: ей придётся сближаться, чтобы атаковать Сенну, которая может держать дистанцию; у команды при этом есть поздняя Джинкс."],
 ];
 
 // Keep patch versions explicit. A new release never inherits the previous patch's opinions.
@@ -235,6 +236,7 @@ const videoPublication = new Map([
   ["-NXTR7jX88k", "2026-12-09T07:17:56-08:00"],
   ["kcDbdtg3nkM", "2026-12-09T05:12:34-08:00"],
   ["pSn-xlh0m5Q", "2026-12-09T02:00:21-08:00"],
+  ["H4dVig2KdMw", "2026-12-08"],
 ]);
 const publicationDay = new Intl.DateTimeFormat("ru-RU", {
   dateStyle: "medium",
