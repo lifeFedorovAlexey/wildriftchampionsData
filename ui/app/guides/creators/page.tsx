@@ -50,7 +50,7 @@ export default function GuideCreatorsPage() {
             ))}
           </ul>
           <p className={styles.catalogRegionNote}>
-            Флаг показывает <a href={internationalRegionSource} target="_blank" rel="noopener noreferrer">
+            Флаг показывает страну из профиля канала или <a href={internationalRegionSource} target="_blank" rel="noopener noreferrer">
               регион, который автор представлял у Riot ↗
             </a>.
           </p>
