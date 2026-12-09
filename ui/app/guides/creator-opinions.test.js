@@ -16,7 +16,7 @@ test("creator catalog has distinct public channel links and original invitations
 test("only the champion's verified archival opinions are shown, with exact source links", () => {
   assert.equal(archivePatch, "7.3g");
   assert.deepEqual(opinionsForChampion("akali"), []);
-  assert.equal(new Set(archiveOpinions.map(([slug, author]) => slug + ":" + author)).size, archiveOpinions.length);
+  assert.equal(new Set(archiveOpinions.map(([slug, author, videoId, seconds]) => `${slug}:${author}:${videoId}:${seconds}`)).size, archiveOpinions.length);
   for (const [slug, authorId, videoId, seconds, opinion] of archiveOpinions) {
     const expectedSourceUrl = `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`;
     const entry = opinionsForPatch(archivePatch).find(({ championSlug, author, sourceUrl }) =>
@@ -30,14 +30,14 @@ test("only the champion's verified archival opinions are shown, with exact sourc
 
 test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 29);
+  assert.equal(opinions.length, 30);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
   assert.deepEqual(slugs, ["ahri", "aurora", "braum", "garen", "irelia", "kaisa", "khazix", "reksai", "smolder", "sylas", "twisted-fate", "vayne"]);
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
     const expectedCounts = {
       ahri: 1, aurora: 3, braum: 1, garen: 4, irelia: 4, kaisa: 1,
-      khazix: 1, reksai: 1, smolder: 4, sylas: 4, "twisted-fate": 1, vayne: 4,
+      khazix: 1, reksai: 1, smolder: 4, sylas: 4, "twisted-fate": 1, vayne: 5,
     };
     assert.equal(forChampion.length, expectedCounts[slug]);
     assert.deepEqual(forChampion, opinionsForChampion(slug).filter(({ patchVersion }) => patchVersion === archivePatch));
@@ -122,7 +122,7 @@ test("original publication dates sort newest first without inventing missing tim
 
 test("patch statistics count a source video only once across its opinions", () => {
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
-    { version: "7.3g", authors: 6, videos: 7, champions: 12, opinions: 29 });
+    { version: "7.3g", authors: 6, videos: 8, champions: 12, opinions: 30 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
     { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
