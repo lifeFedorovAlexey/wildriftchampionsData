@@ -115,6 +115,15 @@ export const rankedCoreSnapshots = [
       ["11,14%", "Essence Reaver + The Collector + Mortal Reminder"],
     ],
   },
+  {
+    date: "2026-12-09",
+    champion: "poppy", lane: "top", source: "https://wrchina.gg/c/poppy/",
+    cores: [
+      ["17,09%", "Heartsteel + Sunfire Aegis + Thornmail"],
+      ["7,29%", "Heartsteel + Sunfire Aegis + Force of Nature"],
+      ["4,44%", "Sunfire Aegis + Thornmail + Unending Despair"],
+    ],
+  },
 ] as const;
 
 export function hasRankedCoreSnapshot(championSlug: string) {
