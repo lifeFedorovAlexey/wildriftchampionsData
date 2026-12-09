@@ -1085,6 +1085,24 @@
       "url": "https://www.wildriftfire.com/guide/reksai",
       "checkedAt": "2026-12-09",
       "result": "Guide is marked patch 7.3h and includes a final six-item build, five runes and spells, but labels it as a build guide/recommendation and provides no player/match provenance or usage share. Not accepted as an observed full loadout."
+    },
+    {
+      "source": "Wild Rift Pocket",
+      "url": "https://wrpocket.app/en/",
+      "checkedAt": "2026-12-09",
+      "result": "Its page reports China Diamond+ and an item-adoption view, but the stats window is Last 7 days, updated 2026-12-08; that window predates the 7.3h patch notes on 2026-12-09 and individual item adoption is not a triple share. Not accepted for current 7.3h core triples."
+    },
+    {
+      "source": "RiftGG CN stats",
+      "url": "https://www.riftgg.app/en/cn-stats",
+      "checkedAt": "2026-12-09",
+      "result": "Search-indexed champion CN-stat pages are several weeks old or expose no 7.3h-labelled build-share table. The candidate does not establish a current 7.3h item-triple row and is not accepted."
+    },
+    {
+      "source": "Riot official patch notes",
+      "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
+      "checkedAt": "2026-12-09",
+      "result": "Confirms the 7.3h patch and balance changes, but publishes no champion/lane item triple use shares or complete player loadouts."
     }
   ]
 }
