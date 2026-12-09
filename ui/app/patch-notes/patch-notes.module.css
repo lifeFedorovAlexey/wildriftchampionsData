@@ -612,20 +612,6 @@
   font-size: 19px;
 }
 
-.groupCount {
-  display: grid;
-  min-width: 27px;
-  height: 25px;
-  margin-left: auto;
-  padding: 0 8px;
-  place-items: center;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, .06);
-  color: var(--text-soft);
-  font-size: 12px;
-  font-weight: 750;
-}
-
 .changeList {
   display: grid;
   align-items: start;
