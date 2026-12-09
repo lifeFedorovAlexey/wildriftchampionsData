@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { archiveOpinions, archivePatch, creators, opinionPatchesByAuthor, opinionsForChampion, opinionsForPatch } from "./creator-opinions.js";
+import { archiveOpinions, archivePatch, creators, opinionPatchesByAuthor, opinionStatsByPatch, opinionsForChampion, opinionsForPatch } from "./creator-opinions.js";
 
 test("creator catalog has distinct public channel links and original invitations", () => {
   assert.equal(creators.length, 21);
@@ -23,7 +23,7 @@ test("only the champion's verified archival opinions are shown, with exact sourc
     assert.equal(entry.opinion, opinion);
     assert.equal(entry.sourceUrl, `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`);
   }
-  assert.deepEqual(opinionsForChampion("garen").map(({ time }) => time), ["4:54", "2:37", "1:10"]);
+  assert.deepEqual(opinionsForChampion("garen").map(({ time }) => time), ["1:10", "4:54", "2:37"]);
 });
 
 test("patch opinions match the six guides and are never copied to later patches", () => {
@@ -63,6 +63,25 @@ test("patch opinions match the six guides and are never copied to later patches"
       .map(([slug, seconds]) => [slug, `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`]));
   }
   assert.deepEqual(opinionsForPatch("7.3i"), []);
+});
+
+test("verified opinions use original publication dates and sort newest first within the patch", () => {
+  for (const version of ["7.3g", "7.3h"]) {
+    const entries = opinionsForPatch(version);
+    assert.ok(entries.every(({ publishedAt, publishedLabel }) => publishedAt && publishedLabel));
+    const timestamps = entries.map(({ publishedAt }) => Date.parse(publishedAt));
+    assert.deepEqual(timestamps, [...timestamps].sort((a, b) => b - a));
+  }
+  const garen = opinionsForChampion("garen");
+  assert.deepEqual(garen.map(({ author }) => author.id), ["kazur", "inq", "kp4"]);
+  assert.ok(garen.every(({ patchVersion, publishedAt }) => patchVersion === "7.3g" && publishedAt.startsWith("2026-11-25")));
+});
+
+test("patch statistics count a source video only once across its opinions", () => {
+  assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
+    { version: "7.3g", authors: 3, videos: 3, champions: 6, opinions: 18 });
+  assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
+    { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
 
 test("creator badges include only versions with verified entries, newest first and without duplicates", () => {

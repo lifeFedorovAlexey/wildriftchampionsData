@@ -209,6 +209,21 @@ export const creatorOpinionsByPatch = Object.freeze({
   ],
 });
 
+// Exact publication timestamps from the original video pages, not match dates.
+const videoPublication = new Map([
+  ["zmJKr0ED54I", "2026-11-25T03:20:43-08:00"],
+  ["Qo3VulQKbiA", "2026-11-25T02:00:08-08:00"],
+  ["OuqX-fmVT0o", "2026-11-25T07:19:31-08:00"],
+  ["kIO2JD5gXpw", "2026-12-09T03:10:39-08:00"],
+  ["-NXTR7jX88k", "2026-12-09T07:17:56-08:00"],
+  ["kcDbdtg3nkM", "2026-12-09T05:12:34-08:00"],
+  ["pSn-xlh0m5Q", "2026-12-09T02:00:21-08:00"],
+]);
+const publicationDay = new Intl.DateTimeFormat("ru-RU", {
+  dateStyle: "medium",
+  timeZone: "Europe/Moscow",
+});
+
 const videoPlatforms = new Map([
   ["www.youtube.com", "YouTube"], ["youtu.be", "YouTube"],
   ["rutube.ru", "Rutube"], ["www.twitch.tv", "Twitch"], ["clips.twitch.tv", "Twitch"],
@@ -235,7 +250,9 @@ function attributeOpinion(version, [championSlug, authorId, video, seconds, opin
   const source = getOpinionSource(video, seconds);
   if (!source) return [];
   const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-  return [{ patchVersion: version, championSlug, author, ...source, time, opinion }];
+  const publishedAt = videoPublication.get(video) ?? null;
+  const publishedLabel = publishedAt ? publicationDay.format(new Date(publishedAt)) : null;
+  return [{ patchVersion: version, championSlug, author, ...source, time, opinion, publishedAt, publishedLabel }];
 }
 
 const opinionPatchOrder = new Intl.Collator("en", { numeric: true });
@@ -259,7 +276,28 @@ export function opinionPatchesByAuthor() {
   return patchesByAuthor;
 }
 
+export function opinionStatsByPatch() {
+  return opinionPatchVersions.map((version) => {
+    const entries = opinionsForPatch(version);
+    const videos = new Set(entries.map(({ sourceUrl }) => {
+      const url = new URL(sourceUrl);
+      url.searchParams.delete("t");
+      url.searchParams.delete("start");
+      url.hash = "";
+      return url.href;
+    }));
+    return {
+      version,
+      authors: new Set(entries.map(({ author }) => author.id)).size,
+      videos: videos.size,
+      champions: new Set(entries.map(({ championSlug }) => championSlug)).size,
+      opinions: entries.length,
+    };
+  });
+}
+
 export function opinionsForPatch(/** @type {string} */ version) {
   if (!Object.hasOwn(creatorOpinionsByPatch, version)) return [];
-  return creatorOpinionsByPatch[version].flatMap((row) => attributeOpinion(version, row));
+  return creatorOpinionsByPatch[version].flatMap((row) => attributeOpinion(version, row))
+    .sort((a, b) => (Date.parse(b.publishedAt ?? "") || 0) - (Date.parse(a.publishedAt ?? "") || 0));
 }

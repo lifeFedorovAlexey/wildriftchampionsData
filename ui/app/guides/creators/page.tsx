@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageWrapper from "@/components/PageWrapper";
 import TopPillLink from "@/components/TopPillLink";
-import { creators, opinionPatchesByAuthor } from "../creator-opinions.js";
+import { creators, opinionPatchesByAuthor, opinionStatsByPatch } from "../creator-opinions.js";
 import styles from "../creator-opinions.module.css";
 
 export const metadata: Metadata = {
@@ -44,6 +44,18 @@ export default function GuideCreatorsPage() {
               </p>
             </details>
           </div>
+        </div>
+        <div>
+          <h3>Статистика разборов по патчам</h3>
+          <p>Считаем только опубликованные мнения из видео и записей эфиров.</p>
+          <ul>
+            {opinionStatsByPatch().map(({ version, authors, videos, champions, opinions }) => (
+              <li key={version}>
+                <Link className={styles.action} href={`/patch-notes/${version}`}>Патч {version}</Link>
+                {" · "}Авторов: {authors} · Видео: {videos} · Чемпионов: {champions} · Мнений: {opinions}
+              </li>
+            ))}
+          </ul>
         </div>
         <ul className={styles.cards}>
           {creators.map((author) => {
