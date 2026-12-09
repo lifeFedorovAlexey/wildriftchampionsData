@@ -183,6 +183,39 @@ test("patch opinion autoplay respects interaction, visibility, and motion prefer
   assert.equal(shouldAutoAdvance({ ...ready, entryCount: 1 }), false);
 });
 
+test("focus pauses autoplay until explicit resume and reduced-motion control matches its action", () => {
+  const ready = {
+    entryCount: 4,
+    autoEnabled: true,
+    expanded: false,
+    hovered: false,
+    focused: false,
+    visible: true,
+    reducedMotion: false,
+  };
+
+  let focusPaused = false;
+  let autoEnabled = true;
+  focusPaused = true;
+  autoEnabled = false;
+  assert.equal(shouldAutoAdvance({ ...ready, focused: focusPaused, autoEnabled }), false);
+
+  // Leaving the panel does not clear the focus pause, even after a full interval.
+  assert.equal(shouldAutoAdvance({ ...ready, focused: focusPaused, autoEnabled }), false);
+
+  // Only the explicit autoplay control clears the pause.
+  focusPaused = false;
+  autoEnabled = true;
+  assert.equal(shouldAutoAdvance({ ...ready, focused: focusPaused, autoEnabled }), true);
+
+  const component = readFileSync(new URL("../patch-notes/[version]/PatchCreatorOpinions.tsx", import.meta.url), "utf8");
+  assert.match(component, /onFocusCapture=\{\(\) => \{\s*setFocusPaused\(true\);\s*setAutoEnabled\(false\);/);
+  assert.match(component, /setFocusPaused\(false\)/);
+  assert.match(component, /if \(prefersReducedMotion\) setAutoEnabled\(false\);/);
+  assert.match(component, /disabled=\{reducedMotion\}/);
+  assert.doesNotMatch(component, /aria-pressed=\{autoEnabled\}/);
+});
+
 test("opinion note is an accessible overlay and mobile width stays within the viewport", () => {
   const component = readFileSync(new URL("../patch-notes/[version]/PatchCreatorOpinions.tsx", import.meta.url), "utf8");
   const css = readFileSync(new URL("../patch-notes/[version]/patch-creator-opinions.module.css", import.meta.url), "utf8");
