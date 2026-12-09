@@ -22,7 +22,7 @@
   },
   "progress": {
     "rosterSize": 144,
-    "championPageQueries": 87,
+    "championPageQueries": 114,
     "completeDiamondPlusLaneTablesRead": 23,
     "currentPatchLaneTablesRead": 1,
     "acceptedCurrentBuildRows": 1,
@@ -353,13 +353,264 @@
         "Jungle"
       ],
       "reason": "The page is explicitly 7.3f even though the 7.3h patch notes buff Tryndamere."
+    },
+    {
+      "slug": "twisted-fate",
+      "sourceUrl": "https://wrchina.gg/c/twisted-fate/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-08",
+      "diamondPlusLanesListed": [
+        "Mid"
+      ],
+      "reason": "Explicitly 7.3f; selected card snapshot is 7.3g."
+    },
+    {
+      "slug": "twitch",
+      "sourceUrl": "https://wrchina.gg/c/twitch/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "diamondPlusLanesListed": [
+        "Duo (ADC)",
+        "Jungle"
+      ],
+      "reason": "Explicitly 7.3f; selected card snapshot is older 7.3g."
+    },
+    {
+      "slug": "urgot",
+      "sourceUrl": "https://wrchina.gg/c/urgot/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-08",
+      "diamondPlusLanesListed": [
+        "Baron"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+    },
+    {
+      "slug": "varus",
+      "sourceUrl": "https://wrchina.gg/c/varus/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-08",
+      "diamondPlusLanesListed": [
+        "Duo (ADC)"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+    },
+    {
+      "slug": "veigar",
+      "sourceUrl": "https://wrchina.gg/c/veigar/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "diamondPlusLanesListed": [
+        "Mid",
+        "Support"
+      ],
+      "reason": "Explicitly 7.3f; its selected card output is 7.3g."
+    },
+    {
+      "slug": "velkoz",
+      "sourceUrl": "https://wrchina.gg/c/velkoz/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "diamondPlusLanesListed": [
+        "Mid",
+        "Support"
+      ],
+      "reason": "Explicitly 7.3f; its selected card output is 7.3g."
+    },
+    {
+      "slug": "vex",
+      "sourceUrl": "https://wrchina.gg/c/vex/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-05",
+      "diamondPlusLanesListed": [
+        "Mid"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+    },
+    {
+      "slug": "vi",
+      "sourceUrl": "https://wrchina.gg/c/vi/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-11-26",
+      "diamondPlusLanesListed": [
+        "Jungle"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-14."
+    },
+    {
+      "slug": "vladimir",
+      "sourceUrl": "https://wrchina.gg/c/vladimir/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "diamondPlusLanesListed": [
+        "Baron",
+        "Mid"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+    },
+    {
+      "slug": "volibear",
+      "sourceUrl": "https://wrchina.gg/c/volibear/",
+      "pagePatch": null,
+      "statsUpdated": "2026-12-06",
+      "diamondPlusLanesListed": [
+        "Baron",
+        "Jungle"
+      ],
+      "reason": "The excerpt did not surface an explicit patch label. Player sample is dated 2026-11-28; therefore current 7.3h is not established."
+    },
+    {
+      "slug": "warwick",
+      "sourceUrl": "https://wrchina.gg/c/warwick/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-11-16",
+      "diamondPlusLanesListed": [
+        "Jungle"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-14."
+    },
+    {
+      "slug": "wukong",
+      "sourceUrl": "https://wrchina.gg/c/wukong/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "diamondPlusLanesListed": [
+        "Baron",
+        "Jungle"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+    },
+    {
+      "slug": "xayah",
+      "sourceUrl": "https://wrchina.gg/c/xayah/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-08",
+      "diamondPlusLanesListed": [
+        "Duo (ADC)"
+      ],
+      "reason": "Explicitly 7.3f; selected card snapshot is 7.3g."
+    },
+    {
+      "slug": "xin-zhao",
+      "sourceUrl": "https://wrchina.gg/c/xin-zhao/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-11-22",
+      "diamondPlusLanesListed": [
+        "Jungle"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-14."
+    },
+    {
+      "slug": "yasuo",
+      "sourceUrl": "https://wrchina.gg/c/yasuo/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "diamondPlusLanesListed": [
+        "Baron",
+        "Mid"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+    },
+    {
+      "slug": "yone",
+      "sourceUrl": "https://wrchina.gg/c/yone/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "diamondPlusLanesListed": [
+        "Baron",
+        "Jungle",
+        "Mid"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+    },
+    {
+      "slug": "yunara",
+      "sourceUrl": "https://wrchina.gg/c/yunara/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-11-22",
+      "diamondPlusLanesListed": [
+        "Duo (ADC)"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-14."
+    },
+    {
+      "slug": "yuumi",
+      "sourceUrl": "https://wrchina.gg/c/yuumi/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-08",
+      "diamondPlusLanesListed": [
+        "Support"
+      ],
+      "reason": "Explicitly 7.3f; selected card snapshot is 7.3g."
+    },
+    {
+      "slug": "zed",
+      "sourceUrl": "https://wrchina.gg/c/zed/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "diamondPlusLanesListed": [
+        "Jungle",
+        "Mid"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+    },
+    {
+      "slug": "zeri",
+      "sourceUrl": "https://wrchina.gg/c/zeri/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-11-30",
+      "diamondPlusLanesListed": [
+        "Duo (ADC)"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+    },
+    {
+      "slug": "ziggs",
+      "sourceUrl": "https://wrchina.gg/c/ziggs/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-05",
+      "diamondPlusLanesListed": [
+        "Mid"
+      ],
+      "reason": "Explicitly 7.3f; full rank table confirms only a Mid row in that 7.3f snapshot."
+    },
+    {
+      "slug": "zilean",
+      "sourceUrl": "https://wrchina.gg/c/zilean/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-11-28",
+      "diamondPlusLanesListed": [
+        "Support"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+    },
+    {
+      "slug": "zoe",
+      "sourceUrl": "https://wrchina.gg/c/zoe/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "diamondPlusLanesListed": [
+        "Mid"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+    },
+    {
+      "slug": "zyra",
+      "sourceUrl": "https://wrchina.gg/c/zyra/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "diamondPlusLanesListed": [
+        "Mid",
+        "Support"
+      ],
+      "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
     }
   ],
   "statusNotes": [
     "Only the accepted Renekton row is confirmed as a current 7.3h build statistic in the checked pages.",
-    "The latest pass has attempted 87 unique champion-page queries out of 144 champions; this is query coverage, not full five-lane verification.",
+    "A total of 114 distinct champion pages have been queried from the 144-champion roster; four already-published champions were intentionally not rechecked.",
     "There are 23 fully extracted Diamond+ lane/rank tables; most are explicitly 7.3f or 7.3g and do not count as current 7.3h lane confirmations.",
-    "The current homepage reports 7.3h data dated 2026-12-09, but champion build pages still commonly carry explicit 7.3f/7.3g labels. These are not relabeled.",
-    "The four previously published fallback champions are skipped and have not been rechecked."
+    "The current WR China Meta homepage reports 7.3h data dated 2026-12-09, but champion build pages still commonly carry explicit 7.3f/7.3g labels. These are not relabeled.",
+    "Missing or mismatched search excerpts are recorded as unverified, never as evidence that a champion is unplayed."
   ]
 }
