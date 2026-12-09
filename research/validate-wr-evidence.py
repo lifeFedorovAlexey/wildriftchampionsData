@@ -65,10 +65,10 @@ for row in accepted:
     assert row["statsUpdated"] == matrix["snapshotDate"]
     assert row["dataKind"] == "three-item core combinations with exact combination usage shares; not a complete build"
     for combo in row["sourceRows"]:
-    assert len(combo["itemsInSourceDisplayOrder"]) == 3
-    assert len(set(combo["itemsInSourceDisplayOrder"])) == 3
-    assert 0 < combo["usageSharePercent"] <= 100
-    assert 0 <= combo["winRatePercent"] <= 100
+        assert len(combo["itemsInSourceDisplayOrder"]) == 3
+        assert len(set(combo["itemsInSourceDisplayOrder"])) == 3
+        assert 0 < combo["usageSharePercent"] <= 100
+        assert 0 <= combo["winRatePercent"] <= 100
 
 assert progress["progress"]["acceptedFullSixItemFiveRuneSpellLoadouts"] == 0
 assert matrix["counts"]["acceptedFullSixItemFiveRuneSpellLoadouts"] == 0
