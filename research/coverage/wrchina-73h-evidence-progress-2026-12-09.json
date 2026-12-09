@@ -1,0 +1,159 @@
+{
+  "schema": "wrchina-build-evidence-progress",
+  "snapshotDate": "2026-12-09",
+  "status": "in-progress",
+  "target": {
+    "patch": "7.3h",
+    "region": "China",
+    "rank": "Diamond+",
+    "lanes": [
+      "Baron",
+      "Jungle",
+      "Mid",
+      "Duo (ADC)",
+      "Support"
+    ]
+  },
+  "source": {
+    "name": "WR China Meta",
+    "baseUrl": "https://wrchina.gg/",
+    "accessMethod": "public web-search text excerpts; direct page open is unavailable in the web tool",
+    "caveat": "Search excerpts sometimes return unrelated champion pages. Only champion-matching page text was retained. A missing result is not evidence that a champion is unplayed."
+  },
+  "progress": {
+    "rosterSize": 144,
+    "championPageQueries": 51,
+    "completeDiamondPlusLaneTablesRead": 19,
+    "currentPatchLaneTablesRead": 1,
+    "acceptedCurrentBuildRows": 1,
+    "acceptedFullSixItemFiveRuneSpellLoadouts": 0,
+    "alreadyPublishedChampionsSkipped": [
+      "janna",
+      "vayne",
+      "nocturne",
+      "katarina"
+    ]
+  },
+  "accepted": [
+    {
+      "slug": "renekton",
+      "champion": "Renekton",
+      "sourceUrl": "https://wrchina.gg/c/renekton/",
+      "patch": "7.3h",
+      "statsUpdated": "2026-12-09",
+      "playerSampleCaptured": "2026-11-28",
+      "playerSampleCount": 22,
+      "region": "China",
+      "rank": "Diamond+",
+      "lane": "Baron",
+      "dataKind": "three-item core combinations with exact combination usage shares; not a complete build",
+      "sourceRows": [
+        {
+          "itemsInSourceDisplayOrder": [
+            "Hullbreaker",
+            "Radiant Virtue",
+            "Amaranth Twinguard"
+          ],
+          "usageSharePercent": 13.6,
+          "winRatePercent": 55.4
+        },
+        {
+          "itemsInSourceDisplayOrder": [
+            "Blade of the Ruined King",
+            "Mortal Reminder",
+            "Hullbreaker"
+          ],
+          "usageSharePercent": 12.76,
+          "winRatePercent": 51.6
+        },
+        {
+          "itemsInSourceDisplayOrder": [
+            "Blade of the Ruined King",
+            "Hullbreaker",
+            "Mortal Reminder"
+          ],
+          "usageSharePercent": 6.94,
+          "winRatePercent": 52.3,
+          "note": "Same item composition as the previous row in a different displayed order; retained as a separate source row, not summed or interpreted as purchase order."
+        }
+      ],
+      "fullPlayerLoadout": {
+        "status": "not accepted as current 7.3h",
+        "reason": "The top-player loadout sample is dated 2026-11-28, while the page labels that sample 7.3g in its notice; no current-h full six-item/five-rune/spell loadout was established."
+      }
+    }
+  ],
+  "reviewedButNotAcceptedExamples": [
+    {
+      "slug": "ekko",
+      "sourceUrl": "https://wrchina.gg/c/ekko/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "diamondPlusLanesListed": [
+        "Jungle",
+        "Mid"
+      ],
+      "reason": "Lane table was readable, but build patch is older than the requested 7.3h."
+    },
+    {
+      "slug": "hwei",
+      "sourceUrl": "https://wrchina.gg/c/hwei/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "reason": "The page contains Mid and Support build sections, but is explicitly labeled 7.3f."
+    },
+    {
+      "slug": "irelia",
+      "sourceUrl": "https://wrchina.gg/c/irelia/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-08",
+      "diamondPlusLanesListed": [
+        "Baron"
+      ],
+      "reason": "The champion page is explicitly 7.3f; the selected card is 7.3g, not 7.3h."
+    },
+    {
+      "slug": "fizz",
+      "sourceUrl": "https://wrchina.gg/c/fizz/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "diamondPlusLanesListed": [
+        "Jungle",
+        "Mid"
+      ],
+      "reason": "The page is explicitly labeled 7.3f."
+    },
+    {
+      "slug": "graves",
+      "sourceUrl": "https://wrchina.gg/c/graves/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-11-30",
+      "diamondPlusLanesListed": [
+        "Jungle"
+      ],
+      "reason": "The page is explicitly labeled 7.3f."
+    },
+    {
+      "slug": "kassadin",
+      "sourceUrl": "https://wrchina.gg/c/kassadin/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-01",
+      "diamondPlusLanesListed": [
+        "Mid"
+      ],
+      "reason": "The page is explicitly labeled 7.3f."
+    },
+    {
+      "slug": "bard",
+      "sourceUrl": "https://wrchina.gg/c/bard/",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "reason": "The page is explicitly labeled 7.3f; the current homepage says Bard has no current Diamond+ ranked data, which is not treated as evidence that Bard is unplayed."
+    }
+  ],
+  "statusNotes": [
+    "Only the accepted Renekton row is confirmed as a current 7.3h build statistic in the checked pages.",
+    "The other 18 fully extracted Diamond+ lane tables are for older or unconfirmed patch snapshots and do not count as current 7.3h lane confirmations.",
+    "The current homepage reports 7.3h data dated 2026-12-09, but champion build pages still commonly carry explicit 7.3f/7.3g labels. These are not relabeled."
+  ]
+}
