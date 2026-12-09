@@ -183,9 +183,17 @@ export const creatorOpinionsByPatch = Object.freeze({
   "7.3h": [
     ["tryndamere", "inq", "kIO2JD5gXpw", 92, "Не ждёт, что усиление сильно изменит героя. До пятого уровня сопернику ещё нужно оставить окно: если Триндамир не отстал по фарму, с ультой он и так умеет давить даже под башней."],
     ["fizz", "inq", "kIO2JD5gXpw", 210, "Из правок выделяет сокращение отката Кровожадной волны. Эффект апа считает умеренным и сомневается, был ли он нужен Физзу, который и без него опасен в умелых руках."],
+    ["viego", "inq", "kIO2JD5gXpw", 268, "В поздней игре считает Виего и без того сильным, поэтому не видит причины повышать базовый урон."],
     ["lulu", "inq", "kIO2JD5gXpw", 351, "Выделяет выросший урон Сияющей стрелы и более частый щит. Из связок особенно отмечает Лулу с Тристаной в поздней игре."],
+    ["tristana", "inq", "kIO2JD5gXpw", 358, "Дополнительная дальность помогает в начале, а потерю урона от сниженного коэффициента силы атаки считает небольшой. Позднюю игру Тристаны с Лулу и так оценивает высоко."],
+    ["nasus", "inq", "kIO2JD5gXpw", 449, "Считает Насуса сильным в поздней игре и сомневается, что ему нужно ещё быстрее набирать стаки Q."],
+    ["vladimir", "inq", "kIO2JD5gXpw", 519, "Считает Владимира сильным и не ждёт заметного эффекта от снижения брони и ослабления E."],
     ["nocturne", "inq", "kIO2JD5gXpw", 628, "Урона ульты и замедления меньше, но банить Ноктюрна, по его прогнозу, продолжат примерно так же: причина банов в самой ульте, а не в цифрах урона."],
     ["reksai", "inq", "kIO2JD5gXpw", 769, "Отмечает рост урона и более комфортную игру благодаря скорости атак и другим усилениям. Ожидает роста винрейта, но это прогноз, а не результат замера."],
+    ["fizz", "personazh", "-NXTR7jX88k", 97, "По его оценке, более частая Кровожадная волна может заметно ускорить зачистку леса."],
+    ["viego", "personazh", "-NXTR7jX88k", 185, "Считает, что прибавка к базовой атаке сэкономит несколько секунд на зачистке леса и позволит раньше набрать темп."],
+    ["lulu", "personazh", "-NXTR7jX88k", 287, "Лулу и до патча была сильна в умелых руках. По его оценке, после усиления такие игроки станут ещё опаснее."],
+    ["hwei", "personazh", "-NXTR7jX88k", 427, "Считает ослабление заслуженным: меньше здоровья делает Хвэя уязвимее, а более медленное восстановление маны ограничит частоту заклинаний в начале."],
   ],
 });
 
@@ -219,10 +227,24 @@ function attributeOpinion(version, [championSlug, authorId, video, seconds, opin
 }
 
 const opinionPatchOrder = new Intl.Collator("en", { numeric: true });
+const opinionPatchVersions = Object.keys(creatorOpinionsByPatch).sort((a, b) => opinionPatchOrder.compare(b, a));
 
 export function opinionsForChampion(/** @type {string} */ slug) {
-  return Object.keys(creatorOpinionsByPatch).sort((a, b) => opinionPatchOrder.compare(b, a))
-    .flatMap((version) => opinionsForPatch(version).filter((entry) => entry.championSlug === slug));
+  return opinionPatchVersions.flatMap((version) => opinionsForPatch(version).filter((entry) => entry.championSlug === slug));
+}
+
+/** @returns {Map<string, string[]>} */
+export function opinionPatchesByAuthor() {
+  const patchesByAuthor = new Map();
+  for (const version of opinionPatchVersions) {
+    const authorIds = new Set(opinionsForPatch(version).map(({ author }) => author.id));
+    for (const id of authorIds) {
+      const patches = patchesByAuthor.get(id) || [];
+      patches.push(version);
+      patchesByAuthor.set(id, patches);
+    }
+  }
+  return patchesByAuthor;
 }
 
 export function opinionsForPatch(/** @type {string} */ version) {
