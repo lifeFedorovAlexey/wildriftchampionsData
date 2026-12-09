@@ -181,7 +181,7 @@ export const archiveOpinions = [
 export const creatorOpinionsByPatch = Object.freeze({
   [archivePatch]: [
     ...archiveOpinions,
-    ["twistedfate", "sosa", "jG4tOOwtFkM", 3881, "По ощущениям от игры считает Твистед Фэйта слабым на линии и ожидает, что тот раскроется ближе к поздней игре."],
+    ["twisted-fate", "sosa", "jG4tOOwtFkM", 3881, "По ощущениям от игры считает Твистед Фэйта слабым на линии и ожидает, что тот раскроется ближе к поздней игре."],
     ["khazix", "usaty", "yrO7LGDqyl8", 659, "В эфире оценил Ка’Зикса как слабого на тот момент и оговорился, что сам не очень уверенно чувствует чемпиона."],
   ],
   "7.3h": [

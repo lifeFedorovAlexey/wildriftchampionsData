@@ -30,17 +30,17 @@ test("patch opinions match their guides and are never copied to later patches", 
   const opinions = opinionsForPatch("7.3g");
   assert.equal(opinions.length, 20);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
-  assert.deepEqual(slugs, ["aurora", "garen", "irelia", "khazix", "smolder", "sylas", "twistedfate", "vayne"]);
+  assert.deepEqual(slugs, ["aurora", "garen", "irelia", "khazix", "smolder", "sylas", "twisted-fate", "vayne"]);
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
-    assert.equal(forChampion.length, ["khazix", "twistedfate"].includes(slug) ? 1 : 3);
+    assert.equal(forChampion.length, ["khazix", "twisted-fate"].includes(slug) ? 1 : 3);
     assert.deepEqual(forChampion, opinionsForChampion(slug));
   }
   const [stream] = opinionsForChampion("khazix");
   assert.equal(stream.author.id, "usaty");
   assert.equal(stream.sourceUrl, "https://www.youtube.com/watch?v=yrO7LGDqyl8&t=659s");
   assert.equal(stream.patchVersion, "7.3g");
-  assert.equal(opinionsForChampion("twistedfate")[0].sourceUrl, "https://www.youtube.com/watch?v=jG4tOOwtFkM&t=3881s");
+  assert.equal(opinionsForChampion("twisted-fate")[0].sourceUrl, "https://www.youtube.com/watch?v=jG4tOOwtFkM&t=3881s");
   const next = opinionsForPatch("7.3h");
   assert.equal(next.length, 25);
   assert.ok(next.every(({ patchVersion }) => patchVersion === "7.3h"));
