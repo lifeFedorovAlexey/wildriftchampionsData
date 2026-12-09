@@ -38,7 +38,7 @@ const verifiedProfiles = new Map([
   "checkedOn": "2026-12-09"
 }],
   ["personazh", {
-  "description": "personazh зовёт топов объяснять их мейнов и проверяет, кем ещё можно саппортить. Спойлер: у Джарвана тоже есть работа.",
+  "description": "personazh зовёт топов объяснять их мейнов и проверяет необычные пики на саппорта.",
   "sourceUrls": [
     "https://www.youtube.com/watch?v=acMCkml2wU8",
     "https://www.youtube.com/watch?v=-tJUQD30vm4",
@@ -121,7 +121,7 @@ const verifiedProfiles = new Map([
   "checkedOn": "2026-12-09"
 }],
   ["unfr", {
-  "description": "Unfrknown смотрит на Мальфита и видит лесника. Сюда за странными пиками, которые не заканчиваются одним заголовком.",
+  "description": "Unfrknown пробует нестандартные пики в лесу и показывает, как ими играть, а не только что купить.",
   "sourceUrls": [
     "https://www.youtube.com/watch?v=csdHC57tLcM",
     "https://www.youtube.com/watch?v=1sDiiaUchUI",
