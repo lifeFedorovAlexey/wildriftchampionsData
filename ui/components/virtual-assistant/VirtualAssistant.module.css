@@ -1,20 +1,40 @@
 .assistant {
-  --character-size: 192px;
+  --avatar-target: 232px;
+  --news-max-height: 330px;
+  --control-size: 44px;
+  --layout-gap: 10px;
+  --safe-right: max(12px, env(safe-area-inset-right));
+  --safe-left: max(12px, env(safe-area-inset-left));
+  --safe-bottom: max(12px, env(safe-area-inset-bottom));
+  --safe-top: max(12px, env(safe-area-inset-top));
+  --viewport-width: calc(100dvw - var(--safe-right) - var(--safe-left));
+  --viewport-height: calc(100dvh - var(--safe-bottom) - var(--safe-top));
+  --character-size: max(0px, min(var(--avatar-target), 52dvh, var(--viewport-width),
+    calc(var(--viewport-height) - var(--control-size) - var(--layout-gap))));
+
   position: fixed;
-  right: max(12px, env(safe-area-inset-right));
-  bottom: max(12px, env(safe-area-inset-bottom));
+  right: var(--safe-right);
+  bottom: var(--safe-bottom);
   z-index: 80;
-  width: var(--character-size);
-  height: var(--character-size);
+  display: grid;
+  gap: var(--layout-gap);
+  width: min(344px, var(--viewport-width));
   pointer-events: none;
   isolation: isolate;
 }
 
+.controlRail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--control-size);
+  align-items: start;
+  gap: var(--layout-gap);
+}
+
 .characterButton {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  position: relative;
+  justify-self: end;
+  width: var(--character-size);
+  height: var(--character-size);
   padding: 0;
   border: 0;
   background: transparent;
@@ -37,18 +57,17 @@
 }
 
 .bubble {
-  position: absolute;
-  right: calc(var(--character-size) - 30px);
-  bottom: calc(var(--character-size) - 2px);
-  z-index: 2;
-  width: min(290px, calc(100vw - var(--character-size) + 4px));
-  max-height: min(46dvh, 330px);
+  position: relative;
+  grid-column: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  max-height: min(var(--news-max-height),
+    calc(var(--viewport-height) - var(--character-size) - var(--layout-gap)));
   overflow: auto;
   padding: 14px 34px 14px 16px;
   border: 1px solid rgba(154, 209, 255, 0.36);
   border-radius: 16px;
   background: linear-gradient(145deg, #121a35, #11152a);
-  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.5);
   color: var(--text-main);
   pointer-events: auto;
 }
@@ -95,21 +114,25 @@
   pointer-events: auto;
 }
 
-.bubbleClose,
-.minimizeButton {
+.bubbleClose {
   position: absolute;
-  z-index: 3;
-  right: 4px;
   top: 4px;
+  right: 4px;
   width: 36px;
   height: 36px;
   padding: 0;
+  border-color: transparent;
+  background: transparent;
   font-size: 22px;
 }
 
-.bubbleClose {
-  border-color: transparent;
-  background: transparent;
+.minimizeButton {
+  grid-column: 2;
+  grid-row: 1;
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  font-size: 22px;
 }
 
 .characterButton:focus-visible,
@@ -137,13 +160,9 @@
 
 @media (max-width: 640px) {
   .assistant {
-    --character-size: 144px;
-  }
-
-  .bubble {
-    right: 3px;
-    width: min(275px, calc(100vw - 28px));
-    max-height: min(42dvh, 265px);
+    --avatar-target: 160px;
+    --news-max-height: 265px;
+    width: min(330px, var(--viewport-width));
   }
 
   .newsList {

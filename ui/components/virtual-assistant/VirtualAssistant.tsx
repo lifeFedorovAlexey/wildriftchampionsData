@@ -156,14 +156,16 @@ export default function VirtualAssistant({ news }: { news: AssistantNewsItem[] }
 
   return (
     <aside className={styles.assistant} aria-label="Новости от Люкс">
-      {showNews && !closeQueued && news.length > 0 ? <NewsBubble news={news} hideNews={() => setShowNews(false)} /> : null}
-      <button
-        type="button"
-        className={styles.minimizeButton}
-        onClick={minimize}
-        aria-label={closeQueued ? "Свернуть сразу" : "Свернуть виртуального помощника"}
-        title={closeQueued ? "Свернуть сразу" : "Свернуть через анимацию"}
-      >×</button>
+      <div className={styles.controlRail}>
+        {showNews && !closeQueued && news.length > 0 ? <NewsBubble news={news} hideNews={() => setShowNews(false)} /> : null}
+        <button
+          type="button"
+          className={styles.minimizeButton}
+          onClick={minimize}
+          aria-label={closeQueued ? "Свернуть сразу" : "Свернуть виртуального помощника"}
+          title={closeQueued ? "Свернуть сразу" : "Свернуть через анимацию"}
+        >×</button>
+      </div>
       <button
         type="button"
         className={styles.characterButton}
@@ -173,7 +175,7 @@ export default function VirtualAssistant({ news }: { news: AssistantNewsItem[] }
         data-assistant-animation={activeDance?.label ?? phase}
       >
         {!canAnimate ? (
-          <Image unoptimized fill src={assistantAssetUrl("poster.webp")} alt="" sizes="(max-width: 640px) 144px, 192px" className={styles.poster} />
+          <Image unoptimized fill src={assistantAssetUrl("poster.webp")} alt="" sizes="(max-width: 640px) 160px, 232px" className={styles.poster} />
         ) : (
           <SpriteAnimator clip={activeClip} playbackId={playbackId} onBoundary={onBoundary} />
         )}

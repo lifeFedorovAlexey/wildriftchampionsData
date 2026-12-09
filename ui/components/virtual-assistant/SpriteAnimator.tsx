@@ -82,7 +82,7 @@ export default function SpriteAnimator({
   return (
     <>
       {!decodedFrame ? (
-        <Image unoptimized fill src={assistantAssetUrl("poster.webp")} alt="" sizes="(max-width: 640px) 144px, 192px" className={styles.poster} />
+        <Image unoptimized fill src={assistantAssetUrl("poster.webp")} alt="" sizes="(max-width: 640px) 160px, 232px" className={styles.poster} />
       ) : null}
       {displayed.map((frame) => (
         <Image
@@ -92,7 +92,7 @@ export default function SpriteAnimator({
           fill
           src={frame.url}
           alt=""
-          sizes="(max-width: 640px) 144px, 192px"
+          sizes="(max-width: 640px) 160px, 232px"
           className={frame.url === decodedFrame?.url ? styles.clip : styles.preparingClip}
           onLoad={() => {
             if (frame.playbackId !== playbackId) return;
