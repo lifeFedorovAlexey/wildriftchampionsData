@@ -186,7 +186,9 @@
     "unpublishedChampionsWithoutCurrentConfirmation": 139,
     "sourcePageReviewAccountedFor": 144,
     "roleCoverageStatus": "incomplete",
-    "roleCoverageCaveat": "Only 23 complete Diamond+ lane/rank tables have been extracted across the reviewed pages, and only one checked current-patch lane build table is accepted. Do not infer that unlisted lanes are unplayed; the current source excerpts do not yet establish all five lanes for all champions."
+    "roleCoverageCaveat": "Only 23 complete Diamond+ lane/rank tables have been extracted across the reviewed pages, and only one checked current-patch lane build table is accepted. Do not infer that unlisted lanes are unplayed; the current source excerpts do not yet establish all five lanes for all champions.",
+    "selectedCardPageLookupsAttempted": 2,
+    "selectedCardPageLookupsMatchedChampion": 0
   },
   "accepted": [
     {
@@ -1012,6 +1014,7 @@
     "Only 23 complete Diamond+ lane/rank tables have been extracted so far, and only one current 7.3h lane build table is accepted. This is not complete five-lane verification; missing lanes remain unverified, not unplayed.",
     "Current 7.3h source-page opens fail in the web tool with URL-not-accessible errors. Pointwise web-search excerpts remain usable when they match the requested champion; unrelated snippets are rejected.",
     "The WR China homepage reports 7.3h data dated 2026-12-09, while most champion pages still explicitly show 7.3f. Fresh stats timestamps do not relabel those pages.",
-    "The source's Top-30 player sample is commonly dated 2026-11-28, and the source itself marks that sample separately from live rank-bracket build statistics."
+    "The source's Top-30 player sample is commonly dated 2026-11-28, and the source itself marks that sample separately from live rank-bracket build statistics.",
+    "Two pointwise selected-card lookups by champion ID were attempted. Search returned unrelated champion-card pages or no result, so these excerpts were rejected and did not change accepted coverage."
   ]
 }
