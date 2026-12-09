@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { archiveOpinions, archivePatch, creators, opinionsForChampion } from "./creator-opinions.js";
+import { archiveOpinions, archivePatch, creators, opinionsForChampion, opinionsForPatch } from "./creator-opinions.js";
 
 test("creator catalog has distinct public channel links and original invitations", () => {
   assert.equal(creators.length, 21);
@@ -24,4 +24,17 @@ test("only the champion's verified archival opinions are shown, with exact sourc
     assert.equal(entry.sourceUrl, `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`);
   }
   assert.deepEqual(opinionsForChampion("garen").map(({ time }) => time), ["4:54", "2:37", "1:10"]);
+});
+
+test("patch opinions match the six guides and are never copied to later patches", () => {
+  const opinions = opinionsForPatch("7.3g");
+  assert.equal(opinions.length, 18);
+  const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
+  assert.deepEqual(slugs, ["aurora", "garen", "irelia", "smolder", "sylas", "vayne"]);
+  for (const slug of slugs) {
+    const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
+    assert.equal(forChampion.length, 3);
+    assert.deepEqual(forChampion, opinionsForChampion(slug));
+  }
+  assert.deepEqual(opinionsForPatch("7.3h"), []);
 });

@@ -1,0 +1,42 @@
+.groups {
+  display: grid;
+  gap: .45rem;
+}
+
+.group {
+  min-width: 0;
+  padding: .55rem .75rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: #151f35;
+  overflow-wrap: anywhere;
+}
+
+.group summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.group summary:focus-visible {
+  outline: 2px solid #a4dbff;
+  outline-offset: 3px;
+}
+
+.count {
+  color: #bdcbe2;
+  font-size: .85em;
+  font-weight: 400;
+}
+
+.entries {
+  display: grid;
+  gap: .6rem;
+  padding: .65rem 0;
+  margin: 0;
+  list-style: none;
+}
+
+.entry p {
+  margin: 0;
+  line-height: 1.5;
+}
