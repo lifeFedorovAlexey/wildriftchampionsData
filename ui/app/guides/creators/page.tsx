@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageWrapper from "@/components/PageWrapper";
 import TopPillLink from "@/components/TopPillLink";
-import { publishedCreators } from "../creator-opinions.js";
+import { creators, opinionPatchesByAuthor } from "../creator-opinions.js";
 import styles from "../creator-opinions.module.css";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function GuideCreatorsPage() {
-  const analyzed = publishedCreators();
+  const patchesByAuthor = opinionPatchesByAuthor();
   return (
     <PageWrapper
       title="Залетай на стрим"
@@ -23,13 +23,13 @@ export default function GuideCreatorsPage() {
         <div className={styles.heading}>
           <div>
             <h2 id="guide-creators-title">Кого смотреть в Wild Rift</h2>
-            <p>Здесь только авторы с опубликованными разборами. Для новых YouTube-каналов порог участия — больше 1 000 подписчиков.</p>
-            <p>Плашка показывает, для каких патчей уже есть проверенные мнения автора.
+            <p>В каталог попадают YouTube-каналы с числом подписчиков больше 1 000.</p>
+            <p>Плашка с номером патча означает, что мы добавили проверенное мнение из видео автора.
               В гайдах и патчноутах ссылка «Смотреть» ведёт на точный момент в ролике.</p>
-            <p>Выжимки подготовлены с помощью ИИ. Возможны ошибки: сверяйтесь с оригиналом по таймкоду.</p>
+            <p>Выжимки подготовлены с помощью ИИ. Возможны ошибки: сверяйтесь с роликом по таймкоду.</p>
             <details>
               <summary className={styles.action}>Как используем источники</summary>
-              <p>Публикуем краткие пересказы видео и стримов со ссылкой на оригинал, не выкладываем полные расшифровки.
+              <p>Публикуем краткие пересказы с указанием автора и ссылкой на оригинал, не выкладываем полные расшифровки.
                 Это не означает, что любой способ использования разрешён.</p>
               <p>
                 <a className={styles.action} href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">
@@ -46,11 +46,14 @@ export default function GuideCreatorsPage() {
           </div>
         </div>
         <ul className={styles.cards}>
-          {analyzed.map(({ author, patches }) => {
+          {creators.map((author) => {
+            const versions = patchesByAuthor.get(author.id);
             return (
               <li key={author.id} className={styles.card}>
                 <h3>{author.name}</h3>
-                <span className={styles.patch}>Мнения · {patches.join(" · ")}</span>
+                {versions?.length
+                  ? <span className={styles.patch}>Мнения · {versions.join(" · ")}</span>
+                  : <span className={styles.invitation}>Пока без проверенных мнений</span>}
                 <div className={styles.invitation}>
                   <strong>{author.headline}</strong>
                   <p>{author.invitation}</p>
