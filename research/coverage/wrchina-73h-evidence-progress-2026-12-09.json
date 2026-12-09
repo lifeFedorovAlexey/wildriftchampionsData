@@ -1019,7 +1019,8 @@
     "Read-only integration review confirmed the existing guide API/UI block is RiftGG-specific. The accepted WR China row remains in the evidence journal only; no source-mislabeled product data was written.",
     "A further search on 2026-12-09 found no newly acceptable 7.3h build row beyond Renekton. Current 7.3h WR China search results also included Janna, Nocturne and Katarina, which are already-published fallback champions and were not reprocessed.",
     "Alternative pages were checked as candidates, not substituted: WRMeta.net pages currently label data 7.3g; WR-META and WildRiftFire show 7.3h editorial recommendations without observed role-specific item-triple usage. These sources do not satisfy the requested evidence standard.",
-    "A second pointwise search pass after the latest 7.3h publication checked the Garen, Mordekaiser, Ahri, Kai'Sa and Rek'Sai pages plus patch-change champions. It found current homepage rank/lane aggregates for several champions, but no new champion-matched 7.3h item-triple shares; these aggregates are not substituted for builds. The only newly accepted current core row remains Renekton."
+    "A second pointwise search pass after the latest 7.3h publication checked the Garen, Mordekaiser, Ahri, Kai'Sa and Rek'Sai pages plus patch-change champions. It found current homepage rank/lane aggregates for several champions, but no new champion-matched 7.3h item-triple shares; these aggregates are not substituted for builds. The only newly accepted current core row remains Renekton.",
+    "An attempted public-site check for the Renekton guide was inconclusive: the indexed excerpt was dated 2026-12-03 and the direct text-tool open was a six-month cached snapshot. The branch feature is not deployed, so live rendering is explicitly not claimed."
   ],
   "systemIntegrationReview": {
     "checkedAt": "2026-12-09",
@@ -1031,14 +1032,16 @@
       "lifeFedorovAlexey/wr-api/api/guides-detail.js",
       "lifeFedorovAlexey/wr-api/db/schema.js",
       "lifeFedorovAlexey/wr-api/lib/riftggCnStats.mjs",
-      "lifeFedorovAlexey/wildriftchampionsData/ui/app/guides/[slug]/GuideClient.tsx"
+      "lifeFedorovAlexey/wildriftchampionsData/ui/app/guides/[slug]/GuideClient.tsx",
+      "lifeFedorovAlexey/wildriftchampionsData/ui/app/guides/ranked-core-snapshots.ts"
     ],
     "findings": [
-      "The current API loads rows from riftgg_cn_builds and assembles them under detail.riftgg with source=\"riftgg\".",
-      "The table is source-named riftgg_cn_builds and carries rank, lane, dataDate, buildType, buildKey, entrySlugs, and rawPayload.",
-      "The UI reads detail.riftgg.coreItems, runes, spells and related dictionaries."
+      "The backend detail.riftgg payload and riftgg_cn_builds table remain RiftGG-specific and were not reused for WR China data.",
+      "PR #207 adds a separate curated ranked-core snapshot block for current China Diamond+ data. It is supplemental to guide content and does not claim to be a complete guide or full match build.",
+      "The UI resolves item names and image URLs from the existing guide dictionaries and uses ensureLocalAssetSrc; if an item dictionary entry is absent, it falls back to the source item name and does not copy external screenshots or watermarked images.",
+      "No API or database schema/import changes were made; no deployment was run."
     ],
-    "conclusion": "Do not insert WR China rows into the RiftGG-owned table or block; that would misstate source provenance. No product code or data import was changed. A distinct WR China model/response section must be reviewed before integration."
+    "conclusion": "Source provenance is separated in the branch. CI validates the build and evidence snapshot; live rendering of the branch remains unverified until the separately controlled deployment occurs."
   },
   "sourceChecks": [
     {
@@ -1169,6 +1172,19 @@
       "url": "https://wr-meta.com/",
       "checkedAt": "2026-12-09",
       "result": "The current snapshot is explicitly patch 7.3G (data updated 2026-12-09). A fresh timestamp does not make the patch 7.3h; not accepted as current 7.3h."
+    },
+    {
+      "source": "SeeMeta",
+      "url": "https://seemeta.com/en/wild-rift/champions/renekton",
+      "checkedAt": "2026-12-09",
+      "result": "The page reports Diamond+ ranked China stats for 2026-12-08 and exact core-triple shares, but does not label the data patch 7.3h; its match date precedes the 2026-12-09 7.3h patch notes. Retained as a non-current candidate only; not merged with WR China rows."
     }
-  ]
+  ],
+  "liveSiteVerification": {
+    "checkedAt": "2026-12-09",
+    "url": "https://wildriftallstats.ru/guides/renekton",
+    "result": "The public search excerpt reported China · Diamond+ role stats dated 2026-12-03 and no confirmed current build. Direct page open via the text tool returned a cached snapshot marked crawled 6 months ago, so this does not prove the live deployed state.",
+    "branchVisibility": "The new Renekton core block is on PR branch codex/champion-roster-2026-12-09 only. No deployment was run because deployment is separately controlled.",
+    "status": "live rendering of the branch is not verified"
+  }
 }
