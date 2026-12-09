@@ -30,7 +30,10 @@ export default function GuideCreatorsPage() {
             <li key={author.id} className={styles.card}>
               <h3>{author.name}</h3>
               {archiveAuthors.has(author.id) && <span className={styles.patch}>Мнения в гайдах · {archivePatch}</span>}
-              <p>{author.invitation}</p>
+              <div className={styles.invitation}>
+                <strong>{author.headline}</strong>
+                <p>{author.invitation}</p>
+              </div>
               <a href={author.channelUrl} target="_blank" rel="noopener noreferrer" className={styles.action}>
                 Подписаться на {author.name} ↗
               </a>

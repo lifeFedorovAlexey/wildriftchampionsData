@@ -4,7 +4,7 @@ import { archiveOpinions, archivePatch, creators, opinionsForChampion } from "./
 
 test("creator catalog has distinct public channel links and original invitations", () => {
   assert.equal(creators.length, 21);
-  for (const key of ["id", "channelUrl", "invitation"]) {
+  for (const key of ["id", "channelUrl", "headline", "invitation"]) {
     assert.equal(new Set(creators.map((creator) => creator[key])).size, creators.length);
   }
   for (const creator of creators) {

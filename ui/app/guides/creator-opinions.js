@@ -3,126 +3,147 @@ export const creators = [
   {
     "id": "inq",
     "name": "INQ",
+    "headline": "Патч под лупой",
     "channelUrl": "https://www.youtube.com/@inqgames",
     "invitation": "Залетай к Инку за патчами с характером. Даже бафф Гарена у него проходит проверку калькулятором."
   },
   {
     "id": "kp4",
     "name": "Крч, Wild Rift",
+    "headline": "Крч, что изменится в катке",
     "channelUrl": "https://www.youtube.com/@kp4wildrift",
     "invitation": "Подпишись на «Крч»: коротко о том, что патч меняет в катке, пока очередь ещё ищется."
   },
   {
     "id": "kazur",
     "name": "Kazur",
+    "headline": "Пять минут до новой меты",
     "channelUrl": "https://www.youtube.com/@Kazur",
     "invitation": "Подпишись на Kazur: патч за пять минут, а потом можно сразу в катку."
   },
   {
     "id": "rebengga",
     "name": "Rebengga",
+    "headline": "Кого брать в соло-ранк",
     "channelUrl": "https://www.youtube.com/@Rebenggalol",
     "invitation": "Загляни к Rebengga за тир-листами по ролям. Подпишись, если выбираешь, кого брать в соло-ранк."
   },
   {
     "id": "personazh",
     "name": "personazh",
+    "headline": "Лес без ганков на авось",
     "channelUrl": "https://www.youtube.com/@personazh_wot",
     "invitation": "Подпишись на personazh: лес, Джакс и разборы, где видно, зачем вообще идти на этот ганк."
   },
   {
     "id": "infirst",
     "name": "Infirst",
+    "headline": "Один вечер с топами Китая",
     "channelUrl": "https://www.youtube.com/@infirst9876",
     "invitation": "Залетай к Infirst за комментированными катками. Подпишись, чтобы подсматривать за топами китайского сервера."
   },
   {
     "id": "valhalla",
     "name": "Valhalla",
+    "headline": "Что видит бывший про",
     "channelUrl": "https://www.youtube.com/@valhalla7895",
     "invitation": "Загляни к Valhalla за взглядом бывшего про. Подпишись, если хочешь слышать, почему он делает этот мув."
   },
   {
     "id": "griif",
     "name": "GriiF",
+    "headline": "Мета после турнирной катки",
     "channelUrl": "https://www.youtube.com/@GriiF_One",
     "invitation": "Подпишись на GriiF за турнирными катками и разговорами о мете. Ищи Wild Rift среди других мобилок."
   },
   {
     "id": "lego",
     "name": "Lego WR",
+    "headline": "Предметы без спешки",
     "channelUrl": "https://www.youtube.com/@legowr",
     "invitation": "Загляни в архив Lego WR за длинными разборами предметов. Подпишись, если любишь сравнивать, что дают разные слоты."
   },
   {
     "id": "wood",
     "name": "Вудский Wild Rift",
+    "headline": "На огонёк к Вудскому",
     "channelUrl": "https://www.youtube.com/@wildrift5482",
     "invitation": "Заходи к Вудскому за старыми разборами и стримами. Начни с гайда на Люциана, а там решай, подписываться ли."
   },
   {
     "id": "pooh",
     "name": "p0oh",
+    "headline": "В гости за турнирную кулису",
     "channelUrl": "https://www.youtube.com/@p0ohYT",
     "invitation": "Подпишись на Пуха, если любишь турнирную кухню и разговоры о катках после игры."
   },
   {
     "id": "carrot",
     "name": "Морковка",
+    "headline": "Из кустов в лесники",
     "channelUrl": "https://www.youtube.com/@morkovka_ww",
     "invitation": "Залетай к Морковке за лесом с нуля. Подпишись, если пора перестать ганкать на авось."
   },
   {
     "id": "gorynych",
     "name": "Горыныч",
+    "headline": "Вскрываем броню по цифрам",
     "channelUrl": "https://www.youtube.com/@Ivan_gorynovich",
     "invitation": "Подпишись на Горыныча, если любишь копнуть поглубже: броня, леталити и почему предметы работают не так, как кажется."
   },
   {
     "id": "dowiero",
     "name": "Довиеро Wild Rift",
+    "headline": "Линию выиграл. Куда дальше?",
     "channelUrl": "https://www.youtube.com/@dowiero",
     "invitation": "Загляни к Довиеро за макро по ролям. Подпишись, если хочешь знать, куда идти после выигранной линии."
   },
   {
     "id": "unfr",
     "name": "Unfrknown",
+    "headline": "Мальфит ушёл в лес",
     "channelUrl": "https://www.youtube.com/@UnfrknownWR",
     "invitation": "Подпишись на Unfrknown за странными пиками и длинными разборами. Лесной Мальфит там не просто мем."
   },
   {
     "id": "usaty",
     "name": "Усатый Wild Rift",
+    "headline": "На огонёк к усатой торпеде",
     "channelUrl": "https://www.youtube.com/@LqerzWildRift",
     "invitation": "Захолди к ламповой усатой торпеде по Wild Rift. Здесь не лекция по гайдам: катают, спорят и мнение имеют. Подписывайся, если по кайфу."
   },
   {
     "id": "hydro",
     "name": "Hydro",
+    "headline": "Живые катки под давлением",
     "channelUrl": "https://www.youtube.com/@hydro6942",
     "invitation": "Залетай к Hydro на живые катки. Подпишись, если интереснее смотреть, как играют под давлением, чем читать тир-лист."
   },
   {
     "id": "sosa",
     "name": "SOSASUMBA",
+    "headline": "Первый заход в Ущелье",
     "channelUrl": "https://www.youtube.com/@SOSASUMBA",
     "invitation": "Подпишись на SOSASUMBA и посмотри путь новичка. Особенно если сам недавно зашёл в Ущелье."
   },
   {
     "id": "trak",
     "name": "TRAKSTEER",
+    "headline": "Один мейн, много каток",
     "channelUrl": "https://www.youtube.com/@I_am_traksteer_forever",
     "invitation": "Загляни к TRAKSTEER за гайдами для тех, кто хочет мейнить героя, а не менять его каждую неделю."
   },
   {
     "id": "anlok",
     "name": "Anlok",
+    "headline": "Две мобилки, один спор",
     "channelUrl": "https://www.youtube.com/@Anlokshop",
     "invitation": "Подпишись на Anlok, если любишь разбирать мобильные MOBA и спорить, что у них получилось лучше."
   },
   {
     "id": "sharp",
     "name": "SharpWR",
+    "headline": "Не отдай игру после линии",
     "channelUrl": "https://www.youtube.com/@SharpWildRift",
     "invitation": "Подпишись на SharpWR за разбором ошибок АДК. Особенно если катки утекают уже после линии."
   }
