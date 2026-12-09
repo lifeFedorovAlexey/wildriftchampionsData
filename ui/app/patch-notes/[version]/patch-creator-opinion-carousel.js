@@ -13,7 +13,6 @@ export function shouldAutoAdvance({
   autoEnabled,
   expanded,
   hovered,
-  focused,
   visible,
   reducedMotion,
 }) {
@@ -22,7 +21,6 @@ export function shouldAutoAdvance({
     && autoEnabled
     && !expanded
     && !hovered
-    && !focused
     && visible
     && !reducedMotion;
 }
