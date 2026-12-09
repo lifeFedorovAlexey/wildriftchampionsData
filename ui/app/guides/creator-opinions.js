@@ -259,6 +259,15 @@ export function opinionPatchesByAuthor() {
   return patchesByAuthor;
 }
 
+/** Public cards are derived from verified opinions; creators remains the monitoring roster. */
+export function publishedCreators() {
+  const patchesByAuthor = opinionPatchesByAuthor();
+  return creators.flatMap((author) => {
+    const patches = patchesByAuthor.get(author.id);
+    return patches?.length ? [{ author, patches }] : [];
+  });
+}
+
 export function opinionsForPatch(/** @type {string} */ version) {
   if (!Object.hasOwn(creatorOpinionsByPatch, version)) return [];
   return creatorOpinionsByPatch[version].flatMap((row) => attributeOpinion(version, row));

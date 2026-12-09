@@ -2,7 +2,7 @@ import { latestOfficialGuidePatch } from "../../app/guides/guide-role-selection.
 
 const RELEASED_SITE_NEWS = Object.freeze({
   label: "На сайте",
-  text: "В гайдах и патчноутах появились мнения стримеров по 7.3g и 7.3h. У каждого мнения есть ссылка на нужный момент видео. В каталоге 21 автор.",
+  text: "В гайдах и патчноутах появились мнения стримеров по 7.3g и 7.3h. У каждого мнения есть ссылка на нужный момент видео.",
   href: "/guides/creators",
   linkLabel: "Мнения стримеров",
 });

@@ -1,8 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { archiveOpinions, archivePatch, creators, opinionPatchesByAuthor, opinionsForChampion, opinionsForPatch } from "./creator-opinions.js";
+import { archiveOpinions, archivePatch, creators, opinionPatchesByAuthor, opinionsForChampion, opinionsForPatch, publishedCreators } from "./creator-opinions.js";
 
-test("creator catalog has distinct public channel links and original invitations", () => {
+test("only authors with verified opinions appear publicly without shrinking the monitoring roster", () => {
+  const expected = opinionPatchesByAuthor();
+  const visible = publishedCreators();
+  assert.deepEqual(new Set(visible.map(({ author }) => author.id)), new Set(expected.keys()));
+  for (const { author, patches } of visible) {
+    assert.deepEqual(patches, expected.get(author.id));
+    assert.ok(patches.length);
+  }
+  assert.ok(creators.some(({ id }) => id === "infirst"));
+});
+
+test("creator monitoring roster has distinct public channel links and original invitations", () => {
   assert.equal(creators.length, 21);
   for (const key of ["id", "channelUrl", "headline", "invitation"]) {
     assert.equal(new Set(creators.map((creator) => creator[key])).size, creators.length);
