@@ -9,6 +9,7 @@ import guideShared from "@/shared/guides-shared.js";
 import styles from "./page.module.css";
 import { ApprovedGuide, getApprovedGuide, GuideLevels } from "./GuideRevision";
 import { mordekaiserBaronPlan, selectUnassignedGuideArchive } from "../guide-available-content.js";
+import { rankedCoreSnapshotPatch, rankedCoreSnapshots } from "../ranked-core-snapshots";
 import { resolveGuideAbilityTooltip } from "../guide-ability-tooltip.js";
 import { rankedGearNotes } from "../ranked-patch-gear.js";
 import { containsRemovedRankedEntity, rankedGuideNotes } from "../ranked-patch-guide.js";
@@ -851,6 +852,9 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   const selectedSpells = pickRiftBlock(spells);
   const selectedRiftRankLabel = localizeRiftRank(selectedRiftRank);
   const selectedRiftLaneLabel = localizeGuideLane(selectedRiftLane) || selectedRiftLane;
+  const rankedCoreSnapshot = latestPatch === rankedCoreSnapshotPatch && selectedRiftRank === "diamond_plus" && !approved
+    ? rankedCoreSnapshots.find(({ champion, lane }) => champion === guide.champion.slug && lane === selectedRiftLane)
+    : undefined;
   const selectedMatchupEntries = selectedMatchups[0]?.entries || [];
   const bestMatchups = selectedMatchupEntries
     .slice()
@@ -1040,6 +1044,26 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
             Китай · Алмаз+ · {rankedSnapshot.date.split("-").reverse().join(".")}
           </p>
           <p>Победы: {formatPercent(rankedSnapshot.winRate)} · Выбор: {formatPercent(rankedSnapshot.pickRate)}</p>
+        </section>
+      ) : null}
+
+      {rankedCoreSnapshot ? (
+        <section className={styles.panel} aria-labelledby="ranked-core-items">
+          <h2 id="ranked-core-items" className={styles.panelTitle}>Ядра сборок: три предмета</h2>
+          <p className={styles.riftEmptyState}>
+            Китай · Алмаз+ · {selectedRiftLaneLabel} · срез <time dateTime="2026-12-09">09.12.2026</time>
+          </p>
+          <dl className={styles.rankedPatchGuide}>
+            {rankedCoreSnapshot.cores.map(([pickRate, items]) => (
+              <div key={items}><dt>{pickRate} выбора</dt><dd>{items}</dd></div>
+            ))}
+          </dl>
+          <p className={styles.riftEmptyState}>
+            Доля выбора относится к строке источника, а не к полному билду. Порядок покупки не указан.
+            Варианты из тех же предметов не дублируются, их доли не суммируются.
+            Источник отмечает срез как 7.3h, но не указывает, все ли матчи сыграны после выхода патча.{" "}
+            <a href={rankedCoreSnapshot.source}>WR China Meta ↗</a>
+          </p>
         </section>
       ) : null}
 
