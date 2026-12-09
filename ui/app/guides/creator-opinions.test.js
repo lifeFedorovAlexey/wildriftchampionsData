@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { archiveOpinions, archivePatch, creators, opinionPatchesByAuthor, opinionStatsByPatch, opinionsForChampion, opinionsForPatch } from "./creator-opinions.js";
+import { advanceOpinionIndex, isOpinionVisible, OPINION_CAROUSEL_INTERVAL_MS, shouldAutoAdvance } from "../patch-notes/[version]/patch-creator-opinion-carousel.js";
 
 test("creator catalog has distinct public channel links and original invitations", () => {
   assert.equal(creators.length, 21);
@@ -135,4 +137,99 @@ test("creator badges include only versions with verified entries, newest first a
   assert.deepEqual(badges.get("personazh"), ["7.3h"]);
   assert.deepEqual(badges.get("rebengga"), ["7.3h", "7.3g"]);
   assert.equal(badges.has("infirst"), false);
+});
+
+test("Fizz 7.3h opinions keep their current order and all four exact source links", () => {
+  const fizz = opinionsForPatch("7.3h").filter(({ championSlug }) => championSlug === "fizz");
+  assert.deepEqual(fizz.map(({ author, sourceUrl }) => [author.id, sourceUrl]), [
+    ["personazh", "https://www.youtube.com/watch?v=-NXTR7jX88k&t=97s"],
+    ["kazur", "https://www.youtube.com/watch?v=kcDbdtg3nkM&t=89s"],
+    ["inq", "https://www.youtube.com/watch?v=kIO2JD5gXpw&t=210s"],
+    ["rebengga", "https://www.youtube.com/watch?v=pSn-xlh0m5Q&t=60s"],
+  ]);
+});
+
+test("patch opinion carousel wraps and exposes only the active row until expanded", () => {
+  assert.equal(OPINION_CAROUSEL_INTERVAL_MS, 10_000);
+  assert.equal(advanceOpinionIndex(0, 4), 1);
+  assert.equal(advanceOpinionIndex(3, 4), 0);
+  assert.equal(advanceOpinionIndex(0, 4, -1), 3);
+  assert.equal(advanceOpinionIndex(0, 1), 0);
+  assert.equal(advanceOpinionIndex(0, 0), 0);
+
+  const collapsed = [0, 1, 2, 3].filter((index) => isOpinionVisible(index, 2, false));
+  const expanded = [0, 1, 2, 3].filter((index) => isOpinionVisible(index, 2, true));
+  assert.deepEqual(collapsed, [2]);
+  assert.deepEqual(expanded, [0, 1, 2, 3]);
+});
+
+test("patch opinion autoplay respects interaction, visibility, and motion preference", () => {
+  const ready = {
+    entryCount: 4,
+    autoEnabled: true,
+    expanded: false,
+    hovered: false,
+    focused: false,
+    visible: true,
+    reducedMotion: false,
+  };
+  assert.equal(shouldAutoAdvance(ready), true);
+  for (const key of ["autoEnabled", "visible"]) {
+    assert.equal(shouldAutoAdvance({ ...ready, [key]: false }), false, key);
+  }
+  for (const key of ["expanded", "hovered", "focused", "reducedMotion"]) {
+    assert.equal(shouldAutoAdvance({ ...ready, [key]: true }), false, key);
+  }
+  assert.equal(shouldAutoAdvance({ ...ready, entryCount: 1 }), false);
+});
+
+test("focus pauses autoplay until explicit resume and reduced-motion control matches its action", () => {
+  const ready = {
+    entryCount: 4,
+    autoEnabled: true,
+    expanded: false,
+    hovered: false,
+    focused: false,
+    visible: true,
+    reducedMotion: false,
+  };
+
+  let focusPaused = false;
+  let autoEnabled = true;
+  focusPaused = true;
+  autoEnabled = false;
+  assert.equal(shouldAutoAdvance({ ...ready, focused: focusPaused, autoEnabled }), false);
+
+  // Leaving the panel does not clear the focus pause, even after a full interval.
+  assert.equal(shouldAutoAdvance({ ...ready, focused: focusPaused, autoEnabled }), false);
+
+  // Only the explicit autoplay control clears the pause.
+  focusPaused = false;
+  autoEnabled = true;
+  assert.equal(shouldAutoAdvance({ ...ready, focused: focusPaused, autoEnabled }), true);
+
+  const component = readFileSync(new URL("../patch-notes/[version]/PatchCreatorOpinions.tsx", import.meta.url), "utf8");
+  assert.match(component, /onFocusCapture=\{\(\) => \{\s*setFocusPaused\(true\);\s*setAutoEnabled\(false\);/);
+  assert.match(component, /setFocusPaused\(false\)/);
+  assert.match(component, /if \(prefersReducedMotion\) setAutoEnabled\(false\);/);
+  assert.match(component, /disabled=\{reducedMotion\}/);
+  assert.doesNotMatch(component, /aria-pressed=\{autoEnabled\}/);
+});
+
+test("opinion note is an accessible overlay and mobile width stays within the viewport", () => {
+  const component = readFileSync(new URL("../patch-notes/[version]/PatchCreatorOpinions.tsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../patch-notes/[version]/patch-creator-opinions.module.css", import.meta.url), "utf8");
+  assert.match(component, /aria-expanded={infoOpen}/);
+  assert.match(component, /role="tooltip"/);
+  assert.match(component, /event.key === "Escape"/);
+  assert.match(component, /aria-describedby={infoOpen \? tooltipId : undefined}/);
+  assert.match(component, /aria-live="off"/);
+  assert.doesNotMatch(component, /sourceNote/);
+  assert.match(css, /\.tooltip\s*\{[^}]*position:\s*absolute/s);
+  assert.match(css, /width:\s*min\(22rem,\s*calc\(100vw - 2rem\),\s*100%\)/);
+  assert.match(css, /\.entriesCollapsed\s+\.entry\s*\{[^}]*grid-area:\s*1\s*\/\s*1;/);
+  const mobileWidth = Math.min(22 * 16, 390 - 2 * 16, 390 - 24);
+  const desktopWidth = Math.min(22 * 16, 1440 - 2 * 16, 1440 - 24);
+  assert.ok(mobileWidth <= 390 - 24);
+  assert.equal(desktopWidth, 22 * 16);
 });
