@@ -9,6 +9,7 @@ import PatchNoteSkinGallery from "../PatchNoteSkinGallery";
 import { fetchPatchNote, formatPatchDate, patchChangeAnchor, type PatchNote } from "../patch-notes-lib";
 import styles from "../patch-notes.module.css";
 import PatchCreatorOpinions from "./PatchCreatorOpinions";
+import { placePatchCreatorOpinions } from "./patch-creator-opinion-placement.js";
 
 type Props = { params: Promise<{ version: string }> };
 type PatchChange = PatchNote["changes"][number];
@@ -80,6 +81,7 @@ export default async function PatchNotePage({ params }: Props) {
   const patch = await fetchPatchNote(version);
   if (!patch) notFound();
 
+  const opinionsByChange = placePatchCreatorOpinions(patch.version, patch.changes);
   const generalChanges = patch.changes.filter((change) => change.scope?.type !== "game-mode");
   const sections = [
     ...CHANGE_GROUPS.map((group) => ({
@@ -116,8 +118,6 @@ export default async function PatchNotePage({ params }: Props) {
             </p>
           ) : null}
         </header>
-
-        <PatchCreatorOpinions patch={patch} />
 
         {entitiesChanged ? sections.map((group) => {
           const { changes } = group;
@@ -179,6 +179,7 @@ export default async function PatchNotePage({ params }: Props) {
                             );
                           })}
                         </ul> : null}
+                        <PatchCreatorOpinions championName={change.entityName} entries={opinionsByChange.get(change)} />
                       </article>
                     );
                   })}
