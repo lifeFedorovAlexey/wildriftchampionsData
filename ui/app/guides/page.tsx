@@ -1,7 +1,6 @@
-import dynamic from "next/dynamic";
 import TopPillLink from "@/components/TopPillLink";
 import PageWrapper from "@/components/PageWrapper";
-import { GuidesContentSkeleton } from "@/components/ui/LazySkeletons";
+import GuidesIndexClient from "./GuidesIndexClient";
 import { fetchPatchNotes } from "@/app/patch-notes/patch-notes-lib";
 import { GUIDE_LANES, guideEditionStatus, latestOfficialGuidePatch } from "./guide-role-selection.js";
 import { getApprovedGuide } from "./[slug]/GuideRevision";
@@ -12,10 +11,6 @@ import {
   fetchGuideSummariesFromApi,
   fetchTierlistBulk,
 } from "./guides-lib";
-
-const GuidesIndexClient = dynamic(() => import("./GuidesIndexClient"), {
-  loading: () => <GuidesContentSkeleton />,
-});
 
 export default async function GuidesPage() {
   const [guideItems, championIndex, tierlistBulk, patchNotes] = await Promise.all([
