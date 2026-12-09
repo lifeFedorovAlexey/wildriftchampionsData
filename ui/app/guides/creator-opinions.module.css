@@ -264,6 +264,30 @@
   overflow-wrap: anywhere;
 }
 
+.catalogCountry {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--text-soft);
+  font-size: .78rem;
+}
+
+.catalogCountry img {
+  display: block;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.catalogRegionNote {
+  margin: .55rem 0 0;
+  color: var(--text-soft);
+  font-size: .8rem;
+}
+
+.catalogRegionNote a {
+  color: #a4dbff;
+}
+
 .catalogPatchList {
   display: flex;
   flex-wrap: wrap;

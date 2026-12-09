@@ -1,3 +1,4 @@
+import { internationalCreators, internationalRegionSource } from "./international-creators.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -235,7 +236,7 @@ test("compact creator directory uses source-backed descriptions and keeps all 21
   const patchOpinions = readFileSync(new URL("../patch-notes/[version]/PatchCreatorOpinions.tsx", import.meta.url), "utf8");
 
   assert.match(page, /title="Кого смотреть в Wild Rift"/);
-  assert.match(page, /Русскоязычные разборы патчей, гайды и эфиры Wild Rift/);
+  assert.match(page, /Разборы патчей, гайды и эфиры Wild Rift из разных стран/);
   assert.match(page, /Как устроен каталог/);
   assert.match(page, /Статистика по патчам/);
   assert.ok(page.indexOf("styles.catalogCards") < page.indexOf("styles.catalogMeta"));
@@ -263,8 +264,8 @@ test("all catalog creators have a local avatar file", () => {
     avatar.matchAll(/^  ([a-z0-9]+): "(\/creator-avatars\/[a-z0-9]+\.(?:webp|jpg|png))",$/gm),
     ([, id, src]) => [id, src],
   ));
-  assert.equal(avatars.size, creators.length);
-  for (const { id } of creators) {
+  assert.equal(avatars.size, creators.length + internationalCreators.length);
+  for (const { id } of [...creators, ...internationalCreators]) {
     assert.ok(avatars.has(id), id);
     assert.ok(readFileSync(new URL("../../public" + avatars.get(id), import.meta.url)).length > 100);
   }
@@ -282,4 +283,18 @@ test("p0oh's fully reviewed 7.3g match analysis keeps five separate timed opinio
     ["zed", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=5701s", "1:35:01", "2026-12-07", null],
   ]);
   assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 38);
+});
+
+test("international catalog uses sourced regions, local flags, and separate creator links", () => {
+  assert.match(internationalRegionSource, /^https:\/\/wildrift\.leagueoflegends\.com\//);
+  assert.deepEqual(internationalCreators.map(({ countryCode }) => countryCode), ["br", "kr", "tr"]);
+  for (const { country, countryCode, channelUrl, sourceUrls } of internationalCreators) {
+    assert.ok(country);
+    assert.match(channelUrl, /^https:\/\/www\.youtube\.com\//);
+    assert.ok(sourceUrls.length >= 2);
+    assert.match(readFileSync(new URL("../../public/creator-flags/" + countryCode + ".svg", import.meta.url), "utf8"), /^<svg/);
+  }
+  const page = readFileSync(new URL("./creators/page.tsx", import.meta.url), "utf8");
+  assert.ok(page.indexOf("Русскоязычные авторы") < page.indexOf("Зарубежные авторы"));
+  assert.match(page, /регион, который автор представлял у Riot/);
 });
