@@ -18,7 +18,7 @@ export const internationalCreators = [
   {
     id: "godiksan", name: "갓익산 (Godiksan)", countryCode: "kr", country: "Южная Корея",
     channelUrl: "https://www.youtube.com/@Godiksan",
-    description: "Длинные ранговые эфиры. На барон-лейне у него в ход идут и Гарен, и Вейн.",
+    description: "Ведёт длинные эфиры из ранкеда, много играет на барон-лейне. Можно увидеть весь подъём по рангу, а не только удачные катки.",
     sourceUrls: ["https://www.youtube.com/@Godiksan/about", "https://www.youtube.com/watch?v=hTsAqk1rxXQ", "https://www.sooplive.com/station/rlatjd"],
   },
   {
@@ -30,13 +30,13 @@ export const internationalCreators = [
   {
     id: "emerok", name: "Emerok", countryCode: "br", country: "Бразилия",
     channelUrl: "https://www.youtube.com/@emerok",
-    description: "У Emerok ап Рек’Сай и нерф Ноктюрна уживаются в одном обзоре, а Дариус почему-то снова в лесу.",
-    sourceUrls: ["https://www.youtube.com/watch?v=27b_Ku4JAhw", "https://www.youtube.com/watch?v=0M1A30r1tEE"],
+    description: "Бразильский лесник разбирает сборки и темп игры в ранге. Показывает и свои катки, и решения других топов.",
+    sourceUrls: ["https://www.youtube.com/@emerok/videos", "https://www.youtube.com/@EmerokMobile", "https://www.youtube.com/watch?v=274heQwAG5s"],
   },
   {
     id: "naru", name: "Naru", countryCode: "tr", country: "Турция",
     channelUrl: "https://www.youtube.com/@NaruLoL",
-    description: "Ари в K/DA, Акали с сюрикенами и честная катка, где Naru впервые садится на ADC.",
-    sourceUrls: ["https://www.youtube.com/watch?v=nh4yyQ7ceCY", "https://www.youtube.com/watch?v=IjBHOHLZ294"],
+    description: "Турецкий мидер: в Wild Rift пробует чемпионов на практике, а в ПК League of Legends разбирает матчи Worlds.",
+    sourceUrls: ["https://www.youtube.com/@NaruLoL/videos", "https://www.youtube.com/watch?v=wOZzA4EZp3o"],
   },
 ];
