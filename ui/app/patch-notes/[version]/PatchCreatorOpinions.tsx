@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, type KeyboardEvent } from "react";
 import type { opinionsForPatch } from "@/app/guides/creator-opinions.js";
 import {
   advanceOpinionIndex,
@@ -119,7 +119,7 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
     );
   }
 
-  function handlePanelKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+  function handlePanelKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.key === "Escape" && infoOpen) {
       setInfoOpen(false);
       event.stopPropagation();
@@ -171,27 +171,19 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
       </header>
 
       {expanded ? (
-        <div className={styles.expandedList}>
-          <ul id={entriesId} className={styles.entries}>
-            {opinions.map((entry, index) => renderEntry(entry, index, true))}
-          </ul>
-          <button
-            type="button"
-            className={styles.controlButton}
-            aria-controls={entriesId}
-            aria-expanded={false}
-            onClick={() => setExpanded(false)}
-          >
-            Свернуть
-          </button>
-        </div>
+        <ul id={entriesId} className={styles.entries}>
+          {opinions.map((entry, index) => renderEntry(entry, index, true))}
+        </ul>
       ) : (
-        <>
-          <ul id={entriesId} className={`${styles.entries} ${styles.entriesCollapsed}`} aria-live="off">
-            {opinions.map((entry, index) => renderEntry(entry, index, false))}
-          </ul>
-          {multipleOpinions ? (
-            <div className={styles.controls}>
+        <ul id={entriesId} className={`${styles.entries} ${styles.entriesCollapsed}`} aria-live="off">
+          {opinions.map((entry, index) => renderEntry(entry, index, false))}
+        </ul>
+      )}
+
+      {multipleOpinions ? (
+        <div className={styles.controls}>
+          {!expanded ? (
+            <>
               <button
                 type="button"
                 className={styles.controlButton}
@@ -221,19 +213,19 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
               >
                 Авто: {autoEnabled && !reducedMotion ? "вкл." : "выкл."}
               </button>
-              <button
-                type="button"
-                className={styles.controlButton}
-                aria-controls={entriesId}
-                aria-expanded={false}
-                onClick={() => setExpanded(true)}
-              >
-                Показать все ({opinions.length})
-              </button>
-            </div>
+            </>
           ) : null}
-        </>
-      )}
+          <button
+            type="button"
+            className={styles.controlButton}
+            aria-controls={entriesId}
+            aria-expanded={expanded}
+            onClick={() => setExpanded((isExpanded) => !isExpanded)}
+          >
+            {expanded ? "Свернуть" : `Показать все (${opinions.length})`}
+          </button>
+        </div>
+      ) : null}
     </aside>
   );
 }
