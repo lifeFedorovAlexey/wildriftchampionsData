@@ -236,11 +236,14 @@ test("compact creator directory uses source-backed descriptions and keeps all 21
   assert.match(page, /Русскоязычные разборы патчей, гайды и эфиры Wild Rift/);
   assert.match(page, /Как устроен каталог/);
   assert.match(page, /Статистика по патчам/);
+  assert.ok(page.indexOf("styles.catalogCards") < page.indexOf("styles.catalogMeta"));
+  assert.match(css, /\.catalogDisclosureSummary\s*\{[^}]*display:\s*inline-flex/s);
+  assert.match(css, /\.catalogDisclosureSummary:focus-visible\s*\{/);
   for (const heading of ["Патч", "Авторы", "Видео", "Чемпионы", "Мнения"]) assert.ok(page.includes(">" + heading + "<"));
   assert.match(page, /Русскоязычные авторы/);
-  assert.match(page, /На YouTube ↗/);
-  assert.match(page, /aria-label=\{"Канал " \+ author\.name \+ " на YouTube"\}/);
-  assert.doesNotMatch(page, /author\.headline|author\.invitation|Подписаться на/);
+  assert.match(page, /Подписаться ↗/);
+  assert.match(page, /aria-label=\{"Подписаться на " \+ author\.name \+ " на YouTube"\}/);
+  assert.doesNotMatch(page, /author\.headline|author\.invitation/);
 
   assert.match(css, /\.catalogCards\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s);
   assert.match(css, /@media\s*\(max-width:\s*40rem\)/);
