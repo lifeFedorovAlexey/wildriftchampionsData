@@ -1,60 +1,115 @@
 .assistant {
-  --assistant-walk-distance: 260px;
+  --character-size: 192px;
   position: fixed;
-  right: max(10px, env(safe-area-inset-right));
-  bottom: max(8px, env(safe-area-inset-bottom));
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
   z-index: 80;
-  width: 208px;
-  height: 240px;
+  width: var(--character-size);
+  height: var(--character-size);
   pointer-events: none;
   isolation: isolate;
 }
 
-.characterTrack {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 192px;
-  height: 192px;
-  pointer-events: none;
-  z-index: 1;
-}
-
 .characterButton {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   padding: 0;
-  overflow: hidden;
   border: 0;
   background: transparent;
   cursor: pointer;
   pointer-events: auto;
-  filter: drop-shadow(0 14px 18px rgba(2, 6, 23, 0.58));
 }
 
-.characterLeft {
-  right: var(--assistant-walk-distance);
+.characterButton:disabled {
+  cursor: default;
 }
 
-.characterTrack.motionLeft {
-  animation: assistantMoveLeft 1620ms ease-in-out both;
+.poster,
+.preparingClip,
+.clip {
+  object-fit: contain;
 }
 
-.characterTrack.motionRight {
-  animation: assistantMoveRight 1620ms ease-in-out both;
+.preparingClip {
+  opacity: 0;
 }
 
-.characterTrack.motionForward {
-  animation: assistantMoveForward 932ms ease-out both;
+.bubble {
+  position: absolute;
+  right: calc(var(--character-size) - 30px);
+  bottom: calc(var(--character-size) - 2px);
+  z-index: 2;
+  width: min(290px, calc(100vw - var(--character-size) + 4px));
+  max-height: min(46dvh, 330px);
+  overflow: auto;
+  padding: 14px 34px 14px 16px;
+  border: 1px solid rgba(154, 209, 255, 0.36);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #121a35, #11152a);
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.5);
+  color: var(--text-main);
+  pointer-events: auto;
 }
 
-.characterTrack.motionBack {
-  animation: assistantMoveBack 932ms ease-in both;
+.name {
+  margin: 0 0 9px;
+  color: #d8c0ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.characterButton:hover {
-  transform: translateY(-3px);
+.newsList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.38;
+}
+
+.newsList p {
+  margin: 2px 0;
+}
+
+.newsList a {
+  color: #aee0ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.bubbleClose,
+.minimizeButton,
+.restoreButton {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(153, 192, 239, 0.42);
+  border-radius: 999px;
+  background: #111930;
+  color: #d8eaff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.bubbleClose,
+.minimizeButton {
+  position: absolute;
+  z-index: 3;
+  right: 4px;
+  top: 4px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 22px;
+}
+
+.bubbleClose {
+  border-color: transparent;
+  background: transparent;
 }
 
 .characterButton:focus-visible,
@@ -65,131 +120,6 @@
   outline-offset: 2px;
 }
 
-.sprite {
-  display: block;
-  width: 100%;
-  height: 100%;
-  contain: strict;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-}
-
-.bubble {
-  position: absolute;
-  right: 142px;
-  bottom: 202px;
-  z-index: 4;
-  width: min(280px, calc(100vw - 176px));
-  padding: 14px 34px 14px 16px;
-  border: 1px solid rgba(132, 192, 238, 0.34);
-  border-radius: 18px;
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(6, 12, 28, 0.97));
-  box-shadow: 0 18px 46px rgba(2, 6, 23, 0.48);
-  color: var(--text-main);
-  pointer-events: auto;
-  animation: bubbleEnter 180ms ease-out both;
-}
-
-.bubble::after {
-  content: "";
-  position: absolute;
-  right: -7px;
-  bottom: 12px;
-  width: 14px;
-  height: 14px;
-  border-top: 1px solid rgba(132, 192, 238, 0.34);
-  border-right: 1px solid rgba(132, 192, 238, 0.34);
-  background: rgba(7, 14, 30, 0.98);
-  transform: rotate(45deg);
-}
-
-.name {
-  display: block;
-  margin-bottom: 4px;
-  color: #9dd7ff;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.bubble p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.typeCursor {
-  display: inline-block;
-  margin-left: 1px;
-  color: #9dd7ff;
-  animation: typeCursorBlink 720ms steps(1) infinite;
-}
-
-.typeCursorDone {
-  animation-iteration-count: 3;
-}
-
-.bubbleClose,
-.minimizeButton {
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.9);
-  color: rgba(226, 232, 240, 0.78);
-  cursor: pointer;
-}
-
-.bubbleClose {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 24px;
-  height: 24px;
-  line-height: 1;
-}
-
-.closeIcon {
-  position: relative;
-  display: block;
-  width: 10px;
-  height: 10px;
-}
-
-.closeIcon::before,
-.closeIcon::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 11px;
-  height: 1.5px;
-  border-radius: 999px;
-  background: currentColor;
-  transform-origin: center;
-}
-
-.closeIcon::before {
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.closeIcon::after {
-  transform: translate(-50%, -50%) rotate(-45deg);
-}
-
-.minimizeButton {
-  position: absolute;
-  right: 8px;
-  bottom: 176px;
-  z-index: 2;
-  width: 28px;
-  height: 28px;
-  font-size: 18px;
-  pointer-events: auto;
-}
-
 .restoreButton {
   position: fixed;
   right: max(14px, env(safe-area-inset-right));
@@ -198,137 +128,25 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 0 14px;
-  border: 1px solid rgba(132, 192, 238, 0.4);
-  border-radius: 999px;
-  background: rgba(8, 15, 32, 0.96);
-  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.46);
-  color: #c9eaff;
+  min-height: 44px;
+  padding: 0 13px;
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45);
   font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
-}
-
-.restoreGlow {
-  position: absolute;
-  inset: -1px;
-  z-index: -1;
-  border-radius: inherit;
-  box-shadow: 0 0 20px rgba(96, 165, 250, 0.2);
-}
-
-@keyframes typeCursorBlink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes bubbleEnter {
-  from {
-    opacity: 0;
-    transform: translate(8px, 8px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-  }
-}
-
-@keyframes assistantMoveLeft {
-  from {
-    right: 0;
-  }
-  to {
-    right: var(--assistant-walk-distance);
-  }
-}
-
-@keyframes assistantMoveRight {
-  from {
-    right: var(--assistant-walk-distance);
-  }
-  to {
-    right: 0;
-  }
-}
-
-@keyframes assistantMoveForward {
-  0% {
-    transform: scale(0.82) translateY(16px);
-    opacity: 0.65;
-  }
-  70% {
-    transform: scale(1.08) translateY(-7px);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes assistantMoveBack {
-  0% {
-    transform: scale(1);
-  }
-  55% {
-    transform: scale(0.86) translateY(8px);
-  }
-  100% {
-    transform: scale(1);
-  }
 }
 
 @media (max-width: 640px) {
   .assistant {
-    --assistant-walk-distance: 112px;
-    width: 150px;
-    height: 182px;
-  }
-
-  .characterTrack {
-    width: 148px;
-    height: 148px;
-  }
-
-  .minimizeButton {
-    right: 3px;
-    bottom: 136px;
+    --character-size: 144px;
   }
 
   .bubble {
-    right: 104px;
-    bottom: 158px;
-    width: min(240px, calc(100vw - 126px));
-    padding: 12px 30px 12px 13px;
+    right: 3px;
+    width: min(275px, calc(100vw - 28px));
+    max-height: min(42dvh, 265px);
   }
 
-  .bubble p {
+  .newsList {
     font-size: 12px;
-  }
-
-  .restoreLabel {
-    display: none;
-  }
-
-  .restoreButton {
-    width: 44px;
-    padding: 0;
-    justify-content: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sprite,
-  .bubble,
-  .motionLeft,
-  .motionRight,
-  .motionForward,
-  .motionBack {
-    animation: none;
-  }
-
-  .characterButton:hover {
-    transform: none;
   }
 }

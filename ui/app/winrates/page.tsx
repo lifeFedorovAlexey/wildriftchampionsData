@@ -1,11 +1,16 @@
+import { loadAssistantNews } from "@/components/virtual-assistant/load-assistant-news";
+
 import WinratesClient from "./WinratesClient";
 import { loadWinratesPageData } from "./load-winrates-page.js";
 
 export const revalidate = 60;
 
 export default async function Page() {
-  const { rowsBySlice, maxRowCount, error, updatedAt, sourceStatsDate } =
-    await loadWinratesPageData("ru_ru", revalidate);
+  const [stats, assistantNews] = await Promise.all([
+    loadWinratesPageData("ru_ru", revalidate),
+    loadAssistantNews(),
+  ]);
+  const { rowsBySlice, maxRowCount, error, updatedAt, sourceStatsDate } = stats;
 
   return (
     <WinratesClient
@@ -14,6 +19,7 @@ export default async function Page() {
       error={error}
       updatedAt={updatedAt}
       sourceStatsDate={sourceStatsDate}
+      assistantNews={assistantNews}
     />
   );
 }
