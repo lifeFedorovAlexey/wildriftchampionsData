@@ -22,7 +22,7 @@
   },
   "progress": {
     "rosterSize": 144,
-    "championPageQueries": 113,
+    "championPageQueries": 140,
     "completeDiamondPlusLaneTablesRead": 23,
     "currentPatchLaneTablesRead": 1,
     "acceptedCurrentBuildRows": 1,
@@ -68,6 +68,7 @@
       "gnar",
       "gragas",
       "graves",
+      "gwen",
       "hecarim",
       "heimerdinger",
       "hwei",
@@ -76,6 +77,7 @@
       "jax",
       "jayce",
       "jhin",
+      "jinx",
       "kaisa",
       "kalista",
       "karma",
@@ -89,10 +91,24 @@
       "ksante",
       "lee-sin",
       "leona",
+      "lillia",
+      "lissandra",
+      "lucian",
       "lulu",
+      "lux",
+      "malphite",
+      "maokai",
+      "master-yi",
       "mel",
+      "milio",
+      "miss-fortune",
       "mordekaiser",
+      "morgana",
+      "nami",
       "nasus",
+      "nautilus",
+      "nidalee",
+      "nilah",
       "norra",
       "nunu-and-willump",
       "olaf",
@@ -113,14 +129,24 @@
       "samira",
       "senna",
       "seraphine",
+      "sett",
       "shen",
       "shyvana",
+      "singed",
       "sion",
       "sivir",
       "skarner",
       "smolder",
+      "sona",
+      "soraka",
+      "swain",
+      "sylas",
+      "syndra",
       "taliyah",
       "talon",
+      "teemo",
+      "thresh",
+      "tristana",
       "tryndamere",
       "twisted-fate",
       "twitch",
@@ -131,6 +157,7 @@
       "vex",
       "vi",
       "viego",
+      "viktor",
       "vladimir",
       "volibear",
       "warwick",
@@ -149,39 +176,17 @@
       "zyra"
     ],
     "notYetQueriedSlugs": [
-      "gwen",
       "janna",
-      "jinx",
       "katarina",
-      "lillia",
-      "lissandra",
-      "lucian",
-      "lux",
-      "malphite",
-      "maokai",
-      "master-yi",
-      "milio",
-      "miss-fortune",
-      "morgana",
-      "nami",
-      "nautilus",
-      "nidalee",
-      "nilah",
       "nocturne",
-      "sett",
-      "singed",
-      "sona",
-      "soraka",
-      "swain",
-      "sylas",
-      "syndra",
-      "teemo",
-      "thresh",
-      "tristana",
-      "vayne",
-      "viktor"
+      "vayne"
     ],
-    "remainingUnpublishedChampions": 27
+    "remainingUnpublishedChampions": 0,
+    "championsWithCurrentBuildEvidence": 1,
+    "unpublishedChampionsWithoutCurrentConfirmation": 139,
+    "sourcePageReviewAccountedFor": 144,
+    "roleCoverageStatus": "incomplete",
+    "roleCoverageCaveat": "Only 23 complete Diamond+ lane/rank tables have been extracted across the reviewed pages, and only one checked current-patch lane build table is accepted. Do not infer that unlisted lanes are unplayed; the current source excerpts do not yet establish all five lanes for all champions."
   },
   "accepted": [
     {
@@ -753,14 +758,260 @@
         "Support"
       ],
       "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+    },
+    {
+      "slug": "gwen",
+      "pagePatch": "7.3f",
+      "sourceUrl": "https://wrchina.gg/c/gwen/",
+      "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+    },
+    {
+      "slug": "jinx",
+      "pagePatch": "7.3f",
+      "sourceUrl": "https://wrchina.gg/c/jinx/",
+      "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+    },
+    {
+      "slug": "lillia",
+      "pagePatch": "7.3f",
+      "sourceUrl": "https://wrchina.gg/c/lillia/",
+      "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+    },
+    {
+      "slug": "lissandra",
+      "pagePatch": null,
+      "sourceUrl": "https://wrchina.gg/c/lissandra/",
+      "playerSampleCaptured": "2026-11-28",
+      "reason": "Excerpt did not expose a current 7.3h build table; the player sample is dated 2026-11-28."
+    },
+    {
+      "slug": "lucian",
+      "pagePatch": "7.3f",
+      "sourceUrl": "https://wrchina.gg/c/lucian/",
+      "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+    },
+    {
+      "slug": "lux",
+      "pagePatch": "7.3f",
+      "sourceUrl": "https://wrchina.gg/c/lux/",
+      "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+    },
+    {
+      "slug": "malphite",
+      "pagePatch": "7.3f",
+      "sourceUrl": "https://wrchina.gg/c/malphite/",
+      "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+    },
+    {
+      "slug": "maokai",
+      "pagePatch": "7.3f",
+      "sourceUrl": "https://wrchina.gg/c/maokai/",
+      "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+    },
+    {
+      "slug": "master-yi",
+      "pagePatch": "7.3f",
+      "sourceUrl": "https://wrchina.gg/c/master-yi/",
+      "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+    },
+    {
+      "slug": "milio",
+      "pagePatch": null,
+      "sourceUrl": "https://wrchina.gg/c/milio/",
+      "reason": "Search result did not return a champion-matching build excerpt; no current patch or lane conclusion."
+    },
+    {
+      "slug": "miss-fortune",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-01",
+      "playerSampleCaptured": "2026-11-28",
+      "diamondPlusLanesListed": [
+        "Duo (ADC)"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/miss-fortune/",
+      "reason": "Complete Duo core-item/rune excerpt is explicit 7.3f; excluded from current 7.3h data."
+    },
+    {
+      "slug": "morgana",
+      "pagePatch": null,
+      "playerSampleCaptured": "2026-11-28",
+      "sourceUrl": "https://wrchina.gg/c/morgana/",
+      "reason": "Excerpt exposed individual item/rune frequencies and a leaderboard snapshot, but no patch-labelled lane build table; do not treat individual item frequency as a triple."
+    },
+    {
+      "slug": "nami",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-11-22",
+      "playerSampleCaptured": "2026-11-14",
+      "diamondPlusLanesListed": [
+        "Support"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/nami/",
+      "reason": "Support core-item/rune excerpt is explicit 7.3f; excluded from current 7.3h data."
+    },
+    {
+      "slug": "nautilus",
+      "pagePatch": "7.3f",
+      "sourceUrl": "https://wrchina.gg/c/nautilus/",
+      "reason": "Search returned a 7.3f page match but not a full champion-matched lane build excerpt; no current 7.3h build confirmed."
+    },
+    {
+      "slug": "nidalee",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-11-26",
+      "playerSampleCaptured": "2026-11-14",
+      "diamondPlusLanesListed": [
+        "Jungle"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/nidalee/",
+      "reason": "Jungle core-item/rune excerpt is explicit 7.3f; excluded from current 7.3h data."
+    },
+    {
+      "slug": "nilah",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-08",
+      "playerSampleCaptured": "2026-11-28",
+      "diamondPlusLanesListed": [
+        "Jungle"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/nilah/",
+      "reason": "Profile explicitly says 7.3f and its rank section says no stats available; no current 7.3h lane data."
+    },
+    {
+      "slug": "sett",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "playerSampleCaptured": "2026-11-28",
+      "diamondPlusLanesListed": [
+        "Baron",
+        "Support"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/sett/",
+      "reason": "Baron and Support core rows are available but explicitly 7.3f; no current 7.3h rows accepted."
+    },
+    {
+      "slug": "singed",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-09",
+      "playerSampleCaptured": "2026-11-28",
+      "diamondPlusLanesListed": [
+        "Baron"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/singed/",
+      "reason": "Baron core-item/rune excerpt is explicitly 7.3f despite the fresh stats timestamp."
+    },
+    {
+      "slug": "sona",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-05",
+      "playerSampleCaptured": "2026-11-28",
+      "diamondPlusLanesListed": [
+        "Support"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/sona/",
+      "reason": "Support core-item/rune excerpt is explicitly 7.3f; excluded from current 7.3h data."
+    },
+    {
+      "slug": "soraka",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-05",
+      "playerSampleCaptured": "2026-11-28",
+      "diamondPlusLanesListed": [
+        "Support"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/soraka/",
+      "reason": "Support core-item/rune excerpt is explicitly 7.3f; excluded from current 7.3h data."
+    },
+    {
+      "slug": "swain",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "playerSampleCaptured": "2026-11-28",
+      "diamondPlusLanesListed": [
+        "Mid",
+        "Support"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/swain/",
+      "reason": "Mid and Support core rows are available but explicitly 7.3f; excluded from current 7.3h data."
+    },
+    {
+      "slug": "sylas",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "playerSampleCaptured": "2026-11-28",
+      "diamondPlusLanesListed": [
+        "Jungle",
+        "Baron",
+        "Mid"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/sylas/",
+      "reason": "Jungle, Baron and Mid rows are available but explicitly 7.3f; excluded from current 7.3h data."
+    },
+    {
+      "slug": "syndra",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-09",
+      "playerSampleCaptured": "2026-11-28",
+      "diamondPlusLanesListed": [
+        "Mid"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/syndra/",
+      "reason": "Mid core-item/rune excerpt is explicitly 7.3f despite the fresh stats timestamp."
+    },
+    {
+      "slug": "teemo",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "playerSampleCaptured": "2026-11-28",
+      "diamondPlusLanesListed": [
+        "Baron",
+        "Mid"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/teemo/",
+      "reason": "Baron and Mid core rows are available but explicitly 7.3f; excluded from current 7.3h data."
+    },
+    {
+      "slug": "thresh",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-11-22",
+      "playerSampleCaptured": "2026-11-14",
+      "diamondPlusLanesListed": [
+        "Support"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/thresh/",
+      "reason": "Support core-item/rune excerpt is explicit 7.3f and player sample is dated 2026-11-14."
+    },
+    {
+      "slug": "tristana",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-03",
+      "playerSampleCaptured": "2026-11-28",
+      "diamondPlusLanesListed": [
+        "Baron",
+        "Mid",
+        "Duo (ADC)"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/tristana/",
+      "reason": "Baron, Mid and Duo core rows are available but explicitly 7.3f; excluded from current 7.3h data."
+    },
+    {
+      "slug": "viktor",
+      "pagePatch": "7.3f",
+      "statsUpdated": "2026-12-09",
+      "playerSampleCaptured": "2026-11-28",
+      "diamondPlusLanesListed": [
+        "Mid"
+      ],
+      "sourceUrl": "https://wrchina.gg/c/viktor/",
+      "reason": "Mid core-item/rune excerpt is explicitly 7.3f despite the fresh stats timestamp."
     }
   ],
   "statusNotes": [
-    "Only the accepted Renekton row is confirmed as a current 7.3h build statistic in the checked pages.",
-    "A total of 113 distinct champion pages have been queried from the 144-champion roster; the saved queue lists all 31 not-yet-queried slugs.",
-    "Four not-yet-queried slugs are the already-published fallback champions and remain intentionally skipped. There are 27 new champions left in the page-query queue.",
-    "There are 23 fully extracted Diamond+ lane/rank tables; most are explicitly 7.3f or 7.3g and do not count as current 7.3h lane confirmations.",
-    "The current WR China Meta homepage reports 7.3h data dated 2026-12-09, but champion build pages still commonly carry explicit 7.3f/7.3g labels. These are not relabeled.",
-    "Missing or mismatched search excerpts are recorded as unverified, never as evidence that a champion is unplayed."
+    "All 144 roster entries are now accounted for at the champion-page review level: 140 unpublished champion pages were queried and the four already-published fallback champions were intentionally skipped.",
+    "No current 7.3h evidence was accepted for the 139 queried champions other than Renekton; older 7.3f pages and undated or mismatched excerpts are retained only as reasons for non-acceptance.",
+    "Only 23 complete Diamond+ lane/rank tables have been extracted so far, and only one current 7.3h lane build table is accepted. This is not complete five-lane verification; missing lanes remain unverified, not unplayed.",
+    "Current 7.3h source-page opens fail in the web tool with URL-not-accessible errors. Pointwise web-search excerpts remain usable when they match the requested champion; unrelated snippets are rejected.",
+    "The WR China homepage reports 7.3h data dated 2026-12-09, while most champion pages still explicitly show 7.3f. Fresh stats timestamps do not relabel those pages.",
+    "The source's Top-30 player sample is commonly dated 2026-11-28, and the source itself marks that sample separately from live rank-bracket build statistics."
   ]
 }
