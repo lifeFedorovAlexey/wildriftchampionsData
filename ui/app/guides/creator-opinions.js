@@ -279,7 +279,9 @@ function attributeOpinion(version, [championSlug, authorId, video, seconds, opin
   if (!author || !Number.isSafeInteger(seconds) || seconds < 0) return [];
   const source = getOpinionSource(video, seconds);
   if (!source) return [];
-  const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  const time = seconds >= 3600
+    ? `${Math.floor(seconds / 3600)}:${String(Math.floor((seconds % 3600) / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`
+    : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
   const publication = videoPublication.get(video) ?? null;
   const publishedDate = publication ? publication.slice(0, 10) : null;
   const publishedAt = publication && publication.length > 10 ? publication : null;
