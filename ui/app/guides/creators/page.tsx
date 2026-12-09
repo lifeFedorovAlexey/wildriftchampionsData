@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import PageWrapper from "@/components/PageWrapper";
 import CreatorAvatar from "../CreatorAvatar";
 import { creators, opinionPatchesByAuthor, opinionStatsByPatch } from "../creator-opinions.js";
 import { creatorProfilesByAuthor } from "../creator-profiles.js";
+import { internationalCreators, internationalRegionSource } from "../international-creators.js";
 import styles from "../creator-opinions.module.css";
 
 export const metadata: Metadata = {
   title: "Кого смотреть в Wild Rift",
-  description: "Русскоязычные разборы патчей, гайды и эфиры Wild Rift.",
+  description: "Разборы патчей, гайды и эфиры Wild Rift из разных стран.",
   alternates: { canonical: "/guides/creators" },
 };
 
@@ -20,44 +22,36 @@ export default function GuideCreatorsPage() {
   return (
     <PageWrapper
       title="Кого смотреть в Wild Rift"
-      paragraphs={["Русскоязычные разборы патчей, гайды и эфиры Wild Rift."]}
+      paragraphs={["Разборы патчей, гайды и эфиры Wild Rift из разных стран."]}
     >
       <div className={styles.catalogSection}>
         <section className={styles.catalogAuthors} aria-labelledby="guide-creators-title">
           <h2 id="guide-creators-title">Русскоязычные авторы</h2>
           <ul className={styles.catalogCards}>
-            {creators.map((author) => {
-              const versions = patchesByAuthor.get(author.id) ?? [];
-              const profile = profilesByAuthor.get(author.id);
-              return (
-                <li key={author.id} className={styles.catalogCard}>
-                  <div className={styles.catalogIdentity}>
-                    <CreatorAvatar id={author.id} name={author.name} size={42} className={styles.catalogAvatar} />
-                    <div className={styles.catalogIdentityText}>
-                      <h3 className={styles.catalogName}>{author.name}</h3>
-                      {versions.length > 0 ? (
-                        <div className={styles.catalogPatchList} aria-label="Патчи с опубликованными мнениями">
-                          {versions.map((version) => (
-                            <span className={styles.catalogPatch} key={version}>{version}</span>
-                          ))}
-                        </div>
-                      ) : null}
-                    </div>
-                  </div>
-                  {profile?.description ? <p className={styles.catalogDescription}>{profile.description}</p> : null}
-                  <a
-                    href={author.channelUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.catalogAction}
-                    aria-label={"Подписаться на " + author.name + " на YouTube"}
-                  >
-                    Подписаться ↗
-                  </a>
-                </li>
-              );
-            })}
+            {creators.map((author) => (
+              <CreatorCard
+                key={author.id}
+                author={author}
+                versions={patchesByAuthor.get(author.id) ?? []}
+                description={profilesByAuthor.get(author.id)?.description}
+              />
+            ))}
           </ul>
+        </section>
+
+        <section className={styles.catalogAuthors} aria-labelledby="international-creators-title">
+          <h2 id="international-creators-title">Зарубежные авторы</h2>
+          <ul className={styles.catalogCards}>
+            {internationalCreators.map((author) => (
+              <CreatorCard key={author.id} author={author} description={author.description}
+                region={{ code: author.countryCode, label: author.country }} />
+            ))}
+          </ul>
+          <p className={styles.catalogRegionNote}>
+            Флаг показывает <a href={internationalRegionSource} target="_blank" rel="noopener noreferrer">
+              регион, который автор представлял у Riot ↗
+            </a>.
+          </p>
         </section>
 
         <aside className={styles.catalogMeta} aria-label="О каталоге">
@@ -107,5 +101,40 @@ export default function GuideCreatorsPage() {
         </aside>
       </div>
     </PageWrapper>
+  );
+}
+
+
+function CreatorCard({ author, description, versions = [], region }: {
+  author: { id: string; name: string; channelUrl: string };
+  description?: string;
+  versions?: string[];
+  region?: { code: string; label: string };
+}) {
+  return (
+    <li className={styles.catalogCard}>
+      <div className={styles.catalogIdentity}>
+        <CreatorAvatar id={author.id} name={author.name} size={42} className={styles.catalogAvatar} />
+        <div className={styles.catalogIdentityText}>
+          <h3 className={styles.catalogName}>{author.name}</h3>
+          {region && (
+            <span className={styles.catalogCountry}>
+              <Image src={`/creator-flags/${region.code}.svg`} width={18} height={12} alt="" unoptimized />
+              {region.label}
+            </span>
+          )}
+          {versions.length > 0 && (
+            <div className={styles.catalogPatchList} aria-label="Патчи с опубликованными мнениями">
+              {versions.map((version) => <span className={styles.catalogPatch} key={version}>{version}</span>)}
+            </div>
+          )}
+        </div>
+      </div>
+      {description && <p className={styles.catalogDescription}>{description}</p>}
+      <a href={author.channelUrl} target="_blank" rel="noopener noreferrer" className={styles.catalogAction}
+        aria-label={"Подписаться на " + author.name + " на YouTube"}>
+        Подписаться ↗
+      </a>
+    </li>
   );
 }
