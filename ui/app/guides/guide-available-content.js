@@ -20,23 +20,6 @@ export function findGuideRankedContext(bulk, slug, normalizeSlug, now = Date.now
   return windows;
 }
 
-/** A dated core snapshot makes only its exact role and Diamond+ filter available. */
-export function getRankedCoreSnapshotAvailability(
-  snapshots,
-  championSlug,
-  lane,
-  latestPatch,
-  snapshotPatch,
-) {
-  if (latestPatch !== snapshotPatch) return { snapshot: null, ranks: [] };
-  const snapshot = (Array.isArray(snapshots) ? snapshots : []).find(
-    (entry) => entry?.champion === championSlug && entry?.lane === lane,
-  );
-  return snapshot
-    ? { snapshot, ranks: ["diamond_plus"] }
-    : { snapshot: null, ranks: [] };
-}
-
 /** Unlabeled builds remain unassigned; show them only in the default tab in a separate archive. */
 export function selectUnassignedGuideArchive(entries, selected, defaultLane, laneOf) {
   if (!GUIDE_LANES.includes(defaultLane) || selected !== defaultLane) return [];

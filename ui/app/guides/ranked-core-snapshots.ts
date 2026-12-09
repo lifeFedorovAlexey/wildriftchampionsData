@@ -2,6 +2,7 @@ export const rankedCoreSnapshotPatch = "7.3h";
 
 export const rankedCoreSnapshots = [
   {
+    date: "2026-12-09",
     champion: "janna", lane: "support", source: "https://wrchina.gg/?champ=10075",
     cores: [
       ["20,62%", "Black Mist Scythe + Ardent Censer + Harmonic Echo"],
@@ -10,6 +11,7 @@ export const rankedCoreSnapshots = [
     ],
   },
   {
+    date: "2026-12-09",
     champion: "vayne", lane: "top", source: "https://wrchina.gg/c/vayne/",
     cores: [
       ["8,43%", "Phantom Dancer + Blade of the Ruined King + Terminus"],
@@ -17,6 +19,7 @@ export const rankedCoreSnapshots = [
     ],
   },
   {
+    date: "2026-12-09",
     champion: "vayne", lane: "adc", source: "https://wrchina.gg/c/vayne/",
     cores: [
       ["21,75%", "Kraken Slayer + Guinsoo’s Rageblade + Blade of the Ruined King"],
@@ -25,6 +28,7 @@ export const rankedCoreSnapshots = [
     ],
   },
   {
+    date: "2026-12-09",
     champion: "nocturne", lane: "jungle", source: "https://wrchina.gg/c/nocturne/",
     cores: [
       ["44,37%", "Duskblade of Draktharr + The Collector + Lord Dominik’s Regards"],
@@ -33,6 +37,7 @@ export const rankedCoreSnapshots = [
     ],
   },
   {
+    date: "2026-12-09",
     champion: "katarina", lane: "mid", source: "https://wrchina.gg/c/katarina/",
     cores: [
       ["11,13%", "Stormsurge + Infinity Orb + Rabadon’s Deathcap"],
@@ -41,6 +46,7 @@ export const rankedCoreSnapshots = [
     ],
   },
   {
+    date: "2026-12-09",
     champion: "renekton", lane: "top", source: "https://wrchina.gg/c/renekton/",
     cores: [
       ["13,60%", "Hullbreaker + Radiant Virtue + Amaranth Twinguard", ["hullbreaker", "radiant-virtue", "amaranth-twinguard"]],
@@ -48,6 +54,7 @@ export const rankedCoreSnapshots = [
     ],
   },
   {
+    date: "2026-12-09",
     champion: "vex", lane: "mid", source: "https://wrchina.gg/?champ=10141",
     cores: [
       ["27,39%", "Luden's Echo + Stormsurge + Infinity Orb", ["ludens-echo", "stormsurge", "infinity-orb"]],
@@ -56,6 +63,7 @@ export const rankedCoreSnapshots = [
     ],
   },
   {
+    date: "2026-12-09",
     champion: "twisted-fate", lane: "mid", source: "https://wrchina.gg/c/twisted-fate/",
     cores: [
       ["20,17%", "Nashor's Tooth + Lich Bane + Rapid Firecannon", ["nashors-tooth", "lich-bane", "rapid-firecannon"]],
@@ -64,11 +72,21 @@ export const rankedCoreSnapshots = [
     ],
   },
   {
+    date: "2026-12-09",
     champion: "varus", lane: "adc", source: "https://wrchina.gg/c/varus/",
     cores: [
       ["43,51%", "Blade of the Ruined King + Guinsoo's Rageblade + Terminus", ["blade-of-the-ruined-king", "guinsoos-rageblade", "terminus"]],
       ["6,57%", "Guinsoo's Rageblade + Infinity Orb + Terminus", ["guinsoos-rageblade", "infinity-orb", "terminus"]],
       ["6,42%", "Blade of the Ruined King + Guinsoo's Rageblade + Runaan's Hurricane", ["blade-of-the-ruined-king", "guinsoos-rageblade", "runaans-hurricane"]],
+    ],
+  },
+  {
+    date: "2026-12-03",
+    champion: "bard", lane: "support", source: "https://wrchina.gg/c/bard/",
+    cores: [
+      ["22,06%", "Black Mist Scythe + Lich Bane + Rabadon's Deathcap", [null, "lich-bane", "rabadons-deathcap"]],
+      ["14,5%", "Black Mist Scythe + Imperial Mandate + Lich Bane", [null, "imperial-mandate", "lich-bane"]],
+      ["6,98%", "Black Mist Scythe + Lich Bane + Infinity Orb", [null, "lich-bane", "infinity-orb"]],
     ],
   },
 ] as const;

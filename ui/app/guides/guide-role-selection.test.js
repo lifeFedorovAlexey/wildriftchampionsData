@@ -1,7 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { getRankedCoreSnapshotAvailability } from "./guide-available-content.js";
 import { GUIDE_LANES, guideEditionStatus, latestOfficialGuidePatch, selectAvailableGuideOption, selectGuideRole, validGuideLevels } from "./guide-role-selection.js";
 
 test("the role model supports five roles without borrowing builds for empty roles", () => {
@@ -18,25 +17,6 @@ test("selecting roles or ranks falls back to real content instead of an empty ta
   assert.equal(selectAvailableGuideOption("jungle", ["top", "jungle"]), "jungle");
   assert.equal(selectAvailableGuideOption("challenger", ["diamond_plus", "master_plus"]), "diamond_plus");
   assert.equal(selectAvailableGuideOption("mid", []), null);
-});
-
-test("a current ranked core enables only its exact role with a Diamond+ rank", () => {
-  const snapshots = [
-    { champion: "twisted-fate", lane: "mid" },
-    { champion: "varus", lane: "adc" },
-  ];
-  assert.deepEqual(
-    getRankedCoreSnapshotAvailability(snapshots, "twisted-fate", "mid", "7.3h", "7.3h"),
-    { snapshot: snapshots[0], ranks: ["diamond_plus"] },
-  );
-  assert.deepEqual(
-    getRankedCoreSnapshotAvailability(snapshots, "twisted-fate", "adc", "7.3h", "7.3h"),
-    { snapshot: null, ranks: [] },
-  );
-  assert.deepEqual(
-    getRankedCoreSnapshotAvailability(snapshots, "varus", "adc", "7.4", "7.3h"),
-    { snapshot: null, ranks: [] },
-  );
 });
 
 test("approved builds have two isolated role cards, levels, and 5+5 matchups", () => {
