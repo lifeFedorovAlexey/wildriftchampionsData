@@ -5,6 +5,7 @@ import { GuidesContentSkeleton } from "@/components/ui/LazySkeletons";
 import { fetchPatchNotes } from "@/app/patch-notes/patch-notes-lib";
 import { GUIDE_LANES, guideEditionStatus, latestOfficialGuidePatch } from "./guide-role-selection.js";
 import { getApprovedGuide } from "./[slug]/GuideRevision";
+import { championBalancePatches } from "./guide-catalog-changes.js";
 import {
   hydrateGuideIndexItems,
   fetchChampionIndexFromApi,
@@ -25,14 +26,16 @@ export default async function GuidesPage() {
   ]);
 
   const latestPatch = latestOfficialGuidePatch(patchNotes);
+  const balancePatches = championBalancePatches(patchNotes);
   const items = hydrateGuideIndexItems(guideItems, championIndex, tierlistBulk).map((item) => {
-    if (!item.hasGuide) return item;
+    const lastBalancePatch = balancePatches.get(item.slug) ?? null;
+    if (!item.hasGuide) return { ...item, lastBalancePatch };
     const hasCurrentEdition = latestPatch && GUIDE_LANES.some((lane) =>
       guideEditionStatus(getApprovedGuide(item.slug, lane)?.page.reviewedPatch, latestPatch) === "current",
     );
     // A reviewed role edition can still contain only recommendations, not measured full builds.
     const buildStatus = !latestPatch ? "См. гайд" : hasCurrentEdition ? "По роли" : "Не подтверждены";
-    return { ...item, buildStatus };
+    return { ...item, buildStatus, lastBalancePatch };
   });
 
   return (
@@ -43,7 +46,7 @@ export default async function GuidesPage() {
         "Патч записи не подтверждает сборку. Актуальные рекомендации, если они есть, открываются в гайде по позиции.",
       ]}
     >
-      <GuidesIndexClient items={items} />
+      <GuidesIndexClient items={items} latestPatch={latestPatch} />
     </PageWrapper>
   );
 }

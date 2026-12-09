@@ -12,7 +12,7 @@ import { mordekaiserBaronPlan, selectUnassignedGuideArchive } from "../guide-ava
 import { resolveGuideAbilityTooltip } from "../guide-ability-tooltip.js";
 import { rankedGearNotes } from "../ranked-patch-gear.js";
 import { containsRemovedRankedEntity, rankedGuideNotes } from "../ranked-patch-guide.js";
-import { GUIDE_LANES, guideEditionStatus, selectGuideRole, validGuideLevels } from "../guide-role-selection.js";
+import { GUIDE_LANES, guideEditionStatus, selectAvailableGuideOption, selectGuideRole, validGuideLevels } from "../guide-role-selection.js";
 
 type EntityTooltip = {
   title?: string | null;
@@ -773,23 +773,59 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
     (toGuideLaneKey(guide.metadata.recommendedRole || "") || "") ||
     riftgg?.availableLanes?.[0] ||
     "mid";
-  const [selectedRiftRank, setSelectedRiftRank] = useState(defaultRiftRank);
+  const [preferredRiftRank, setPreferredRiftRank] = useState(defaultRiftRank);
   const [preferredRiftLane, setPreferredRiftLane] = useState(defaultRiftLane);
-  const pickRiftBlock = <TEntry,>(blocks?: RiftGgLaneBlock<TEntry>[]) =>
-    blocks?.filter((block) => block.rank === selectedRiftRank && block.lane === selectedRiftLane) || [];
-
-  const selectedRiftLane = preferredRiftLane;
-  const edition = getApprovedGuide(guide.champion.slug, selectedRiftLane);
-  const editionStatus = guideEditionStatus(edition?.page.reviewedPatch, latestPatch);
-  const approved = editionStatus === "current" ? edition : null;
-  const riftLaneTabs = GUIDE_LANES.map((lane) => ({
-    key: lane,
-    label: localizeGuideLane(lane),
-    lane,
-  }));
   const laneOf = (item: GuideVariant) => toGuideLaneKey(item.lane || item.title || "");
-  const roleVariants = selectGuideRole(variants, selectedRiftLane, laneOf) as GuideVariant[];
-  const unknownRoleVariants = selectUnassignedGuideArchive(variants, selectedRiftLane, defaultRiftLane, laneOf) as GuideVariant[];
+
+  const archivedVariants = variants.filter((item) =>
+    !containsRemovedRankedEntity([
+      ...Object.values(item.itemBuild).flat(),
+      ...(item.spellsAndRunes?.runes || []),
+    ].map((entry) => entry.slug)),
+  );
+  const archiveBuildEntries = (item: GuideVariant) => [
+    ...Object.values(item.itemBuild).flat(),
+    ...(item.spellsAndRunes?.runes || []),
+    ...(item.spellsAndRunes?.summonerSpells || []),
+  ];
+  const hideRemovedStats = (blocks: RiftGgLaneBlock<RiftGgBuildEntry>[] = []) =>
+    blocks.map((block) => ({
+      ...block,
+      entries: block.entries?.filter((entry) => !containsRemovedRankedEntity(entry.entrySlugs)),
+    })).filter((block) => block.entries?.length);
+  const matchups = riftgg?.matchups?.filter((block) => block.entries?.length) || [];
+  const coreItems = hideRemovedStats(riftgg?.coreItems);
+  const runes = hideRemovedStats(riftgg?.runes);
+  const spells = riftgg?.spells?.filter((block) => block.entries?.length) || [];
+  const rankBlocks = [...matchups, ...coreItems, ...runes, ...spells];
+
+  const riftLaneTabs = GUIDE_LANES.map((lane) => ({
+    lane,
+    label: localizeGuideLane(lane),
+    edition: getApprovedGuide(guide.champion.slug, lane),
+    ranks: new Set(rankBlocks.filter((block) => block.lane === lane).map((block) => block.rank)),
+    hasArchive: archivedVariants.some((item) => laneOf(item) === lane && archiveBuildEntries(item).length > 0),
+  })).map((tab) => ({
+    ...tab,
+    available: Boolean(tab.edition || tab.hasArchive || tab.ranks.size ||
+      (tab.lane === "top" && guide.champion.slug === "mordekaiser")),
+  }));
+  const selectedRiftLane = selectAvailableGuideOption(
+    preferredRiftLane,
+    riftLaneTabs.filter((tab) => tab.available).map((tab) => tab.lane),
+  ) || defaultRiftLane;
+  const selectedTab = riftLaneTabs.find((tab) => tab.lane === selectedRiftLane);
+  const edition = selectedTab?.edition ?? null;
+  const approved = guideEditionStatus(edition?.page.reviewedPatch, latestPatch) === "current" ? edition : null;
+  const riftRanks = [...new Set([...(riftgg?.availableRanks || []), ...(selectedTab?.ranks || [])])];
+  const selectedRiftRank = selectAvailableGuideOption(
+    preferredRiftRank,
+    riftRanks.filter((rank) => selectedTab?.ranks.has(rank)),
+  );
+  const pickRiftBlock = <TEntry,>(blocks: RiftGgLaneBlock<TEntry>[]) =>
+    blocks.filter((block) => block.rank === selectedRiftRank && block.lane === selectedRiftLane);
+  const roleVariants = selectGuideRole(archivedVariants, selectedRiftLane, laneOf) as GuideVariant[];
+  const unknownRoleVariants = selectUnassignedGuideArchive(archivedVariants, selectedRiftLane, defaultRiftLane, laneOf) as GuideVariant[];
   const rankedSnapshot = rankedContext[selectedRiftLane];
   const baronPlan = selectedRiftLane === "top" && guide.champion.slug === "mordekaiser" ? mordekaiserBaronPlan : [];
   const displayVariant = roleVariants.find((item) => item.isDefault) || roleVariants[0];
@@ -809,15 +845,10 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   }).sort((a, b) => a.level - b.level) || [];
   const showPreviousLevels = validGuideLevels(previousLevels);
 
-  const selectedMatchups = pickRiftBlock(riftgg?.matchups);
-  const hideRemovedStats = (blocks: RiftGgLaneBlock<RiftGgBuildEntry>[]) =>
-    blocks.map((block) => ({
-      ...block,
-      entries: block.entries?.filter((entry) => !containsRemovedRankedEntity(entry.entrySlugs)),
-    })).filter((block) => block.entries?.length);
-  const selectedCoreItems = hideRemovedStats(pickRiftBlock(riftgg?.coreItems));
-  const selectedRunes = hideRemovedStats(pickRiftBlock(riftgg?.runes));
-  const selectedSpells = pickRiftBlock(riftgg?.spells);
+  const selectedMatchups = pickRiftBlock(matchups);
+  const selectedCoreItems = pickRiftBlock(coreItems);
+  const selectedRunes = pickRiftBlock(runes);
+  const selectedSpells = pickRiftBlock(spells);
   const selectedRiftRankLabel = localizeRiftRank(selectedRiftRank);
   const selectedRiftLaneLabel = localizeGuideLane(selectedRiftLane) || selectedRiftLane;
   const selectedMatchupEntries = selectedMatchups[0]?.entries || [];
@@ -838,12 +869,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
 
   const patchNotes = rankedGuideNotes(guide.champion.slug, latestPatch);
   const gearNotes = rankedGearNotes(guide.champion.slug, selectedRiftLane, latestPatch);
-  const createBuildBundles = (entries: GuideVariant[]) => entries.filter((item) =>
-    !containsRemovedRankedEntity([
-      ...Object.values(item.itemBuild).flat(),
-      ...(item.spellsAndRunes?.runes || []),
-    ].map((entry) => entry.slug)),
-  ).map((item, index) => {
+  const createBuildBundles = (entries: GuideVariant[]) => entries.map((item, index) => {
     const buildSections = [
       {
         label: "Стартовый предмет",
@@ -924,14 +950,15 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
           {riftLaneTabs.length ? (
             <div className={styles.variantTabs}>
               {riftLaneTabs.map((item) => {
-                const active = selectedRiftLane === item.lane;
+                const active = item.available && selectedRiftLane === item.lane;
 
                 return (
                   <button
-                    key={item.key}
+                    key={item.lane}
                     type="button"
                     onClick={() => setPreferredRiftLane(item.lane)}
-                    className={active ? styles.variantTabActive : styles.variantTab}
+                    disabled={!item.available}
+                    className={!item.available ? styles.variantTabDisabled : active ? styles.variantTabActive : styles.variantTab}
                     aria-pressed={active}
                   >
                     <span>{item.label}</span>
@@ -941,26 +968,29 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
             </div>
           ) : null}
 
-          {riftgg && !edition ? (
+          {!edition && selectedRiftRank ? (
             <div className={styles.riftFilters}>
-              {(riftgg.availableRanks || []).length ? (
-                <div className={styles.riftFilterGroup}>
-                  <div className={styles.sectionEyebrow}>Ранг</div>
-                  <div className={styles.variantTabs}>
-                    {(riftgg.availableRanks || []).map((rank) => (
+              <div className={styles.riftFilterGroup}>
+                <div className={styles.sectionEyebrow}>Ранг</div>
+                <div className={styles.variantTabs}>
+                  {riftRanks.map((rank) => {
+                    const available = selectedTab?.ranks.has(rank);
+                    const active = selectedRiftRank === rank;
+                    return (
                       <button
                         key={rank}
                         type="button"
-                        onClick={() => setSelectedRiftRank(rank)}
-                        className={selectedRiftRank === rank ? styles.variantTabActive : styles.variantTab}
+                        onClick={() => setPreferredRiftRank(rank)}
+                        disabled={!available}
+                        aria-pressed={active}
+                        className={!available ? styles.variantTabDisabled : active ? styles.variantTabActive : styles.variantTab}
                       >
                         <span>{localizeRiftRank(rank)}</span>
                       </button>
-                    ))}
-                  </div>
+                    );
+                  })}
                 </div>
-              ) : null}
-
+              </div>
             </div>
           ) : null}
 
@@ -1022,16 +1052,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
         </section>
       ) : null}
 
-      {approved ? <ApprovedGuide guide={approved} /> : (
-        <section className={styles.panel}>
-          <h2 className={styles.panelTitle}>Сборка на текущий патч</h2>
-          <p className={styles.riftEmptyState}>
-            {edition && editionStatus === "unverified"
-              ? "Не удалось проверить актуальность сборки для этой роли."
-              : "Подтверждённой сборки для этой роли пока нет."}
-          </p>
-        </section>
-      )}
+      {approved ? <ApprovedGuide guide={approved} /> : null}
       {edition && !approved ? (
         <details className={styles.panel}>
           <summary className={styles.panelTitle}>Гайд для {edition.page.reviewedPatch}</summary>
