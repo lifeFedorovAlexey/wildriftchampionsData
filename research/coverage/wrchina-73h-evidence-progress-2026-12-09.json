@@ -1021,7 +1021,7 @@
     "Alternative pages were checked as candidates, not substituted: WRMeta.net pages currently label data 7.3g; WR-META and WildRiftFire show 7.3h editorial recommendations without observed role-specific item-triple usage. These sources do not satisfy the requested evidence standard.",
     "A second pointwise search pass after the latest 7.3h publication checked the Garen, Mordekaiser, Ahri, Kai'Sa and Rek'Sai pages plus patch-change champions. It found current homepage rank/lane aggregates for several champions, but no new champion-matched 7.3h item-triple shares; these aggregates are not substituted for builds. The only newly accepted current core row remains Renekton.",
     "An attempted public-site check for the Renekton guide was inconclusive: the indexed excerpt was dated 2026-12-03 and the direct text-tool open was a six-month cached snapshot. The branch feature is not deployed, so live rendering is explicitly not claimed.",
-    "Pointwise selected-card queries by cnHeroId were added as a separate access path. They confirmed additional stale 7.3g/7.3f pages but no new unpublised 7.3h rows; the only 7.3h selected page returned was Janna, intentionally skipped because it is already published."
+    "Pointwise selected-card queries by cnHeroId were added as a separate access path. They confirmed additional stale 7.3g/7.3f pages but no new 7.3h rows for previously unpublished champions; the only 7.3h selected page returned was Janna, intentionally skipped because it is already published."
   ],
   "systemIntegrationReview": {
     "checkedAt": "2026-12-09",
