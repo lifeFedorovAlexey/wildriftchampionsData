@@ -1,0 +1,14 @@
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid rgba(164, 219, 255, .22);
+  border-radius: 50%;
+  background: #203454;
+  color: #f0f4fc;
+  font-size: .73rem;
+  font-weight: 700;
+  line-height: 1;
+  object-fit: cover;
+  overflow: hidden;
+}
