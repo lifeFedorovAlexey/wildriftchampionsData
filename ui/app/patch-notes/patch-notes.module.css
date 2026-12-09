@@ -1187,5 +1187,26 @@
   }
 }
 
+.patchReviewDetail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+}
 
+.patchReviewDetail .videoThumbnail {
+  width: min(100%, 174px);
+  flex: 0 0 auto;
+}
 
+.patchReviewDetail h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.patchReviewDetail p {
+  margin: 4px 0 8px;
+}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,6 +8,7 @@ import PageWrapper from "@/components/PageWrapper";
 import PatchNoteEntityHeading from "../PatchNoteEntityHeading";
 import PatchNoteSkinGallery from "../PatchNoteSkinGallery";
 import { fetchPatchNote, formatPatchDate, patchChangeAnchor, type PatchNote } from "../patch-notes-lib";
+import { getPatchReview } from "../patch-reviews";
 import styles from "../patch-notes.module.css";
 import PatchCreatorOpinions from "./PatchCreatorOpinions";
 import { placePatchCreatorOpinions } from "./patch-creator-opinion-placement.js";
@@ -81,6 +83,7 @@ export default async function PatchNotePage({ params }: Props) {
   const patch = await fetchPatchNote(version);
   if (!patch) notFound();
 
+  const review = getPatchReview(patch.version);
   const opinionsByChange = placePatchCreatorOpinions(patch.version, patch.changes);
   const generalChanges = patch.changes.filter((change) => change.scope?.type !== "game-mode");
   const sections = [
@@ -118,6 +121,26 @@ export default async function PatchNotePage({ params }: Props) {
             </p>
           ) : null}
         </header>
+
+        {review ? (
+          <section className={styles.patchReviewDetail} aria-labelledby="patch-review-heading">
+            <a className={styles.videoThumbnail} href={review.url} target="_blank" rel="noopener noreferrer"
+              aria-label={`${review.title}: ${review.provider}`}>
+              <Image src={review.thumbnail} alt="" width={320} height={180} unoptimized />
+              <span className={styles.videoPlay} aria-hidden="true">▶︎</span>
+            </a>
+            <div>
+              <h2 id="patch-review-heading">Видеообзор патча от INQGames</h2>
+              <p>Разбор обновления {patch.version} от автора, отдельно от официальных изменений Riot.</p>
+              <div className={styles.videoLinks}>
+                <a href={review.url} target="_blank" rel="noopener noreferrer">Смотреть на {review.provider} ↗</a>
+                {review.alternateUrl ? (
+                  <a href={review.alternateUrl} target="_blank" rel="noopener noreferrer">{review.alternateProvider} ↗</a>
+                ) : null}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         {entitiesChanged ? sections.map((group) => {
           const { changes } = group;

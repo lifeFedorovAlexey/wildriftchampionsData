@@ -29,15 +29,15 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
         <Link href="/guides/creators" className={styles.link}>Все авторы и каналы →</Link>
       </header>
       <ul className={styles.entries}>
-        {entries.map(({ author, opinion, sourceUrl, time }) => (
-          <li key={author.id} className={styles.entry}>
+        {entries.map(({ author, opinion, sourceUrl, platform, time }) => (
+          <li key={`${author.id}-${sourceUrl}`} className={styles.entry}>
             <CreatorAvatar id={author.id} name={author.name} />
             <div className={styles.byline}>
               <a href={author.channelUrl} target="_blank" rel="noopener noreferrer" className={styles.author}>
                 {author.name}
               </a>
               <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.link}
-                aria-label={`Мнение ${author.name} о чемпионе ${championName} на ${time} в YouTube`}>
+                aria-label={`Мнение ${author.name} о чемпионе ${championName} на ${time} · ${platform}`}>
                 Смотреть · {time} ↗
               </a>
             </div>

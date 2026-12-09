@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { archivePatch, archivePatchSource, opinionsForChampion } from "./creator-opinions.js";
+import { archivePatch, opinionsForChampion } from "./creator-opinions.js";
 import styles from "./creator-opinions.module.css";
 
 export default function CreatorOpinions({ championSlug }: { championSlug: string }) {
@@ -10,19 +10,21 @@ export default function CreatorOpinions({ championSlug }: { championSlug: string
     <section id="creator-opinions" className={styles.section} aria-labelledby="creator-opinions-title">
       <header className={styles.heading}>
         <div>
-          <span className={styles.patch}>Архив · {archivePatch}</span>
           <h2 id="creator-opinions-title">Мнения стримеров</h2>
-          <p>Что, по мнению авторов, изменилось в матче. Оценки относятся к этому патчу и не обновляют сборки в гайде.</p>
+          <p>Что, по мнению авторов, изменилось в матче. У каждого мнения указан его патч; сборки в гайде эти оценки не обновляют.</p>
         </div>
         <Link href="/guides/creators" className={styles.action}>Все авторы →</Link>
       </header>
       <ul className={styles.cards}>
-        {opinions.map(({ author, sourceUrl, time, opinion }) => (
-          <li key={author.id} className={styles.card}>
+        {opinions.map(({ patchVersion, author, sourceUrl, platform, time, opinion }) => (
+          <li key={`${patchVersion}-${author.id}-${sourceUrl}`} className={styles.card}>
+            <Link href={`/patch-notes/${patchVersion}`} className={styles.patch}>
+              {patchVersion === archivePatch ? "Архив" : "Патч"} · {patchVersion}
+            </Link>
             <h3>{author.name}</h3>
             <p>{opinion}</p>
             <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.action}
-              aria-label={`Открыть мнение ${author.name} на ${time} в YouTube`}>
+              aria-label={`Открыть мнение ${author.name} на ${time} · ${platform}`}>
               Смотреть момент · {time} ↗
             </a>
             <div className={styles.invitation}>
@@ -35,9 +37,6 @@ export default function CreatorOpinions({ championSlug }: { championSlug: string
           </li>
         ))}
       </ul>
-      <a href={archivePatchSource} target="_blank" rel="noopener noreferrer" className={styles.action}>
-        Что изменил Riot в {archivePatch} ↗
-      </a>
     </section>
   );
 }
