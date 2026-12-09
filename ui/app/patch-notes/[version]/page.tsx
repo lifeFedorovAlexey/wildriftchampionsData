@@ -150,7 +150,6 @@ export default async function PatchNotePage({ params }: Props) {
               <div className={styles.groupTitle}>
                 <span className={styles.groupIcon} aria-hidden="true">{group.icon}</span>
                 <h3>{group.title}</h3>
-                <span className={styles.groupCount}>{changes.length}</span>
               </div>
               {group.isMode ? <p>Эти правки действуют только в указанном режиме.</p> : null}
               {group.entityKind === "skin" ? (
