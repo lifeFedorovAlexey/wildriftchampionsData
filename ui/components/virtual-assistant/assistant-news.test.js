@@ -17,7 +17,7 @@ test("uses the latest published Riot patch and the verified site update", () => 
   assert.equal(patch.href, "/patch-notes/7.3h");
   assert.match(patch.text, /180 секунд вместо 150.*8% до 9%/);
   assert.equal(site.href, "/guides/creators");
-  assert.match(site.text, /ссылка на нужный момент видео/);
+  assert.match(site.text, /21 автор/);
 });
 
 test("summarizes real ranked changes only and never guesses a future patch", () => {
