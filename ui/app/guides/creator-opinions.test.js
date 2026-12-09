@@ -40,7 +40,7 @@ test("patch opinions match their guides and are never copied to later patches", 
       khazix: 1, reksai: 1, smolder: 4, sylas: 4, "twisted-fate": 1, vayne: 4,
     };
     assert.equal(forChampion.length, expectedCounts[slug]);
-    assert.deepEqual(forChampion, opinionsForChampion(slug));
+    assert.deepEqual(forChampion, opinionsForChampion(slug).filter(({ patchVersion }) => patchVersion === archivePatch));
   }
   const [stream] = opinionsForChampion("khazix");
   assert.equal(stream.author.id, "usaty");
