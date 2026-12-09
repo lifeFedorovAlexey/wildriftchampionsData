@@ -1015,6 +1015,26 @@
     "Current 7.3h source-page opens fail in the web tool with URL-not-accessible errors. Pointwise web-search excerpts remain usable when they match the requested champion; unrelated snippets are rejected.",
     "The WR China homepage reports 7.3h data dated 2026-12-09, while most champion pages still explicitly show 7.3f. Fresh stats timestamps do not relabel those pages.",
     "The source's Top-30 player sample is commonly dated 2026-11-28, and the source itself marks that sample separately from live rank-bracket build statistics.",
-    "Two pointwise selected-card lookups by champion ID were attempted. Search returned unrelated champion-card pages or no result, so these excerpts were rejected and did not change accepted coverage."
-  ]
+    "Two pointwise selected-card lookups by champion ID were attempted. Search returned unrelated champion-card pages or no result, so these excerpts were rejected and did not change accepted coverage.",
+    "Read-only integration review confirmed the existing guide API/UI block is RiftGG-specific. The accepted WR China row remains in the evidence journal only; no source-mislabeled product data was written."
+  ],
+  "systemIntegrationReview": {
+    "checkedAt": "2026-12-09",
+    "repositories": [
+      "lifeFedorovAlexey/wildriftchampionsData",
+      "lifeFedorovAlexey/wr-api"
+    ],
+    "checkedFiles": [
+      "lifeFedorovAlexey/wr-api/api/guides-detail.js",
+      "lifeFedorovAlexey/wr-api/db/schema.js",
+      "lifeFedorovAlexey/wr-api/lib/riftggCnStats.mjs",
+      "lifeFedorovAlexey/wildriftchampionsData/ui/app/guides/[slug]/GuideClient.tsx"
+    ],
+    "findings": [
+      "The current API loads rows from riftgg_cn_builds and assembles them under detail.riftgg with source=\"riftgg\".",
+      "The table is source-named riftgg_cn_builds and carries rank, lane, dataDate, buildType, buildKey, entrySlugs, and rawPayload.",
+      "The UI reads detail.riftgg.coreItems, runes, spells and related dictionaries."
+    ],
+    "conclusion": "Do not insert WR China rows into the RiftGG-owned table or block; that would misstate source provenance. No product code or data import was changed. A distinct WR China model/response section must be reviewed before integration."
+  }
 }
