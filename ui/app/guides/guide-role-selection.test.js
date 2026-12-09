@@ -1,15 +1,22 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { GUIDE_LANES, guideEditionStatus, latestOfficialGuidePatch, selectGuideRole, validGuideLevels } from "./guide-role-selection.js";
+import { GUIDE_LANES, guideEditionStatus, latestOfficialGuidePatch, selectAvailableGuideOption, selectGuideRole, validGuideLevels } from "./guide-role-selection.js";
 
-test("all five roles are available; selecting a missing role shows no foreign build", () => {
+test("the role model supports five roles without borrowing builds for empty roles", () => {
   const cases = [{ lane: "top", default: true }, { lane: "jungle" }, { lane: null }];
   assert.equal(GUIDE_LANES.length, 5);
   assert.deepEqual(selectGuideRole(cases, "jungle", x => x.lane), [cases[1]]);
   for (const role of ["mid", "adc", "support", "other"]) {
     assert.deepEqual(selectGuideRole(cases, role, x => x.lane), []);
   }
+});
+
+test("selecting roles or ranks falls back to real content instead of an empty tab", () => {
+  assert.equal(selectAvailableGuideOption("mid", ["top", "jungle"]), "top");
+  assert.equal(selectAvailableGuideOption("jungle", ["top", "jungle"]), "jungle");
+  assert.equal(selectAvailableGuideOption("challenger", ["diamond_plus", "master_plus"]), "diamond_plus");
+  assert.equal(selectAvailableGuideOption("mid", []), null);
 });
 
 test("approved builds have two isolated role cards, levels, and 5+5 matchups", () => {

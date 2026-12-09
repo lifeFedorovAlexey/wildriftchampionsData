@@ -5,6 +5,10 @@ export function selectGuideRole(entries, role, laneOf) {
   return GUIDE_LANES.includes(role) ? entries.filter((entry) => laneOf(entry) === role) : [];
 }
 
+export function selectAvailableGuideOption(preferred, available) {
+  return available.includes(preferred) ? preferred : available[0] ?? null;
+}
+
 export function validGuideLevels(levels) {
   if (!Array.isArray(levels) || levels.length !== 15) return false;
   if (!levels.every((entry, i) => entry.level === i + 1 && ["Q", "W", "E", "R"].includes(entry.key))) return false;

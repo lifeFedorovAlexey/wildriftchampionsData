@@ -6,6 +6,7 @@ import ChampionAvatar from "@/components/ui/ChampionAvatar";
 import SearchField from "@/components/ui/SearchField";
 import guideShared from "@/shared/guides-shared.js";
 
+import { compareLatestBalancePatch } from "./guide-catalog-changes.js";
 import styles from "./index.module.css";
 
 const {
@@ -23,6 +24,7 @@ type GuideListItem = {
   iconUrl?: string | null;
   patch?: string | null;
   buildStatus?: string;
+  lastBalancePatch: string | null;
   tier?: string | null;
   recommendedRole?: string | null;
   roles: string[];
@@ -109,11 +111,14 @@ function getTierSortValue(tier?: string | null) {
 
 export default function GuidesIndexClient({
   items,
+  latestPatch,
 }: {
   items: GuideListItem[];
+  latestPatch: string | null;
 }) {
   const [query, setQuery] = useState("");
   const [laneFilter, setLaneFilter] = useState<"all" | LaneKey>("all");
+  const [sortBy, setSortBy] = useState<"role" | "balancePatch">("role");
 
   const filteredItems = useMemo(() => {
     const needle = normalize(query);
@@ -144,6 +149,11 @@ export default function GuidesIndexClient({
       })
       .slice()
       .sort((left, right) => {
+        if (sortBy === "balancePatch") {
+          const patchOrder = compareLatestBalancePatch(left.lastBalancePatch, right.lastBalancePatch);
+          if (patchOrder) return patchOrder;
+        }
+
         const leftLane = laneFilter === "all" ? getPrimaryLaneKey(left) : laneFilter;
         const rightLane = laneFilter === "all" ? getPrimaryLaneKey(right) : laneFilter;
         const leftLaneOrder = leftLane ? (LANE_SORT_ORDER[leftLane] ?? 99) : 99;
@@ -164,7 +174,7 @@ export default function GuidesIndexClient({
 
         return (left.localizedName || left.name).localeCompare(right.localizedName || right.name, "ru");
       });
-  }, [items, laneFilter, query]);
+  }, [items, laneFilter, query, sortBy]);
 
   return (
     <section className={styles.page}>
@@ -183,6 +193,17 @@ export default function GuidesIndexClient({
             onChange={setLaneFilter}
             options={LANE_FILTER_OPTIONS}
           />
+          <label className={styles.sortLabel}>
+            Сортировка
+            <select
+              className={styles.sortSelect}
+              value={sortBy}
+              onChange={(event) => setSortBy(event.target.value === "balancePatch" ? "balancePatch" : "role")}
+            >
+              <option value="role">По роли</option>
+              <option value="balancePatch">Сначала свежие правки</option>
+            </select>
+          </label>
         </div>
 
         <div className={styles.meta}>
@@ -225,6 +246,14 @@ export default function GuidesIndexClient({
                   </div>
 
                 <div className={styles.stats}>
+                  {item.lastBalancePatch ? (
+                    <div className={`${styles.stat} ${item.lastBalancePatch === latestPatch ? styles.latestBalance : ""}`}
+                      title="Последнее изменение чемпиона, не считая отдельных игровых режимов">
+                      <span className={styles.statLabel}>{item.lastBalancePatch === latestPatch ? "Новое ·" : "Правки"}</span>
+                      <strong className={styles.statValue}>{item.lastBalancePatch}</strong>
+                    </div>
+                  ) : null}
+
                   {item.patch ? (
                     <div className={styles.stat}>
                       <span className={styles.statLabel}>Патч записи</span>
