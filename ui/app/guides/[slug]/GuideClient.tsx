@@ -740,6 +740,48 @@ function RiftMatchupsPanel({
   );
 }
 
+const rankedCoreSnapshots = [
+  {
+    champion: "janna", lane: "support", source: "https://wrchina.gg/?champ=10075",
+    cores: [
+      ["20,62%", "Black Mist Scythe + Ardent Censer + Harmonic Echo"],
+      ["9,77%", "Bulwark of the Mountain + Diadem of Songs + Warmog’s Armor"],
+      ["8,48%", "Bulwark of the Mountain + Imperial Mandate + Ardent Censer"],
+    ],
+  },
+  {
+    champion: "vayne", lane: "top", source: "https://wrchina.gg/c/vayne/",
+    cores: [
+      ["8,43%", "Phantom Dancer + Blade of the Ruined King + Terminus"],
+      ["5,75%", "Kraken Slayer + Guinsoo’s Rageblade + Blade of the Ruined King"],
+    ],
+  },
+  {
+    champion: "vayne", lane: "adc", source: "https://wrchina.gg/c/vayne/",
+    cores: [
+      ["21,75%", "Kraken Slayer + Guinsoo’s Rageblade + Blade of the Ruined King"],
+      ["11,08%", "Kraken Slayer + Guinsoo’s Rageblade + Terminus"],
+      ["7,59%", "Kraken Slayer + Stormrazor + Bloodthirster"],
+    ],
+  },
+  {
+    champion: "nocturne", lane: "jungle", source: "https://wrchina.gg/c/nocturne/",
+    cores: [
+      ["44,37%", "Duskblade of Draktharr + The Collector + Lord Dominik’s Regards"],
+      ["7,79%", "Duskblade of Draktharr + The Collector + Mortal Reminder"],
+      ["3,74%", "Duskblade of Draktharr + The Collector + Serylda’s Grudge"],
+    ],
+  },
+  {
+    champion: "katarina", lane: "mid", source: "https://wrchina.gg/c/katarina/",
+    cores: [
+      ["11,13%", "Stormsurge + Infinity Orb + Rabadon’s Deathcap"],
+      ["10,17%", "Infinity Orb + Rabadon’s Deathcap + Zhonya’s Hourglass"],
+      ["8,76%", "Infinity Orb + Rabadon’s Deathcap + Void Staff"],
+    ],
+  },
+] as const;
+
 export default function GuideClient({ guide, latestPatch, rankedContext, creatorOpinions }: {
   guide: GuideData;
   creatorOpinions?: ReactNode;
@@ -851,6 +893,9 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   const selectedSpells = pickRiftBlock(spells);
   const selectedRiftRankLabel = localizeRiftRank(selectedRiftRank);
   const selectedRiftLaneLabel = localizeGuideLane(selectedRiftLane) || selectedRiftLane;
+  const rankedCoreSnapshot = latestPatch === "7.3h" && selectedRiftRank === "diamond_plus" && !approved
+    ? rankedCoreSnapshots.find(({ champion, lane }) => champion === guide.champion.slug && lane === selectedRiftLane)
+    : undefined;
   const selectedMatchupEntries = selectedMatchups[0]?.entries || [];
   const bestMatchups = selectedMatchupEntries
     .slice()
@@ -1043,29 +1088,22 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
         </section>
       ) : null}
 
-      {guide.champion.slug === "janna" &&
-      selectedRiftLane === "support" &&
-      selectedRiftRank === "diamond_plus" &&
-      latestPatch === "7.3h" &&
-      !approved ? (
-        <section className={styles.panel} aria-labelledby="janna-core-items">
-          <h2 id="janna-core-items" className={styles.panelTitle}>Ядра сборок: три предмета</h2>
+      {rankedCoreSnapshot ? (
+        <section className={styles.panel} aria-labelledby="ranked-core-items">
+          <h2 id="ranked-core-items" className={styles.panelTitle}>Ядра сборок: три предмета</h2>
           <p className={styles.riftEmptyState}>
-            Китай · Алмаз+ · Саппорт · срез <time dateTime="2026-12-09">09.12.2026</time>
+            Китай · Алмаз+ · {selectedRiftLaneLabel} · срез <time dateTime="2026-12-09">09.12.2026</time>
           </p>
           <dl className={styles.rankedPatchGuide}>
-            {[
-              ["20,62%", "Black Mist Scythe + Ardent Censer + Harmonic Echo"],
-              ["9,77%", "Bulwark of the Mountain + Diadem of Songs + Warmog’s Armor"],
-              ["8,48%", "Bulwark of the Mountain + Imperial Mandate + Ardent Censer"],
-            ].map(([pickRate, items]) => (
+            {rankedCoreSnapshot.cores.map(([pickRate, items]) => (
               <div key={items}><dt>{pickRate} выбора</dt><dd>{items}</dd></div>
             ))}
           </dl>
           <p className={styles.riftEmptyState}>
-            Доля выбора тройки, а не полного билда. Порядок покупки не указан.
+            Доля выбора относится к строке источника, а не к полному билду. Порядок покупки не указан.
+            Варианты из тех же предметов не дублируются, их доли не суммируются.
             Источник отмечает срез как 7.3h, но не указывает, все ли матчи сыграны после выхода патча.{" "}
-            <a href="https://wrchina.gg/?champ=10075">WR China Meta ↗</a>
+            <a href={rankedCoreSnapshot.source}>WR China Meta ↗</a>
           </p>
         </section>
       ) : null}
