@@ -179,7 +179,10 @@ export const archiveOpinions = [
 
 // Keep patch versions explicit. A new release never inherits the previous patch's opinions.
 export const creatorOpinionsByPatch = Object.freeze({
-  [archivePatch]: archiveOpinions,
+  [archivePatch]: [
+    ...archiveOpinions,
+    ["khazix", "usaty", "yrO7LGDqyl8", 659, "В эфире оценил Ка’Зикса как слабого на тот момент и оговорился, что сам не очень уверенно чувствует чемпиона."],
+  ],
   "7.3h": [
     ["tryndamere", "inq", "kIO2JD5gXpw", 92, "Не ждёт, что усиление сильно изменит героя. До пятого уровня сопернику ещё нужно оставить окно: если Триндамир не отстал по фарму, с ультой он и так умеет давить даже под башней."],
     ["fizz", "inq", "kIO2JD5gXpw", 210, "Из правок выделяет сокращение отката Кровожадной волны. Эффект апа считает умеренным и сомневается, был ли он нужен Физзу, который и без него опасен в умелых руках."],
@@ -214,6 +217,7 @@ const videoPublication = new Map([
   ["zmJKr0ED54I", "2026-11-25T03:20:43-08:00"],
   ["Qo3VulQKbiA", "2026-11-25T02:00:08-08:00"],
   ["OuqX-fmVT0o", "2026-11-25T07:19:31-08:00"],
+  ["yrO7LGDqyl8", "2026-12-08T14:51:54-08:00"],
   ["kIO2JD5gXpw", "2026-12-09T03:10:39-08:00"],
   ["-NXTR7jX88k", "2026-12-09T07:17:56-08:00"],
   ["kcDbdtg3nkM", "2026-12-09T05:12:34-08:00"],

@@ -26,16 +26,20 @@ test("only the champion's verified archival opinions are shown, with exact sourc
   assert.deepEqual(opinionsForChampion("garen").map(({ time }) => time), ["1:10", "4:54", "2:37"]);
 });
 
-test("patch opinions match the six guides and are never copied to later patches", () => {
+test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 18);
+  assert.equal(opinions.length, 19);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
-  assert.deepEqual(slugs, ["aurora", "garen", "irelia", "smolder", "sylas", "vayne"]);
+  assert.deepEqual(slugs, ["aurora", "garen", "irelia", "khazix", "smolder", "sylas", "vayne"]);
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
-    assert.equal(forChampion.length, 3);
+    assert.equal(forChampion.length, slug === "khazix" ? 1 : 3);
     assert.deepEqual(forChampion, opinionsForChampion(slug));
   }
+  const [stream] = opinionsForChampion("khazix");
+  assert.equal(stream.author.id, "usaty");
+  assert.equal(stream.sourceUrl, "https://www.youtube.com/watch?v=yrO7LGDqyl8&t=659s");
+  assert.equal(stream.patchVersion, "7.3g");
   const next = opinionsForPatch("7.3h");
   assert.equal(next.length, 25);
   assert.ok(next.every(({ patchVersion }) => patchVersion === "7.3h"));
@@ -79,7 +83,7 @@ test("verified opinions use original publication dates and sort newest first wit
 
 test("patch statistics count a source video only once across its opinions", () => {
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
-    { version: "7.3g", authors: 3, videos: 3, champions: 6, opinions: 18 });
+    { version: "7.3g", authors: 4, videos: 4, champions: 7, opinions: 19 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
     { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
