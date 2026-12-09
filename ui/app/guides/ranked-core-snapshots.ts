@@ -40,6 +40,13 @@ export const rankedCoreSnapshots = [
       ["8,76%", "Infinity Orb + Rabadon’s Deathcap + Void Staff"],
     ],
   },
+  {
+    champion: "renekton", lane: "top", source: "https://wrchina.gg/c/renekton/",
+    cores: [
+      ["13,60%", "Hullbreaker + Radiant Virtue + Amaranth Twinguard", ["hullbreaker", "radiant-virtue", "amaranth-twinguard"]],
+      ["12,76%", "Blade of the Ruined King + Mortal Reminder + Hullbreaker", ["blade-of-the-ruined-king", "mortal-reminder", "hullbreaker"]],
+    ],
+  },
 ] as const;
 
 export function hasRankedCoreSnapshot(championSlug: string) {
