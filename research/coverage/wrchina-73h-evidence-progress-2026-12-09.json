@@ -187,8 +187,8 @@
     "sourcePageReviewAccountedFor": 144,
     "roleCoverageStatus": "incomplete",
     "roleCoverageCaveat": "Only 23 complete Diamond+ lane/rank tables have been extracted across the reviewed pages, and only one checked current-patch lane build table is accepted. Do not infer that unlisted lanes are unplayed; the current source excerpts do not yet establish all five lanes for all champions.",
-    "selectedCardPageLookupsAttempted": 2,
-    "selectedCardPageLookupsMatchedChampion": 0
+    "selectedCardPageLookupsAttempted": 7,
+    "selectedCardPageLookupsMatchedChampion": 4
   },
   "accepted": [
     {
@@ -1020,7 +1020,8 @@
     "A further search on 2026-12-09 found no newly acceptable 7.3h build row beyond Renekton. Current 7.3h WR China search results also included Janna, Nocturne and Katarina, which are already-published fallback champions and were not reprocessed.",
     "Alternative pages were checked as candidates, not substituted: WRMeta.net pages currently label data 7.3g; WR-META and WildRiftFire show 7.3h editorial recommendations without observed role-specific item-triple usage. These sources do not satisfy the requested evidence standard.",
     "A second pointwise search pass after the latest 7.3h publication checked the Garen, Mordekaiser, Ahri, Kai'Sa and Rek'Sai pages plus patch-change champions. It found current homepage rank/lane aggregates for several champions, but no new champion-matched 7.3h item-triple shares; these aggregates are not substituted for builds. The only newly accepted current core row remains Renekton.",
-    "An attempted public-site check for the Renekton guide was inconclusive: the indexed excerpt was dated 2026-12-03 and the direct text-tool open was a six-month cached snapshot. The branch feature is not deployed, so live rendering is explicitly not claimed."
+    "An attempted public-site check for the Renekton guide was inconclusive: the indexed excerpt was dated 2026-12-03 and the direct text-tool open was a six-month cached snapshot. The branch feature is not deployed, so live rendering is explicitly not claimed.",
+    "Pointwise selected-card queries by cnHeroId were added as a separate access path. They confirmed additional stale 7.3g/7.3f pages but no new unpublised 7.3h rows; the only 7.3h selected page returned was Janna, intentionally skipped because it is already published."
   ],
   "systemIntegrationReview": {
     "checkedAt": "2026-12-09",
@@ -1178,6 +1179,97 @@
       "url": "https://seemeta.com/en/wild-rift/champions/renekton",
       "checkedAt": "2026-12-09",
       "result": "The page reports Diamond+ ranked China stats for 2026-12-08 and exact core-triple shares, but does not label the data patch 7.3h; its match date precedes the 2026-12-09 7.3h patch notes. Retained as a non-current candidate only; not merged with WR China rows."
+    },
+    {
+      "source": "WR China Meta selected champion cards",
+      "scope": "Pointwise URLs ?champ=10001, 10035, 10038 and 10026, plus patch-tag search for selected champion cards.",
+      "checkedAt": "2026-12-09",
+      "findings": [
+        {
+          "slug": "garen",
+          "url": "https://wrchina.gg/?champ=10001",
+          "result": "The matching Garen card is explicitly patch 7.3g, data date 2026-12-08. It contains Diamond+ Baron triples, but this is pre-7.3h and was not accepted."
+        },
+        {
+          "slug": "mordekaiser",
+          "url": "https://wrchina.gg/?champ=10035",
+          "result": "Search results resolve to older localized cards (including patch 7.3 and 7.3g data dated 2026-11-27); the current champion profile excerpt is 7.3f. No matching 7.3h core row."
+        },
+        {
+          "slug": "ahri",
+          "url": "https://wrchina.gg/?champ=10038",
+          "result": "Matching localized cards are patch 7.3 data dated 2026-09-27 or older; the current champion profile excerpt is 7.3f. No matching 7.3h core row."
+        },
+        {
+          "slug": "kaisa",
+          "url": "https://wrchina.gg/?champ=10026",
+          "result": "Matching selected-card result is patch 7.3g data dated 2026-12-01, and the champion page is explicitly 7.3f with player sample 2026-11-28. No matching 7.3h triple accepted."
+        }
+      ],
+      "acceptedRowsAdded": 0
+    },
+    {
+      "source": "WR China Meta selected-card patch search",
+      "scope": "Search for selected cards explicitly labeled 7.3h and dated 2026-12-09; compare returned champion card versions.",
+      "checkedAt": "2026-12-09",
+      "findings": [
+        {
+          "slug": "janna",
+          "url": "https://wrchina.gg/?champ=10075",
+          "result": "The only champion-matched selected card returned with a 7.3h data header is Janna Support; it is already published and was not reprocessed."
+        },
+        {
+          "slug": "viktor",
+          "url": "https://wrchina.gg/?champ=10144",
+          "result": "Card is explicitly 7.3g despite the 2026-12-09 data date; not accepted as 7.3h."
+        },
+        {
+          "slug": "mel",
+          "url": "https://wrchina.gg/?champ=10139",
+          "result": "Card is explicitly 7.3g; stats updated 2026-12-09 do not change the patch label."
+        },
+        {
+          "slug": "rammus",
+          "url": "https://wrchina.gg/?champ=10064",
+          "result": "Card is explicitly 7.3g; excluded from 7.3h."
+        },
+        {
+          "slug": "veigar",
+          "url": "https://wrchina.gg/?champ=10122",
+          "result": "Card is explicitly 7.3g; excluded from 7.3h."
+        },
+        {
+          "slug": "talon",
+          "url": "https://wrchina.gg/?champ=10128",
+          "result": "Card is explicitly 7.3g; excluded from 7.3h."
+        },
+        {
+          "slug": "leona",
+          "url": "https://wrchina.gg/?champ=10044",
+          "result": "Card is explicitly 7.3g; excluded from 7.3h."
+        },
+        {
+          "slug": "shyvana",
+          "url": "https://wrchina.gg/?champ=10049",
+          "result": "Card is explicitly 7.3g; excluded from 7.3h."
+        },
+        {
+          "slug": "diana",
+          "url": "https://wrchina.gg/?champ=10013",
+          "result": "Card is explicitly 7.3g with build stats updated 2026-12-05; excluded from 7.3h."
+        },
+        {
+          "slug": "singed",
+          "url": "https://wrchina.gg/?champ=10096",
+          "result": "Card is explicitly 7.3g; its Diamond+ build timestamp is 2026-10-30 and is not current."
+        },
+        {
+          "slug": "akshan",
+          "url": "https://wrchina.gg/?champ=10100",
+          "result": "Card is explicitly 7.3g with Diamond+ build date 2026-12-03; excluded from 7.3h."
+        }
+      ],
+      "acceptedRowsAdded": 0
     }
   ],
   "liveSiteVerification": {
