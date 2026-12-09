@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { FaCaretDown, FaCaretUp } from "react-icons/fa6";
 
 import ChampionAvatar from "@/components/ui/ChampionAvatar";
@@ -124,74 +124,11 @@ export default function WinratesTable({
   rows,
   sort,
   onSort,
-  onListEnd,
-  onChampionInspect,
-  listContextKey,
 }: {
   rows: Row[];
   sort: { column: string | null; dir: "asc" | "desc" | null };
   onSort: (c: "strengthLevel" | "winRate" | "pickRate" | "banRate") => void;
-  onListEnd?: () => void;
-  onChampionInspect?: (slug: string) => void;
-  listContextKey?: string;
 }) {
-  const endSentinelRef = useRef<HTMLDivElement>(null);
-  const userHasScrolled = useRef(false);
-  const inspectTimer = useRef<number | null>(null);
-  const inspectedSlugs = useRef(new Set<string>());
-
-  const cancelInspection = () => {
-    if (inspectTimer.current != null) {
-      window.clearTimeout(inspectTimer.current);
-      inspectTimer.current = null;
-    }
-  };
-
-  const startInspection = (slug: string) => {
-    cancelInspection();
-    if (!onChampionInspect || inspectedSlugs.current.has(slug)) return;
-    inspectTimer.current = window.setTimeout(() => {
-      inspectedSlugs.current.add(slug);
-      inspectTimer.current = null;
-      onChampionInspect(slug);
-    }, 3000);
-  };
-
-  useEffect(() => {
-    inspectedSlugs.current.clear();
-    cancelInspection();
-  }, [listContextKey]);
-
-  useEffect(() => () => cancelInspection(), []);
-
-  useEffect(() => {
-    const markScrolled = () => {
-      if (window.scrollY > 240) userHasScrolled.current = true;
-    };
-    window.addEventListener("scroll", markScrolled, { passive: true });
-    return () => window.removeEventListener("scroll", markScrolled);
-  }, []);
-
-  useEffect(() => {
-    const sentinel = endSentinelRef.current;
-    if (!sentinel || !onListEnd || !rows.length) return;
-
-    let hasLeftTheEnd = false;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry) return;
-        if (!entry.isIntersecting) {
-          hasLeftTheEnd = true;
-          return;
-        }
-        if (hasLeftTheEnd && userHasScrolled.current) onListEnd();
-      },
-      { threshold: 0.75 },
-    );
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [listContextKey, onListEnd, rows.length]);
-
   return (
     <div className={styles.wrap}>
       <div className={`${styles.grid} ${styles.header}`}>
@@ -262,10 +199,6 @@ export default function WinratesTable({
             key={row.slug}
             className={`${styles.grid} ${styles.row}`}
             tabIndex={0}
-            onMouseEnter={() => startInspection(row.slug)}
-            onMouseLeave={cancelInspection}
-            onFocus={() => startInspection(row.slug)}
-            onBlur={cancelInspection}
           >
             <div className={styles.index}>{idx + 1}</div>
 
@@ -341,7 +274,6 @@ export default function WinratesTable({
       {!rows.length ? (
         <div className={styles.empty}>Нет данных для выбранных фильтров.</div>
       ) : null}
-      <div ref={endSentinelRef} aria-hidden="true" />
     </div>
   );
 }
