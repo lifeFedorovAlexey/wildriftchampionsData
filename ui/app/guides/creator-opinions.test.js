@@ -251,6 +251,9 @@ test("compact creator directory uses source-backed descriptions and keeps all 21
   assert.doesNotMatch(page, /author\.headline|author\.invitation/);
 
   assert.match(css, /\.catalogCards\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s);
+  assert.match(css, /container:\s*creator-catalog\s*\/\s*inline-size/);
+  assert.match(css, /@container creator-catalog \(max-width:\s*55rem\)\s*\{[^}]*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s);
+  assert.match(css, /\.catalogDescription\s*\{[^}]*overflow-wrap:\s*anywhere/s);
   assert.match(css, /@media\s*\(max-width:\s*40rem\)/);
   assert.match(css, /\.catalogCards\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s);
   assert.match(css, /content:\s*attr\(data-label\)/);
@@ -289,7 +292,7 @@ test("p0oh's fully reviewed 7.3g match analysis keeps five separate timed opinio
 
 test("international catalog uses sourced regions, local flags, and separate creator links", () => {
   assert.match(internationalRegionSource, /^https:\/\/wildrift\.leagueoflegends\.com\//);
-  assert.deepEqual(internationalCreators.map(({ countryCode }) => countryCode), ["br", "kr", "tr"]);
+  assert.deepEqual(internationalCreators.map(({ countryCode }) => countryCode), ["kr", "kr", "kr", "hk", "br", "tr"]);
   for (const { country, countryCode, channelUrl, sourceUrls } of internationalCreators) {
     assert.ok(country);
     assert.match(channelUrl, /^https:\/\/www\.youtube\.com\//);

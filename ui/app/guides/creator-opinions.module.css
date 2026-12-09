@@ -208,6 +208,7 @@
 }
 
 .catalogAuthors {
+  container: creator-catalog / inline-size;
   min-width: 0;
 }
 
@@ -305,6 +306,8 @@
 }
 
 .catalogDescription {
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   color: var(--text-soft);
   font-size: .9rem;
@@ -318,11 +321,19 @@
   font-size: .88rem;
 }
 
-@media (max-width: 40rem) {
+@container creator-catalog (max-width: 55rem) {
+  .catalogCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container creator-catalog (max-width: 36rem) {
   .catalogCards {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
+@media (max-width: 40rem) {
   .catalogStatsTable,
   .catalogStatsTable tbody {
     display: block;
