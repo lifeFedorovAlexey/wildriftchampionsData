@@ -52,7 +52,7 @@ test("patch opinions match their guides and are never copied to later patches", 
   assert.equal(stream.patchVersion, "7.3g");
   assert.equal(opinionsForChampion("twisted-fate")[0].sourceUrl, "https://www.youtube.com/watch?v=jG4tOOwtFkM&t=3881s");
   assert.equal(opinionsForChampion("ahri")[0].sourceUrl, "https://www.youtube.com/watch?v=9kbPa6H4x84&t=4903s");
-  assert.equal(opinionsForChampion("braum")[0].sourceUrl, "https://www.youtube.com/watch?v=9kbPa6H4x84&t=14764s");
+  assert.equal(opinionsForChampion("braum")[0].sourceUrl, "https://www.youtube.com/watch?v=COWPzm1vHLk&t=3226s");
   const next = opinionsForPatch("7.3h");
   assert.equal(next.length, 25);
   assert.ok(next.every(({ patchVersion }) => patchVersion === "7.3h"));
@@ -275,8 +275,8 @@ test("p0oh's fully reviewed 7.3g match analysis keeps five separate timed opinio
     ["lucian", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=288s", "4:48", "2026-12-07", null],
     ["ashe", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=3213s", "53:33", "2026-12-07", null],
     ["braum", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=3226s", "53:46", "2026-12-07", null],
-    ["poppy", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=4810s", "1:20", "2026-12-07", null],
-    ["zed", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=5701s", "1:35", "2026-12-07", null],
+    ["poppy", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=4810s", "1:20:10", "2026-12-07", null],
+    ["zed", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=5701s", "1:35:01", "2026-12-07", null],
   ]);
   assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 38);
 });
