@@ -1,0 +1,190 @@
+// Editorial only: historical mobile Wild Rift commentary, never live build evidence.
+export const creators = [
+  {
+    "id": "inq",
+    "name": "INQ",
+    "headline": "Патч под лупой",
+    "channelUrl": "https://www.youtube.com/@inqgames",
+    "invitation": "Залетай к Инку за патчами с характером. Даже бафф Гарена у него проходит проверку калькулятором."
+  },
+  {
+    "id": "kp4",
+    "name": "Крч, Wild Rift",
+    "headline": "Крч, что изменится в катке",
+    "channelUrl": "https://www.youtube.com/@kp4wildrift",
+    "invitation": "Подпишись на «Крч»: коротко о том, что патч меняет в катке, пока очередь ещё ищется."
+  },
+  {
+    "id": "kazur",
+    "name": "Kazur",
+    "headline": "Пять минут до новой меты",
+    "channelUrl": "https://www.youtube.com/@Kazur",
+    "invitation": "Подпишись на Kazur: патч за пять минут, а потом можно сразу в катку."
+  },
+  {
+    "id": "rebengga",
+    "name": "Rebengga",
+    "headline": "Кого брать в соло-ранк",
+    "channelUrl": "https://www.youtube.com/@Rebenggalol",
+    "invitation": "Загляни к Rebengga за тир-листами по ролям. Подпишись, если выбираешь, кого брать в соло-ранк."
+  },
+  {
+    "id": "personazh",
+    "name": "personazh",
+    "headline": "Лес без ганков на авось",
+    "channelUrl": "https://www.youtube.com/@personazh_wot",
+    "invitation": "Подпишись на personazh: лес, Джакс и разборы, где видно, зачем вообще идти на этот ганк."
+  },
+  {
+    "id": "infirst",
+    "name": "Infirst",
+    "headline": "Один вечер с топами Китая",
+    "channelUrl": "https://www.youtube.com/@infirst9876",
+    "invitation": "Залетай к Infirst за комментированными катками. Подпишись, чтобы подсматривать за топами китайского сервера."
+  },
+  {
+    "id": "valhalla",
+    "name": "Valhalla",
+    "headline": "Что видит бывший про",
+    "channelUrl": "https://www.youtube.com/@valhalla7895",
+    "invitation": "Загляни к Valhalla за взглядом бывшего про. Подпишись, если хочешь слышать, почему он делает этот мув."
+  },
+  {
+    "id": "griif",
+    "name": "GriiF",
+    "headline": "Мета после турнирной катки",
+    "channelUrl": "https://www.youtube.com/@GriiF_One",
+    "invitation": "Подпишись на GriiF за турнирными катками и разговорами о мете. Ищи Wild Rift среди других мобилок."
+  },
+  {
+    "id": "lego",
+    "name": "Lego WR",
+    "headline": "Предметы без спешки",
+    "channelUrl": "https://www.youtube.com/@legowr",
+    "invitation": "Загляни в архив Lego WR за длинными разборами предметов. Подпишись, если любишь сравнивать, что дают разные слоты."
+  },
+  {
+    "id": "wood",
+    "name": "Вудский Wild Rift",
+    "headline": "На огонёк к Вудскому",
+    "channelUrl": "https://www.youtube.com/@wildrift5482",
+    "invitation": "Заходи к Вудскому за старыми разборами и стримами. Начни с гайда на Люциана, а там решай, подписываться ли."
+  },
+  {
+    "id": "pooh",
+    "name": "p0oh",
+    "headline": "В гости за турнирную кулису",
+    "channelUrl": "https://www.youtube.com/@p0ohYT",
+    "invitation": "Подпишись на Пуха, если любишь турнирную кухню и разговоры о катках после игры."
+  },
+  {
+    "id": "carrot",
+    "name": "Морковка",
+    "headline": "Из кустов в лесники",
+    "channelUrl": "https://www.youtube.com/@morkovka_ww",
+    "invitation": "Залетай к Морковке за лесом с нуля. Подпишись, если пора перестать ганкать на авось."
+  },
+  {
+    "id": "gorynych",
+    "name": "Горыныч",
+    "headline": "Вскрываем броню по цифрам",
+    "channelUrl": "https://www.youtube.com/@Ivan_gorynovich",
+    "invitation": "Подпишись на Горыныча, если любишь копнуть поглубже: броня, леталити и почему предметы работают не так, как кажется."
+  },
+  {
+    "id": "dowiero",
+    "name": "Довиеро Wild Rift",
+    "headline": "Линию выиграл. Куда дальше?",
+    "channelUrl": "https://www.youtube.com/@dowiero",
+    "invitation": "Загляни к Довиеро за макро по ролям. Подпишись, если хочешь знать, куда идти после выигранной линии."
+  },
+  {
+    "id": "unfr",
+    "name": "Unfrknown",
+    "headline": "Мальфит ушёл в лес",
+    "channelUrl": "https://www.youtube.com/@UnfrknownWR",
+    "invitation": "Подпишись на Unfrknown за странными пиками и длинными разборами. Лесной Мальфит там не просто мем."
+  },
+  {
+    "id": "usaty",
+    "name": "Усатый Wild Rift",
+    "headline": "На огонёк к усатой торпеде",
+    "channelUrl": "https://www.youtube.com/@LqerzWildRift",
+    "invitation": "Захолди к ламповой усатой торпеде по Wild Rift. Здесь не лекция по гайдам: катают, спорят и мнение имеют. Подписывайся, если по кайфу."
+  },
+  {
+    "id": "hydro",
+    "name": "Hydro",
+    "headline": "Живые катки под давлением",
+    "channelUrl": "https://www.youtube.com/@hydro6942",
+    "invitation": "Залетай к Hydro на живые катки. Подпишись, если интереснее смотреть, как играют под давлением, чем читать тир-лист."
+  },
+  {
+    "id": "sosa",
+    "name": "SOSASUMBA",
+    "headline": "Первый заход в Ущелье",
+    "channelUrl": "https://www.youtube.com/@SOSASUMBA",
+    "invitation": "Подпишись на SOSASUMBA и посмотри путь новичка. Особенно если сам недавно зашёл в Ущелье."
+  },
+  {
+    "id": "trak",
+    "name": "TRAKSTEER",
+    "headline": "Один мейн, много каток",
+    "channelUrl": "https://www.youtube.com/@I_am_traksteer_forever",
+    "invitation": "Загляни к TRAKSTEER за гайдами для тех, кто хочет мейнить героя, а не менять его каждую неделю."
+  },
+  {
+    "id": "anlok",
+    "name": "Anlok",
+    "headline": "Две мобилки, один спор",
+    "channelUrl": "https://www.youtube.com/@Anlokshop",
+    "invitation": "Подпишись на Anlok, если любишь разбирать мобильные MOBA и спорить, что у них получилось лучше."
+  },
+  {
+    "id": "sharp",
+    "name": "SharpWR",
+    "headline": "Не отдай игру после линии",
+    "channelUrl": "https://www.youtube.com/@SharpWildRift",
+    "invitation": "Подпишись на SharpWR за разбором ошибок АДК. Особенно если катки утекают уже после линии."
+  }
+];
+
+const authors = new Map(creators.map((creator) => [creator.id, creator]));
+
+export const archivePatch = "7.3g";
+export const archivePatchSource = "https://wildrift.leagueoflegends.com/ru-ru/news/game-updates/wild-rift-patch-notes-7-3g/";
+
+// [canonical guide slug, author ID, source video ID, chapter time in seconds, editorial paraphrase]
+/** @type {ReadonlyArray<readonly [string, string, string, number, string]>} */
+export const archiveOpinions = [
+  ["vayne","inq","zmJKr0ED54I",804,"Ульта больнее, но часть выигрыша съели ботинки и Гинсу: меньше скорости атаки, а с обуви ещё и меньше отхила."],
+  ["irelia","inq","zmJKr0ED54I",204,"На линии снова спокойнее: больше базовой атаки, Q чаще доступна и лучше лечит. Скорее возврат комфорта, чем новая имба."],
+  ["garen","inq","zmJKr0ED54I",294,"В начале стоять придётся тяжелее: базовый урон вращения уже забрали, а прибавку от силы атаки ещё надо набрать."],
+  ["aurora","inq","zmJKr0ED54I",417,"Часть попаданий первым Q теперь уйдёт мимо. Инк считает это ощутимым ударом по герою, которого и так не считал проблемным."],
+  ["smolder","inq","zmJKr0ED54I",452,"Инк считал его одним из сильнейших АДК, который тянул даже соло-линию. Поэтому более длинные откаты счёл заслуженными."],
+  ["sylas","inq","zmJKr0ED54I",595,"Волну чистит чуть легче, но бафф настолько осторожный, что Инк не ждёт от него большого сдвига."],
+  ["irelia","kp4","Qo3VulQKbiA",116,"Проще добивать миньонов и размениваться. Если Q не сбросилась, цена ошибки ниже: следующий рывок вернётся быстрее."],
+  ["garen","kp4","Qo3VulQKbiA",157,"Чистый танк теряет часть урона вращения, зато Гарен с предметами на атаку опаснее, а срез брони помогает против плотных целей."],
+  ["vayne","kp4","Qo3VulQKbiA",175,"Лучше в дуэлях после прокачки: ульта даёт больше атаки, прокачанное W помогает убивать танков. Первый уровень W, наоборот, слабее."],
+  ["aurora","kp4","Qo3VulQKbiA",239,"На линии первым Q попасть труднее, зато обратный снаряд шире и в драке проще зацепить сразу несколько целей."],
+  ["smolder","kp4","Qo3VulQKbiA",264,"Реже жмёт W и медленнее копит заряды. После неудачного полёта дольше открыт для ганга."],
+  ["sylas","kp4","Qo3VulQKbiA",297,"Быстрее освобождается от волны и может раньше уйти на карту. В длинном размене лучше держится за счёт W."],
+  ["vayne","kazur","OuqX-fmVT0o",29,"Считает усиление небольшим: больше позднего урона от W и сильнее размен во время ульты."],
+  ["irelia","kazur","OuqX-fmVT0o",55,"Видит частичный откат жёсткого нерфа: вернулась базовая атака, а Q снова можно чаще использовать для разменов и лечения."],
+  ["garen","kazur","OuqX-fmVT0o",70,"Оценивает правку E как усиление: за более низкий базовый урон Гарен получает лучший скейл от атаки и сильнее режет броню."],
+  ["aurora","kazur","OuqX-fmVT0o",92,"Не ждёт большого сдвига: первый снаряд уже, обратный шире. Считает это скорее настройкой попаданий."],
+  ["smolder","kazur","OuqX-fmVT0o",117,"Считает нерф заметным: на первом уровне полёт дольше восстанавливается на четыре секунды, а W реже помогает набивать заряды."],
+  ["sylas","kazur","OuqX-fmVT0o",153,"Считает бафф лечения особенно интересным для полумагической, полутанковой сборки. Ссылается на свою недавнюю пробу гибрида, не на статистику патча."],
+];
+
+export function opinionsForChampion(/** @type {string} */ slug) {
+  return archiveOpinions.flatMap(([champion, authorId, videoId, seconds, opinion]) => {
+    const author = authors.get(authorId);
+    if (champion !== slug || !author) return [];
+    const source = new URL("https://www.youtube.com/watch");
+    source.searchParams.set("v", videoId);
+    source.searchParams.set("t", `${seconds}s`);
+    const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    return [{ author, sourceUrl: source.href, time, opinion }];
+  });
+}

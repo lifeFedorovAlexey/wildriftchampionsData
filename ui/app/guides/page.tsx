@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import TopPillLink from "@/components/TopPillLink";
 import PageWrapper from "@/components/PageWrapper";
 import { GuidesContentSkeleton } from "@/components/ui/LazySkeletons";
 import { fetchPatchNotes } from "@/app/patch-notes/patch-notes-lib";
@@ -37,6 +38,7 @@ export default async function GuidesPage() {
   return (
     <PageWrapper
       title="Гайды по чемпионам"
+      topContent={<TopPillLink href="/guides/creators">Мнения стримеров и каналы →</TopPillLink>}
       paragraphs={[
         "Патч записи не подтверждает сборку. Актуальные рекомендации, если они есть, открываются в гайде по позиции.",
       ]}

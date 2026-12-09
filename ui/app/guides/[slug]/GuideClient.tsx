@@ -740,8 +740,9 @@ function RiftMatchupsPanel({
   );
 }
 
-export default function GuideClient({ guide, latestPatch, rankedContext }: {
+export default function GuideClient({ guide, latestPatch, rankedContext, creatorOpinions }: {
   guide: GuideData;
+  creatorOpinions?: ReactNode;
   latestPatch: string | null;
   rankedContext: Record<string, { date: string; winRate: number; pickRate: number }>;
 }) {
@@ -999,6 +1000,8 @@ export default function GuideClient({ guide, latestPatch, rankedContext }: {
           </dl>
         </section>
       ) : null}
+
+      {creatorOpinions}
 
       {rankedSnapshot ? (
         <section className={styles.panel} aria-labelledby="ranked-guide-snapshot">
