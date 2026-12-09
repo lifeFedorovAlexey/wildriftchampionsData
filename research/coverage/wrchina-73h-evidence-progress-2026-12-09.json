@@ -1578,9 +1578,181 @@
               "winRatePercent": 49.1
             }
           ],
-          "distinction": "The separate https://wrchina.gg/c/vex/ SEO page is 7.3f with stats updated 2026-12-05 and player sample captured 2026-11-28; not used for the accepted current aggregates."
+          "distinction": "As checked 2026-12-10, the separate SEO page https://wrchina.gg/c/vex/ labels its aggregate statistics Patch 7.3h, updated 2026-12-09, while its Top-player section remains a 2026-11-28 capture. Only the current Diamond+ Mid aggregate core-triple table is used; the older player capture is not treated as a 7.3h individual loadout."
         }
       ]
+    },
+    {
+      "source": "WR China Meta",
+      "scope": "Fresh pointwise search checks for Ahri, Garen, Kai'Sa, Lee Sin, Riven, Smolder, Rammus, Braum, Ashe, Nunu & Willump, Mordekaiser, and Thresh; plus patch-filtered selected-card search.",
+      "checkedAt": "2026-12-10",
+      "findings": [
+        {
+          "slug": "ahri",
+          "url": "https://wrchina.gg/c/ahri/",
+          "result": "The champion-matched page is explicitly Patch 7.3f, stats updated 2026-12-04; Diamond+ Mid core triples are present but predate the requested 7.3h snapshot."
+        },
+        {
+          "slug": "garen",
+          "url": "https://wrchina.gg/?champ=10001",
+          "result": "Selected card explicitly says Patch 7.3g, data 2026-11-29. Diamond+ Baron triples exist, but this is not 7.3h."
+        },
+        {
+          "slug": "kaisa",
+          "url": "https://wrchina.gg/?champ=10026",
+          "result": "Selected-card result is explicitly Patch 7.3g, data 2026-12-01; the page's top-player snapshot is 2026-11-28. No current 7.3h row accepted."
+        },
+        {
+          "slug": "lee-sin",
+          "url": "https://wrchina.gg/c/lee-sin/",
+          "result": "Search results exposed a champion guide but no champion-matched current patch-labelled Diamond+ core-triple table; no row accepted."
+        },
+        {
+          "slug": "riven",
+          "url": "https://wrchina.gg/c/riven/",
+          "result": "Search results did not establish a champion-matched 7.3h Diamond+ lane triple table; a localized selected-card result was older and had no current 7.3h tag."
+        },
+        {
+          "slug": "smolder",
+          "url": "https://wrchina.gg/c/smolder/",
+          "result": "The page exposes Diamond+ Duo (ADC) and Baron core triples, but its aggregate build timestamp is 2026-12-05 and the top-player capture is 2026-11-28; no explicit current 7.3h patch label was established."
+        },
+        {
+          "slug": "rammus",
+          "url": "https://wrchina.gg/c/rammus/",
+          "result": "Champion page explicitly labels Patch 7.3f, stats updated 2026-12-09. The selected card is Patch 7.3g, also dated 2026-12-09; date freshness does not change the patch label."
+        },
+        {
+          "slug": "braum",
+          "url": "https://wrchina.gg/c/braum/",
+          "result": "Search results did not return a champion-matched dated 7.3h core-triple table. Current home tier rows are lane/rank aggregates, not build shares."
+        },
+        {
+          "slug": "ashe",
+          "url": "https://wrchina.gg/c/ashe/",
+          "result": "The profile aggregate data is dated 2026-12-08 but the search result did not establish a 7.3h patch label; the SeeMeta page is older (stats 2026-12-01). Not accepted as 7.3h."
+        },
+        {
+          "slug": "nunu-and-willump",
+          "url": "https://wrchina.gg/c/nunu-willump/",
+          "result": "Champion page explicitly labels Patch 7.3f, stats updated 2026-12-04; its Jungle build triples are stale for the requested 7.3h snapshot."
+        },
+        {
+          "slug": "mordekaiser",
+          "url": "https://wrchina.gg/c/mordekaiser/",
+          "result": "No matching current 7.3h table was returned. SeeMeta separately reports Diamond+ China Baron triples for 2026-12-08 but gives no 7.3h subpatch label; those rows precede the 2026-12-09 7.3h notes and are not accepted."
+        },
+        {
+          "slug": "thresh",
+          "url": "https://wrchina.gg/c/thresh/",
+          "result": "Search result is an older page without a current champion-matched dated 7.3h triple table; no row accepted."
+        }
+      ],
+      "acceptedRowsAdded": 0
+    },
+    {
+      "source": "SeeMeta",
+      "scope": "Current-dated candidate pages found during 2026-12-10 targeted search; checked patch label, China rank, lane, exact triple share, and stats date.",
+      "checkedAt": "2026-12-10",
+      "findings": [
+        {
+          "slug": "mordekaiser",
+          "url": "https://seemeta.com/en/wild-rift/champions/mordekaiser",
+          "lane": "Baron",
+          "region": "China",
+          "rank": "Diamond+",
+          "statsDate": "2026-12-08",
+          "result": "The page shows exact core triples and shares but no 7.3h subpatch label; its stated stats date is before the 2026-12-09 7.3h release notes. Not accepted."
+        },
+        {
+          "slug": "ashe",
+          "url": "https://seemeta.com/en/wild-rift/champions/ashe",
+          "lane": "Dragon",
+          "region": "China",
+          "rank": "Diamond+",
+          "statsDate": "2026-12-01",
+          "result": "The page explicitly dates the stats to 2026-12-01 and has no 7.3h subpatch label. Not accepted."
+        },
+        {
+          "slug": "aurelion-sol",
+          "url": "https://seemeta.com/en/wild-rift/champions/aurelion-sol",
+          "lane": "Mid",
+          "region": "China",
+          "rank": "Diamond+",
+          "statsDate": "2026-12-08",
+          "result": "Exact triple shares are shown under broad Patch 7.3, without a 7.3h subpatch label; stats date precedes the 7.3h release notes. Not accepted."
+        },
+        {
+          "slug": "smolder",
+          "url": "https://seemeta.com/en/wild-rift/champions/smolder",
+          "lane": "Dragon",
+          "region": "China",
+          "rank": "Diamond+",
+          "statsDate": "2026-12-08",
+          "result": "The page has an exact current-date aggregate for this lane but only broad Patch 7.3 identification, not 7.3h; not accepted as patch-confirmed evidence."
+        },
+        {
+          "slug": "darius",
+          "url": "https://seemeta.com/en/wild-rift/champions/darius",
+          "lane": "Baron",
+          "region": "China",
+          "rank": "Diamond+",
+          "statsDate": "2026-12-08",
+          "result": "The page shows exact triple shares under broad Patch 7.3, with no 7.3h subpatch label; not accepted."
+        },
+        {
+          "slug": "twitch",
+          "url": "https://seemeta.com/en/wild-rift/champions/twitch",
+          "lanes": [
+            "Dragon",
+            "Jungle"
+          ],
+          "region": "China",
+          "rank": "Diamond+",
+          "statsDate": "2026-12-08",
+          "result": "The page gives lane-specific triples and exact shares for both roles, but identifies only broad Patch 7.3, not 7.3h. Not accepted."
+        },
+        {
+          "slug": "nami",
+          "url": "https://seemeta.com/en/wild-rift/champions/nami",
+          "lane": "Support",
+          "region": "China",
+          "rank": "Diamond+",
+          "statsDate": "2026-12-08",
+          "result": "The page gives exact Support triple shares under broad Patch 7.3, no 7.3h subpatch label. Not accepted."
+        },
+        {
+          "slug": "senna",
+          "url": "https://seemeta.com/en/wild-rift/champions/senna",
+          "lane": "Support",
+          "region": "China",
+          "rank": "Diamond+",
+          "statsDate": "2026-12-08",
+          "result": "The page gives exact Support triple shares under broad Patch 7.3, no 7.3h subpatch label. Not accepted."
+        },
+        {
+          "slug": "yasuo",
+          "url": "https://seemeta.com/en/wild-rift/champions/yasuo",
+          "lanes": [
+            "Mid",
+            "Baron"
+          ],
+          "region": "China",
+          "rank": "Diamond+",
+          "statsDate": "2026-12-08",
+          "result": "The page gives exact lane-specific triple shares under broad Patch 7.3, no 7.3h subpatch label. Not accepted."
+        },
+        {
+          "slug": "mel",
+          "url": "https://seemeta.com/en/wild-rift/champions/mel",
+          "lane": "Mid",
+          "region": "China",
+          "rank": "Diamond+",
+          "statsDate": "2026-12-08",
+          "result": "The page gives current-date triples but only broad Patch 7.3 identification, not 7.3h. Not accepted."
+        }
+      ],
+      "acceptedRowsAdded": 0
     }
   ],
   "liveSiteVerification": {
