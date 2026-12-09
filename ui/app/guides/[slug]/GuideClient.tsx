@@ -1054,9 +1054,38 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
             Китай · Алмаз+ · {selectedRiftLaneLabel} · срез <time dateTime="2026-12-09">09.12.2026</time>
           </p>
           <dl className={styles.rankedPatchGuide}>
-            {rankedCoreSnapshot.cores.map(([pickRate, items]) => (
-              <div key={items}><dt>{pickRate} выбора</dt><dd>{items}</dd></div>
-            ))}
+            {rankedCoreSnapshot.cores.map(([pickRate, items, itemSlugs]) => {
+              const fallbackItemNames = items.split(" + ");
+              return (
+                <div key={items}>
+                  <dt>{pickRate} выбора</dt>
+                  <dd>
+                    {itemSlugs?.length ? (
+                      <span className={styles.rankedCoreItems}>
+                        {itemSlugs.map((slug, index) => {
+                          const item = guide.dictionaries?.items?.[slug] || guide.riftgg?.dictionaries?.items?.[slug];
+                          const iconSrc = item?.imageUrl ? ensureLocalAssetSrc(item.imageUrl) : null;
+                          return (
+                            <span key={slug} className={styles.rankedCoreItem}>
+                              {iconSrc ? (
+                                <Image
+                                  src={iconSrc}
+                                  alt=""
+                                  width={24}
+                                  height={24}
+                                  className={styles.rankedCoreItemIcon}
+                                />
+                              ) : null}
+                              <span>{item?.name || fallbackItemNames[index] || slug}</span>
+                            </span>
+                          );
+                        })}
+                      </span>
+                    ) : items}
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
           <p className={styles.riftEmptyState}>
             Доля выбора относится к строке источника, а не к полному билду. Порядок покупки не указан.
