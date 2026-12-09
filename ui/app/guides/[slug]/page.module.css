@@ -1374,3 +1374,23 @@
   margin: 3px 0 0;
   line-height: 1.5;
 }
+
+.rankedCoreItems {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.rankedCoreItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rankedCoreItemIcon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 4px;
+}
