@@ -1018,7 +1018,8 @@
     "Two pointwise selected-card lookups by champion ID were attempted. Search returned unrelated champion-card pages or no result, so these excerpts were rejected and did not change accepted coverage.",
     "Read-only integration review confirmed the existing guide API/UI block is RiftGG-specific. The accepted WR China row remains in the evidence journal only; no source-mislabeled product data was written.",
     "A further search on 2026-12-09 found no newly acceptable 7.3h build row beyond Renekton. Current 7.3h WR China search results also included Janna, Nocturne and Katarina, which are already-published fallback champions and were not reprocessed.",
-    "Alternative pages were checked as candidates, not substituted: WRMeta.net pages currently label data 7.3g; WR-META and WildRiftFire show 7.3h editorial recommendations without observed role-specific item-triple usage. These sources do not satisfy the requested evidence standard."
+    "Alternative pages were checked as candidates, not substituted: WRMeta.net pages currently label data 7.3g; WR-META and WildRiftFire show 7.3h editorial recommendations without observed role-specific item-triple usage. These sources do not satisfy the requested evidence standard.",
+    "A second pointwise search pass after the latest 7.3h publication checked the Garen, Mordekaiser, Ahri, Kai'Sa and Rek'Sai pages plus patch-change champions. It found current homepage rank/lane aggregates for several champions, but no new champion-matched 7.3h item-triple shares; these aggregates are not substituted for builds. The only newly accepted current core row remains Renekton."
   ],
   "systemIntegrationReview": {
     "checkedAt": "2026-12-09",
@@ -1103,6 +1104,71 @@
       "url": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/",
       "checkedAt": "2026-12-09",
       "result": "Confirms the 7.3h patch and balance changes, but publishes no champion/lane item triple use shares or complete player loadouts."
+    },
+    {
+      "source": "WR China Meta",
+      "scope": "Fresh pointwise checks for Garen, Mordekaiser, Ahri, Kai'Sa and Rek'Sai; additional current-patch page searches for Lulu, Fizz and Viego.",
+      "checkedAt": "2026-12-09",
+      "findings": [
+        {
+          "slug": "garen",
+          "url": "https://wrchina.gg/c/garen/",
+          "result": "The current 7.3h homepage lists Diamond+ Baron (51.44% WR, 14.68% pick), but the champion-page search result did not establish any matching dated core-item triple rows. Rank/lane aggregates are not item-combination shares."
+        },
+        {
+          "slug": "mordekaiser",
+          "url": "https://wrchina.gg/c/mordekaiser/",
+          "result": "The page excerpt is labeled 7.3f with stats updated 2026-12-05 and player sample captured 2026-11-28. The current homepage's Diamond+ Baron aggregate (51.43% WR, 10.42% pick) does not refresh the stale core rows."
+        },
+        {
+          "slug": "ahri",
+          "url": "https://wrchina.gg/c/ahri/",
+          "result": "The page excerpt is labeled 7.3f (stats updated 2026-12-04); current Diamond+ Mid homepage stats (51.21% WR, 5.88% pick) are not build shares. No 7.3h core triples accepted."
+        },
+        {
+          "slug": "kaisa",
+          "url": "https://wrchina.gg/c/kaisa/",
+          "result": "The homepage lists current Diamond+ Duo (ADC) stats (49.76% WR, 16.88% pick). The page exposes Top-27 player histories updated 2026-11-28, which is not a current 7.3h sample; no current 7.3h triple shares were established."
+        },
+        {
+          "slug": "reksai",
+          "url": "https://wrchina.gg/c/reksai/",
+          "result": "The current homepage lists Diamond+ Jungle stats (38.9% WR, 4.51% pick), but the latest champion-specific excerpt remained explicitly 7.3g with a 2026-12-04 player snapshot. Current lane presence is not a 7.3h core-build row."
+        },
+        {
+          "slug": "fizz",
+          "url": "https://wrchina.gg/c/fizz/",
+          "result": "The champion-specific page remains explicitly labeled 7.3f; official 7.3h balance notes are not build evidence."
+        },
+        {
+          "slug": "lulu",
+          "url": "https://wrchina.gg/c/lulu/",
+          "result": "Current-patch targeted search did not return a champion-matched 7.3h triple-usage table. No new row accepted."
+        },
+        {
+          "slug": "viego",
+          "url": "https://wrchina.gg/c/viego/",
+          "result": "Current-patch targeted search did not return a champion-matched 7.3h triple-usage table. No new row accepted."
+        }
+      ],
+      "alreadyPublishedSearchHitsSkipped": [
+        "janna",
+        "nocturne",
+        "katarina"
+      ],
+      "acceptedRowsAdded": 0
+    },
+    {
+      "source": "Wild Rift Pocket",
+      "url": "https://wrpocket.app/en/cn-meta",
+      "checkedAt": "2026-12-09",
+      "result": "The page reports the 7.3h patch note date as 2026-12-09, but its Diamond+ China meta comparison is for 2026-12-08 vs 2026-12-01. Item adoption is the share of core builds containing an individual item, not usage of an exact three-item combination. Not accepted for 7.3h triple shares."
+    },
+    {
+      "source": "WR-META",
+      "url": "https://wr-meta.com/",
+      "checkedAt": "2026-12-09",
+      "result": "The current snapshot is explicitly patch 7.3G (data updated 2026-12-09). A fresh timestamp does not make the patch 7.3h; not accepted as current 7.3h."
     }
   ]
 }
