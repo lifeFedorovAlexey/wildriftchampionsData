@@ -34,7 +34,7 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
   const [expanded, setExpanded] = useState(false);
   const [autoEnabled, setAutoEnabled] = useState(true);
   const [pointerWithin, setPointerWithin] = useState(false);
-  const [focusWithin, setFocusWithin] = useState(false);
+  const [focusPaused, setFocusPaused] = useState(false);
   const [documentVisible, setDocumentVisible] = useState(true);
   // Start paused until the browser preference is known, so reduced-motion users never get an initial timer.
   const [reducedMotion, setReducedMotion] = useState(true);
@@ -50,14 +50,18 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
     autoEnabled,
     expanded,
     hovered: pointerWithin,
-    focused: focusWithin,
+    focused: focusPaused,
     visible: documentVisible,
     reducedMotion,
   });
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setReducedMotion(preference.matches);
+    const updatePreference = () => {
+      const prefersReducedMotion = preference.matches;
+      setReducedMotion(prefersReducedMotion);
+      if (prefersReducedMotion) setAutoEnabled(false);
+    };
     updatePreference();
     preference.addEventListener("change", updatePreference);
     return () => preference.removeEventListener("change", updatePreference);
@@ -141,10 +145,9 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
       aria-label={`Мнения стримеров о правках: ${championName}`}
       onPointerEnter={() => setPointerWithin(true)}
       onPointerLeave={() => setPointerWithin(false)}
-      onFocusCapture={() => setFocusWithin(true)}
-      onBlurCapture={(event) => {
-        const nextTarget = event.relatedTarget as Node | null;
-        if (!nextTarget || !event.currentTarget.contains(nextTarget)) setFocusWithin(false);
+      onFocusCapture={() => {
+        setFocusPaused(true);
+        setAutoEnabled(false);
       }}
       onKeyDown={handlePanelKeyDown}
     >
@@ -207,9 +210,11 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
                 type="button"
                 className={styles.controlButton}
                 aria-label={autoLabel}
-                aria-pressed={autoEnabled}
                 disabled={reducedMotion}
-                onClick={() => setAutoEnabled((enabled) => !enabled)}
+                onClick={() => {
+                  setAutoEnabled((enabled) => !enabled);
+                  setFocusPaused(false);
+                }}
               >
                 Авто: {autoEnabled && !reducedMotion ? "вкл." : "выкл."}
               </button>
