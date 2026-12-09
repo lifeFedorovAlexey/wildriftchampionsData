@@ -47,6 +47,14 @@ export const rankedCoreSnapshots = [
       ["12,76%", "Blade of the Ruined King + Mortal Reminder + Hullbreaker", ["blade-of-the-ruined-king", "mortal-reminder", "hullbreaker"]],
     ],
   },
+  {
+    champion: "vex", lane: "mid", source: "https://wrchina.gg/?champ=10141",
+    cores: [
+      ["27,39%", "Luden's Echo + Stormsurge + Infinity Orb", ["ludens-echo", "stormsurge", "infinity-orb"]],
+      ["19,53%", "Stormsurge + Infinity Orb + Rabadon's Deathcap", ["stormsurge", "infinity-orb", "rabadons-deathcap"]],
+      ["7,69%", "Stormsurge + Infinity Orb + Zhonya's Hourglass", ["stormsurge", "infinity-orb", "zhonyas-hourglass"]],
+    ],
+  },
 ] as const;
 
 export function hasRankedCoreSnapshot(championSlug: string) {
