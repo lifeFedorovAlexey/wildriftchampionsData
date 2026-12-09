@@ -251,3 +251,16 @@ test("compact creator directory uses source-backed descriptions and keeps all 21
   assert.match(patchOpinions, /CreatorAvatar from "@\/app\/guides\/CreatorAvatar"/);
   assert.doesNotMatch(patchOpinions, /const channelAvatars/);
 });
+
+test("all catalog creators have a local avatar file", () => {
+  const avatar = readFileSync(new URL("./CreatorAvatar.tsx", import.meta.url), "utf8");
+  const avatars = new Map(Array.from(
+    avatar.matchAll(/^  ([a-z0-9]+): "(\/creator-avatars\/[a-z0-9]+\.(?:webp|jpg|png))",$/gm),
+    ([, id, src]) => [id, src],
+  ));
+  assert.equal(avatars.size, creators.length);
+  for (const { id } of creators) {
+    assert.ok(avatars.has(id), id);
+    assert.ok(readFileSync(new URL("../../public" + avatars.get(id), import.meta.url)).length > 100);
+  }
+});
