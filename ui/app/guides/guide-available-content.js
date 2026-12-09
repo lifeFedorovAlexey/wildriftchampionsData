@@ -21,7 +21,13 @@ export function findGuideRankedContext(bulk, slug, normalizeSlug, now = Date.now
 }
 
 /** A dated core snapshot makes only its exact role and Diamond+ filter available. */
-export function getRankedCoreSnapshotAvailability(snapshots, championSlug, lane, latestPatch, snapshotPatch) {
+export function getRankedCoreSnapshotAvailability(
+  snapshots,
+  championSlug,
+  lane,
+  latestPatch,
+  snapshotPatch,
+) {
   if (latestPatch !== snapshotPatch) return { snapshot: null, ranks: [] };
   const snapshot = (Array.isArray(snapshots) ? snapshots : []).find(
     (entry) => entry?.champion === championSlug && entry?.lane === lane,
