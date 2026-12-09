@@ -1043,6 +1043,33 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
         </section>
       ) : null}
 
+      {guide.champion.slug === "janna" &&
+      selectedRiftLane === "support" &&
+      selectedRiftRank === "diamond_plus" &&
+      latestPatch === "7.3h" &&
+      !approved ? (
+        <section className={styles.panel} aria-labelledby="janna-core-items">
+          <h2 id="janna-core-items" className={styles.panelTitle}>Ядра сборок: три предмета</h2>
+          <p className={styles.riftEmptyState}>
+            Китай · Алмаз+ · Саппорт · срез <time dateTime="2026-12-09">09.12.2026</time>
+          </p>
+          <dl className={styles.rankedPatchGuide}>
+            {[
+              ["20,62%", "Black Mist Scythe + Ardent Censer + Harmonic Echo"],
+              ["9,77%", "Bulwark of the Mountain + Diadem of Songs + Warmog’s Armor"],
+              ["8,48%", "Bulwark of the Mountain + Imperial Mandate + Ardent Censer"],
+            ].map(([pickRate, items]) => (
+              <div key={items}><dt>{pickRate} выбора</dt><dd>{items}</dd></div>
+            ))}
+          </dl>
+          <p className={styles.riftEmptyState}>
+            Доля выбора тройки, а не полного билда. Порядок покупки не указан.
+            Источник отмечает срез как 7.3h, но не указывает, все ли матчи сыграны после выхода патча.{" "}
+            <a href="https://wrchina.gg/?champ=10075">WR China Meta ↗</a>
+          </p>
+        </section>
+      ) : null}
+
       {!approved && baronPlan.length ? (
         <section className={styles.panel} aria-labelledby="baron-guide-plan">
           <h2 id="baron-guide-plan" className={styles.panelTitle}>Как играть на Бароне</h2>
