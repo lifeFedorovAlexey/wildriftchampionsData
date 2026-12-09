@@ -8,7 +8,11 @@ import guideShared from "@/shared/guides-shared.js";
 
 import styles from "./page.module.css";
 import { ApprovedGuide, getApprovedGuide, GuideLevels } from "./GuideRevision";
-import { getRankedCoreSnapshotAvailability, mordekaiserBaronPlan, selectUnassignedGuideArchive } from "../guide-available-content.js";
+import {
+  getRankedCoreSnapshotAvailability,
+  mordekaiserBaronPlan,
+  selectUnassignedGuideArchive,
+} from "../guide-available-content.js";
 import { rankedCoreSnapshotPatch, rankedCoreSnapshots } from "../ranked-core-snapshots";
 import { resolveGuideAbilityTooltip } from "../guide-ability-tooltip.js";
 import { rankedGearNotes } from "../ranked-patch-gear.js";
