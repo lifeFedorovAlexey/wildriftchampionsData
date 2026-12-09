@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { archiveOpinions, archivePatch, creators, opinionPatchesByAuthor, opinionStatsByPatch, opinionsForChampion, opinionsForPatch } from "./creator-opinions.js";
+import { creatorProfiles } from "./creator-profiles.js";
 import { advanceOpinionIndex, isOpinionVisible, OPINION_CAROUSEL_INTERVAL_MS, shouldAutoAdvance } from "../patch-notes/[version]/patch-creator-opinion-carousel.js";
 
 test("creator catalog has distinct public channel links and original invitations", () => {
@@ -208,4 +209,45 @@ test("opinion note is an accessible overlay and mobile width stays within the vi
   const desktopWidth = Math.min(22 * 16, 1440 - 2 * 16, 1440 - 24);
   assert.ok(mobileWidth <= 390 - 24);
   assert.equal(desktopWidth, 22 * 16);
+});
+
+
+test("compact creator directory uses source-backed descriptions and keeps all 21 channels", () => {
+  assert.equal(creatorProfiles.length, 21);
+  assert.deepEqual(creatorProfiles.map(({ id }) => id), creators.map(({ id }) => id));
+
+  const verified = creatorProfiles.filter(({ verified }) => verified);
+  assert.deepEqual(verified.map(({ id }) => id), ["inq", "kp4", "kazur", "rebengga"]);
+  for (const profile of verified) {
+    assert.ok(profile.description.length > 0 && profile.description.length <= 140);
+    assert.match(profile.checkedOn, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(profile.sourceUrls.length > 0);
+    assert.ok(profile.sourceUrls.every((url) => url.startsWith("https://www.youtube.com/")));
+  }
+  assert.ok(creatorProfiles.filter(({ verified }) => !verified)
+    .every(({ description, sourceUrls }) => description === "" && sourceUrls.length === 0));
+
+  const page = readFileSync(new URL("./creators/page.tsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("./creator-opinions.module.css", import.meta.url), "utf8");
+  const avatar = readFileSync(new URL("./CreatorAvatar.tsx", import.meta.url), "utf8");
+  const patchOpinions = readFileSync(new URL("../patch-notes/[version]/PatchCreatorOpinions.tsx", import.meta.url), "utf8");
+
+  assert.match(page, /title="Кого смотреть в Wild Rift"/);
+  assert.match(page, /Русскоязычные разборы патчей, гайды и эфиры Wild Rift/);
+  assert.match(page, /Как устроен каталог/);
+  assert.match(page, /Статистика по патчам/);
+  for (const heading of ["Патч", "Авторы", "Видео", "Чемпионы", "Мнения"]) assert.ok(page.includes(">" + heading + "<"));
+  assert.match(page, /Русскоязычные авторы/);
+  assert.match(page, /На YouTube ↗/);
+  assert.match(page, /aria-label=\{"Канал " \+ author\.name \+ " на YouTube"\}/);
+  assert.doesNotMatch(page, /author\.headline|author\.invitation|Подписаться на/);
+
+  assert.match(css, /\.catalogCards\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s);
+  assert.match(css, /@media\s*\(max-width:\s*40rem\)/);
+  assert.match(css, /\.catalogCards\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s);
+  assert.match(css, /content:\s*attr\(data-label\)/);
+  assert.match(avatar, /onError=\{\(\) => setImageFailed\(true\)\}/);
+  assert.match(avatar, /const channelAvatars/);
+  assert.match(patchOpinions, /CreatorAvatar from "@\/app\/guides\/CreatorAvatar"/);
+  assert.doesNotMatch(patchOpinions, /const channelAvatars/);
 });

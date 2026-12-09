@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import CreatorAvatar from "@/app/guides/CreatorAvatar";
 import { useEffect, useId, useState, type KeyboardEvent } from "react";
 import type { opinionsForPatch } from "@/app/guides/creator-opinions.js";
 import {
@@ -13,20 +13,6 @@ import {
 import styles from "./patch-creator-opinions.module.css";
 
 type Opinion = ReturnType<typeof opinionsForPatch>[number];
-
-// Images sourced from the official channels' og:image metadata, 2026-12-09.
-const channelAvatars: Readonly<Record<string, string>> = {
-  inq: "/creator-avatars/inq.webp",
-  kp4: "/creator-avatars/kp4.webp",
-  kazur: "/creator-avatars/kazur.webp",
-};
-
-function CreatorAvatar({ id, name }: { id: string; name: string }) {
-  const src = channelAvatars[id];
-  return src
-    ? <Image src={src} alt="" width={32} height={32} className={styles.avatar} unoptimized />
-    : <span aria-hidden="true" className={styles.avatar}>{name.slice(0, 2).toUpperCase()}</span>;
-}
 
 export default function PatchCreatorOpinions({ championName, entries }: { championName: string; entries?: Opinion[] }) {
   const opinions = entries ?? [];
@@ -93,7 +79,7 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
         className={`${styles.entry} ${isVisible ? "" : styles.entryHidden}`}
         aria-hidden={!isVisible}
       >
-        <CreatorAvatar id={entry.author.id} name={entry.author.name} />
+        <CreatorAvatar id={entry.author.id} name={entry.author.name} size={32} className={styles.avatar} />
         <div className={styles.byline}>
           <a
             href={entry.author.channelUrl}
