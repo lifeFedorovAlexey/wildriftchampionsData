@@ -8,7 +8,7 @@ import guideShared from "@/shared/guides-shared.js";
 
 import styles from "./page.module.css";
 import { ApprovedGuide, getApprovedGuide, GuideLevels } from "./GuideRevision";
-import { mordekaiserBaronPlan, selectUnassignedGuideArchive } from "../guide-available-content.js";
+import { getRankedCoreSnapshotAvailability, mordekaiserBaronPlan, selectUnassignedGuideArchive } from "../guide-available-content.js";
 import { rankedCoreSnapshotPatch, rankedCoreSnapshots } from "../ranked-core-snapshots";
 import { resolveGuideAbilityTooltip } from "../guide-ability-tooltip.js";
 import { rankedGearNotes } from "../ranked-patch-gear.js";
@@ -800,13 +800,25 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   const spells = riftgg?.spells?.filter((block) => block.entries?.length) || [];
   const rankBlocks = [...matchups, ...coreItems, ...runes, ...spells];
 
-  const riftLaneTabs = GUIDE_LANES.map((lane) => ({
-    lane,
-    label: localizeGuideLane(lane),
-    edition: getApprovedGuide(guide.champion.slug, lane),
-    ranks: new Set(rankBlocks.filter((block) => block.lane === lane).map((block) => block.rank)),
-    hasArchive: archivedVariants.some((item) => laneOf(item) === lane && archiveBuildEntries(item).length > 0),
-  })).map((tab) => ({
+  const riftLaneTabs = GUIDE_LANES.map((lane) => {
+    const snapshotAvailability = getRankedCoreSnapshotAvailability(
+      rankedCoreSnapshots,
+      guide.champion.slug,
+      lane,
+      latestPatch,
+      rankedCoreSnapshotPatch,
+    );
+    return {
+      lane,
+      label: localizeGuideLane(lane),
+      edition: getApprovedGuide(guide.champion.slug, lane),
+      ranks: new Set([
+        ...rankBlocks.filter((block) => block.lane === lane).map((block) => block.rank),
+        ...snapshotAvailability.ranks,
+      ]),
+      hasArchive: archivedVariants.some((item) => laneOf(item) === lane && archiveBuildEntries(item).length > 0),
+    };
+  }).map((tab) => ({
     ...tab,
     available: Boolean(tab.edition || tab.hasArchive || tab.ranks.size ||
       (tab.lane === "top" && guide.champion.slug === "mordekaiser")),
