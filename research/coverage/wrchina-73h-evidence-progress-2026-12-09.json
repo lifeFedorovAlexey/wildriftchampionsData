@@ -24,8 +24,8 @@
     "rosterSize": 144,
     "championPageQueries": 140,
     "completeDiamondPlusLaneTablesRead": 23,
-    "currentPatchLaneTablesRead": 1,
-    "acceptedCurrentBuildRows": 1,
+    "currentPatchLaneTablesRead": 2,
+    "acceptedCurrentBuildRows": 2,
     "acceptedFullSixItemFiveRuneSpellLoadouts": 0,
     "alreadyPublishedChampionsSkipped": [
       "janna",
@@ -182,8 +182,8 @@
       "vayne"
     ],
     "remainingUnpublishedChampions": 0,
-    "championsWithCurrentBuildEvidence": 1,
-    "unpublishedChampionsWithoutCurrentConfirmation": 139,
+    "championsWithCurrentBuildEvidence": 2,
+    "unpublishedChampionsWithoutCurrentConfirmation": 138,
     "sourcePageReviewAccountedFor": 144,
     "roleCoverageStatus": "incomplete",
     "roleCoverageCaveat": "Only 23 complete Diamond+ lane/rank tables have been extracted across the reviewed pages, and only one checked current-patch lane build table is accepted. Do not infer that unlisted lanes are unplayed; the current source excerpts do not yet establish all five lanes for all champions.",
@@ -236,6 +236,50 @@
       "fullPlayerLoadout": {
         "status": "not accepted as current 7.3h",
         "reason": "The top-player loadout sample is dated 2026-11-28, while the page labels that sample 7.3g in its notice; no current-h full six-item/five-rune/spell loadout was established."
+      }
+    },
+    {
+      "slug": "vex",
+      "champion": "Vex",
+      "sourceUrl": "https://wrchina.gg/?champ=10141",
+      "patch": "7.3h",
+      "statsUpdated": "2026-12-09",
+      "region": "China",
+      "rank": "Diamond+",
+      "lane": "Mid",
+      "dataKind": "three-item core combinations with exact combination usage shares; not a complete build",
+      "sourceRows": [
+        {
+          "itemsInSourceDisplayOrder": [
+            "Luden's Echo",
+            "Stormsurge",
+            "Infinity Orb"
+          ],
+          "usageSharePercent": 27.39,
+          "winRatePercent": 51.1
+        },
+        {
+          "itemsInSourceDisplayOrder": [
+            "Stormsurge",
+            "Infinity Orb",
+            "Rabadon's Deathcap"
+          ],
+          "usageSharePercent": 19.53,
+          "winRatePercent": 54.1
+        },
+        {
+          "itemsInSourceDisplayOrder": [
+            "Stormsurge",
+            "Infinity Orb",
+            "Zhonya's Hourglass"
+          ],
+          "usageSharePercent": 7.69,
+          "winRatePercent": 49.1
+        }
+      ],
+      "fullPlayerLoadout": {
+        "status": "not accepted as current 7.3h",
+        "reason": "The selected-card page reports aggregate core combinations, not an individual six-item/five-rune/spell loadout. The separate /c/vex/ page is labeled 7.3f, stats updated 2026-12-05, with a player sample captured 2026-11-28."
       }
     }
   ],
@@ -1010,20 +1054,21 @@
   ],
   "statusNotes": [
     "All 144 roster entries are now accounted for at the champion-page review level: 140 unpublished champion pages were queried and the four already-published fallback champions were intentionally skipped.",
-    "No current 7.3h evidence was accepted for the 139 queried champions other than Renekton; older 7.3f pages and undated or mismatched excerpts are retained only as reasons for non-acceptance.",
-    "Only 23 complete Diamond+ lane/rank tables have been extracted so far, and only one current 7.3h lane build table is accepted. This is not complete five-lane verification; missing lanes remain unverified, not unplayed.",
+    "Among 140 queried unpublished champion pages, current 7.3h build evidence is accepted for Renekton Baron and Vex Mid. Older 7.3f pages and undated or mismatched excerpts remain unaccepted.",
+    "Only 23 complete Diamond+ lane/rank tables have been extracted so far; two current 7.3h lane build tables are accepted (Renekton Baron and Vex Mid). This is not complete five-lane verification; missing lanes remain unverified, not unplayed.",
     "Current 7.3h source-page opens fail in the web tool with URL-not-accessible errors. Pointwise web-search excerpts remain usable when they match the requested champion; unrelated snippets are rejected.",
     "The WR China homepage reports 7.3h data dated 2026-12-09, while most champion pages still explicitly show 7.3f. Fresh stats timestamps do not relabel those pages.",
     "The source's Top-30 player sample is commonly dated 2026-11-28, and the source itself marks that sample separately from live rank-bracket build statistics.",
     "Two pointwise selected-card lookups by champion ID were attempted. Search returned unrelated champion-card pages or no result, so these excerpts were rejected and did not change accepted coverage.",
     "Read-only integration review confirmed the existing guide API/UI block is RiftGG-specific. The accepted WR China row remains in the evidence journal only; no source-mislabeled product data was written.",
-    "A further search on 2026-12-09 found no newly acceptable 7.3h build row beyond Renekton. Current 7.3h WR China search results also included Janna, Nocturne and Katarina, which are already-published fallback champions and were not reprocessed.",
+    "A later pointwise search on 2026-12-09 found Vex Mid as a new 7.3h aggregate-core row, in addition to Renekton Baron. Janna, Nocturne and Katarina were not reprocessed because their fallback blocks are already published.",
     "Alternative pages were checked as candidates, not substituted: WRMeta.net pages currently label data 7.3g; WR-META and WildRiftFire show 7.3h editorial recommendations without observed role-specific item-triple usage. These sources do not satisfy the requested evidence standard.",
-    "A second pointwise search pass after the latest 7.3h publication checked the Garen, Mordekaiser, Ahri, Kai'Sa and Rek'Sai pages plus patch-change champions. It found current homepage rank/lane aggregates for several champions, but no new champion-matched 7.3h item-triple shares; these aggregates are not substituted for builds. The only newly accepted current core row remains Renekton.",
+    "Pointwise checks of Garen, Mordekaiser, Ahri, Kai'Sa and Rek'Sai found old patch-labeled build cards (7.3g/7.3f) or current lane aggregates without current item-triple shares. They remain outside the accepted 7.3h set; later exact-card text adds Vex Mid.",
     "An attempted public-site check for the Renekton guide was inconclusive: the indexed excerpt was dated 2026-12-03 and the direct text-tool open was a six-month cached snapshot. The branch feature is not deployed, so live rendering is explicitly not claimed.",
-    "Pointwise selected-card queries by cnHeroId were added as a separate access path. They confirmed additional stale 7.3g/7.3f pages but no new 7.3h rows for previously unpublished champions; the only 7.3h selected page returned was Janna, intentionally skipped because it is already published.",
+    "Initial pointwise selected-card queries found Janna as an already-published 7.3h page. A later champion-matched selected-card result for Vex (?champ=10141) explicitly says 7.3h, stats 2026-12-09; Vex Mid is now accepted. Its separate /c/vex/ page is older 7.3f and was excluded.",
     "A substantive alternative-source batch was opened for Aurelion Sol, Mel, Zyra and Jax (six lanes total). The rows are real dated China Diamond+ core-item observations, but the opened data dates are 2026-12-01 to 2026-12-06, before the 7.3h notes; they are preserved as historical research only and do not change the current 7.3h matrix or its 611 unconfirmed slots.",
-    "Concrete next-source checkpoint: WR Pocket's 7.3h after-comparison is not yet available in its current indexed page. Its stated method uses a snapshot 3 days after release, making 2026-12-12 the expected date for the China Diamond+ before/after WR, pick-rate and tier cut. This source does not include build triples."
+    "Concrete next-source checkpoint: WR Pocket's 7.3h after-comparison is not yet available in its current indexed page. Its stated method uses a snapshot 3 days after release, making 2026-12-12 the expected date for the China Diamond+ before/after WR, pick-rate and tier cut. This source does not include build triples.",
+    "The Vex acceptance upgrades one previously stale Mid observation to current 7.3h; the 611 other unconfirmed slots remain unchanged. Its other four lanes remain unconfirmed."
   ],
   "systemIntegrationReview": {
     "checkedAt": "2026-12-09",
@@ -1487,6 +1532,55 @@
       "url": "https://wrpocket.app/en/patch/7",
       "checkedAt": "2026-12-09",
       "result": "The current public search excerpt for the 7.3h comparison showed the China Diamond+ 'before' cut as 2026-12-08 and the 'after' cut as not yet available. Pocket states its after snapshot is taken 3 days after release. With Riot's 2026-12-09 release note, the next expected patch-comparison cut is 2026-12-12. That cut covers win rate, pick rate and tier for changed champions; it does not publish item-triple usage, so it is a timeline signal rather than build evidence. The direct page open returned a stale 7.3g snapshot, so recheck the live text before using the future cut."
+    },
+    {
+      "source": "WR China Meta selected champion card",
+      "scope": "One pointwise selected-card search result for Vex at ?champ=10141; no API or mass extraction.",
+      "checkedAt": "2026-12-09",
+      "acceptedRowsAdded": 1,
+      "acceptedCoreCombinations": 3,
+      "findings": [
+        {
+          "slug": "vex",
+          "url": "https://wrchina.gg/?champ=10141",
+          "patch": "7.3h",
+          "statsUpdated": "2026-12-09",
+          "region": "China",
+          "rank": "Diamond+",
+          "lane": "Mid",
+          "result": "Champion-matched card states Patch 7.3h Data 2026-12-09; its Mid core-item rows show use shares 27.39%, 19.53%, and 7.69%, each attached to its own displayed three-item combination.",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Luden's Echo",
+                "Stormsurge",
+                "Infinity Orb"
+              ],
+              "usageSharePercent": 27.39,
+              "winRatePercent": 51.1
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Stormsurge",
+                "Infinity Orb",
+                "Rabadon's Deathcap"
+              ],
+              "usageSharePercent": 19.53,
+              "winRatePercent": 54.1
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Stormsurge",
+                "Infinity Orb",
+                "Zhonya's Hourglass"
+              ],
+              "usageSharePercent": 7.69,
+              "winRatePercent": 49.1
+            }
+          ],
+          "distinction": "The separate https://wrchina.gg/c/vex/ SEO page is 7.3f with stats updated 2026-12-05 and player sample captured 2026-11-28; not used for the accepted current aggregates."
+        }
+      ]
     }
   ],
   "liveSiteVerification": {
