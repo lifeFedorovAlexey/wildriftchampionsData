@@ -38,11 +38,12 @@ test("nonce CSP keeps scripts and style blocks nonce-gated", () => {
 test("Riot patch covers allow only the news image path, not the whole CDN", () => {
   const policy = getContentSecurityPolicy("test-nonce", { NODE_ENV: "production" });
   const riotNews = "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/";
-  const directivesWithRiot = policy.split("; ").filter((directive) => directive.includes("cmsassets.rgpub.io"));
+  const isRiotCdn = (source) => URL.canParse(source) && new URL(source).hostname === new URL(riotNews).hostname;
+  const directivesWithRiot = policy.split("; ").filter((directive) => directive.split(" ").some(isRiotCdn));
   assert.equal(directivesWithRiot.length, 1);
   const [directive, ...sources] = directivesWithRiot[0].split(" ");
   assert.equal(directive, "img-src");
-  assert.deepEqual(sources.filter((source) => source.includes("rgpub.io")), [riotNews]);
+  assert.deepEqual(sources.filter(isRiotCdn), [riotNews]);
 });
 
 test("local development permits HMR and local S3 only with both development flags", () => {
