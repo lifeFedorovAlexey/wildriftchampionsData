@@ -4,6 +4,7 @@ import Image from "next/image";
 import PageWrapper from "@/components/PageWrapper";
 import CreatorAvatar from "../CreatorAvatar";
 import { creators, opinionPatchesByAuthor, opinionStatsByPatch } from "../creator-opinions.js";
+import { creatorChannelRegions } from "../creator-channel-regions.js";
 import { creatorProfilesByAuthor } from "../creator-profiles.js";
 import { internationalCreators, internationalRegionSource } from "../international-creators.js";
 import styles from "../creator-opinions.module.css";
@@ -34,6 +35,7 @@ export default function GuideCreatorsPage() {
                 author={author}
                 versions={patchesByAuthor.get(author.id) ?? []}
                 description={profilesByAuthor.get(author.id)?.description}
+                region={creatorChannelRegions[author.id as keyof typeof creatorChannelRegions]}
               />
             ))}
           </ul>
@@ -61,6 +63,8 @@ export default function GuideCreatorsPage() {
               <p>В каталог попадают YouTube-каналы с числом подписчиков больше 1 000.</p>
               <p>Плашка с номером патча означает, что мы добавили проверенное мнение из видео автора.
                 В гайдах и патчноутах ссылка «Смотреть» ведёт на точный момент в ролике.</p>
+              <p>В первом списке флаг показывает страну из профиля канала на YouTube, а не гражданство автора.
+                Если страна в профиле не указана, флага нет.</p>
               <p>Выжимки подготовлены с помощью ИИ. Возможны ошибки: сверяйтесь с роликом по таймкоду.</p>
               <p>Публикуем краткие пересказы с указанием автора и ссылкой на оригинал, не выкладываем полные расшифровки.
                 Это не означает, что любой способ использования разрешён.</p>

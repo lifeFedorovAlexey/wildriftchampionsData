@@ -300,3 +300,20 @@ test("international catalog uses sourced regions, local flags, and separate crea
   assert.ok(page.indexOf("Русскоязычные авторы") < page.indexOf("Зарубежные авторы"));
   assert.match(page, /регион, который автор представлял у Riot/);
 });
+
+test("catalog flags use public channel country and omit unspecified regions", async () => {
+  const { creatorChannelRegions } = await import("./creator-channel-regions.js");
+  assert.equal(Object.keys(creatorChannelRegions).length, 18);
+  assert.equal(Object.values(creatorChannelRegions).filter(({ code }) => code === "ru").length, 13);
+  for (const [id, code] of [["rebengga", "ph"], ["personazh", "ua"], ["lego", "cz"], ["dowiero", "gr"], ["sharp", "tr"]]) {
+    assert.equal(creatorChannelRegions[id]?.code, code);
+  }
+  for (const id of ["sosa", "trak", "anlok"]) assert.equal(creatorChannelRegions[id], undefined);
+  for (const [id, { code, label }] of Object.entries(creatorChannelRegions)) {
+    assert.ok(creators.some((author) => author.id === id));
+    assert.ok(label);
+    assert.match(readFileSync(new URL("../../public/creator-flags/" + code + ".svg", import.meta.url), "utf8"), /^<svg/);
+  }
+  const page = readFileSync(new URL("./creators/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /region=\{creatorChannelRegions\[author\.id/);
+});
