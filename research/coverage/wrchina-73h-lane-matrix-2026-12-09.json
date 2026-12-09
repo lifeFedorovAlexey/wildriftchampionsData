@@ -18,7 +18,8 @@
     "name": "WR China Meta",
     "url": "https://wrchina.gg/",
     "accessMethod": "pointwise public web-search text excerpts",
-    "caveat": "Direct page opens are unavailable in the web tool. Search excerpts may be unrelated; only champion-matched excerpts were used. No /api or mass scrape was used."
+    "caveat": "Direct page opens are unavailable in the web tool. Search excerpts may be unrelated; only champion-matched excerpts were used. No /api or mass scrape was used.",
+    "selectedCardLookupNote": "Two selected-card URLs for Miss Fortune and Morgana were searched by exact champion ID; the index returned unrelated cards or no result. No selected-card content was used."
   },
   "roster": {
     "url": "https://wildriftallstats.ru/public-data/api/champions",
