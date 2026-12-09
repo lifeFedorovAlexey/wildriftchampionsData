@@ -30,14 +30,14 @@ test("only the champion's verified archival opinions are shown, with exact sourc
 
 test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 30);
+  assert.equal(opinions.length, 33);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
-  assert.deepEqual(slugs, ["ahri", "aurora", "braum", "garen", "irelia", "kaisa", "khazix", "reksai", "smolder", "sylas", "twisted-fate", "vayne"]);
+  assert.deepEqual(slugs, ["ahri", "aurora", "braum", "garen", "irelia", "kaisa", "khazix", "master-yi", "reksai", "smolder", "sylas", "twisted-fate", "vayne"]);
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
     const expectedCounts = {
       ahri: 1, aurora: 3, braum: 1, garen: 4, irelia: 4, kaisa: 1,
-      khazix: 1, reksai: 1, smolder: 4, sylas: 4, "twisted-fate": 1, vayne: 5,
+      khazix: 1, "master-yi": 1, reksai: 3, smolder: 4, sylas: 4, "twisted-fate": 1, vayne: 5,
     };
     assert.equal(forChampion.length, expectedCounts[slug]);
     assert.deepEqual(forChampion, opinionsForChampion(slug).filter(({ patchVersion }) => patchVersion === archivePatch));
@@ -122,7 +122,7 @@ test("original publication dates sort newest first without inventing missing tim
 
 test("patch statistics count a source video only once across its opinions", () => {
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
-    { version: "7.3g", authors: 6, videos: 8, champions: 12, opinions: 30 });
+    { version: "7.3g", authors: 6, videos: 10, champions: 13, opinions: 33 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
     { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
