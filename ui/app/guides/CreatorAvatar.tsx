@@ -26,6 +26,9 @@ const channelAvatars: Readonly<Record<string, string>> = {
   trak: "/creator-avatars/trak.jpg",
   anlok: "/creator-avatars/anlok.jpg",
   sharp: "/creator-avatars/sharp.jpg",
+  emerok: "/creator-avatars/emerok.jpg",
+  kdu: "/creator-avatars/kdu.jpg",
+  naru: "/creator-avatars/naru.jpg",
 };
 
 type Props = {
