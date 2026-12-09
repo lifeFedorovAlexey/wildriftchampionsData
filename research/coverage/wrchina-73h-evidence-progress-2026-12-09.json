@@ -186,7 +186,7 @@
     "unpublishedChampionsWithoutCurrentConfirmation": 138,
     "sourcePageReviewAccountedFor": 144,
     "roleCoverageStatus": "incomplete",
-    "roleCoverageCaveat": "Only 23 complete Diamond+ lane/rank tables have been extracted across the reviewed pages, and only one checked current-patch lane build table is accepted. Do not infer that unlisted lanes are unplayed; the current source excerpts do not yet establish all five lanes for all champions.",
+    "roleCoverageCaveat": "Only 23 complete Diamond+ lane/rank tables have been extracted across the reviewed pages, and only two checked current-patch lane build tables are accepted (Renekton Baron and Vex Mid). Do not infer that unlisted lanes are unplayed; the current source excerpts do not yet establish all five lanes for all champions.",
     "selectedCardPageLookupsAttempted": 7,
     "selectedCardPageLookupsMatchedChampion": 4
   },
