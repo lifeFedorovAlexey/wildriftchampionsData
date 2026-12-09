@@ -34,7 +34,6 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
   const [expanded, setExpanded] = useState(false);
   const [autoEnabled, setAutoEnabled] = useState(true);
   const [pointerWithin, setPointerWithin] = useState(false);
-  const [focusPaused, setFocusPaused] = useState(false);
   const [documentVisible, setDocumentVisible] = useState(true);
   // Start paused until the browser preference is known, so reduced-motion users never get an initial timer.
   const [reducedMotion, setReducedMotion] = useState(true);
@@ -50,7 +49,6 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
     autoEnabled,
     expanded,
     hovered: pointerWithin,
-    focused: focusPaused,
     visible: documentVisible,
     reducedMotion,
   });
@@ -130,14 +128,6 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
     }
   }
 
-  function moveManually(direction: number) {
-    setAutoEnabled(false);
-    setActiveIndexState((index) => advanceOpinionIndex(index, opinions.length, direction));
-  }
-
-  const autoLabel = reducedMotion
-    ? "Автолистание отключено настройкой уменьшения движения"
-    : autoEnabled ? "Остановить автолистание" : "Включить автолистание";
 
   return (
     <aside
@@ -145,10 +135,7 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
       aria-label={`Мнения стримеров о правках: ${championName}`}
       onPointerEnter={() => setPointerWithin(true)}
       onPointerLeave={() => setPointerWithin(false)}
-      onFocusCapture={() => {
-        setFocusPaused(true);
-        setAutoEnabled(false);
-      }}
+      onFocusCapture={() => setAutoEnabled(false)}
       onKeyDown={handlePanelKeyDown}
     >
       <header className={styles.header}>
@@ -184,52 +171,18 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
       )}
 
       {multipleOpinions ? (
-        <div className={styles.controls}>
-          {!expanded ? (
-            <>
-              <button
-                type="button"
-                className={styles.controlButton}
-                aria-label="Предыдущее мнение"
-                aria-controls={entriesId}
-                onClick={() => moveManually(-1)}
-              >
-                ←
-              </button>
-              <span className={styles.position} aria-hidden="true">{activeIndex + 1}/{opinions.length}</span>
-              <button
-                type="button"
-                className={styles.controlButton}
-                aria-label="Следующее мнение"
-                aria-controls={entriesId}
-                onClick={() => moveManually(1)}
-              >
-                →
-              </button>
-              <button
-                type="button"
-                className={styles.controlButton}
-                aria-label={autoLabel}
-                disabled={reducedMotion}
-                onClick={() => {
-                  setAutoEnabled((enabled) => !enabled);
-                  setFocusPaused(false);
-                }}
-              >
-                Авто: {autoEnabled && !reducedMotion ? "вкл." : "выкл."}
-              </button>
-            </>
-          ) : null}
-          <button
-            type="button"
-            className={styles.controlButton}
-            aria-controls={entriesId}
-            aria-expanded={expanded}
-            onClick={() => setExpanded((isExpanded) => !isExpanded)}
-          >
-            {expanded ? "Свернуть" : `Показать все (${opinions.length})`}
-          </button>
-        </div>
+        <button
+          type="button"
+          className={styles.controlButton}
+          aria-controls={entriesId}
+          aria-expanded={expanded}
+          onClick={() => {
+            setAutoEnabled(false);
+            setExpanded((isExpanded) => !isExpanded);
+          }}
+        >
+          {expanded ? "Свернуть" : `Показать все (${opinions.length})`}
+        </button>
       ) : null}
     </aside>
   );

@@ -169,7 +169,6 @@ test("patch opinion autoplay respects interaction, visibility, and motion prefer
     autoEnabled: true,
     expanded: false,
     hovered: false,
-    focused: false,
     visible: true,
     reducedMotion: false,
   };
@@ -177,43 +176,20 @@ test("patch opinion autoplay respects interaction, visibility, and motion prefer
   for (const key of ["autoEnabled", "visible"]) {
     assert.equal(shouldAutoAdvance({ ...ready, [key]: false }), false, key);
   }
-  for (const key of ["expanded", "hovered", "focused", "reducedMotion"]) {
+  for (const key of ["expanded", "hovered", "reducedMotion"]) {
     assert.equal(shouldAutoAdvance({ ...ready, [key]: true }), false, key);
   }
   assert.equal(shouldAutoAdvance({ ...ready, entryCount: 1 }), false);
 });
 
-test("focus pauses autoplay until explicit resume and reduced-motion control matches its action", () => {
-  const ready = {
-    entryCount: 4,
-    autoEnabled: true,
-    expanded: false,
-    hovered: false,
-    focused: false,
-    visible: true,
-    reducedMotion: false,
-  };
-
-  let focusPaused = false;
-  let autoEnabled = true;
-  focusPaused = true;
-  autoEnabled = false;
-  assert.equal(shouldAutoAdvance({ ...ready, focused: focusPaused, autoEnabled }), false);
-
-  // Leaving the panel does not clear the focus pause, even after a full interval.
-  assert.equal(shouldAutoAdvance({ ...ready, focused: focusPaused, autoEnabled }), false);
-
-  // Only the explicit autoplay control clears the pause.
-  focusPaused = false;
-  autoEnabled = true;
-  assert.equal(shouldAutoAdvance({ ...ready, focused: focusPaused, autoEnabled }), true);
-
+test("compact opinions expose one list toggle and stop rotation after interaction", () => {
   const component = readFileSync(new URL("../patch-notes/[version]/PatchCreatorOpinions.tsx", import.meta.url), "utf8");
-  assert.match(component, /onFocusCapture=\{\(\) => \{\s*setFocusPaused\(true\);\s*setAutoEnabled\(false\);/);
-  assert.match(component, /setFocusPaused\(false\)/);
+  assert.equal((component.match(/className=\{styles\.controlButton\}/g) ?? []).length, 1);
+  assert.match(component, /onFocusCapture=\{\(\) => setAutoEnabled\(false\)\}/);
   assert.match(component, /if \(prefersReducedMotion\) setAutoEnabled\(false\);/);
-  assert.match(component, /disabled=\{reducedMotion\}/);
-  assert.doesNotMatch(component, /aria-pressed=\{autoEnabled\}/);
+  assert.match(component, /setAutoEnabled\(false\);\s*setExpanded\(/);
+  assert.match(component, /aria-expanded=\{expanded\}/);
+  assert.doesNotMatch(component, /Предыдущее мнение|Следующее мнение|Авто:|styles\.position/);
 });
 
 test("opinion note is an accessible overlay and mobile width stays within the viewport", () => {
