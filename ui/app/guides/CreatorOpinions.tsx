@@ -11,7 +11,8 @@ export default function CreatorOpinions({ championSlug }: { championSlug: string
       <header className={styles.heading}>
         <div>
           <h2 id="creator-opinions-title">Мнения стримеров</h2>
-          <p>Что, по мнению авторов, изменилось в матче. У каждого мнения указан его патч; сборки в гайде эти оценки не обновляют.</p>
+          <p>Мнения авторов, не данные Riot и не подтверждение сборок. Выжимки подготовлены с помощью ИИ.
+            Возможны ошибки: у каждого мнения указан патч и таймкод оригинала.</p>
         </div>
         <Link href="/guides/creators" className={styles.action}>Все авторы →</Link>
       </header>

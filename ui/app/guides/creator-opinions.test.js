@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { archiveOpinions, archivePatch, creators, opinionsForChampion, opinionsForPatch } from "./creator-opinions.js";
+import { archiveOpinions, archivePatch, creators, opinionPatchesByAuthor, opinionsForChampion, opinionsForPatch } from "./creator-opinions.js";
 
 test("creator catalog has distinct public channel links and original invitations", () => {
   assert.equal(creators.length, 21);
@@ -37,12 +37,31 @@ test("patch opinions match the six guides and are never copied to later patches"
     assert.deepEqual(forChampion, opinionsForChampion(slug));
   }
   const next = opinionsForPatch("7.3h");
-  assert.deepEqual(next.map(({ championSlug, time }) => [championSlug, time]), [
-    ["tryndamere", "1:32"], ["fizz", "3:30"], ["lulu", "5:51"], ["nocturne", "10:28"], ["reksai", "12:49"],
+  assert.equal(next.length, 13);
+  assert.ok(next.every(({ patchVersion }) => patchVersion === "7.3h"));
+  const inq = next.filter(({ author }) => author.id === "inq");
+  const personazh = next.filter(({ author }) => author.id === "personazh");
+  assert.deepEqual(inq.map(({ championSlug, time }) => [championSlug, time]), [
+    ["tryndamere", "1:32"], ["fizz", "3:30"], ["viego", "4:28"], ["lulu", "5:51"],
+    ["tristana", "5:58"], ["nasus", "7:29"], ["vladimir", "8:39"],
+    ["nocturne", "10:28"], ["reksai", "12:49"],
   ]);
-  assert.ok(next.every(({ author, patchVersion }) => author.id === "inq" && patchVersion === "7.3h"));
-  assert.deepEqual(next.map(({ sourceUrl }) => new URL(sourceUrl).searchParams.get("t")), [
-    "92s", "210s", "351s", "628s", "769s",
+  assert.deepEqual(inq.map(({ sourceUrl }) => new URL(sourceUrl).searchParams.get("t")), [
+    "92s", "210s", "268s", "351s", "358s", "449s", "519s", "628s", "769s",
   ]);
+  assert.deepEqual(personazh.map(({ championSlug, time }) => [championSlug, time]), [
+    ["fizz", "1:37"], ["viego", "3:05"], ["lulu", "4:47"], ["hwei", "7:07"],
+  ]);
+  assert.deepEqual(personazh.map(({ sourceUrl }) => sourceUrl), [97, 185, 287, 427]
+    .map((seconds) => `https://www.youtube.com/watch?v=-NXTR7jX88k&t=${seconds}s`));
   assert.deepEqual(opinionsForPatch("7.3i"), []);
+});
+
+test("creator badges include only versions with verified entries, newest first and without duplicates", () => {
+  const badges = opinionPatchesByAuthor();
+  assert.deepEqual(badges.get("inq"), ["7.3h", "7.3g"]);
+  assert.deepEqual(badges.get("kp4"), ["7.3g"]);
+  assert.deepEqual(badges.get("kazur"), ["7.3g"]);
+  assert.deepEqual(badges.get("personazh"), ["7.3h"]);
+  assert.equal(badges.has("rebengga"), false);
 });

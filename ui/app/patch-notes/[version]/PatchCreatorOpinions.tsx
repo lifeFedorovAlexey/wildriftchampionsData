@@ -28,6 +28,8 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
         <h5>Мнения стримеров</h5>
         <Link href="/guides/creators" className={styles.link}>Все авторы и каналы →</Link>
       </header>
+      <p className={styles.sourceNote}>Патч {entries[0].patchVersion}. Краткие выжимки с помощью ИИ, не текст Riot.
+        Возможны ошибки: сверяйтесь с видео по таймкоду.</p>
       <ul className={styles.entries}>
         {entries.map(({ author, opinion, sourceUrl, platform, time }) => (
           <li key={`${author.id}-${sourceUrl}`} className={styles.entry}>
