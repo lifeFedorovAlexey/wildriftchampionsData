@@ -177,21 +177,55 @@ export const archiveOpinions = [
   ["sylas","kazur","OuqX-fmVT0o",153,"Считает бафф лечения особенно интересным для полумагической, полутанковой сборки. Ссылается на свою недавнюю пробу гибрида, не на статистику патча."],
 ];
 
-/** @param {typeof archiveOpinions[number]} row */
-function attributeOpinion([championSlug, authorId, videoId, seconds, opinion]) {
-  const author = authors.get(authorId);
-  if (!author) return [];
-  const source = new URL("https://www.youtube.com/watch");
-  source.searchParams.set("v", videoId);
-  source.searchParams.set("t", `${seconds}s`);
-  const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-  return [{ championSlug, author, sourceUrl: source.href, time, opinion }];
+// Keep patch versions explicit. A new release never inherits the previous patch's opinions.
+export const creatorOpinionsByPatch = Object.freeze({
+  [archivePatch]: archiveOpinions,
+  "7.3h": [
+    ["tryndamere", "inq", "kIO2JD5gXpw", 92, "Не ждёт, что усиление сильно изменит героя. До пятого уровня сопернику ещё нужно оставить окно: если Триндамир не отстал по фарму, с ультой он и так умеет давить даже под башней."],
+    ["fizz", "inq", "kIO2JD5gXpw", 210, "Из правок выделяет сокращение отката Кровожадной волны. Эффект апа считает умеренным и сомневается, был ли он нужен Физзу, который и без него опасен в умелых руках."],
+    ["lulu", "inq", "kIO2JD5gXpw", 351, "Выделяет выросший урон Сияющей стрелы и более частый щит. Из связок особенно отмечает Лулу с Тристаной в поздней игре."],
+    ["nocturne", "inq", "kIO2JD5gXpw", 628, "Урона ульты и замедления меньше, но банить Ноктюрна, по его прогнозу, продолжат примерно так же: причина банов в самой ульте, а не в цифрах урона."],
+    ["reksai", "inq", "kIO2JD5gXpw", 769, "Отмечает рост урона и более комфортную игру благодаря скорости атак и другим усилениям. Ожидает роста винрейта, но это прогноз, а не результат замера."],
+  ],
+});
+
+const videoPlatforms = new Map([
+  ["www.youtube.com", "YouTube"], ["youtu.be", "YouTube"],
+  ["rutube.ru", "Rutube"], ["www.twitch.tv", "Twitch"], ["clips.twitch.tv", "Twitch"],
+]);
+
+function getOpinionSource(video, seconds) {
+  if (/^[a-zA-Z0-9_-]{11}$/.test(video)) {
+    return { sourceUrl: `https://www.youtube.com/watch?v=${video}&t=${seconds}s`, platform: "YouTube" };
+  }
+  try {
+    const url = new URL(video);
+    const platform = videoPlatforms.get(url.hostname);
+    if (url.protocol !== "https:" || !platform) return null;
+    return { sourceUrl: url.href, platform };
+  } catch {
+    return null;
+  }
 }
 
+/** @param {typeof archiveOpinions[number]} row */
+function attributeOpinion(version, [championSlug, authorId, video, seconds, opinion]) {
+  const author = authors.get(authorId);
+  if (!author || !Number.isSafeInteger(seconds) || seconds < 0) return [];
+  const source = getOpinionSource(video, seconds);
+  if (!source) return [];
+  const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  return [{ patchVersion: version, championSlug, author, ...source, time, opinion }];
+}
+
+const opinionPatchOrder = new Intl.Collator("en", { numeric: true });
+
 export function opinionsForChampion(/** @type {string} */ slug) {
-  return archiveOpinions.filter(([champion]) => champion === slug).flatMap(attributeOpinion);
+  return Object.keys(creatorOpinionsByPatch).sort((a, b) => opinionPatchOrder.compare(b, a))
+    .flatMap((version) => opinionsForPatch(version).filter((entry) => entry.championSlug === slug));
 }
 
 export function opinionsForPatch(/** @type {string} */ version) {
-  return version === archivePatch ? archiveOpinions.flatMap(attributeOpinion) : [];
+  if (!Object.hasOwn(creatorOpinionsByPatch, version)) return [];
+  return creatorOpinionsByPatch[version].flatMap((row) => attributeOpinion(version, row));
 }

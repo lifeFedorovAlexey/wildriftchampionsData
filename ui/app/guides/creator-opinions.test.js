@@ -36,5 +36,13 @@ test("patch opinions match the six guides and are never copied to later patches"
     assert.equal(forChampion.length, 3);
     assert.deepEqual(forChampion, opinionsForChampion(slug));
   }
-  assert.deepEqual(opinionsForPatch("7.3h"), []);
+  const next = opinionsForPatch("7.3h");
+  assert.deepEqual(next.map(({ championSlug, time }) => [championSlug, time]), [
+    ["tryndamere", "1:32"], ["fizz", "3:30"], ["lulu", "5:51"], ["nocturne", "10:28"], ["reksai", "12:49"],
+  ]);
+  assert.ok(next.every(({ author, patchVersion }) => author.id === "inq" && patchVersion === "7.3h"));
+  assert.deepEqual(next.map(({ sourceUrl }) => new URL(sourceUrl).searchParams.get("t")), [
+    "92s", "210s", "351s", "628s", "769s",
+  ]);
+  assert.deepEqual(opinionsForPatch("7.3i"), []);
 });
