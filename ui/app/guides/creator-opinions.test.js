@@ -37,7 +37,7 @@ test("patch opinions match the six guides and are never copied to later patches"
     assert.deepEqual(forChampion, opinionsForChampion(slug));
   }
   const next = opinionsForPatch("7.3h");
-  assert.equal(next.length, 13);
+  assert.equal(next.length, 25);
   assert.ok(next.every(({ patchVersion }) => patchVersion === "7.3h"));
   const inq = next.filter(({ author }) => author.id === "inq");
   const personazh = next.filter(({ author }) => author.id === "personazh");
@@ -54,6 +54,14 @@ test("patch opinions match the six guides and are never copied to later patches"
   ]);
   assert.deepEqual(personazh.map(({ sourceUrl }) => sourceUrl), [97, 185, 287, 427]
     .map((seconds) => `https://www.youtube.com/watch?v=-NXTR7jX88k&t=${seconds}s`));
+  for (const [authorId, videoId, expected] of [
+    ["kazur", "kcDbdtg3nkM", [["tryndamere", 60], ["fizz", 89], ["lulu", 147], ["hwei", 253], ["nocturne", 281], ["reksai", 371]]],
+    ["rebengga", "pSn-xlh0m5Q", [["tryndamere", 19], ["fizz", 60], ["lulu", 146], ["nasus", 193], ["nocturne", 284], ["reksai", 381]]],
+  ]) {
+    assert.deepEqual(next.filter(({ author }) => author.id === authorId)
+      .map(({ championSlug, sourceUrl }) => [championSlug, sourceUrl]), expected
+      .map(([slug, seconds]) => [slug, `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`]));
+  }
   assert.deepEqual(opinionsForPatch("7.3i"), []);
 });
 
@@ -61,7 +69,8 @@ test("creator badges include only versions with verified entries, newest first a
   const badges = opinionPatchesByAuthor();
   assert.deepEqual(badges.get("inq"), ["7.3h", "7.3g"]);
   assert.deepEqual(badges.get("kp4"), ["7.3g"]);
-  assert.deepEqual(badges.get("kazur"), ["7.3g"]);
+  assert.deepEqual(badges.get("kazur"), ["7.3h", "7.3g"]);
   assert.deepEqual(badges.get("personazh"), ["7.3h"]);
-  assert.equal(badges.has("rebengga"), false);
+  assert.deepEqual(badges.get("rebengga"), ["7.3h"]);
+  assert.equal(badges.has("infirst"), false);
 });
