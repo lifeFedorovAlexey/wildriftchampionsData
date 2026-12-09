@@ -1067,7 +1067,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
         <section className={styles.panel} aria-labelledby="ranked-core-items">
           <h2 id="ranked-core-items" className={styles.panelTitle}>Ядра сборок: три предмета</h2>
           <p className={styles.riftEmptyState}>
-            Китай · Алмаз+ · {selectedRiftLaneLabel} · срез <time dateTime="2026-12-09">09.12.2026</time>
+            Китай · Алмаз+ · {selectedRiftLaneLabel} · срез <time dateTime={rankedCoreSnapshot.date}>{rankedCoreSnapshot.date.slice(8, 10)}.{rankedCoreSnapshot.date.slice(5, 7)}.{rankedCoreSnapshot.date.slice(0, 4)}</time>
           </p>
           <dl className={styles.rankedPatchGuide}>
             {rankedCoreSnapshot.cores.map(([pickRate, items, itemSlugs]) => {
@@ -1079,10 +1079,10 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
                     {itemSlugs?.length ? (
                       <span className={styles.rankedCoreItems}>
                         {itemSlugs.map((slug, index) => {
-                          const item = guide.dictionaries?.items?.[slug] || guide.riftgg?.dictionaries?.items?.[slug];
+                          const item = slug ? guide.dictionaries?.items?.[slug] || guide.riftgg?.dictionaries?.items?.[slug] : undefined;
                           const iconSrc = item?.imageUrl ? ensureLocalAssetSrc(item.imageUrl) : null;
                           return (
-                            <span key={slug} className={styles.rankedCoreItem}>
+                            <span key={slug || fallbackItemNames[index]} className={styles.rankedCoreItem}>
                               {iconSrc ? (
                                 <Image
                                   src={iconSrc}
