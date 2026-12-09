@@ -38,6 +38,7 @@ export type PatchNote = PatchNoteSummary & {
     imageUrl: string | null;
     changeType: "new" | "buff" | "nerf" | "rework" | "adjustment" | "removed";
     sectionName: string | null;
+    scope?: { type: "game-mode"; modeNames: string[]; modeSlugs: string[] } | null;
     changeName: string | null;
     details: Array<{
       label: string | null;

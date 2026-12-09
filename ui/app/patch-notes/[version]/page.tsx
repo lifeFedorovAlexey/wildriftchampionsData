@@ -8,8 +8,10 @@ import PatchNoteEntityHeading from "../PatchNoteEntityHeading";
 import PatchNoteSkinGallery from "../PatchNoteSkinGallery";
 import { fetchPatchNote, formatPatchDate, patchChangeAnchor, type PatchNote } from "../patch-notes-lib";
 import styles from "../patch-notes.module.css";
+import PatchCreatorOpinions from "./PatchCreatorOpinions";
 
 type Props = { params: Promise<{ version: string }> };
+type PatchChange = PatchNote["changes"][number];
 
 const ALL_CHANGE_TYPES = ["new", "buff", "adjustment", "rework", "nerf", "removed"] as const;
 
@@ -42,6 +44,25 @@ const CHANGE_GROUPS = [
   { key: "skin-changes", entityKind: "skin", types: ALL_CHANGE_TYPES, tone: "adjustment", title: "Облики", icon: "✦" },
 ] as const;
 
+function collectModeSections(changes: PatchChange[]) {
+  const sections = new Map<string, { key: string; title: string; changes: PatchChange[] }>();
+  for (const change of changes) {
+    if (change.scope?.type !== "game-mode") continue;
+    const names = change.scope.modeNames || [];
+    const key = `mode-${change.scope.modeSlugs?.join("-") || names.join("-") || "other"}`;
+    const existing = sections.get(key);
+    if (existing) existing.changes.push(change);
+    else sections.set(key, { key, title: names.join(" / ") || "Игровые режимы", changes: [change] });
+  }
+  return [...sections.values()].map((section) => ({
+    ...section,
+    entityKind: null,
+    tone: "adjustment" as const,
+    icon: "✦",
+    isMode: true,
+  }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { version } = await params;
   const patch = await fetchPatchNote(version);
@@ -59,6 +80,17 @@ export default async function PatchNotePage({ params }: Props) {
   const patch = await fetchPatchNote(version);
   if (!patch) notFound();
 
+  const generalChanges = patch.changes.filter((change) => change.scope?.type !== "game-mode");
+  const sections = [
+    ...CHANGE_GROUPS.map((group) => ({
+      ...group,
+      isMode: false,
+      changes: generalChanges.filter((change) => (
+        change.entityKind === group.entityKind && group.types.includes(change.changeType as never)
+      )),
+    })),
+    ...collectModeSections(patch.changes),
+  ];
   const entitiesChanged = patch.changes.length;
   const statsChanged = patch.changes.reduce((total, change) => (
     total + change.details.filter((detail) => !isRedundantPatchStatus(change, detail)).length
@@ -85,10 +117,10 @@ export default async function PatchNotePage({ params }: Props) {
           ) : null}
         </header>
 
-        {entitiesChanged ? CHANGE_GROUPS.map((group) => {
-          const changes = patch.changes.filter((change) => (
-            change.entityKind === group.entityKind && group.types.includes(change.changeType as never)
-          ));
+        <PatchCreatorOpinions patch={patch} />
+
+        {entitiesChanged ? sections.map((group) => {
+          const { changes } = group;
           if (!changes.length) return null;
           return (
             <section key={group.key} className={`${styles.changeGroup} ${styles[group.tone]}`}>
@@ -97,6 +129,7 @@ export default async function PatchNotePage({ params }: Props) {
                 <h3>{group.title}</h3>
                 <span className={styles.groupCount}>{changes.length}</span>
               </div>
+              {group.isMode ? <p>Эти правки действуют только в указанном режиме.</p> : null}
               {group.entityKind === "skin" ? (
                 <PatchNoteSkinGallery changes={changes} />
               ) : (
@@ -110,7 +143,7 @@ export default async function PatchNotePage({ params }: Props) {
                     return (
                       <article
                         key={`${change.entityKind}-${change.entitySlug || change.entityName}-${change.ordinal}`}
-                        id={firstOccurrence ? anchor : undefined}
+                        id={firstOccurrence ? (group.isMode ? `${group.key}-${anchor}` : anchor) : undefined}
                         className={styles.changeCard}
                         tabIndex={-1}
                       >

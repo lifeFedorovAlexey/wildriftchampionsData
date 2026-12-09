@@ -177,14 +177,21 @@ export const archiveOpinions = [
   ["sylas","kazur","OuqX-fmVT0o",153,"Считает бафф лечения особенно интересным для полумагической, полутанковой сборки. Ссылается на свою недавнюю пробу гибрида, не на статистику патча."],
 ];
 
+/** @param {typeof archiveOpinions[number]} row */
+function attributeOpinion([championSlug, authorId, videoId, seconds, opinion]) {
+  const author = authors.get(authorId);
+  if (!author) return [];
+  const source = new URL("https://www.youtube.com/watch");
+  source.searchParams.set("v", videoId);
+  source.searchParams.set("t", `${seconds}s`);
+  const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  return [{ championSlug, author, sourceUrl: source.href, time, opinion }];
+}
+
 export function opinionsForChampion(/** @type {string} */ slug) {
-  return archiveOpinions.flatMap(([champion, authorId, videoId, seconds, opinion]) => {
-    const author = authors.get(authorId);
-    if (champion !== slug || !author) return [];
-    const source = new URL("https://www.youtube.com/watch");
-    source.searchParams.set("v", videoId);
-    source.searchParams.set("t", `${seconds}s`);
-    const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-    return [{ author, sourceUrl: source.href, time, opinion }];
-  });
+  return archiveOpinions.filter(([champion]) => champion === slug).flatMap(attributeOpinion);
+}
+
+export function opinionsForPatch(/** @type {string} */ version) {
+  return version === archivePatch ? archiveOpinions.flatMap(attributeOpinion) : [];
 }
