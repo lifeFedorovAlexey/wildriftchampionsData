@@ -1816,6 +1816,69 @@
         }
       ],
       "acceptedRowsAdded": 0
+    },
+    {
+      "source": "WR China Meta and WR-META",
+      "scope": "Pointwise checks for high-presence or multi-lane candidates Shen, Teemo, K'Sante, and Hwei; compare current home lane aggregates with patch-specific build evidence.",
+      "checkedAt": "2026-12-10",
+      "findings": [
+        {
+          "slug": "shen",
+          "url": "https://www.wr-meta.com/322-shen.html",
+          "patch": "7.3g",
+          "statsUpdated": "2026-11-19",
+          "result": "The page is an older recommended build guide; no observed China Diamond+ core-triple distribution or usage shares. Current home lane aggregates do not establish build shares."
+        },
+        {
+          "slug": "teemo",
+          "url": "https://wrchina.gg/c/teemo/",
+          "patch": "7.3f",
+          "statsUpdated": "2026-12-03",
+          "lanes": [
+            "Baron",
+            "Mid"
+          ],
+          "rank": "Diamond+",
+          "region": "China",
+          "result": "Both lane tables contain exact triples and shares, but the page is explicitly 7.3f. The selected Teemo card is explicitly 7.3g, data 2026-12-08. Neither establishes 7.3h."
+        },
+        {
+          "slug": "ksante",
+          "url": "https://wrchina.gg/c/ksante/",
+          "lane": "Baron",
+          "result": "The result showed a Baron lane aggregate but did not establish a champion-matched dated 7.3h core-triple distribution. Lane presence alone is insufficient."
+        },
+        {
+          "slug": "ksante",
+          "url": "https://wildriftcore.com/en/champions/k-sante/builds/",
+          "patch": "7.3g",
+          "result": "This is a recommended build guide; it does not establish 7.3h observed combination shares."
+        },
+        {
+          "slug": "hwei",
+          "url": "https://wrchina.gg/c/hwei/",
+          "patch": "7.3f",
+          "statsUpdated": "2026-12-03",
+          "lanes": [
+            "Mid",
+            "Support"
+          ],
+          "rank": "Diamond+",
+          "region": "China",
+          "result": "Both lane tables show exact core triples and shares, but the displayed patch is 7.3f, so neither is current 7.3h evidence."
+        },
+        {
+          "slug": "hwei",
+          "url": "https://wr-meta.com/505-hwei.html",
+          "result": "The search excerpt states Patch 7.3H/updated 2026-12-09, while the directly opened page text says Patch 7.3G/updated 2026-12-03. The page is a recommendation guide in either case and provides no China Diamond+ observed core-triple shares; the discrepancy is retained as unresolved."
+        },
+        {
+          "slug": "hwei",
+          "url": "https://seemeta.com/en/wild-rift/champions/hwei",
+          "result": "The search result exposes a Diamond+ China lane build with dated statistics but only broad Patch 7.3 identification, not the requested 7.3h subpatch. Not accepted."
+        }
+      ],
+      "acceptedRowsAdded": 0
     }
   ],
   "liveSiteVerification": {
