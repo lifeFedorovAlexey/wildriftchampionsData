@@ -29,15 +29,16 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
         <Link href="/guides/creators" className={styles.link}>Все авторы и каналы →</Link>
       </header>
       <p className={styles.sourceNote}>Патч {entries[0].patchVersion}. Краткие выжимки с помощью ИИ, не текст Riot.
-        Возможны ошибки: сверяйтесь с видео по таймкоду.</p>
+        Свежие видео показаны первыми. Возможны ошибки: сверяйтесь с оригиналом по таймкоду.</p>
       <ul className={styles.entries}>
-        {entries.map(({ author, opinion, sourceUrl, platform, time }) => (
+        {entries.map(({ author, opinion, sourceUrl, platform, time, publishedAt, publishedLabel }) => (
           <li key={`${author.id}-${sourceUrl}`} className={styles.entry}>
             <CreatorAvatar id={author.id} name={author.name} />
             <div className={styles.byline}>
               <a href={author.channelUrl} target="_blank" rel="noopener noreferrer" className={styles.author}>
                 {author.name}
               </a>
+              {publishedAt && <time dateTime={publishedAt}>{publishedLabel}</time>}
               <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.link}
                 aria-label={`Мнение ${author.name} о чемпионе ${championName} на ${time} · ${platform}`}>
                 Смотреть · {time} ↗

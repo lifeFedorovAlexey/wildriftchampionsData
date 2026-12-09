@@ -12,17 +12,18 @@ export default function CreatorOpinions({ championSlug }: { championSlug: string
         <div>
           <h2 id="creator-opinions-title">Мнения стримеров</h2>
           <p>Мнения авторов, не данные Riot и не подтверждение сборок. Выжимки подготовлены с помощью ИИ.
-            Возможны ошибки: у каждого мнения указан патч и таймкод оригинала.</p>
+            Возможны ошибки: мнения разделены по патчам, внутри патча свежие видео показаны первыми.</p>
         </div>
         <Link href="/guides/creators" className={styles.action}>Все авторы →</Link>
       </header>
       <ul className={styles.cards}>
-        {opinions.map(({ patchVersion, author, sourceUrl, platform, time, opinion }) => (
+        {opinions.map(({ patchVersion, author, sourceUrl, platform, time, opinion, publishedAt, publishedLabel }) => (
           <li key={`${patchVersion}-${author.id}-${sourceUrl}`} className={styles.card}>
             <Link href={`/patch-notes/${patchVersion}`} className={styles.patch}>
               {patchVersion === archivePatch ? "Архив" : "Патч"} · {patchVersion}
             </Link>
             <h3>{author.name}</h3>
+            {publishedAt && <time dateTime={publishedAt}>{publishedLabel}</time>}
             <p>{opinion}</p>
             <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.action}
               aria-label={`Открыть мнение ${author.name} на ${time} · ${platform}`}>
