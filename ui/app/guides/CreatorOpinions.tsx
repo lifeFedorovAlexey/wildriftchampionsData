@@ -17,13 +17,13 @@ export default function CreatorOpinions({ championSlug }: { championSlug: string
         <Link href="/guides/creators" className={styles.action}>Все авторы →</Link>
       </header>
       <ul className={styles.cards}>
-        {opinions.map(({ patchVersion, author, sourceUrl, platform, time, opinion, publishedAt, publishedLabel }) => (
+        {opinions.map(({ patchVersion, author, sourceUrl, platform, time, opinion, publishedAt, publishedDate, publishedLabel }) => (
           <li key={`${patchVersion}-${author.id}-${sourceUrl}`} className={styles.card}>
             <Link href={`/patch-notes/${patchVersion}`} className={styles.patch}>
               {patchVersion === archivePatch ? "Архив" : "Патч"} · {patchVersion}
             </Link>
             <h3>{author.name}</h3>
-            {publishedAt && <time dateTime={publishedAt}>{publishedLabel}</time>}
+            {(publishedAt || publishedDate) && <time dateTime={publishedAt ?? publishedDate}>{publishedLabel}</time>}
             <p>{opinion}</p>
             <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.action}
               aria-label={`Открыть мнение ${author.name} на ${time} · ${platform}`}>

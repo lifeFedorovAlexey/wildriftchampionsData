@@ -18,23 +18,29 @@ test("only the champion's verified archival opinions are shown, with exact sourc
   assert.deepEqual(opinionsForChampion("akali"), []);
   assert.equal(new Set(archiveOpinions.map(([slug, author]) => slug + ":" + author)).size, archiveOpinions.length);
   for (const [slug, authorId, videoId, seconds, opinion] of archiveOpinions) {
-    const entry = opinionsForChampion(slug).find(({ author }) => author.id === authorId);
+    const expectedSourceUrl = `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`;
+    const entry = opinionsForPatch(archivePatch).find(({ championSlug, author, sourceUrl }) =>
+      championSlug === slug && author.id === authorId && sourceUrl === expectedSourceUrl);
     assert.ok(entry);
     assert.equal(entry.opinion, opinion);
     assert.equal(entry.sourceUrl, `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`);
   }
-  assert.deepEqual(opinionsForChampion("garen").map(({ time }) => time), ["1:10", "4:54", "2:37"]);
+  assert.deepEqual(opinionsForChampion("garen").map(({ time }) => time), ["4:54", "2:37", "1:10", "1:10"]);
 });
 
 test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 22);
+  assert.equal(opinions.length, 29);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
-  assert.deepEqual(slugs, ["ahri", "aurora", "braum", "garen", "irelia", "khazix", "smolder", "sylas", "twisted-fate", "vayne"]);
+  assert.deepEqual(slugs, ["ahri", "aurora", "braum", "garen", "irelia", "kaisa", "khazix", "reksai", "smolder", "sylas", "twisted-fate", "vayne"]);
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
-    assert.equal(forChampion.length, ["ahri", "braum", "khazix", "twisted-fate"].includes(slug) ? 1 : 3);
-    assert.deepEqual(forChampion, opinionsForChampion(slug));
+    const expectedCounts = {
+      ahri: 1, aurora: 3, braum: 1, garen: 4, irelia: 4, kaisa: 1,
+      khazix: 1, reksai: 1, smolder: 4, sylas: 4, "twisted-fate": 1, vayne: 4,
+    };
+    assert.equal(forChampion.length, expectedCounts[slug]);
+    assert.deepEqual(forChampion, opinionsForChampion(slug).filter(({ patchVersion }) => patchVersion === archivePatch));
   }
   const [stream] = opinionsForChampion("khazix");
   assert.equal(stream.author.id, "usaty");
@@ -69,24 +75,54 @@ test("patch opinions match their guides and are never copied to later patches", 
       .map(({ championSlug, sourceUrl }) => [championSlug, sourceUrl]), expected
       .map(([slug, seconds]) => [slug, `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`]));
   }
+  const rebenggaShort = opinions.filter(({ author, sourceUrl }) => {
+    const url = new URL(sourceUrl);
+    return author.id === "rebengga" && url.searchParams.get("v") === "6uV4STwjxfw";
+  });
+  assert.deepEqual(rebenggaShort.map(({ championSlug, time }) => [championSlug, time]), [
+    ["vayne", "0:00"], ["irelia", "0:07"], ["garen", "1:10"], ["smolder", "0:29"],
+    ["sylas", "0:38"], ["kaisa", "1:19"], ["reksai", "1:10"],
+  ]);
+  assert.ok(rebenggaShort.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.deepEqual(opinionsForPatch("7.3i"), []);
 });
 
-test("verified opinions use original publication dates and sort newest first within the patch", () => {
+test("original publication dates sort newest first without inventing missing times", () => {
   for (const version of ["7.3g", "7.3h"]) {
     const entries = opinionsForPatch(version);
-    assert.ok(entries.every(({ publishedAt, publishedLabel }) => publishedAt && publishedLabel));
-    const timestamps = entries.map(({ publishedAt }) => Date.parse(publishedAt));
-    assert.deepEqual(timestamps, [...timestamps].sort((a, b) => b - a));
+    assert.ok(entries.every(({ publishedDate, publishedLabel }) => publishedDate && publishedLabel));
+    const dates = entries.map(({ publishedDate }) => publishedDate);
+    assert.deepEqual(dates, [...dates].sort((a, b) => b.localeCompare(a)));
+
+    const byDate = new Map();
+    for (const entry of entries) {
+      const group = byDate.get(entry.publishedDate) || [];
+      group.push(entry);
+      byDate.set(entry.publishedDate, group);
+    }
+    for (const group of byDate.values()) {
+      if (!group.every(({ publishedAt }) => publishedAt)) continue;
+      const timestamps = group.map(({ publishedAt }) => Date.parse(publishedAt));
+      assert.deepEqual(timestamps, [...timestamps].sort((a, b) => b - a));
+    }
   }
+
+  const short = opinionsForPatch("7.3g").find(({ sourceUrl }) =>
+    new URL(sourceUrl).searchParams.get("v") === "6uV4STwjxfw");
+  assert.ok(short);
+  assert.equal(short.publishedAt, null);
+  assert.equal(short.publishedDate, "2026-11-25");
+  assert.ok(short.publishedLabel);
+
   const garen = opinionsForChampion("garen");
-  assert.deepEqual(garen.map(({ author }) => author.id), ["kazur", "inq", "kp4"]);
-  assert.ok(garen.every(({ patchVersion, publishedAt }) => patchVersion === "7.3g" && publishedAt.startsWith("2026-11-25")));
+  assert.deepEqual(garen.map(({ author }) => author.id), ["inq", "kp4", "kazur", "rebengga"]);
+  assert.ok(garen.every(({ patchVersion, publishedDate }) =>
+    patchVersion === "7.3g" && publishedDate === "2026-11-25"));
 });
 
 test("patch statistics count a source video only once across its opinions", () => {
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
-    { version: "7.3g", authors: 5, videos: 6, champions: 10, opinions: 22 });
+    { version: "7.3g", authors: 6, videos: 7, champions: 12, opinions: 29 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
     { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
@@ -97,6 +133,6 @@ test("creator badges include only versions with verified entries, newest first a
   assert.deepEqual(badges.get("kp4"), ["7.3g"]);
   assert.deepEqual(badges.get("kazur"), ["7.3h", "7.3g"]);
   assert.deepEqual(badges.get("personazh"), ["7.3h"]);
-  assert.deepEqual(badges.get("rebengga"), ["7.3h"]);
+  assert.deepEqual(badges.get("rebengga"), ["7.3h", "7.3g"]);
   assert.equal(badges.has("infirst"), false);
 });

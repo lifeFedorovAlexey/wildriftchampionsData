@@ -175,6 +175,13 @@ export const archiveOpinions = [
   ["aurora","kazur","OuqX-fmVT0o",92,"Не ждёт большого сдвига: первый снаряд уже, обратный шире. Считает это скорее настройкой попаданий."],
   ["smolder","kazur","OuqX-fmVT0o",117,"Считает нерф заметным: на первом уровне полёт дольше восстанавливается на четыре секунды, а W реже помогает набивать заряды."],
   ["sylas","kazur","OuqX-fmVT0o",153,"Считает бафф лечения особенно интересным для полумагической, полутанковой сборки. Ссылается на свою недавнюю пробу гибрида, не на статистику патча."],
+  ["vayne","rebengga","6uV4STwjxfw",0,"Считает, что ранний W Вейн ослаблен, зато усиленные R и W высоких рангов дают больше силы в поздней игре."],
+  ["irelia","rebengga","6uV4STwjxfw",7,"Видит в изменениях частичную компенсацию прошлой просадки Ирелии, а не крупное усиление."],
+  ["garen","rebengga","6uV4STwjxfw",70,"В 1:10 называет Гарена главным победителем патча; ранее, в 0:16–0:25, связывает это с усилением скейла и среза брони E, которые снова делают AD-ваншот конкурентным."],
+  ["smolder","rebengga","6uV4STwjxfw",29,"Ожидает, что более долгие перезарядки W и E замедлят набор Смолдером зарядов."],
+  ["sylas","rebengga","6uV4STwjxfw",38,"Считает, что усиление Q по миньонам и лечение W помогут Сайласу на линии и в разменах."],
+  ["kaisa","rebengga","6uV4STwjxfw",79,"Ожидает, что совокупные нерфы скорости атаки предметов ослабят Кай’Су, хотя сам чемпион напрямую не менялся."],
+  ["reksai","rebengga","6uV4STwjxfw",70,"Допускает Рек’Сай на линию Барона, но подчёркивает, что это гипотеза."],
 ];
 
 // Keep patch versions explicit. A new release never inherits the previous patch's opinions.
@@ -215,11 +222,12 @@ export const creatorOpinionsByPatch = Object.freeze({
   ],
 });
 
-// Exact publication timestamps from the original video pages, not match dates.
+// Original upload timestamps where available; date-only values do not imply an unknown time.
 const videoPublication = new Map([
   ["zmJKr0ED54I", "2026-11-25T03:20:43-08:00"],
   ["Qo3VulQKbiA", "2026-11-25T02:00:08-08:00"],
   ["OuqX-fmVT0o", "2026-11-25T07:19:31-08:00"],
+  ["6uV4STwjxfw", "2026-11-25"],
   ["yrO7LGDqyl8", "2026-12-08T14:51:54-08:00"],
   ["9kbPa6H4x84", "2026-12-02T22:10:08-08:00"],
   ["jG4tOOwtFkM", "2026-12-06T07:48:22-08:00"],
@@ -230,7 +238,7 @@ const videoPublication = new Map([
 ]);
 const publicationDay = new Intl.DateTimeFormat("ru-RU", {
   dateStyle: "medium",
-  timeZone: "Europe/Moscow",
+  timeZone: "UTC",
 });
 
 const videoPlatforms = new Map([
@@ -259,9 +267,11 @@ function attributeOpinion(version, [championSlug, authorId, video, seconds, opin
   const source = getOpinionSource(video, seconds);
   if (!source) return [];
   const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-  const publishedAt = videoPublication.get(video) ?? null;
-  const publishedLabel = publishedAt ? publicationDay.format(new Date(publishedAt)) : null;
-  return [{ patchVersion: version, championSlug, author, ...source, time, opinion, publishedAt, publishedLabel }];
+  const publication = videoPublication.get(video) ?? null;
+  const publishedDate = publication ? publication.slice(0, 10) : null;
+  const publishedAt = publication && publication.length > 10 ? publication : null;
+  const publishedLabel = publishedDate ? publicationDay.format(new Date(`${publishedDate}T00:00:00Z`)) : null;
+  return [{ patchVersion: version, championSlug, author, ...source, time, opinion, publishedAt, publishedDate, publishedLabel }];
 }
 
 const opinionPatchOrder = new Intl.Collator("en", { numeric: true });
@@ -307,6 +317,20 @@ export function opinionStatsByPatch() {
 
 export function opinionsForPatch(/** @type {string} */ version) {
   if (!Object.hasOwn(creatorOpinionsByPatch, version)) return [];
-  return creatorOpinionsByPatch[version].flatMap((row) => attributeOpinion(version, row))
-    .sort((a, b) => (Date.parse(b.publishedAt ?? "") || 0) - (Date.parse(a.publishedAt ?? "") || 0));
+  const entries = creatorOpinionsByPatch[version].flatMap((row) => attributeOpinion(version, row));
+  const byDate = new Map();
+  for (const entry of entries) {
+    const date = entry.publishedDate ?? "";
+    const group = byDate.get(date) ?? [];
+    group.push(entry);
+    byDate.set(date, group);
+  }
+
+  return Array.from(byDate.entries())
+    .sort(([a], [b]) => b.localeCompare(a))
+    .flatMap(([, group]) => {
+      // A date-only source leaves same-day ordering unknown, so preserve source order for that day.
+      if (group.some(({ publishedAt }) => !publishedAt)) return group;
+      return group.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+    });
 }
