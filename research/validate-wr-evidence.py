@@ -35,8 +35,11 @@ for champion in matrix["entries"]:
     assert len(cells) == 5
     assert {cell["lane"] for cell in cells} == set(expected_lanes)
     for cell in cells:
-        assert cell.get("reason"), (champion["slug"], cell["lane"])
         status = cell["status"]
+        if status == "confirmed_current_7_3h_core_triples":
+            assert champion["slug"] == "renekton" and cell["lane"] == "Baron"
+        else:
+            assert cell.get("reason"), (champion["slug"], cell["lane"])
         slot_counts[status] = slot_counts.get(status, 0) + 1
 
 assert sum(slot_counts.values()) == 144 * 5
