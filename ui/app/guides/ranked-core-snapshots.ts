@@ -55,6 +55,22 @@ export const rankedCoreSnapshots = [
       ["7,69%", "Stormsurge + Infinity Orb + Zhonya's Hourglass", ["stormsurge", "infinity-orb", "zhonyas-hourglass"]],
     ],
   },
+  {
+    champion: "twisted-fate", lane: "mid", source: "https://wrchina.gg/c/twisted-fate/",
+    cores: [
+      ["20,17%", "Nashor's Tooth + Lich Bane + Rapid Firecannon", ["nashors-tooth", "lich-bane", "rapid-firecannon"]],
+      ["9,5%", "Hextech Rocketbelt + Lich Bane + Rapid Firecannon", ["hextech-rocketbelt", "lich-bane", "rapid-firecannon"]],
+      ["7,42%", "Nashor's Tooth + Stormsurge + Infinity Orb", ["nashors-tooth", "stormsurge", "infinity-orb"]],
+    ],
+  },
+  {
+    champion: "varus", lane: "adc", source: "https://wrchina.gg/c/varus/",
+    cores: [
+      ["43,51%", "Blade of the Ruined King + Guinsoo's Rageblade + Terminus", ["blade-of-the-ruined-king", "guinsoos-rageblade", "terminus"]],
+      ["6,57%", "Guinsoo's Rageblade + Infinity Orb + Terminus", ["guinsoos-rageblade", "infinity-orb", "terminus"]],
+      ["6,42%", "Blade of the Ruined King + Guinsoo's Rageblade + Runaan's Hurricane", ["blade-of-the-ruined-king", "guinsoos-rageblade", "runaans-hurricane"]],
+    ],
+  },
 ] as const;
 
 export function hasRankedCoreSnapshot(championSlug: string) {
