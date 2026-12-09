@@ -11,6 +11,7 @@ import { hasApprovedGuide } from "./GuideRevision";
 import { hasRankedGearNotes } from "../ranked-patch-gear.js";
 import { hasRankedPatchGuide } from "../ranked-patch-guide.js";
 import { latestOfficialGuidePatch } from "../guide-role-selection.js";
+import CreatorOpinions from "../CreatorOpinions";
 import GuideClient, { type GuideData } from "./GuideClient";
 import {
   type BulkResponse,
@@ -212,7 +213,12 @@ export default async function GuidePage({
         </TopPillLink>
       }
     >
-      <GuideClient guide={guideWithOwnTiers} latestPatch={latestPatch} rankedContext={rankedContext} />
+      <GuideClient
+        guide={guideWithOwnTiers}
+        latestPatch={latestPatch}
+        rankedContext={rankedContext}
+        creatorOpinions={<CreatorOpinions championSlug={guideWithOwnTiers.champion.slug} />}
+      />
     </PageWrapper>
   );
 }
