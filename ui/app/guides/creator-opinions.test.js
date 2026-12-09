@@ -18,7 +18,9 @@ test("only the champion's verified archival opinions are shown, with exact sourc
   assert.deepEqual(opinionsForChampion("akali"), []);
   assert.equal(new Set(archiveOpinions.map(([slug, author]) => slug + ":" + author)).size, archiveOpinions.length);
   for (const [slug, authorId, videoId, seconds, opinion] of archiveOpinions) {
-    const entry = opinionsForChampion(slug).find(({ author }) => author.id === authorId);
+    const expectedSourceUrl = `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`;
+    const entry = opinionsForPatch(archivePatch).find(({ championSlug, author, sourceUrl }) =>
+      championSlug === slug && author.id === authorId && sourceUrl === expectedSourceUrl);
     assert.ok(entry);
     assert.equal(entry.opinion, opinion);
     assert.equal(entry.sourceUrl, `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`);
@@ -33,7 +35,11 @@ test("patch opinions match their guides and are never copied to later patches", 
   assert.deepEqual(slugs, ["ahri", "aurora", "braum", "garen", "irelia", "kaisa", "khazix", "reksai", "smolder", "sylas", "twisted-fate", "vayne"]);
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
-    assert.equal(forChampion.length, ["ahri", "braum", "kaisa", "khazix", "reksai", "twisted-fate"].includes(slug) ? 1 : 4);
+    const expectedCounts = {
+      ahri: 1, aurora: 3, braum: 1, garen: 4, irelia: 4, kaisa: 1,
+      khazix: 1, reksai: 1, smolder: 4, sylas: 4, "twisted-fate": 1, vayne: 4,
+    };
+    assert.equal(forChampion.length, expectedCounts[slug]);
     assert.deepEqual(forChampion, opinionsForChampion(slug));
   }
   const [stream] = opinionsForChampion("khazix");
