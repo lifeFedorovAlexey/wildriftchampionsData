@@ -1753,6 +1753,69 @@
         }
       ],
       "acceptedRowsAdded": 0
+    },
+    {
+      "source": "Patch 7.3h changed-champion follow-up",
+      "scope": "Pointwise checks for champions with balance changes in 7.3h: Tryndamere, Fizz, Viego, Lulu; distinguish observed match statistics from recommended guides.",
+      "checkedAt": "2026-12-10",
+      "findings": [
+        {
+          "slug": "tryndamere",
+          "url": "https://wr-meta.com/22-tryndamere.html",
+          "patch": "7.3h",
+          "result": "The page is updated for Patch 7.3h and shows a recommended build, but does not report China Diamond+ observed exact three-item shares by lane. Not accepted as match evidence."
+        },
+        {
+          "slug": "tryndamere",
+          "url": "https://seemeta.com/en/wild-rift/champions/tryndamere",
+          "result": "The candidate page has no 7.3h subpatch label; indexed stats are pre-update. No current 7.3h triple accepted."
+        },
+        {
+          "slug": "fizz",
+          "url": "https://wrchina.gg/c/fizz/",
+          "patch": "7.3f",
+          "statsUpdated": "2026-12-03",
+          "lanes": [
+            "Jungle",
+            "Mid"
+          ],
+          "rank": "Diamond+",
+          "region": "China",
+          "result": "Exact triples and shares are shown for both lanes, but the page is explicitly 7.3f and predates 7.3h."
+        },
+        {
+          "slug": "fizz",
+          "url": "https://riftpatchnotes.com/champion/fizz",
+          "statsUpdated": "2026-12-06",
+          "lanes": [
+            "Jungle"
+          ],
+          "rank": "Diamond+",
+          "region": "China",
+          "result": "The page offers exact Jungle core and rune combinations, but its data date is 2026-12-06, before the 7.3h release notes; not accepted."
+        },
+        {
+          "slug": "viego",
+          "url": "https://wr-meta.com/408-viego.html",
+          "patch": "7.3g",
+          "result": "Page is a recommended Jungle guide last updated 2026-11-19, outside 7.3h and not an observed triple-frequency table."
+        },
+        {
+          "slug": "lulu",
+          "url": "https://wr-meta.com/56-lulu.html",
+          "patch": "7.3h",
+          "statsUpdated": "2026-12-09",
+          "lane": "Support",
+          "result": "Page is a recommended build guide without China Diamond+ observed item-triple combinations and exact combination shares. Not accepted."
+        },
+        {
+          "slug": "lulu",
+          "url": "https://wrpocket.app/en/",
+          "patch": "7.3f",
+          "result": "Current Pocket ranking page is still 7.3f; the next 7.3h post-release comparison is not yet available and Pocket does not report exact item-triple shares."
+        }
+      ],
+      "acceptedRowsAdded": 0
     }
   ],
   "liveSiteVerification": {
