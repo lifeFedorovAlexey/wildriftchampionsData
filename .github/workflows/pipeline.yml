@@ -19,6 +19,7 @@ on:
       - ".github/workflows/deploy-timeweb.yml"
   pull_request:
     paths:
+      - "research/**"
       - "ui/**"
       - "scripts/**"
       - "utils/**"
@@ -81,6 +82,18 @@ jobs:
       actions: read
       contents: read
       security-events: write
+
+  research-evidence:
+    name: Research evidence validation
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Validate dated research snapshots
+        run: python3 research/validate-wr-evidence.py
 
   deploy:
     name: Deploy UI To Timeweb
