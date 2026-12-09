@@ -1016,7 +1016,9 @@
     "The WR China homepage reports 7.3h data dated 2026-12-09, while most champion pages still explicitly show 7.3f. Fresh stats timestamps do not relabel those pages.",
     "The source's Top-30 player sample is commonly dated 2026-11-28, and the source itself marks that sample separately from live rank-bracket build statistics.",
     "Two pointwise selected-card lookups by champion ID were attempted. Search returned unrelated champion-card pages or no result, so these excerpts were rejected and did not change accepted coverage.",
-    "Read-only integration review confirmed the existing guide API/UI block is RiftGG-specific. The accepted WR China row remains in the evidence journal only; no source-mislabeled product data was written."
+    "Read-only integration review confirmed the existing guide API/UI block is RiftGG-specific. The accepted WR China row remains in the evidence journal only; no source-mislabeled product data was written.",
+    "A further search on 2026-12-09 found no newly acceptable 7.3h build row beyond Renekton. Current 7.3h WR China search results also included Janna, Nocturne and Katarina, which are already-published fallback champions and were not reprocessed.",
+    "Alternative pages were checked as candidates, not substituted: WRMeta.net pages currently label data 7.3g; WR-META and WildRiftFire show 7.3h editorial recommendations without observed role-specific item-triple usage. These sources do not satisfy the requested evidence standard."
   ],
   "systemIntegrationReview": {
     "checkedAt": "2026-12-09",
@@ -1036,5 +1038,53 @@
       "The UI reads detail.riftgg.coreItems, runes, spells and related dictionaries."
     ],
     "conclusion": "Do not insert WR China rows into the RiftGG-owned table or block; that would misstate source provenance. No product code or data import was changed. A distinct WR China model/response section must be reviewed before integration."
-  }
+  },
+  "sourceChecks": [
+    {
+      "source": "WR China Meta",
+      "scope": "Pointwise page checks for Garen, Mordekaiser, Ahri, and Rek'Sai; plus search for current 7.3h champion build pages.",
+      "checkedAt": "2026-12-09",
+      "findings": [
+        {
+          "slug": "garen",
+          "url": "https://wrchina.gg/c/garen/",
+          "result": "Search result did not establish a 7.3h build table or matching dated core-item usage rows; current home tier snippet alone is not a build distribution."
+        },
+        {
+          "slug": "mordekaiser",
+          "url": "https://wrchina.gg/c/mordekaiser/",
+          "result": "Page explicitly labeled 7.3f; stats updated 2026-12-05; player sample captured 2026-11-28. Diamond+ Baron triples are stale for the requested 7.3h snapshot."
+        },
+        {
+          "slug": "ahri",
+          "url": "https://wrchina.gg/c/ahri/",
+          "result": "Search excerpt returned guide text only; no current patch-labelled Diamond+ lane build table was established."
+        },
+        {
+          "slug": "reksai",
+          "url": "https://wrchina.gg/c/reksai/",
+          "result": "Page explicitly labeled 7.3f; stats updated 2026-12-03; player sample captured 2026-12-04. Not accepted as current 7.3h."
+        }
+      ],
+      "acceptedRowsAdded": 0
+    },
+    {
+      "source": "WRMeta.net",
+      "url": "https://wrmeta.net/zh-cn/champions/vi/build/",
+      "checkedAt": "2026-12-09",
+      "result": "Page and related hero pages explicitly show patch 7.3g despite recent crawl/update dates. Its core-item rows are outside the requested 7.3h snapshot; not accepted."
+    },
+    {
+      "source": "WR-META",
+      "url": "https://wr-meta.com/387-reksai.html",
+      "checkedAt": "2026-12-09",
+      "result": "Page is marked PATCH 7.3H and updated 09 Dec 2026, but presents a recommended build without a region-specific observed triple distribution or use share. Not accepted as observed China Diamond+ evidence."
+    },
+    {
+      "source": "WildRiftFire",
+      "url": "https://www.wildriftfire.com/guide/reksai",
+      "checkedAt": "2026-12-09",
+      "result": "Guide is marked patch 7.3h and includes a final six-item build, five runes and spells, but labels it as a build guide/recommendation and provides no player/match provenance or usage share. Not accepted as an observed full loadout."
+    }
+  ]
 }
