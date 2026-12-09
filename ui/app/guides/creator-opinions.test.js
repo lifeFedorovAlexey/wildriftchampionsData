@@ -28,18 +28,19 @@ test("only the champion's verified archival opinions are shown, with exact sourc
 
 test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 19);
+  assert.equal(opinions.length, 20);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
-  assert.deepEqual(slugs, ["aurora", "garen", "irelia", "khazix", "smolder", "sylas", "vayne"]);
+  assert.deepEqual(slugs, ["aurora", "garen", "irelia", "khazix", "smolder", "sylas", "twistedfate", "vayne"]);
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
-    assert.equal(forChampion.length, slug === "khazix" ? 1 : 3);
+    assert.equal(forChampion.length, ["khazix", "twistedfate"].includes(slug) ? 1 : 3);
     assert.deepEqual(forChampion, opinionsForChampion(slug));
   }
   const [stream] = opinionsForChampion("khazix");
   assert.equal(stream.author.id, "usaty");
   assert.equal(stream.sourceUrl, "https://www.youtube.com/watch?v=yrO7LGDqyl8&t=659s");
   assert.equal(stream.patchVersion, "7.3g");
+  assert.equal(opinionsForChampion("twistedfate")[0].sourceUrl, "https://www.youtube.com/watch?v=jG4tOOwtFkM&t=3881s");
   const next = opinionsForPatch("7.3h");
   assert.equal(next.length, 25);
   assert.ok(next.every(({ patchVersion }) => patchVersion === "7.3h"));
@@ -83,7 +84,7 @@ test("verified opinions use original publication dates and sort newest first wit
 
 test("patch statistics count a source video only once across its opinions", () => {
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
-    { version: "7.3g", authors: 4, videos: 4, champions: 7, opinions: 19 });
+    { version: "7.3g", authors: 5, videos: 5, champions: 8, opinions: 20 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
     { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
