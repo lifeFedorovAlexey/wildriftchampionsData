@@ -1879,6 +1879,56 @@
         }
       ],
       "acceptedRowsAdded": 0
+    },
+    {
+      "source": "WR China Meta and adjacent public build pages",
+      "scope": "Pointwise checks for current China-tier candidates Darius, Zed, Nautilus, and Seraphine.",
+      "checkedAt": "2026-12-10",
+      "findings": [
+        {
+          "slug": "darius",
+          "url": "https://wrchina.gg/c/darius/",
+          "lane": "Baron",
+          "result": "The current home tier list confirms Diamond+ Baron lane presence, but the champion page search excerpt did not establish a 7.3h dated item-triple distribution. Lane aggregates and the Top-28 player snapshot are not current triple evidence."
+        },
+        {
+          "slug": "darius",
+          "url": "https://wr-meta.com/49-darius.html",
+          "patch": "7.3h",
+          "result": "The guide is patch-tagged but presents recommended items rather than China Diamond+ observed exact triple usage shares. Not accepted."
+        },
+        {
+          "slug": "zed",
+          "url": "https://wrchina.gg/c/zed/",
+          "patch": "7.3f",
+          "statsUpdated": "2026-12-03",
+          "lane": "Jungle",
+          "rank": "Diamond+",
+          "region": "China",
+          "result": "Exact item triples are visible, but the page is explicitly 7.3f and predates 7.3h."
+        },
+        {
+          "slug": "nautilus",
+          "url": "https://wrchina.gg/?champ=10132",
+          "patch": "7.3g",
+          "statsUpdated": "2026-11-30",
+          "lane": "Support",
+          "result": "Selected card is explicitly 7.3g; not current 7.3h."
+        },
+        {
+          "slug": "nautilus",
+          "url": "https://seemeta.com/en/wild-rift/champions/nautilus",
+          "result": "The search result shows Diamond+ China Support build content, but no 7.3h subpatch label; not accepted as current versioned evidence."
+        },
+        {
+          "slug": "seraphine",
+          "url": "https://wrchina.gg/c/seraphine/",
+          "playerSnapshot": "2026-11-14",
+          "lane": "Support",
+          "result": "Search excerpt only exposes an older Top-29 capture and no current dated 7.3h triple-usage table. Current home tier-line presence does not update that evidence."
+        }
+      ],
+      "acceptedRowsAdded": 0
     }
   ],
   "liveSiteVerification": {
