@@ -62,6 +62,6 @@ for combo in row["sourceRows"]:
 assert progress["progress"]["acceptedFullSixItemFiveRuneSpellLoadouts"] == 0
 assert matrix["counts"]["acceptedFullSixItemFiveRuneSpellLoadouts"] == 0
 assert progress["progress"]["sourcePageReviewAccountedFor"] == 144
-assert progress["progress"]["championPageQueries"] + progress["progress"]["alreadyPublishedChampionsSkipped"].__len__() == 144
+assert progress["progress"]["championPageQueries"] + len(progress["progress"]["alreadyPublishedChampionsSkipped"]) == 144
 
 print("Validated: 144 champions, 720 lane cells, 1 dated 7.3h core-triple row, 0 accepted full loadouts.")
