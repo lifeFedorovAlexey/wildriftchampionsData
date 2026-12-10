@@ -276,3 +276,32 @@ test("ranked core snapshots do not repeat unordered item trios per role and date
   assert.equal(new Set([...snapshots.matchAll(blockPattern)].map(([, , champion]) => champion)).size, 106);
   assert.equal(totalRowCount, 388);
 });
+
+test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", () => {
+  const current = JSON.parse(readFileSync(new URL("../../../research/coverage/wrchina-73h-lane-matrix-2026-12-10.json", import.meta.url), "utf8"));
+  const historical = JSON.parse(readFileSync(new URL("../../../research/coverage/wrchina-73h-lane-matrix-2026-12-09.json", import.meta.url), "utf8"));
+  assert.equal(current.snapshotDate, "2026-12-10");
+  assert.equal(historical.snapshotDate, "2026-12-09");
+  assert.equal(current.entries.length, 144);
+  assert.equal(current.entries.reduce((sum, entry) => sum + entry.laneChecks.length, 0), 720);
+  assert.deepEqual(current.counts, {
+    champions: 144,
+    championPagesQueried: 140,
+    previouslyPublishedChampionsSkipped: 4,
+    laneSlots: 720,
+    currentLaneSlotsConfirmed: 32,
+    staleLaneObservations: 69,
+    previouslyPublishedLaneSlotsSkipped: 19,
+    otherLaneSlotsUnconfirmed: 600,
+    acceptedFullSixItemFiveRuneSpellLoadouts: 0,
+  });
+  const confirmed = current.entries.flatMap(({ slug, laneChecks }) => laneChecks
+    .filter(({ status }) => status === "confirmed_current_7_3h_core_triples")
+    .map(({ statsUpdated, rank, region, rows }) => ({ slug, statsUpdated, rank, region, rows })));
+  assert.equal(confirmed.length, 32);
+  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-10").length, 20);
+  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 12);
+  assert.ok(confirmed.every(({ rank, region, rows }) =>
+    rank === "Diamond+" && region === "China" && rows.length >= 2 && rows.every(({ itemsInSourceDisplayOrder, usageSharePercent }) =>
+      itemsInSourceDisplayOrder.length === 3 && Number.isFinite(usageSharePercent))));
+});
