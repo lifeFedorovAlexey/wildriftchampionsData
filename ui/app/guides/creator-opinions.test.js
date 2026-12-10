@@ -72,7 +72,7 @@ test("patch opinions match their guides and are never copied to later patches", 
       ezreal: 1, garen: 5, heimerdinger: 2, irelia: 5, "jarvan-iv": 1, jhin: 1, jinx: 1, kaisa: 2,
       kalista: 1, khazix: 1, kogmaw: 1, "lee-sin": 1, lucian: 2, "master-yi": 1, "miss-fortune": 1,
       pantheon: 1, poppy: 1, reksai: 5, samira: 1, senna: 1, sivir: 1, smolder: 6, sylas: 4,
-      tristana: 1, twitch: 1, "twisted-fate": 1, varus: 1, vayne: 6, xayah: 1, zed: 1, zeri: 1,
+      tristana: 1, twitch: 1, "twisted-fate": 1, varus: 1, vayne: 6, xayah: 2, zed: 1, zeri: 1,
     };
     assert.equal(forChampion.length, expectedCounts[slug]);
     assert.deepEqual(forChampion, opinionsForChampion(slug).filter(({ patchVersion }) => patchVersion === archivePatch));
