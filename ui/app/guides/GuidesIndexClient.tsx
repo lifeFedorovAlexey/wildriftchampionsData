@@ -5,6 +5,7 @@ import LaneFilter, { type LaneKey } from "@/components/LaneFilter";
 import ChampionAvatar from "@/components/ui/ChampionAvatar";
 import SearchField from "@/components/ui/SearchField";
 import guideShared from "@/shared/guides-shared.js";
+import GuideBuildStatus from "./GuideBuildStatus.js";
 
 import { compareLatestBalancePatch } from "./guide-catalog-changes.js";
 import styles from "./index.module.css";
@@ -261,12 +262,12 @@ export default function GuidesIndexClient({
                     </div>
                   ) : null}
 
-                  {item.buildStatus ? (
-                    <div className={styles.stat}>
-                      <span className={styles.statLabel}>Сборки</span>
-                      <strong className={styles.statValue}>{item.buildStatus}</strong>
-                    </div>
-                  ) : null}
+                  <GuideBuildStatus
+                    status={item.buildStatus}
+                    className={styles.stat}
+                    labelClassName={styles.statLabel}
+                    valueClassName={styles.statValue}
+                  />
                 </div>
               </div>
             </>
