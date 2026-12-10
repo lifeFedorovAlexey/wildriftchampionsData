@@ -161,15 +161,7 @@ export const rankedCoreSnapshots = [
       ["4,52%", "Black Cleaver + Stridebreaker + Death's Dance"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "mel", lane: "mid", source: "https://wrchina.gg/c/mel/",
-    cores: [
-      ["16,78%", "Blackfire Torch + Liandry's Torment + Void Staff"],
-      ["9,29%", "Blackfire Torch + Cryptbloom + Rabadon's Deathcap"],
-      ["8,77%", "Luden's Echo + Cryptbloom + Infinity Orb"],
-    ],
-  },
+
   {
     date: "2026-12-09",
     champion: "fizz", lane: "jungle", source: "https://wrchina.gg/c/fizz/",
@@ -306,42 +298,10 @@ export const rankedCoreSnapshots = [
 
 
 
-  {
-    date: "2026-12-09",
-    champion: "aatrox", lane: "top", source: "https://wrchina.gg/c/aatrox/",
-    cores: [
-      ["17,05%", "Eclipse + Death's Dance + Serylda's Grudge"],
-      ["8,22%", "Eclipse + Sundered Sky + Serylda's Grudge"],
-      ["5,55%", "Eclipse + Sundered Sky + Death's Dance"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "aatrox", lane: "jungle", source: "https://wrchina.gg/c/aatrox/",
-    cores: [
-      ["15,1%", "Youmuu's Ghostblade + Sundered Sky + Lord Dominik's Regards"],
-      ["15,01%", "Stridebreaker + The Collector + Lord Dominik's Regards"],
-      ["5,17%", "Eclipse + Serylda's Grudge + Death's Dance"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "akali", lane: "mid", source: "https://wrchina.gg/c/akali/",
-    cores: [
-      ["16,39%", "Lich Bane + Stormsurge + Rabadon's Deathcap"],
-      ["14,77%", "Infinity Orb + Rabadon's Deathcap + Void Staff"],
-      ["6,26%", "Infinity Orb + Cryptbloom + Rabadon's Deathcap"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "akali", lane: "top", source: "https://wrchina.gg/c/akali/",
-    cores: [
-      ["13,68%", "Lich Bane + Infinity Orb + Rabadon's Deathcap"],
-      ["7,17%", "Riftmaker + Spear of Shojin + Liandry's Torment"],
-      ["5,84%", "Stormsurge + Infinity Orb + Void Staff"],
-    ],
-  },
+
+
+
+
   {
     date: "2026-12-09",
     champion: "annie", lane: "mid", source: "https://wrchina.gg/c/annie/",
@@ -730,24 +690,8 @@ export const rankedCoreSnapshots = [
       ["9,5%", "Infinity Orb + Luden's Echo + Rabadon's Deathcap"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "riven", lane: "top", source: "https://wrchina.gg/c/riven/",
-    cores: [
-      ["25,88%", "Eclipse + Death's Dance + Serylda's Grudge"],
-      ["11,02%", "Eclipse + Death's Dance + Mortal Reminder"],
-      ["6,74%", "Eclipse + Sundered Sky + Death's Dance"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "riven", lane: "jungle", source: "https://wrchina.gg/c/riven/",
-    cores: [
-      ["30,25%", "Eclipse + Trinity Force + Death's Dance"],
-      ["12,67%", "The Collector + Essence Reaver + Lord Dominik's Regards"],
-      ["11,39%", "Eclipse + Death's Dance + Mortal Reminder"],
-    ],
-  },
+
+
   {
     date: "2026-12-09",
     champion: "irelia", lane: "top", source: "https://wrchina.gg/c/irelia/",
@@ -1044,15 +988,7 @@ export const rankedCoreSnapshots = [
       ["7,03%", "Hextech Rocketbelt + Malignance + Liandry’s Torment"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "shyvana", lane: "jungle", source: "https://wrchina.gg/c/shyvana/",
-    cores: [
-      ["17,44%", "Trinity Force + Blade of the Ruined King + Death’s Dance"],
-      ["12,08%", "Kraken Slayer + Radiant Virtue + Unending Despair"],
-      ["5,32%", "Trinity Force + Blade of the Ruined King + Amaranth Twinguard"],
-    ],
-  },
+
   {
     date: "2026-12-09",
     champion: "hecarim", lane: "jungle", source: "https://wrchina.gg/c/hecarim/",
@@ -1288,7 +1224,7 @@ export const quarantinedRankedCoreSnapshots = [
     capturedDate: "2026-12-09",
     sourceDate: "2026-12-03", sourcePatch: "7.3h",
     champion: "wukong", lane: "top", source: "https://wrchina.gg/c/wukong/",
-    reason: "Source data is dated 2026-12-03, before 7.3h.",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-08, before the 7.3h release.",
     cores: [
       ["7,07%", "Sunfire Aegis + Divine Sunderer + Thornmail"],
       ["3,85%", "Hollow Radiance + Divine Sunderer + Thornmail"],
@@ -1299,7 +1235,7 @@ export const quarantinedRankedCoreSnapshots = [
     capturedDate: "2026-12-09",
     sourceDate: "2026-12-03", sourcePatch: "7.3h",
     champion: "wukong", lane: "jungle", source: "https://wrchina.gg/c/wukong/",
-    reason: "Source data is dated 2026-12-03, before 7.3h.",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-08, before the 7.3h release.",
     cores: [
       ["21,14%", "Trinity Force + Sundered Sky + Black Cleaver"],
       ["8,01%", "Trinity Force + Serpent's Fang + Mortal Reminder"],
@@ -1308,9 +1244,9 @@ export const quarantinedRankedCoreSnapshots = [
   },
   {
     capturedDate: "2026-12-09",
-    sourceDate: "2026-12-03", sourcePatch: "7.3h",
+    sourceDate: "2026-12-08", sourcePatch: "7.3h",
     champion: "brand", lane: "mid", source: "https://wrchina.gg/c/brand/",
-    reason: "Source data is dated 2026-12-03, before 7.3h.",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-08, before the 7.3h release.",
     cores: [
       ["20,08%", "Liandry's Torment + Infinity Orb + Rabadon's Deathcap"],
       ["19,19%", "Blackfire Torch + Liandry's Torment + Void Staff"],
@@ -1319,9 +1255,9 @@ export const quarantinedRankedCoreSnapshots = [
   },
   {
     capturedDate: "2026-12-09",
-    sourceDate: "2026-12-03", sourcePatch: "7.3h",
+    sourceDate: "2026-12-08", sourcePatch: "7.3h",
     champion: "brand", lane: "support", source: "https://wrchina.gg/c/brand/",
-    reason: "Source data is dated 2026-12-03, before 7.3h.",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-08, before the 7.3h release.",
     cores: [
       ["39,21%", "Black Mist Scythe + Liandry's Torment + Rylai's Crystal Scepter"],
       ["8,46%", "Black Mist Scythe + Blackfire Torch + Liandry's Torment"],
@@ -1508,7 +1444,7 @@ export const quarantinedRankedCoreSnapshots = [
     capturedDate: "2026-12-09",
     sourceDate: "2026-12-03", sourcePatch: "7.3h",
     champion: "volibear", lane: "top", source: "https://wrchina.gg/c/volibear/",
-    reason: "Source data is dated 2026-12-03, before 7.3h.",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-08, before the 7.3h release.",
     cores: [
       ["18,61%", "Heartsteel + Statikk Shiv + Dusk and Dawn"],
       ["3,8%", "Heartsteel + Hullbreaker + Unending Despair"],
@@ -1519,7 +1455,7 @@ export const quarantinedRankedCoreSnapshots = [
     capturedDate: "2026-12-09",
     sourceDate: "2026-12-03", sourcePatch: "7.3h",
     champion: "volibear", lane: "jungle", source: "https://wrchina.gg/c/volibear/",
-    reason: "Source data is dated 2026-12-03, before 7.3h.",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-08, before the 7.3h release.",
     cores: [
       ["13,95%", "Dusk and Dawn + Guinsoo’s Rageblade + Death’s Dance"],
       ["9,71%", "Statikk Shiv + Dusk and Dawn + Riftmaker"],
@@ -1722,6 +1658,94 @@ export const quarantinedRankedCoreSnapshots = [
       ["13,56%", "Blackfire Torch + Liandry’s Torment + Void Staff"],
       ["10,4%", "Stormsurge + Infinity Orb + Lich Bane"],
       ["7,89%", "Luden’s Echo + Infinity Orb + Rabadon’s Deathcap"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-09", sourcePatch: "7.3g",
+    champion: "mel", lane: "mid", source: "https://wrchina.gg/?champ=10139",
+    reason: "The Diamond+ role block is dated 2026-12-09 but the source dataset is explicitly 7.3g.",
+    cores: [
+      ["16,78%", "Blackfire Torch + Liandry's Torment + Void Staff"],
+      ["9,29%", "Blackfire Torch + Cryptbloom + Rabadon's Deathcap"],
+      ["8,77%", "Luden's Echo + Cryptbloom + Infinity Orb"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-07", sourcePatch: "7.3g",
+    champion: "aatrox", lane: "top", source: "https://wrchina.gg/?champ=10002",
+    reason: "The current Diamond+ role block is dated 2026-12-07 under source patch 7.3g.",
+    cores: [
+      ["17,05%", "Eclipse + Death's Dance + Serylda's Grudge"],
+      ["8,22%", "Eclipse + Sundered Sky + Serylda's Grudge"],
+      ["5,55%", "Eclipse + Sundered Sky + Death's Dance"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-07", sourcePatch: "7.3g",
+    champion: "aatrox", lane: "jungle", source: "https://wrchina.gg/?champ=10002",
+    reason: "The current Diamond+ role block is dated 2026-12-07 under source patch 7.3g.",
+    cores: [
+      ["15,1%", "Youmuu's Ghostblade + Sundered Sky + Lord Dominik's Regards"],
+      ["15,01%", "Stridebreaker + The Collector + Lord Dominik's Regards"],
+      ["5,17%", "Eclipse + Serylda's Grudge + Death's Dance"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-03", sourcePatch: "7.3f",
+    champion: "akali", lane: "mid", source: "https://wrchina.gg/c/akali/",
+    reason: "The source page is patch 7.3f and its data timestamp is 2026-12-03.",
+    cores: [
+      ["16,39%", "Lich Bane + Stormsurge + Rabadon's Deathcap"],
+      ["14,77%", "Infinity Orb + Rabadon's Deathcap + Void Staff"],
+      ["6,26%", "Infinity Orb + Cryptbloom + Rabadon's Deathcap"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-03", sourcePatch: "7.3f",
+    champion: "akali", lane: "top", source: "https://wrchina.gg/c/akali/",
+    reason: "The source page is patch 7.3f and its data timestamp is 2026-12-03.",
+    cores: [
+      ["13,68%", "Lich Bane + Infinity Orb + Rabadon's Deathcap"],
+      ["7,17%", "Riftmaker + Spear of Shojin + Liandry's Torment"],
+      ["5,84%", "Stormsurge + Infinity Orb + Void Staff"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-06", sourcePatch: "not shown",
+    champion: "riven", lane: "top", source: "https://wrchina.gg/c/riven/",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-06, before the 7.3h release.",
+    cores: [
+      ["25,88%", "Eclipse + Death's Dance + Serylda's Grudge"],
+      ["11,02%", "Eclipse + Death's Dance + Mortal Reminder"],
+      ["6,74%", "Eclipse + Sundered Sky + Death's Dance"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-06", sourcePatch: "not shown",
+    champion: "riven", lane: "jungle", source: "https://wrchina.gg/c/riven/",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-06, before the 7.3h release.",
+    cores: [
+      ["30,25%", "Eclipse + Trinity Force + Death's Dance"],
+      ["12,67%", "The Collector + Essence Reaver + Lord Dominik's Regards"],
+      ["11,39%", "Eclipse + Death's Dance + Mortal Reminder"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-09", sourcePatch: "7.3g",
+    champion: "shyvana", lane: "jungle", source: "https://wrchina.gg/?champ=10049",
+    reason: "The Diamond+ role block is dated 2026-12-09 but the source dataset is explicitly 7.3g.",
+    cores: [
+      ["17,44%", "Trinity Force + Blade of the Ruined King + Death’s Dance"],
+      ["12,08%", "Kraken Slayer + Radiant Virtue + Unending Despair"],
+      ["5,32%", "Trinity Force + Blade of the Ruined King + Amaranth Twinguard"],
     ],
   },
 ] as const;

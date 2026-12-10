@@ -6,16 +6,12 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
   const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
   const currentSnapshots = snapshots.split("export const quarantinedRankedCoreSnapshots = [")[0];
   const dates = [...currentSnapshots.matchAll(/^    date: "(\d{4}-\d{2}-\d{2})",$/gm)].map(([, date]) => date);
-  assert.equal(dates.length, 138);
+  assert.equal(dates.length, 130);
   assert.ok(dates.every((date) => date === "2026-12-09"));
 
   for (const [champion, lane] of [
     ["lissandra", "mid"], ["xayah", "adc"], ["urgot", "top"], ["poppy", "top"],
     ["garen", "top"],
-    ["aatrox", "top"],
-    ["aatrox", "jungle"],
-    ["akali", "mid"],
-    ["akali", "top"],
     ["annie", "mid"],
     ["alistar", "support"],
     ["aurelion-sol", "mid"],
@@ -37,7 +33,6 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     ["ahri", "mid"],
     ["kaisa", "adc"],
     ["reksai", "jungle"],
-    ["mel", "mid"],
     ["fizz", "jungle"],
     ["fizz", "mid"],
     ["yunara", "adc"],
@@ -76,8 +71,6 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     ["ornn", "support"],
     ["pantheon", "jungle"],
     ["aurora", "mid"],
-    ["riven", "top"],
-    ["riven", "jungle"],
     ["irelia", "top"],
     ["jayce", "top"],
     ["jayce", "mid"],
@@ -111,7 +104,6 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     ["yone", "jungle"],
     ["sona", "support"],
     ["fiddlesticks", "jungle"],
-    ["shyvana", "jungle"],
     ["hecarim", "jungle"],
     ["jarvan-iv", "jungle"],
     ["kennen", "top"],
@@ -147,30 +139,28 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "6,42%", "21,23%", "15,23%", "5,93%", "25,47%", "19,14%", "4,11%", "11,36%",
     "8,05%", "6,13%", "17,09%", "7,29%", "4,44%", "16,08%", "2,71%", "2,36%",
     "10,75%", "6,59%", "5,79%", "44,83%", "12,26%", "3,29%", "50,23%", "10,63%",
-    "3,78%", "14,84%", "8,26%", "4,52%", "16,78%", "9,29%", "8,77%", "45,8%",
-    "9,07%", "5,55%", "20,02%", "19,66%", "8,53%", "16,86%", "10,82%", "7,34%",
-    "7,36%", "39,21%", "6,58%", "32,87%", "8,13%", "7,19%", "18,77%", "14,31%",
-    "2,63%", "25,15%", "14,38%", "9,46%", "23,25%", "13,52%", "8%", "45,19%",
-    "4,49%", "22,95%", "10,37%", "24,99%", "11,5%", "7,57%", "44,23%", "10,04%",
-    "7,44%", "28,92%", "14,82%", "4,2%", "14,24%", "13,98%", "8,66%", "7,23%",
-    "6,49%", "9,51%", "17,05%", "8,22%", "15,1%", "15,01%", "5,17%", "16,39%",
-    "14,77%", "6,26%", "13,68%", "7,17%", "5,84%", "41,06%", "10,88%", "3,57%",
-    "25,34%", "5,47%", "4,8%", "15,63%", "16,73%", "11,33%", "11,05%", "17,48%",
-    "10,01%", "9,26%", "18,48%", "6,91%", "24,66%", "7,52%", "6,65%", "14,29%",
-    "10,35%", "7,43%", "17,98%", "7,73%", "5,62%", "44,9%", "2,97%", "2,44%",
-    "31,02%", "7,39%", "2,75%", "25,03%", "5,25%", "4,99%", "10,89%", "19,94%",
-    "18,53%", "9,65%", "9,33%", "7,8%", "40,12%", "7,54%", "6,1%", "34,43%",
-    "6,82%", "61,32%", "5,48%", "4,6%", "22,5%", "5,26%", "38,05%", "14,48%",
-    "3,82%", "14,1%", "12,46%", "6,97%", "22%", "12,34%", "6,35%", "32,61%",
-    "22,61%", "6,3%", "20,35%", "10,58%", "5,27%", "16,21%", "3,12%", "18,28%",
-    "14,18%", "13,55%", "9,6%", "18,96%", "14,63%", "6,76%", "26,6%", "5,08%",
-    "3,33%", "31,71%", "6,44%", "3,02%", "37,88%", "22,79%", "5,44%", "25,21%",
-    "7,48%", "19,7%", "17,73%", "5,78%", "14,69%", "4,32%", "14,94%", "13,8%",
-    "10,33%", "22,04%", "4%", "39,6%", "19,55%", "2,45%", "16,68%", "15,93%",
-    "11,02%", "8,89%", "8,85%", "5,11%", "32,18%", "12,35%", "3,19%", "20,86%",
-    "5,33%", "3,9%", "21,67%", "8,34%", "2,99%", "19,32%", "8,64%", "5,3%",
-    "10,72%", "10,53%", "9,18%", "5,35%", "27,64%", "14,32%", "25,88%", "6,74%",
-    "30,25%", "12,67%", "11,39%", "8,35%", "6,28%", "12,49%", "11,49%", "3,72%",
+    "3,78%", "14,84%", "8,26%", "4,52%", "45,8%", "9,07%", "5,55%", "20,02%",
+    "19,66%", "8,53%", "16,86%", "10,82%", "7,34%", "7,36%", "39,21%", "6,58%",
+    "32,87%", "8,13%", "7,19%", "18,77%", "14,31%", "2,63%", "25,15%", "14,38%",
+    "9,46%", "23,25%", "13,52%", "8%", "45,19%", "4,49%", "22,95%", "10,37%",
+    "24,99%", "11,5%", "7,57%", "44,23%", "10,04%", "7,44%", "28,92%", "14,82%",
+    "4,2%", "14,24%", "13,98%", "8,66%", "7,23%", "6,49%", "9,51%", "15,01%",
+    "7,17%", "41,06%", "10,88%", "3,57%", "25,34%", "5,47%", "4,8%", "15,63%",
+    "16,73%", "11,33%", "11,05%", "17,48%", "10,01%", "9,26%", "18,48%", "6,91%",
+    "24,66%", "7,52%", "6,65%", "14,29%", "10,35%", "7,43%", "17,98%", "7,73%",
+    "5,62%", "44,9%", "2,97%", "2,44%", "31,02%", "7,39%", "2,75%", "25,03%",
+    "5,25%", "4,99%", "10,89%", "19,94%", "18,53%", "9,65%", "9,33%", "7,8%",
+    "40,12%", "7,54%", "6,1%", "34,43%", "6,82%", "61,32%", "5,48%", "4,6%",
+    "22,5%", "5,26%", "38,05%", "14,48%", "3,82%", "14,1%", "12,46%", "6,97%",
+    "22%", "12,34%", "6,35%", "32,61%", "22,61%", "6,3%", "20,35%", "10,58%",
+    "5,27%", "16,21%", "3,12%", "18,28%", "14,18%", "13,55%", "9,6%", "18,96%",
+    "14,63%", "6,76%", "26,6%", "5,08%", "3,33%", "31,71%", "6,44%", "3,02%",
+    "37,88%", "22,79%", "5,44%", "25,21%", "7,48%", "19,7%", "17,73%", "5,78%",
+    "14,69%", "4,32%", "14,94%", "13,8%", "10,33%", "22,04%", "4%", "39,6%",
+    "19,55%", "2,45%", "16,68%", "15,93%", "11,02%", "8,89%", "8,85%", "5,11%",
+    "32,18%", "12,35%", "3,19%", "20,86%", "5,33%", "3,9%", "21,67%", "8,34%",
+    "2,99%", "19,32%", "8,64%", "5,3%", "10,72%", "10,53%", "9,18%", "5,35%",
+    "27,64%", "14,32%", "12,67%", "8,35%", "6,28%", "12,49%", "11,49%", "3,72%",
     "9,79%", "6,85%", "24,28%", "5,74%", "10%", "9,75%", "7,37%", "8,12%",
     "7,03%", "23,35%", "19,5%", "17,34%", "41,19%", "23,74%", "4,46%", "15,58%",
     "12,89%", "10,13%", "16,67%", "13,87%", "10,17%", "36,37%", "11,29%", "3,1%",
@@ -197,8 +187,8 @@ test("stale 7.3h role rows are quarantined with source provenance", () => {
   const quarantine = snapshots.split("export const quarantinedRankedCoreSnapshots = [")[1];
   assert.ok(quarantine, "quarantine export is present");
   const entries = [...quarantine.matchAll(/capturedDate: "([^"]+)",\n    sourceDate: "([^"]+)", sourcePatch: "([^"]+)",\n    champion: "([^"]+)", lane: "([^"]+)", source: "([^"]+)",/g)];
-  assert.equal(entries.length, 40);
-  assert.equal(new Set(entries.map(([, , , , champion]) => champion)).size, 25);
+  assert.equal(entries.length, 48);
+  assert.equal(new Set(entries.map(([, , , , champion]) => champion)).size, 30);
   const roleKeys = new Set();
   for (const [, capturedDate, sourceDate, sourcePatch, champion, lane, source] of entries) {
     assert.equal(capturedDate, "2026-12-09");
@@ -211,9 +201,9 @@ test("stale 7.3h role rows are quarantined with source provenance", () => {
     assert.doesNotMatch(active, new RegExp('champion: "' + champion + '", lane: "' + lane + '"'));
   }
   const blocks = [...quarantine.matchAll(/    cores: \[\n([\s\S]*?)\n    \],\n  \},/g)];
-  assert.equal(blocks.length, 40);
+  assert.equal(blocks.length, 48);
   const coreRowCount = blocks.reduce((count, [, block]) => count + [...block.matchAll(/^\s+\["[^"]+", "[^"]+"/gm)].length, 0);
-  assert.equal(coreRowCount, 120);
+  assert.equal(coreRowCount, 144);
 });
 
 
@@ -249,7 +239,7 @@ test("ranked core snapshots do not repeat unordered item trios per role and date
     totalRowCount += rowCount;
   }
 
-  assert.equal(blockCount, 138);
-  assert.equal(new Set([...snapshots.matchAll(blockPattern)].map(([, , champion]) => champion)).size, 111);
-  assert.equal(totalRowCount, 412);
+  assert.equal(blockCount, 130);
+  assert.equal(new Set([...snapshots.matchAll(blockPattern)].map(([, , champion]) => champion)).size, 106);
+  assert.equal(totalRowCount, 388);
 });
