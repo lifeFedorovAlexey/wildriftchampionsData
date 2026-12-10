@@ -24,16 +24,16 @@ export const rankedCoreSnapshots = [
     cores: [
       ["21,75%", "Kraken Slayer + Guinsoo’s Rageblade + Blade of the Ruined King"],
       ["11,08%", "Kraken Slayer + Guinsoo’s Rageblade + Terminus"],
-      ["7,59%", "Kraken Sla  {
+      ["7,59%", "Kraken Slayer + Stormrazor + Bloodthirster"],
+    ],
+  },
+  {
     date: "2026-12-09",
     champion: "ezreal", lane: "adc", source: "https://wrchina.gg/c/ezreal/",
     cores: [
       ["23,83%", "Muramana + Trinity Force + Serylda's Grudge"],
       ["12,09%", "Muramana + Essence Reaver + Mortal Reminder"],
       ["9,51%", "Muramana + Trinity Force + Mortal Reminder"],
-    ],
-  },
-yer + Stormrazor + Bloodthirster"],
     ],
   },
   {
