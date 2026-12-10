@@ -295,9 +295,9 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     championPagesQueried: 140,
     previouslyPublishedChampionsSkipped: 4,
     laneSlots: 720,
-    currentLaneSlotsConfirmed: 40,
+    currentLaneSlotsConfirmed: 42,
     staleLaneObservations: 99,
-    previouslyPublishedLaneSlotsSkipped: 19,
+    previouslyPublishedLaneSlotsSkipped: 17,
     otherLaneSlotsUnconfirmed: 562,
     acceptedFullSixItemFiveRuneSpellLoadouts: 0,
   });
@@ -305,7 +305,7 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   const confirmed = current.entries.flatMap(({ slug, laneChecks }) => laneChecks
     .filter(({ status }) => status === "confirmed_current_7_3h_core_triples")
     .map(({ lane, statsUpdated, rank, region, rows }) => ({ slug, lane, statsUpdated, rank, region, rows })));
-  assert.equal(confirmed.length, 40);
+  assert.equal(confirmed.length, 42);
   const expectedFreshAdditions = [
     ["senna", "Support", "support", "https://wrchina.gg/c/senna/", [
       [9.78, "9,78%", ["Black Mist Scythe", "Statikk Shiv", "Rapid Firecannon"]],
@@ -507,7 +507,7 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   assert.deepEqual(renektonBaron.rows.map(({ usageSharePercent }) => usageSharePercent), [13.6, 12.76]);
   assert.match(renektonBaron.rows[1].note, /6.94%.*omit.*do not sum/);
   assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-10").length, 23);
-  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 17);
+  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 19);
   assert.ok(confirmed.every(({ rank, region, rows }) =>
     rank === "Diamond+" && region === "China" && rows.length >= 2 && rows.every(({ itemsInSourceDisplayOrder, usageSharePercent }) =>
       itemsInSourceDisplayOrder.length === 3 && Number.isFinite(usageSharePercent))));
@@ -528,4 +528,80 @@ test("Wukong and Volibear quarantine reasons match the captured block dates", ()
     assert.match(source, /^https:\/\/wrchina\.gg\//);
     assert.ok(["top", "jungle"].includes(lane), champion);
   }
+});
+
+
+test("active ranked cores retain baseline keys and agree with role-level evidence", () => {
+  const text = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
+  const matrix = JSON.parse(readFileSync(new URL("../../../research/coverage/wrchina-73h-lane-matrix-2026-12-10.json", import.meta.url), "utf8"));
+  const active = text.split("export const quarantinedRankedCoreSnapshots = [")[0];
+  const laneMap = { Baron: "top", Jungle: "jungle", Mid: "mid", "Duo (ADC)": "adc", Support: "support" };
+  const normalize = (item) => item.normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+  const blocks = new Map();
+  const blockPattern = /date: "([^"]+)",\s*champion: "([^"]+)", lane: "([^"]+)", source: "([^"]+)",\s*cores: \[([\s\S]*?)\n    \],/g;
+  for (const [, date, champion, lane, url, body] of active.matchAll(blockPattern)) {
+    const key = champion + "|" + lane;
+    assert.ok(!blocks.has(key), "duplicate active role: " + key);
+    const rows = [...body.matchAll(/^\s*\["(\d+(?:,\d+)?%)",\s*"([^"]+)"/gm)].map(([, pct, items]) => [
+      Number(pct.slice(0, -1).replace(",", ".")), items.split(" + ").map(normalize),
+    ]);
+    assert.ok(rows.length >= 2 && rows.length <= 3);
+    blocks.set(key, { date, url, rows });
+  }
+  const baseline = ["ahri|mid","alistar|support","amumu|jungle","annie|mid","aurelion-sol|mid","aurora|mid","blitzcrank|support","braum|support","camille|top","chogath|jungle","chogath|top","corki|adc","darius|jungle","darius|top","dr-mundo|jungle","dr-mundo|top","draven|adc","ekko|jungle","ekko|mid","evelynn|jungle","ezreal|adc","fiddlesticks|jungle","fiora|top","fizz|jungle","fizz|mid","garen|top","gnar|top","graves|jungle","gwen|jungle","gwen|top","hecarim|jungle","heimerdinger|mid","hwei|mid","hwei|support","irelia|top","janna|support","jarvan-iv|jungle","jayce|mid","jayce|top","jhin|adc","jinx|adc","kaisa|adc","karma|support","kassadin|mid","katarina|mid","kayle|top","kayn|jungle","kennen|mid","kennen|top","khazix|jungle","kindred|jungle","kogmaw|adc","ksante|top","lee-sin|jungle","leona|support","lillia|jungle","lissandra|mid","lulu|support","malphite|support","malphite|top","master-yi|jungle","milio|support","miss-fortune|adc","mordekaiser|top","nami|support","nasus|top","nautilus|support","nautilus|top","nidalee|jungle","nocturne|jungle","norra|mid","nunu-and-willump|jungle","olaf|jungle","olaf|top","orianna|mid","ornn|support","ornn|top","pantheon|jungle","poppy|top","pyke|support","rakan|support","reksai|jungle","rell|support","renekton|top","rengar|jungle","rumble|top","ryze|mid","samira|adc","senna|support","seraphine|support","shyvana|jungle","sion|top","skarner|jungle","smolder|adc","smolder|top","sona|support","soraka|support","sylas|jungle","sylas|mid","sylas|top","syndra|mid","taliyah|mid","talon|jungle","thresh|support","tristana|adc","tryndamere|jungle","tryndamere|top","twisted-fate|mid","urgot|top","varus|adc","vayne|adc","vayne|top","velkoz|mid","velkoz|support","vex|mid","viego|jungle","vi|jungle","vladimir|mid","vladimir|top","warwick|jungle","xayah|adc","xin-zhao|jungle","yone|jungle","yone|mid","yone|top","yunara|adc","yuumi|support","zed|jungle","zed|mid","ziggs|mid","zilean|support","zyra|mid","zyra|support"];
+  for (const key of baseline) assert.ok(blocks.has(key), "baseline role removed without explicit review: " + key);
+  const evidenceText = text.split("export const rankedCoreSnapshotEvidence:")[1];
+  assert.ok(evidenceText);
+  const evidence = new Map([...evidenceText.matchAll(/^\s*"([^"]+)": "([^"]+)",$/gm)].map(([, key, value]) => [key, value]));
+  assert.deepEqual([...evidence.keys()].sort(), [...blocks.keys()].sort());
+  const counts = new Map();
+  let priorCount = 0;
+  let candidateCount = 0;
+  for (const entry of matrix.entries) {
+    assert.deepEqual(entry.laneChecks.map(({ lane }) => lane).sort(), Object.keys(laneMap).sort());
+    for (const cell of entry.laneChecks) {
+      const key = entry.slug + "|" + laneMap[cell.lane];
+      counts.set(cell.status, (counts.get(cell.status) || 0) + 1);
+      const block = blocks.get(key);
+      const isConfirmed = cell.status === "confirmed_current_7_3h_core_triples";
+      if (isConfirmed) {
+        assert.ok(block, "confirmed role absent: " + key);
+        assert.equal(block.date, cell.statsUpdated);
+        assert.equal(block.url, cell.sourceUrl);
+        assert.equal(cell.region, "China");
+        assert.equal(cell.rank, "Diamond+");
+        assert.deepEqual(block.rows, cell.rows.map((row) => [row.usageSharePercent, row.itemsInSourceDisplayOrder.map(normalize)]), key);
+      }
+      if (block) {
+        const expected = isConfirmed ? "confirmed" : cell.prEvidence ? "prior_pr_evidence" :
+          cell.status === "stale_observation_only" ? "historical_observation" :
+          cell.status === "skipped_previously_published" ? "published_unrechecked" : "unconfirmed";
+        assert.equal(evidence.get(key), expected, key);
+      }
+      if (cell.prEvidence) {
+        priorCount += 1;
+        assert.equal(cell.prEvidence.pr, 231);
+        assert.equal(cell.prEvidence.matchWindowVerified, false);
+        assert.equal(block.date, cell.prEvidence.claimedSourceDate);
+        assert.equal(block.url, cell.prEvidence.sourceUrl);
+        assert.deepEqual(block.rows, cell.prEvidence.rows.map((row) => [row.usageSharePercent, row.itemsInSourceDisplayOrder.map(normalize)]));
+      }
+      if (cell.candidateEvidence) {
+        candidateCount += 1;
+        assert.equal(cell.candidateEvidence.pr, 274);
+        assert.equal(cell.candidateEvidence.status, "unmerged_pr_pending_independent_source_check");
+        assert.equal(isConfirmed, false, "unmerged candidate promoted: " + key);
+      }
+    }
+  }
+  assert.equal(priorCount, 10);
+  assert.equal(candidateCount, 23);
+  assert.equal(counts.get("confirmed_current_7_3h_core_triples"), matrix.counts.currentLaneSlotsConfirmed);
+  assert.equal(counts.get("stale_observation_only"), matrix.counts.staleLaneObservations);
+  assert.equal(counts.get("skipped_previously_published"), matrix.counts.previouslyPublishedLaneSlotsSkipped);
+  assert.equal(counts.get("not_confirmed_for_7_3h"), matrix.counts.otherLaneSlotsUnconfirmed);
+  assert.equal([...counts.values()].reduce((a, b) => a + b, 0), 720);
+  const guide = readFileSync(new URL("./[slug]/GuideClient.tsx", import.meta.url), "utf8");
+  assert.match(guide, /rankedCoreEvidenceStatus === "confirmed"/);
+  assert.match(guide, /датировка источника не подтверждена/);
 });
