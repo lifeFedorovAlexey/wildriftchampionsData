@@ -136,16 +136,16 @@ test("patch opinions match their guides and are never copied to later patches", 
   const opinions = opinionsForPatch("7.3g");
   assert.equal(opinions.length, 147);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
-  assert.deepEqual(slugs, ["ahri","akali","ambessa","ashe","aurora","brand","braum","caitlyn","chogath","corki","darius","draven","ekko","ezreal","galio","garen","graves","heimerdinger","irelia","jarvan-iv","jayce","jhin","jinx","kaisa","kalista","khazix","kindred","kogmaw","ksante","lee-sin","leona","lissandra","lucian","malphite","master-yi","miss-fortune","mordekaiser","olaf","pantheon","poppy","reksai","riven","samira","senna","sett","shen","sivir","smolder","sylas","syndra","tristana","twisted-fate","twitch","urgot","varus","vayne","vi","volibear","wukong","xayah","yasuo","yone","yuumi","zed","zeri"]);
+  assert.deepEqual(slugs, ["ahri","akali","ambessa","ashe","aurora","brand","braum","caitlyn","chogath","corki","darius","draven","ekko","ezreal","galio","garen","graves","heimerdinger","irelia","jarvan-iv","jayce","jhin","jinx","kaisa","kalista","khazix","kindred","kogmaw","ksante","lee-sin","leona","lissandra","lucian","malphite","master-yi","miss-fortune","mordekaiser","nidalee","nocturne","olaf","pantheon","poppy","reksai","riven","samira","senna","sett","shen","sivir","smolder","sylas","syndra","tristana","twisted-fate","twitch","urgot","varus","vayne","vi","volibear","wukong","xayah","yasuo","yone","yuumi","zed","zeri"]);
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
     const expectedCounts = {
       akali: 1, ahri: 2, ashe: 2, aurora: 5, braum: 2, caitlyn: 1, chogath: 1, corki: 1, darius: 3, draven: 1, ekko: 1,
       ezreal: 1, galio: 2, garen: 5, graves: 2, heimerdinger: 3, irelia: 6, "jarvan-iv": 1, jayce: 1, jhin: 1, jinx: 1, kaisa: 2,
-      kalista: 2, khazix: 2, kindred: 3, kogmaw: 1, ksante: 1, "lee-sin": 2, lucian: 2, malphite: 1, "master-yi": 7, "miss-fortune": 1, mordekaiser: 1, olaf: 1, urgot: 1,
+      kalista: 2, khazix: 2, kindred: 3, kogmaw: 1, ksante: 1, "lee-sin": 2, lucian: 2, malphite: 1, "master-yi": 7, "miss-fortune": 1, mordekaiser: 1, nidalee: 1, nocturne: 1, olaf: 1, urgot: 1,
       pantheon: 1, poppy: 1, reksai: 18, riven: 1, samira: 1, senna: 1, sett: 1, shen: 2, sivir: 1, smolder: 8, sylas: 6, syndra: 1,
       ambessa: 3, brand: 2, leona: 1, lissandra: 1,
-      tristana: 1, twitch: 1, "twisted-fate": 1, varus: 2, vayne: 6, vi: 3, volibear: 1, wukong: 2, xayah: 2, yasuo: 1, yone: 1, yuumi: 1, zed: 1, zeri: 1,
+      tristana: 1, tryndamere: 1, twitch: 1, "twisted-fate": 1, varus: 2, vayne: 6, vi: 3, volibear: 1, wukong: 2, xayah: 2, yasuo: 1, yone: 1, yuumi: 1, zed: 1, zeri: 1,
     };
     assert.equal(forChampion.length, expectedCounts[slug]);
     assert.deepEqual(forChampion, opinionsForChampion(slug).filter(({ patchVersion }) => patchVersion === archivePatch));
