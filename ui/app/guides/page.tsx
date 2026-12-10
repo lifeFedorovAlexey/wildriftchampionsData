@@ -1,3 +1,4 @@
+import { CREATOR_OPINION_LABEL } from "./creator-opinion-copy.js";
 import TopPillLink from "@/components/TopPillLink";
 import PageWrapper from "@/components/PageWrapper";
 import GuidesIndexClient from "./GuidesIndexClient";
@@ -36,7 +37,7 @@ export default async function GuidesPage() {
   return (
     <PageWrapper
       title="Гайды по чемпионам"
-      topContent={<TopPillLink href="/guides/creators">Мнения стримеров и каналы →</TopPillLink>}
+      topContent={<TopPillLink href="/guides/creators">{CREATOR_OPINION_LABEL} →</TopPillLink>}
       paragraphs={[
         "Патч записи не подтверждает сборку. Актуальные рекомендации, если они есть, открываются в гайде по позиции.",
       ]}

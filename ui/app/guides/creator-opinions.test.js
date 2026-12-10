@@ -2,9 +2,30 @@ import { internationalCreators, internationalRegionSource } from "./internationa
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { archiveOpinions, archivePatch, creators, opinionPatchesByAuthor, opinionStatsByPatch, opinionsForChampion, opinionsForPatch } from "./creator-opinions.js";
+import { archiveOpinions, archivePatch, creators, groupOpinionsByCreator, opinionPatchesByAuthor, opinionStatsByPatch, opinionsForChampion, opinionsForPatch } from "./creator-opinions.js";
 import { creatorProfiles } from "./creator-profiles.js";
 import { advanceOpinionIndex, isOpinionVisible, OPINION_CAROUSEL_INTERVAL_MS, shouldAutoAdvance } from "../patch-notes/[version]/patch-creator-opinion-carousel.js";
+
+test("guide opinions share one author block without losing timestamps or crossing patches", () => {
+  const opinions = opinionsForChampion("ambessa");
+  const groups = groupOpinionsByCreator(opinions);
+  assert.equal(groups.length, new Set(opinions.map(({ author }) => author.id)).size);
+  const unfr = groups.find(({ author }) => author.id === "unfr");
+  assert.ok(unfr);
+  const unfrOpinions = opinions.filter(({ author }) => author.id === "unfr");
+  assert.ok(unfrOpinions.length > 1);
+  for (const group of groups) {
+    for (const [patch, entries] of group.patches) {
+      assert.deepEqual(entries, opinions.filter(({ author, patchVersion }) =>
+        author.id === group.author.id && patchVersion === patch));
+    }
+  }
+  const current = { ...unfrOpinions[0], patchVersion: "7.3h" };
+  const [split] = groupOpinionsByCreator([current, ...unfrOpinions]);
+  assert.deepEqual([...split.patches.keys()], ["7.3h", archivePatch]);
+  assert.deepEqual(split.patches.get("7.3h"), [current]);
+  assert.deepEqual(split.patches.get(archivePatch), unfrOpinions);
+});
 
 test("creator catalog has distinct public channel links and original invitations", () => {
   assert.equal(creators.length, 21);

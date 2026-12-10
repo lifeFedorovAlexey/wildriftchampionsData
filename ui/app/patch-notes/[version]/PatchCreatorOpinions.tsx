@@ -1,5 +1,6 @@
 "use client";
 
+import { CREATOR_OPINION_LABEL } from "@/app/guides/creator-opinion-copy.js";
 import Link from "next/link";
 import CreatorAvatar from "@/app/guides/CreatorAvatar";
 import { useEffect, useId, useState, type KeyboardEvent } from "react";
@@ -118,7 +119,7 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
   return (
     <aside
       className={styles.panel}
-      aria-label={`Мнения стримеров о правках: ${championName}`}
+      aria-label={`${CREATOR_OPINION_LABEL} о правках: ${championName}`}
       onPointerEnter={() => setPointerWithin(true)}
       onPointerLeave={() => setPointerWithin(false)}
       onFocusCapture={() => setAutoEnabled(false)}
@@ -126,11 +127,11 @@ export default function PatchCreatorOpinions({ championName, entries }: { champi
     >
       <header className={styles.header}>
         <div className={styles.heading}>
-          <h5>Мнения стримеров</h5>
+          <h5>{CREATOR_OPINION_LABEL}</h5>
           <button
             type="button"
             className={styles.infoButton}
-            aria-label={infoOpen ? "Скрыть примечание о мнениях стримеров" : "Показать примечание о мнениях стримеров"}
+            aria-label={infoOpen ? "Скрыть примечание об источнике мнений" : "Показать примечание об источнике мнений"}
             aria-expanded={infoOpen}
             aria-controls={tooltipId}
             aria-describedby={infoOpen ? tooltipId : undefined}

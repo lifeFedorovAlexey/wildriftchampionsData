@@ -419,6 +419,24 @@ export function opinionsForChampion(/** @type {string} */ slug) {
   return opinionPatchVersions.flatMap((version) => opinionsForPatch(version).filter((entry) => entry.championSlug === slug));
 }
 
+/** @param {ReturnType<typeof opinionsForChampion>} opinions */
+export function groupOpinionsByCreator(opinions) {
+  /** @type {Map<string, { author: (typeof opinions)[number]["author"], patches: Map<string, typeof opinions> }>} */
+  const groups = new Map();
+  for (const entry of opinions) {
+    const { author, patchVersion } = entry;
+    let group = groups.get(author.id);
+    if (!group) {
+      group = { author, patches: new Map() };
+      groups.set(author.id, group);
+    }
+    const entries = group.patches.get(patchVersion) ?? [];
+    entries.push(entry);
+    group.patches.set(patchVersion, entries);
+  }
+  return [...groups.values()];
+}
+
 /** @returns {Map<string, string[]>} */
 export function opinionPatchesByAuthor() {
   const patchesByAuthor = new Map();
