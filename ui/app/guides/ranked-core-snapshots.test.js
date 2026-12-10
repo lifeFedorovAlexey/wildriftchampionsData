@@ -7,7 +7,9 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
   const currentSnapshots = snapshots.split("export const quarantinedRankedCoreSnapshots = [")[0];
   const dates = [...currentSnapshots.matchAll(/^    date: "(\d{4}-\d{2}-\d{2})",$/gm)].map(([, date]) => date);
   assert.equal(dates.length, 130);
-  assert.ok(dates.every((date) => date === "2026-12-09"));
+  assert.equal(dates.filter((date) => date === "2026-12-09").length, 110);
+  assert.equal(dates.filter((date) => date === "2026-12-10").length, 20);
+  assert.ok(dates.every((date) => ["2026-12-09", "2026-12-10"].includes(date)));
 
   for (const [champion, lane] of [
     ["lissandra", "mid"], ["xayah", "adc"], ["urgot", "top"], ["poppy", "top"],
@@ -133,51 +135,82 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
   }
 
   for (const rate of [
-    "20,62%", "9,77%", "8,48%", "8,43%", "5,75%", "21,75%", "11,08%", "7,59%",
-    "44,37%", "7,79%", "3,74%", "11,13%", "10,17%", "8,76%", "13,60%", "12,76%",
-    "27,39%", "19,53%", "7,69%", "20,17%", "9,5%", "7,42%", "43,51%", "6,57%",
-    "6,42%", "21,23%", "15,23%", "5,93%", "25,47%", "19,14%", "4,11%", "11,36%",
-    "8,05%", "6,13%", "17,09%", "7,29%", "4,44%", "16,08%", "2,71%", "2,36%",
-    "10,75%", "6,59%", "5,79%", "44,83%", "12,26%", "3,29%", "50,23%", "10,63%",
-    "3,78%", "14,84%", "8,26%", "4,52%", "45,8%", "9,07%", "5,55%", "20,02%",
-    "19,66%", "8,53%", "16,86%", "10,82%", "7,34%", "7,36%", "39,21%", "6,58%",
-    "32,87%", "8,13%", "7,19%", "18,77%", "14,31%", "2,63%", "25,15%", "14,38%",
-    "9,46%", "23,25%", "13,52%", "8%", "45,19%", "4,49%", "22,95%", "10,37%",
-    "24,99%", "11,5%", "7,57%", "44,23%", "10,04%", "7,44%", "28,92%", "14,82%",
-    "4,2%", "14,24%", "13,98%", "8,66%", "7,23%", "6,49%", "9,51%", "15,01%",
-    "7,17%", "41,06%", "10,88%", "3,57%", "25,34%", "5,47%", "4,8%", "15,63%",
-    "16,73%", "11,33%", "11,05%", "17,48%", "10,01%", "9,26%", "18,48%", "6,91%",
-    "24,66%", "7,52%", "6,65%", "14,29%", "10,35%", "7,43%", "17,98%", "7,73%",
-    "5,62%", "44,9%", "2,97%", "2,44%", "31,02%", "7,39%", "2,75%", "25,03%",
-    "5,25%", "4,99%", "10,89%", "19,94%", "18,53%", "9,65%", "9,33%", "7,8%",
-    "40,12%", "7,54%", "6,1%", "34,43%", "6,82%", "61,32%", "5,48%", "4,6%",
-    "22,5%", "5,26%", "38,05%", "14,48%", "3,82%", "14,1%", "12,46%", "6,97%",
-    "22%", "12,34%", "6,35%", "32,61%", "22,61%", "6,3%", "20,35%", "10,58%",
-    "5,27%", "16,21%", "3,12%", "18,28%", "14,18%", "13,55%", "9,6%", "18,96%",
-    "14,63%", "6,76%", "26,6%", "5,08%", "3,33%", "31,71%", "6,44%", "3,02%",
-    "37,88%", "22,79%", "5,44%", "25,21%", "7,48%", "19,7%", "17,73%", "5,78%",
-    "14,69%", "4,32%", "14,94%", "13,8%", "10,33%", "22,04%", "4%", "39,6%",
-    "19,55%", "2,45%", "16,68%", "15,93%", "11,02%", "8,89%", "8,85%", "5,11%",
-    "32,18%", "12,35%", "3,19%", "20,86%", "5,33%", "3,9%", "21,67%", "8,34%",
-    "2,99%", "19,32%", "8,64%", "5,3%", "10,72%", "10,53%", "9,18%", "5,35%",
-    "27,64%", "14,32%", "12,67%", "8,35%", "6,28%", "12,49%", "11,49%", "3,72%",
-    "9,79%", "6,85%", "24,28%", "5,74%", "10%", "9,75%", "7,37%", "8,12%",
-    "7,03%", "23,35%", "19,5%", "17,34%", "41,19%", "23,74%", "4,46%", "15,58%",
-    "12,89%", "10,13%", "16,67%", "13,87%", "10,17%", "36,37%", "11,29%", "3,1%",
-    "21,8%", "20,45%", "6,35%", "20,53%", "10,41%", "6,78%", "15,63%", "6,62%",
-    "6,24%", "18,62%", "16,32%", "8,35%", "30,58%", "12,82%", "5,57%", "14,48%",
-    "8,24%", "7,43%", "24,7%", "8,33%", "4,67%", "26,66%", "8,06%", "5,68%",
-    "41,46%", "16,03%", "6,17%", "28,46%", "25,99%", "9,77%", "7,23%", "20,37%",
-    "9,36%", "6%", "11,42%", "7,02%", "5,5%", "12,21%", "8,26%", "6,48%",
-    "7,62%", "20,04%", "16,87%", "16,83%", "19,84%", "9,6%", "4,65%", "8,89%",
-    "29,75%", "21,76%", "11,51%", "6,65%", "21,77%", "6,27%", "5,31%", "18,5%",
-    "11,02%", "7,84%", "21,07%", "13,02%", "10,55%", "19,93%", "11,55%", "9,13%",
-    "19,13%", "15,25%", "7,91%", "22,62%", "8,82%", "6,07%", "48,01%", "3,48%",
-    "3,29%", "34%", "4,38%", "3,39%", "28,1%", "5,53%", "3,63%", "22,18%",
-    "8,28%", "7,23%", "14,36%", "13,79%", "12,42%", "27,99%", "12,37%", "4,66%",
-    "13,02%", "17,73%", "10,44%", "3,84%", "11,02%", "52,55%", "5,06%", "3,72%",
-    "21,89%", "7,62%", "6,16%", "24,2%", "20,43%", "5,76%"  ]) {
+    "10%", "10,01%", "10,04%", "10,1%", "10,13%", "10,17%", "10,33%", "10,35%",
+    "10,37%", "10,39%", "10,41%", "10,44%", "10,49%", "10,53%", "10,55%", "10,58%",
+    "10,72%", "10,73%", "10,75%", "10,88%", "10,89%", "11,02%", "11,05%", "11,08%",
+    "11,13%", "11,29%", "11,33%", "11,36%", "11,42%", "11,45%", "11,49%", "11,5%",
+    "11,51%", "11,55%", "11,85%", "11,93%", "11,95%", "12,21%", "12,34%", "12,35%",
+    "12,37%", "12,42%", "12,43%", "12,46%", "12,49%", "12,67%", "12,76%", "12,86%",
+    "12,89%", "13,02%", "13,09%", "13,31%", "13,32%", "13,52%", "13,60%", "13,79%",
+    "13,8%", "13,87%", "13,9%", "13,98%", "14,1%", "14,24%", "14,29%", "14,32%",
+    "14,36%", "14,38%", "14,44%", "14,48%", "14,63%", "14,79%", "14,82%", "14,94%",
+    "15,01%", "15,15%", "15,18%", "15,23%", "15,25%", "15,46%", "15,58%", "15,63%",
+    "15,93%", "15,95%", "16,21%", "16,31%", "16,35%", "16,67%", "16,68%", "16,73%",
+    "16,77%", "16,83%", "16,87%", "17,08%", "17,09%", "17,34%", "17,48%", "17,73%",
+    "17,98%", "18%", "18,07%", "18,48%", "18,5%", "18,53%", "18,9%", "18,96%",
+    "19,13%", "19,14%", "19,32%", "19,5%", "19,53%", "19,55%", "19,7%", "19,83%",
+    "19,84%", "19,93%", "19,94%", "2,34%", "2,44%", "2,45%", "2,75%", "2,85%",
+    "2,87%", "2,93%", "2,97%", "2,99%", "20,03%", "20,04%", "20,17%", "20,35%",
+    "20,37%", "20,43%", "20,45%", "20,53%", "20,62%", "20,71%", "20,84%", "20,86%",
+    "20,93%", "21,07%", "21,13%", "21,23%", "21,64%", "21,67%", "21,75%", "21,76%",
+    "21,77%", "21,8%", "21,89%", "22%", "22,04%", "22,18%", "22,4%", "22,5%",
+    "22,61%", "22,62%", "22,79%", "22,95%", "23,25%", "23,35%", "23,51%", "23,74%",
+    "24,2%", "24,28%", "24,66%", "24,99%", "25,03%", "25,15%", "25,21%", "25,34%",
+    "25,42%", "25,47%", "25,54%", "25,99%", "26,6%", "27,39%", "27,64%", "27,99%",
+    "28,1%", "28,46%", "28,92%", "29,75%", "3,02%", "3,08%", "3,1%", "3,12%",
+    "3,19%", "3,29%", "3,33%", "3,37%", "3,39%", "3,48%", "3,57%", "3,63%",
+    "3,72%", "3,79%", "3,82%", "3,84%", "3,9%", "30,92%", "31,02%", "31,04%",
+    "31,71%", "32,15%", "32,18%", "32,61%", "33,95%", "34%", "34,43%", "34,81%",
+    "36,37%", "36,39%", "37,88%", "38,05%", "39,21%", "39,6%", "4%", "4,09%",
+    "4,11%", "4,2%", "4,38%", "4,43%", "4,44%", "4,46%", "4,49%", "4,5%",
+    "4,6%", "4,65%", "4,66%", "4,8%", "4,99%", "41,06%", "41,19%", "43,23%",
+    "43,51%", "44,23%", "44,9%", "45,19%", "45,45%", "46,34%", "47,8%", "48,01%",
+    "5,06%", "5,08%", "5,11%", "5,25%", "5,26%", "5,27%", "5,3%", "5,31%",
+    "5,33%", "5,35%", "5,44%", "5,47%", "5,48%", "5,5%", "5,53%", "5,56%",
+    "5,62%", "5,74%", "5,75%", "5,76%", "5,78%", "5,79%", "5,93%", "50,63%",
+    "52,55%", "6%", "6,07%", "6,12%", "6,13%", "6,16%", "6,24%", "6,25%",
+    "6,27%", "6,28%", "6,3%", "6,35%", "6,42%", "6,44%", "6,48%", "6,49%",
+    "6,57%", "6,58%", "6,59%", "6,62%", "6,65%", "6,76%", "6,78%", "6,82%",
+    "6,85%", "6,91%", "6,97%", "61,32%", "7,02%", "7,03%", "7,04%", "7,09%",
+    "7,17%", "7,18%", "7,19%", "7,23%", "7,29%", "7,3%", "7,37%", "7,39%",
+    "7,42%", "7,43%", "7,44%", "7,48%", "7,51%", "7,52%", "7,54%", "7,57%",
+    "7,59%", "7,62%", "7,68%", "7,69%", "7,73%", "7,79%", "7,8%", "7,83%",
+    "7,84%", "7,87%", "7,91%", "7,95%", "8%", "8,04%", "8,05%", "8,12%",
+    "8,21%", "8,26%", "8,28%", "8,32%", "8,34%", "8,35%", "8,43%", "8,48%",
+    "8,64%", "8,66%", "8,76%", "8,82%", "8,85%", "8,89%", "8,9%", "9,04%",
+    "9,1%", "9,13%", "9,18%", "9,26%", "9,36%", "9,41%", "9,43%", "9,46%",
+    "9,5%", "9,51%", "9,6%", "9,65%", "9,75%", "9,77%", "9,79%"
+  ]) {
     assert.ok(currentSnapshots.includes('["' + rate + '"'), rate);
+  }
+});
+
+
+
+test("2026-12-10 China Diamond+ rows match the verified role blocks", () => {
+  const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
+  const currentSnapshots = snapshots.split("export const quarantinedRankedCoreSnapshots = [")[0];
+  const freshDates = [...currentSnapshots.matchAll(/^    date: "2026-12-10",$/gm)];
+  assert.equal(freshDates.length, 20);
+  for (const expected of [
+    "    date: \"2026-12-10\",\n    champion: \"garen\", lane: \"top\", source: \"https://wrchina.gg/c/garen/\",\n    cores: [\n      [\"16,35%\", \"Black Cleaver + Hullbreaker + Dead Man's Plate\"],\n      [\"2,85%\", \"Black Cleaver + Hullbreaker + Thornmail\"],\n      [\"2,34%\", \"Black Cleaver + Hullbreaker + Force of Nature\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"ahri\", lane: \"mid\", source: \"https://wrchina.gg/c/ahri/\",\n    cores: [\n      [\"45,45%\", \"Luden's Echo + Lich Bane + Rabadon's Deathcap\"],\n      [\"11,85%\", \"Malignance + Infinity Orb + Rabadon's Deathcap\"],\n      [\"3,37%\", \"Luden's Echo + Malignance + Rabadon's Deathcap\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"kaisa\", lane: \"adc\", source: \"https://wrchina.gg/c/kaisa/\",\n    cores: [\n      [\"50,63%\", \"Kraken Slayer + Guinsoo's Rageblade + Terminus\"],\n      [\"10,73%\", \"Kraken Slayer + Blade of The Ruined King + Guinsoo's Rageblade\"],\n      [\"3,79%\", \"Kraken Slayer + Guinsoo's Rageblade + Runaan's Hurricane\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"jinx\", lane: \"adc\", source: \"https://wrchina.gg/c/jinx/\",\n    cores: [\n      [\"9,65%\", \"The Collector + Stormrazor + Runaan's Hurricane\"],\n      [\"9,41%\", \"Yun Tal Wildarrows + Infinity Edge + Runaan's Hurricane\"],\n      [\"7,68%\", \"The Collector + Yun Tal Wildarrows + Lord Dominik's Regards\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"lee-sin\", lane: \"jungle\", source: \"https://wrchina.gg/c/lee-sin/\",\n    cores: [\n      [\"36,39%\", \"Eclipse + Sundered Sky + Mortal Reminder\"],\n      [\"9,1%\", \"Eclipse + Sundered Sky + Death's Dance\"],\n      [\"8,32%\", \"Youmuu's Ghostblade + Serpent's Fang + Serylda's Grudge\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"nocturne\", lane: \"jungle\", source: \"https://wrchina.gg/c/nocturne/\",\n    cores: [\n      [\"46,34%\", \"Duskblade of Draktharr + The Collector + Lord Dominik's Regards\"],\n      [\"7,69%\", \"Duskblade of Draktharr + The Collector + Mortal Reminder\"],\n      [\"3,08%\", \"Duskblade of Draktharr + Serpent's Fang + Fiendhunter Bolts\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"yunara\", lane: \"adc\", source: \"https://wrchina.gg/c/yunara/\",\n    cores: [\n      [\"16,31%\", \"Stormrazor + Yun Tal Wildarrows + Infinity Edge\"],\n      [\"10,49%\", \"Stormrazor + Runaan's Hurricane + Infinity Edge\"],\n      [\"7,52%\", \"Kraken Slayer + Runaan's Hurricane + Infinity Edge\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"vladimir\", lane: \"mid\", source: \"https://wrchina.gg/c/vladimir/\",\n    cores: [\n      [\"30,92%\", \"Stormsurge + Cosmic Drive + Rabadon's Deathcap\"],\n      [\"8,04%\", \"Stormsurge + Infinity Orb + Rabadon's Deathcap\"],\n      [\"7,18%\", \"Stormsurge + Infinity Orb + Cryptbloom\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"vladimir\", lane: \"top\", source: \"https://wrchina.gg/c/vladimir/\",\n    cores: [\n      [\"18%\", \"Cosmic Drive + Hextech Rocketbelt + Rabadon's Deathcap\"],\n      [\"13,32%\", \"Stormsurge + Cosmic Drive + Rabadon's Deathcap\"],\n      [\"2,87%\", \"Stormsurge + Infinity Orb + Rabadon's Deathcap\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"lulu\", lane: \"support\", source: \"https://wrchina.gg/c/lulu/\",\n    cores: [\n      [\"18,9%\", \"Black Mist Scythe + Ardent Censer + Harmonic Echo\"],\n      [\"13,31%\", \"Bulwark of the Mountain + Ardent Censer + Mikael's Blessing\"],\n      [\"13,09%\", \"Bulwark of the Mountain + Ardent Censer + Knight's Vow\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"tristana\", lane: \"adc\", source: \"https://wrchina.gg/c/tristana/\",\n    cores: [\n      [\"13,9%\", \"Stormrazor + Yun Tal Wildarrows + Infinity Edge\"],\n      [\"8,34%\", \"Stormrazor + Yun Tal Wildarrows + Mortal Reminder\"],\n      [\"7,95%\", \"Kraken Slayer + Guinsoo's Rageblade + Blade of The Ruined King\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"tryndamere\", lane: \"jungle\", source: \"https://wrchina.gg/c/tryndamere/\",\n    cores: [\n      [\"23,51%\", \"Blade of The Ruined King + Stormrazor + Infinity Edge\"],\n      [\"10,1%\", \"Yun Tal Wildarrows + Fiendhunter Bolts + Blade of The Ruined King\"],\n      [\"4,43%\", \"Stormrazor + The Collector + Mortal Reminder\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"tryndamere\", lane: \"top\", source: \"https://wrchina.gg/c/tryndamere/\",\n    cores: [\n      [\"25,42%\", \"Blade of The Ruined King + Mortal Reminder + Stormrazor\"],\n      [\"8,21%\", \"Blade of The Ruined King + Phantom Dancer + Infinity Edge\"],\n      [\"5,47%\", \"Blade of The Ruined King + Stormrazor + Infinity Edge\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"viego\", lane: \"jungle\", source: \"https://wrchina.gg/c/viego/\",\n    cores: [\n      [\"43,23%\", \"Essence Reaver + The Collector + Lord Dominik's Regards\"],\n      [\"15,15%\", \"The Collector + Infinity Edge + Lord Dominik's Regards\"],\n      [\"6,12%\", \"Essence Reaver + The Collector + Mortal Reminder\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"nasus\", lane: \"top\", source: \"https://wrchina.gg/c/nasus/\",\n    cores: [\n      [\"14,79%\", \"Divine Sunderer + Sundered Sky + Serylda’s Grudge\"],\n      [\"7,51%\", \"Sundered Sky + Trinity Force + Thornmail\"],\n      [\"4,09%\", \"Sundered Sky + Trinity Force + Serylda’s Grudge\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"hwei\", lane: \"mid\", source: \"https://wrchina.gg/c/hwei/\",\n    cores: [\n      [\"20,03%\", \"Blackfire Torch + Infinity Orb + Liandry’s Torment\"],\n      [\"15,18%\", \"Blackfire Torch + Rabadon’s Deathcap + Infinity Orb\"],\n      [\"7,87%\", \"Luden’s Echo + Cryptbloom + Rabadon’s Deathcap\"],\n    ],\n  },",
+    "    date: \"2026-12-10\",\n    champion: \"hwei\", lane: \"support\", source: \"https://wrchina.gg/c/hwei/\",\n    cores: [\n      [\"31,04%\", \"Black Mist Scythe + Blackfire Torch + Horizon Focus\"],\n      [\"12,86%\", \"Black Mist Scythe + Blackfire Torch + Infinity Orb\"],\n      [\"5,56%\", \"Black Mist Scythe + Blackfire Torch + Rabadon’s Deathcap\"],\n    ],\n  },","    date: \"2026-12-10\",\n    champion: \"fizz\", lane: \"jungle\", source: \"https://wrchina.gg/c/fizz/\",\n    cores: [\n      [\"47,8%\", \"Lich Bane + Rabadon's Deathcap + Infinity Orb\"],\n      [\"7,09%\", \"Lich Bane + Stormsurge + Rabadon's Deathcap\"],\n      [\"6,24%\", \"Lich Bane + Rabadon's Deathcap + Zhonya's Hourglass\"],","    date: \"2026-12-10\",\n    champion: \"fizz\", lane: \"mid\", source: \"https://wrchina.gg/c/fizz/\",\n    cores: [\n      [\"20,93%\", \"Lich Bane + Rabadon's Deathcap + Void Staff\"],\n      [\"18,07%\", \"Lich Bane + Rabadon's Deathcap + Infinity Orb\"],\n      [\"8,26%\", \"Lich Bane + Rabadon's Deathcap + Zhonya's Hourglass\"],","    date: \"2026-12-10\",\n    champion: \"reksai\", lane: \"jungle\", source: \"https://wrchina.gg/c/reksai/\",\n    cores: [\n      [\"12,43%\", \"The Collector + Mortal Reminder + Infinity Edge\"],\n      [\"9,43%\", \"Trinity Force + Stridebreaker + Black Cleaver\"],\n      [\"4,2%\", \"Trinity Force + Stridebreaker + Death's Dance\"],"]) {
+    assert.ok(currentSnapshots.includes(expected), expected);
   }
 });
 
