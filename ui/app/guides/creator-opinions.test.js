@@ -74,7 +74,7 @@ test("SOSASUMBA’s November 28 stream adds one verified, dated Olaf opinion", (
 
 test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 117);
+  assert.equal(opinions.length, 122);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
   assert.deepEqual(slugs, ["ahri","akali","ambessa","ashe","aurora","brand","braum","caitlyn","corki","darius","draven","ekko","ezreal","garen","graves","heimerdinger","irelia","jarvan-iv","jayce","jhin","jinx","kaisa","kalista","khazix","kogmaw","ksante","lee-sin","leona","lissandra","lucian","master-yi","miss-fortune","mordekaiser","olaf","pantheon","poppy","reksai","samira","senna","sett","shen","sivir","smolder","sylas","syndra","tristana","twisted-fate","twitch","varus","vayne","volibear","wukong","xayah","yasuo","yone","yuumi","zed","zeri"]);
   for (const slug of slugs) {
