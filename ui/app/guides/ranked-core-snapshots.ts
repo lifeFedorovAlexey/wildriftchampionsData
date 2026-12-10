@@ -738,12 +738,12 @@ export const rankedCoreSnapshots = [
     ],
   },
   {
-    date: "2026-12-09",
+    date: "2026-12-10",
     champion: "senna", lane: "support", source: "https://wrchina.gg/c/senna/",
     cores: [
-      ["10%", "Black Mist Scythe + Statikk Shiv + Rapid Firecannon"],
-      ["9,75%", "Black Mist Scythe + Stormrazor + Mortal Reminder"],
-      ["7,37%", "Black Mist Scythe + Statikk Shiv + Mortal Reminder"],
+      ["9,78%", "Black Mist Scythe + Statikk Shiv + Rapid Firecannon"],
+      ["8,98%", "Black Mist Scythe + Stormrazor + Hexoptics C44"],
+      ["8,88%", "Bulwark of the Mountain + Iceborn Gauntlet + Mortal Reminder"],
     ],
   },
   {
@@ -1223,6 +1223,25 @@ export const rankedCoreSnapshots = [
       ["24,2%", "Blackfire Torch + Horizon Focus + Malignance"],
       ["20,43%", "Blackfire Torch + Horizon Focus + Rabadon’s Deathcap"],
       ["5,76%", "Luden’s Echo + Horizon Focus + Rabadon’s Deathcap"],
+    ],
+  },
+
+  {
+    date: "2026-12-10",
+    champion: "shyvana", lane: "jungle", source: "https://wrchina.gg/c/shyvana/",
+    cores: [
+      ["16,93%", "Trinity Force + Blade of the Ruined King + Death’s Dance"],
+      ["12,81%", "Kraken Slayer + Radiant Virtue + Unending Despair"],
+      ["4,91%", "Trinity Force + Blade of the Ruined King + Amaranth Twinguard"],
+    ],
+  },
+  {
+    date: "2026-12-10",
+    champion: "talon", lane: "jungle", source: "https://wrchina.gg/c/talon/",
+    cores: [
+      ["16,89%", "Youmuu’s Ghostblade + Serpent’s Fang + Serylda’s Grudge"],
+      ["10,82%", "Youmuu’s Ghostblade + Duskblade of Draktharr + Edge of Night"],
+      ["10,33%", "Youmuu’s Ghostblade + Serpent’s Fang + Lord Dominik’s Regards"],
     ],
   },
 ] as const;

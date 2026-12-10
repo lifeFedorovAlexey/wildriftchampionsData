@@ -10,8 +10,15 @@ export function chooseDanceIndex(clipCount, previousDance, randomValue, dancedTh
   return candidates[Math.floor(randomValue * candidates.length)] ?? 0;
 }
 
-export function quietIdleDelay(randomValue) {
-  return 7000 + Math.floor(randomValue * 7000);
+export const NEWS_PREVIEW_MS = 5000;
+const REOPEN_AFTER_MS = 48 * 60 * 60 * 1000;
+
+export function newsPreviewDelay(preference, now) {
+  if (preference === null || preference === "1") return 0;
+  if (!preference.startsWith("closed:")) return null;
+  const closedAt = Number(preference.slice("closed:".length));
+  if (!Number.isSafeInteger(closedAt) || closedAt <= 0 || closedAt > now) return null;
+  return Math.max(0, REOPEN_AFTER_MS - (now - closedAt));
 }
 
 function changePhase(state, phase, pending = null) {
@@ -20,12 +27,14 @@ function changePhase(state, phase, pending = null) {
 
 export function assistantPlayback(state, event) {
   switch (event.type) {
-    case "restore":
-      return changePhase(state, "idle");
+    case "restore": {
+      const idle = changePhase(state, "idle");
+      return event.dance ? assistantPlayback(idle, event.dance) : idle;
+    }
     case "minimize":
       return changePhase(state, "minimized");
     case "dance":
-      if (state.phase === "minimized" || state.phase === "closing" || state.pending) return state;
+      if (state.phase !== "idle" || state.pending) return state;
       return {
         ...state,
         pending: {
