@@ -4,6 +4,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const { parseGuideSources } = require("./parse-wildriftfire-guide.cjs");
+const expected = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "fixtures", "wildriftfire-guide-minimal.expected.json"), "utf8"),
+);
 
 test("offline WildRiftFire guide fixture produces the legacy parser JSON baseline", () => {
   const guideHtml = fs.readFileSync(
@@ -28,5 +31,5 @@ test("offline WildRiftFire guide fixture produces the legacy parser JSON baselin
   assert.equal(guide.variants[0].counters[0].name, "Vayne");
   assert.equal(guide.variants[0].synergies[0].name, "Jinx");
 
-  process.stdout.write(`WILDRIFTFIRE_BASELINE_JSON=${JSON.stringify(guide)}\n`);
+  assert.deepStrictEqual(guide, expected);
 });

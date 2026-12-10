@@ -1,0 +1,474 @@
+{
+  "source": {
+    "site": "wildriftfire",
+    "url": "https://www.wildriftfire.com/guide/braum",
+    "fetchedAt": "<generated>",
+    "contentHash": "cb837ed8d724a71313fd282b295728f630e19cb9"
+  },
+  "champion": {
+    "slug": "braum",
+    "name": "Braum",
+    "title": "Heart of the Freljord",
+    "iconUrl": "https://www.wildriftfire.com/images/champions/braum.png"
+  },
+  "metadata": {
+    "pageTitle": "Braum Wild Rift Guide | 7.3h",
+    "patch": "7.3h",
+    "recommendedRole": "Baron",
+    "tier": "A",
+    "blurb": "A reliable tank."
+  },
+  "itemBuild": {
+    "starting": [
+      {
+        "id": null,
+        "kind": "Item",
+        "name": "Long Sword",
+        "slug": "long-sword",
+        "imageUrl": "https://www.wildriftfire.com/images/items/long-sword.png",
+        "imageAlt": "Long Sword"
+      }
+    ],
+    "core": [
+      {
+        "id": null,
+        "kind": "Item",
+        "name": "Sunfire Aegis",
+        "slug": "sunfire-aegis",
+        "imageUrl": "https://www.wildriftfire.com/images/items/sunfire.png",
+        "imageAlt": "Sunfire Aegis"
+      }
+    ],
+    "boots": [
+      {
+        "id": null,
+        "kind": "Item",
+        "name": "Boots",
+        "slug": "boots",
+        "imageUrl": "https://www.wildriftfire.com/images/items/boots.png",
+        "imageAlt": "Boots"
+      },
+      {
+        "id": null,
+        "kind": "Item",
+        "name": "Gargoyle Enchant",
+        "slug": "gargoyle-enchant",
+        "imageUrl": "https://www.wildriftfire.com/images/items/stoneplate.png",
+        "imageAlt": "Gargoyle Enchant"
+      }
+    ],
+    "finalBuild": [
+      {
+        "id": null,
+        "kind": "Item",
+        "name": "Iceborn Gauntlet",
+        "slug": "iceborn-gauntlet",
+        "imageUrl": "https://www.wildriftfire.com/images/items/iceborn.png",
+        "imageAlt": "Iceborn Gauntlet"
+      },
+      {
+        "id": null,
+        "kind": "Item",
+        "name": "Boots - Gargoyle Enchant",
+        "slug": "boots-gargoyle-enchant",
+        "imageUrl": "https://www.wildriftfire.com/images/items/stoneplate.png",
+        "imageAlt": "Boots - Gargoyle Enchant"
+      }
+    ]
+  },
+  "spellsAndRunes": {
+    "summonerSpells": [
+      {
+        "id": null,
+        "kind": "SummonerSpell",
+        "name": "Flash",
+        "slug": "flash",
+        "imageUrl": "https://www.wildriftfire.com/images/spells/flash.png",
+        "imageAlt": "Flash"
+      }
+    ],
+    "runes": [
+      {
+        "id": null,
+        "kind": "Rune",
+        "name": "Grasp of the Undying",
+        "slug": "grasp-of-the-undying",
+        "imageUrl": "https://www.wildriftfire.com/images/runes/grasp.png",
+        "imageAlt": "Grasp of the Undying"
+      }
+    ]
+  },
+  "situationalItems": [
+    {
+      "label": "Against magic damage",
+      "options": [
+        {
+          "id": null,
+          "kind": "Item",
+          "name": "Force of Nature",
+          "slug": "force-of-nature",
+          "imageUrl": "https://www.wildriftfire.com/images/items/force.png",
+          "imageAlt": "Force of Nature"
+        }
+      ]
+    }
+  ],
+  "situationalRunes": [
+    {
+      "label": "For scaling",
+      "options": [
+        {
+          "id": null,
+          "kind": "Rune",
+          "name": "Conditioning",
+          "slug": "conditioning",
+          "imageUrl": "https://www.wildriftfire.com/images/runes/conditioning.png",
+          "imageAlt": "Conditioning"
+        }
+      ]
+    }
+  ],
+  "skillOrder": {
+    "quickOrder": [
+      {
+        "id": null,
+        "kind": "Ability",
+        "name": "Winter's Bite",
+        "slug": "winters-bite",
+        "imageUrl": "https://www.wildriftfire.com/images/abilities/braum-q.png",
+        "imageAlt": "Winter's Bite"
+      }
+    ],
+    "rows": [
+      {
+        "name": "Winter's Bite",
+        "slug": "winters-bite",
+        "levels": [
+          1,
+          4
+        ]
+      }
+    ]
+  },
+  "counters": [
+    {
+      "name": "Vayne",
+      "slug": "vayne",
+      "href": null,
+      "imageUrl": "https://www.wildriftfire.com/images/champions/vayne.png",
+      "lane": "Duo",
+      "laneImageUrl": "https://www.wildriftfire.com/images/lanes/duo.png"
+    }
+  ],
+  "synergies": [
+    {
+      "name": "Jinx",
+      "slug": "jinx",
+      "href": null,
+      "imageUrl": "https://www.wildriftfire.com/images/champions/jinx.png",
+      "lane": "Duo",
+      "laneImageUrl": "https://www.wildriftfire.com/images/lanes/duo.png"
+    }
+  ],
+  "variants": [
+    {
+      "guideId": "baron",
+      "title": "Baron Build",
+      "lane": "Baron",
+      "tier": "A",
+      "isDefault": true,
+      "itemBuild": {
+        "starting": [
+          {
+            "id": null,
+            "kind": "Item",
+            "name": "Long Sword",
+            "slug": "long-sword",
+            "imageUrl": "https://www.wildriftfire.com/images/items/long-sword.png",
+            "imageAlt": "Long Sword"
+          }
+        ],
+        "core": [
+          {
+            "id": null,
+            "kind": "Item",
+            "name": "Sunfire Aegis",
+            "slug": "sunfire-aegis",
+            "imageUrl": "https://www.wildriftfire.com/images/items/sunfire.png",
+            "imageAlt": "Sunfire Aegis"
+          }
+        ],
+        "boots": [
+          {
+            "id": null,
+            "kind": "Item",
+            "name": "Boots",
+            "slug": "boots",
+            "imageUrl": "https://www.wildriftfire.com/images/items/boots.png",
+            "imageAlt": "Boots"
+          },
+          {
+            "id": null,
+            "kind": "Item",
+            "name": "Gargoyle Enchant",
+            "slug": "gargoyle-enchant",
+            "imageUrl": "https://www.wildriftfire.com/images/items/stoneplate.png",
+            "imageAlt": "Gargoyle Enchant"
+          }
+        ],
+        "finalBuild": [
+          {
+            "id": null,
+            "kind": "Item",
+            "name": "Iceborn Gauntlet",
+            "slug": "iceborn-gauntlet",
+            "imageUrl": "https://www.wildriftfire.com/images/items/iceborn.png",
+            "imageAlt": "Iceborn Gauntlet"
+          },
+          {
+            "id": null,
+            "kind": "Item",
+            "name": "Boots - Gargoyle Enchant",
+            "slug": "boots-gargoyle-enchant",
+            "imageUrl": "https://www.wildriftfire.com/images/items/stoneplate.png",
+            "imageAlt": "Boots - Gargoyle Enchant"
+          }
+        ]
+      },
+      "spellsAndRunes": {
+        "summonerSpells": [
+          {
+            "id": null,
+            "kind": "SummonerSpell",
+            "name": "Flash",
+            "slug": "flash",
+            "imageUrl": "https://www.wildriftfire.com/images/spells/flash.png",
+            "imageAlt": "Flash"
+          }
+        ],
+        "runes": [
+          {
+            "id": null,
+            "kind": "Rune",
+            "name": "Grasp of the Undying",
+            "slug": "grasp-of-the-undying",
+            "imageUrl": "https://www.wildriftfire.com/images/runes/grasp.png",
+            "imageAlt": "Grasp of the Undying"
+          }
+        ]
+      },
+      "situationalItems": [
+        {
+          "label": "Against magic damage",
+          "options": [
+            {
+              "id": null,
+              "kind": "Item",
+              "name": "Force of Nature",
+              "slug": "force-of-nature",
+              "imageUrl": "https://www.wildriftfire.com/images/items/force.png",
+              "imageAlt": "Force of Nature"
+            }
+          ]
+        }
+      ],
+      "situationalRunes": [
+        {
+          "label": "For scaling",
+          "options": [
+            {
+              "id": null,
+              "kind": "Rune",
+              "name": "Conditioning",
+              "slug": "conditioning",
+              "imageUrl": "https://www.wildriftfire.com/images/runes/conditioning.png",
+              "imageAlt": "Conditioning"
+            }
+          ]
+        }
+      ],
+      "skillOrder": {
+        "quickOrder": [
+          {
+            "id": null,
+            "kind": "Ability",
+            "name": "Winter's Bite",
+            "slug": "winters-bite",
+            "imageUrl": "https://www.wildriftfire.com/images/abilities/braum-q.png",
+            "imageAlt": "Winter's Bite"
+          }
+        ],
+        "rows": [
+          {
+            "name": "Winter's Bite",
+            "slug": "winters-bite",
+            "levels": [
+              1,
+              4
+            ]
+          }
+        ]
+      },
+      "counters": [
+        {
+          "name": "Vayne",
+          "slug": "vayne",
+          "href": null,
+          "imageUrl": "https://www.wildriftfire.com/images/champions/vayne.png",
+          "lane": "Duo",
+          "laneImageUrl": "https://www.wildriftfire.com/images/lanes/duo.png"
+        }
+      ],
+      "synergies": [
+        {
+          "name": "Jinx",
+          "slug": "jinx",
+          "href": null,
+          "imageUrl": "https://www.wildriftfire.com/images/champions/jinx.png",
+          "lane": "Duo",
+          "laneImageUrl": "https://www.wildriftfire.com/images/lanes/duo.png"
+        }
+      ]
+    }
+  ],
+  "buildBreakdown": {
+    "featuredItems": [
+      {
+        "id": null,
+        "kind": "Item",
+        "name": "Thornmail",
+        "slug": "thornmail",
+        "imageUrl": "https://www.wildriftfire.com/images/items/thornmail.png",
+        "imageAlt": "Thornmail"
+      }
+    ],
+    "paragraphs": [
+      "Build armor against physical damage."
+    ]
+  },
+  "guideAbilities": [],
+  "dictionaries": {
+    "items": {
+      "long-sword": {
+        "id": null,
+        "name": "Long Sword",
+        "slug": "long-sword",
+        "imageUrl": "https://www.wildriftfire.com/images/items/long-sword.png",
+        "imageAlt": "Long Sword",
+        "kind": "Item"
+      },
+      "sunfire-aegis": {
+        "id": null,
+        "name": "Sunfire Aegis",
+        "slug": "sunfire-aegis",
+        "imageUrl": "https://www.wildriftfire.com/images/items/sunfire.png",
+        "imageAlt": "Sunfire Aegis",
+        "kind": "Item"
+      },
+      "boots": {
+        "id": null,
+        "name": "Boots",
+        "slug": "boots",
+        "imageUrl": "https://www.wildriftfire.com/images/items/boots.png",
+        "imageAlt": "Boots",
+        "kind": "Item"
+      },
+      "gargoyle-enchant": {
+        "id": null,
+        "name": "Gargoyle Enchant",
+        "slug": "gargoyle-enchant",
+        "imageUrl": "https://www.wildriftfire.com/images/items/stoneplate.png",
+        "imageAlt": "Gargoyle Enchant",
+        "kind": "Item"
+      },
+      "iceborn-gauntlet": {
+        "id": null,
+        "name": "Iceborn Gauntlet",
+        "slug": "iceborn-gauntlet",
+        "imageUrl": "https://www.wildriftfire.com/images/items/iceborn.png",
+        "imageAlt": "Iceborn Gauntlet",
+        "kind": "Item"
+      },
+      "boots-gargoyle-enchant": {
+        "id": null,
+        "name": "Boots - Gargoyle Enchant",
+        "slug": "boots-gargoyle-enchant",
+        "imageUrl": "https://www.wildriftfire.com/images/items/stoneplate.png",
+        "imageAlt": "Boots - Gargoyle Enchant",
+        "kind": "Item"
+      },
+      "force-of-nature": {
+        "id": null,
+        "name": "Force of Nature",
+        "slug": "force-of-nature",
+        "imageUrl": "https://www.wildriftfire.com/images/items/force.png",
+        "imageAlt": "Force of Nature",
+        "kind": "Item"
+      },
+      "thornmail": {
+        "id": null,
+        "name": "Thornmail",
+        "slug": "thornmail",
+        "imageUrl": "https://www.wildriftfire.com/images/items/thornmail.png",
+        "imageAlt": "Thornmail",
+        "kind": "Item"
+      }
+    },
+    "runes": {
+      "grasp-of-the-undying": {
+        "id": null,
+        "name": "Grasp of the Undying",
+        "slug": "grasp-of-the-undying",
+        "imageUrl": "https://www.wildriftfire.com/images/runes/grasp.png",
+        "imageAlt": "Grasp of the Undying",
+        "kind": "Rune"
+      },
+      "conditioning": {
+        "id": null,
+        "name": "Conditioning",
+        "slug": "conditioning",
+        "imageUrl": "https://www.wildriftfire.com/images/runes/conditioning.png",
+        "imageAlt": "Conditioning",
+        "kind": "Rune"
+      }
+    },
+    "summonerSpells": {
+      "flash": {
+        "id": null,
+        "name": "Flash",
+        "slug": "flash",
+        "imageUrl": "https://www.wildriftfire.com/images/spells/flash.png",
+        "imageAlt": "Flash",
+        "kind": "SummonerSpell"
+      }
+    },
+    "abilities": {
+      "winters-bite": {
+        "id": null,
+        "name": "Winter's Bite",
+        "slug": "winters-bite",
+        "imageUrl": "https://www.wildriftfire.com/images/abilities/braum-q.png",
+        "imageAlt": "Winter's Bite",
+        "kind": "Ability"
+      }
+    },
+    "champions": {
+      "vayne": {
+        "name": "Vayne",
+        "slug": "vayne",
+        "imageUrl": "https://www.wildriftfire.com/images/champions/vayne.png",
+        "lane": "Duo",
+        "laneImageUrl": "https://www.wildriftfire.com/images/lanes/duo.png",
+        "href": null
+      },
+      "jinx": {
+        "name": "Jinx",
+        "slug": "jinx",
+        "imageUrl": "https://www.wildriftfire.com/images/champions/jinx.png",
+        "lane": "Duo",
+        "laneImageUrl": "https://www.wildriftfire.com/images/lanes/duo.png",
+        "href": null
+      }
+    }
+  }
+}
