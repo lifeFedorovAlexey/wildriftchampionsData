@@ -1,10 +1,11 @@
+import { CREATOR_OPINION_LABEL } from "../../app/guides/creator-opinion-copy.js";
 import { latestOfficialGuidePatch } from "../../app/guides/guide-role-selection.js";
 
 const RELEASED_SITE_NEWS = Object.freeze({
   label: "На сайте",
-  text: "В гайдах и патчноутах появились мнения стримеров по 7.3g и 7.3h. У каждого мнения есть ссылка на нужный момент видео. В каталоге 21 автор.",
+  text: "В гайдах и патчноутах появились мнения с каналов стримеров по 7.3g и 7.3h. Ссылки ведут к нужному моменту видео.",
   href: "/guides/creators",
-  linkLabel: "Мнения стримеров",
+  linkLabel: CREATOR_OPINION_LABEL,
 });
 
 const PATCH_HIGHLIGHTS = new Map([

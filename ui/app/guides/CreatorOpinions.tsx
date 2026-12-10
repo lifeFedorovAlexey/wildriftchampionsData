@@ -1,3 +1,4 @@
+import { CREATOR_OPINION_LABEL } from "./creator-opinion-copy.js";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import CreatorAvatar from "./CreatorAvatar";
@@ -21,8 +22,8 @@ export default function CreatorOpinions({ championSlug }: { championSlug: string
     <section id="creator-opinions" className={styles.section} aria-labelledby="creator-opinions-title">
       <header className={styles.heading}>
         <div className={styles.headingLabel}>
-          <h2 id="creator-opinions-title">Мнения стримеров</h2>
-          <OpinionInfo label="О мнениях стримеров">
+          <h2 id="creator-opinions-title">{CREATOR_OPINION_LABEL}</h2>
+          <OpinionInfo label="Об источнике мнений">
             Мнения авторов, не данные Riot и не подтверждение сборок. Выжимки подготовлены с помощью ИИ.
             Возможны ошибки: сверяйтесь с оригиналом по таймкоду.
           </OpinionInfo>
