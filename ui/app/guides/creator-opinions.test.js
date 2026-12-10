@@ -62,15 +62,17 @@ test("only the champion's verified archival opinions are shown, with exact sourc
 
 test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 50);
+  assert.equal(opinions.length, 74);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
-  assert.deepEqual(slugs, ["ahri", "akali", "ashe", "aurora", "braum", "darius", "garen", "heimerdinger", "irelia", "kaisa", "khazix", "lee-sin", "lucian", "master-yi", "pantheon", "poppy", "reksai", "senna", "smolder", "sylas", "twisted-fate", "vayne", "zed"]);
+  assert.deepEqual(slugs, ["ahri", "akali", "ashe", "aurora", "braum", "caitlyn", "corki", "darius", "draven", "ezreal", "garen", "heimerdinger", "irelia", "jarvan-iv", "jhin", "jinx", "kaisa", "kalista", "khazix", "kogmaw", "lee-sin", "lucian", "master-yi", "miss-fortune", "pantheon", "poppy", "reksai", "samira", "senna", "sivir", "smolder", "sylas", "tristana", "twisted-fate", "twitch", "varus", "vayne", "xayah", "zed", "zeri"]);
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
     const expectedCounts = {
-      akali: 1, ahri: 1, ashe: 1, aurora: 4, braum: 2, darius: 1, garen: 5, heimerdinger: 2, irelia: 5, kaisa: 1,
-      khazix: 1, "lee-sin": 1, lucian: 1, "master-yi": 1, pantheon: 1, poppy: 1, reksai: 5,
-      senna: 1, smolder: 4, sylas: 4, "twisted-fate": 1, vayne: 5, zed: 1,
+      akali: 1, ahri: 1, ashe: 2, aurora: 4, braum: 2, caitlyn: 1, corki: 1, darius: 1, draven: 1,
+      ezreal: 1, garen: 5, heimerdinger: 2, irelia: 5, "jarvan-iv": 1, jhin: 1, jinx: 1, kaisa: 2,
+      kalista: 1, khazix: 1, kogmaw: 1, "lee-sin": 1, lucian: 2, "master-yi": 1, "miss-fortune": 1,
+      pantheon: 1, poppy: 1, reksai: 5, samira: 1, senna: 1, sivir: 1, smolder: 6, sylas: 4,
+      tristana: 1, twitch: 1, "twisted-fate": 1, varus: 1, vayne: 6, xayah: 2, zed: 1, zeri: 1,
     };
     assert.equal(forChampion.length, expectedCounts[slug]);
     assert.deepEqual(forChampion, opinionsForChampion(slug).filter(({ patchVersion }) => patchVersion === archivePatch));
@@ -158,9 +160,44 @@ test("original publication dates sort newest first without inventing missing tim
   assert.equal(garen.filter(({ publishedDate }) => publishedDate === "2026-11-25").length, 4);
 });
 
+test("personazh’s fully reviewed 7.3g sources keep their exact dates, champions, and anchors", () => {
+  const entries = opinionsForPatch("7.3g").filter(({ author }) => author.id === "personazh");
+  const expected = [
+    ["jarvan-iv", "acMCkml2wU8", "0:30", "2026-12-07"],
+    ["smolder", "LxLnYGpbgP0", "0:44", "2026-11-29"],
+    ["smolder", "LxLnYGpbgP0", "2:06", "2026-11-29"],
+    ["xayah", "LxLnYGpbgP0", "2:40", "2026-11-29"],
+    ["xayah", "LxLnYGpbgP0", "4:02", "2026-11-29"],
+    ["kogmaw", "LxLnYGpbgP0", "4:55", "2026-11-29"],
+    ["kalista", "LxLnYGpbgP0", "5:45", "2026-11-29"],
+    ["twitch", "LxLnYGpbgP0", "6:44", "2026-11-29"],
+    ["vayne", "LxLnYGpbgP0", "7:31", "2026-11-29"],
+    ["kaisa", "LxLnYGpbgP0", "8:06", "2026-11-29"],
+    ["tristana", "LxLnYGpbgP0", "9:29", "2026-11-29"],
+    ["ezreal", "LxLnYGpbgP0", "10:07", "2026-11-29"],
+    ["draven", "LxLnYGpbgP0", "12:20", "2026-11-29"],
+    ["caitlyn", "LxLnYGpbgP0", "16:02", "2026-11-29"],
+    ["lucian", "LxLnYGpbgP0", "17:44", "2026-11-29"],
+    ["corki", "LxLnYGpbgP0", "18:36", "2026-11-29"],
+    ["ashe", "LxLnYGpbgP0", "19:29", "2026-11-29"],
+    ["sivir", "LxLnYGpbgP0", "20:10", "2026-11-29"],
+    ["jinx", "LxLnYGpbgP0", "21:28", "2026-11-29"],
+    ["samira", "LxLnYGpbgP0", "21:52", "2026-11-29"],
+    ["jhin", "LxLnYGpbgP0", "22:30", "2026-11-29"],
+    ["miss-fortune", "LxLnYGpbgP0", "24:12", "2026-11-29"],
+    ["varus", "LxLnYGpbgP0", "25:04", "2026-11-29"],
+    ["zeri", "LxLnYGpbgP0", "25:37", "2026-11-29"],
+  ];
+  assert.equal(entries.length, expected.length);
+  assert.deepEqual(entries.map(({ championSlug, sourceUrl, time, publishedDate }) => {
+    const source = new URL(sourceUrl);
+    return [championSlug, source.searchParams.get("v"), time, publishedDate];
+  }), expected);
+});
+
 test("patch statistics count a source video only once across its opinions", () => {
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
-    { version: "7.3g", authors: 7, videos: 16, champions: 23, opinions: 50 });
+    { version: "7.3g", authors: 8, videos: 18, champions: 40, opinions: 74 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
     { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
@@ -170,7 +207,7 @@ test("creator badges include only versions with verified entries, newest first a
   assert.deepEqual(badges.get("inq"), ["7.3h", "7.3g"]);
   assert.deepEqual(badges.get("kp4"), ["7.3g"]);
   assert.deepEqual(badges.get("kazur"), ["7.3h", "7.3g"]);
-  assert.deepEqual(badges.get("personazh"), ["7.3h"]);
+  assert.deepEqual(badges.get("personazh"), ["7.3h", "7.3g"]);
   assert.deepEqual(badges.get("rebengga"), ["7.3h", "7.3g"]);
   assert.deepEqual(badges.get("pooh"), ["7.3g"]);
   assert.equal(badges.has("infirst"), false);
@@ -320,7 +357,7 @@ test("p0oh's fully reviewed 7.3g match analysis keeps five separate timed opinio
     ["poppy", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=4810s", "1:20:10", "2026-12-07", null],
     ["zed", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=5701s", "1:35:01", "2026-12-07", null],
   ]);
-  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 50);
+  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 74);
 });
 
 test("international catalog uses sourced regions, local flags, and separate creator links", () => {
