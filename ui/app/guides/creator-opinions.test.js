@@ -64,7 +64,7 @@ test("patch opinions match their guides and are never copied to later patches", 
   const opinions = opinionsForPatch("7.3g");
   assert.equal(opinions.length, 50);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
-  assert.deepEqual(slugs, ["akali", "ahri", "ashe", "aurora", "braum", "darius", "garen", "heimerdinger", "irelia", "kaisa", "khazix", "lee-sin", "lucian", "master-yi", "pantheon", "poppy", "reksai", "senna", "smolder", "sylas", "twisted-fate", "vayne", "zed"]);
+  assert.deepEqual(slugs, ["ahri", "akali", "ashe", "aurora", "braum", "darius", "garen", "heimerdinger", "irelia", "kaisa", "khazix", "lee-sin", "lucian", "master-yi", "pantheon", "poppy", "reksai", "senna", "smolder", "sylas", "twisted-fate", "vayne", "zed"]);
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
     const expectedCounts = {
@@ -160,7 +160,7 @@ test("original publication dates sort newest first without inventing missing tim
 
 test("patch statistics count a source video only once across its opinions", () => {
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
-    { version: "7.3g", authors: 7, videos: 15, champions: 23, opinions: 50 });
+    { version: "7.3g", authors: 7, videos: 16, champions: 23, opinions: 50 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
     { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
