@@ -31,8 +31,8 @@ jobs:
           npm --prefix ui ls
           npm audit --audit-level=moderate
           npm --prefix ui audit --audit-level=moderate
-          npm sbom --sbom-format=cyclonedx > root.cdx.json
-          npm --prefix ui sbom --sbom-format=cyclonedx > ui.cdx.json
+          npm sbom --omit=dev --sbom-format=cyclonedx > root.cdx.json
+          npm --prefix ui sbom --omit=dev --sbom-format=cyclonedx > ui.cdx.json
       - name: Print generated lockfiles for the GitHub-only update
         run: |
           python3 - <<'PY'
