@@ -34,9 +34,9 @@
     "previouslyPublishedChampionsSkipped": 4,
     "laneSlots": 720,
     "currentLaneSlotsConfirmed": 32,
-    "staleLaneObservations": 82,
+    "staleLaneObservations": 92,
     "previouslyPublishedLaneSlotsSkipped": 19,
-    "otherLaneSlotsUnconfirmed": 587,
+    "otherLaneSlotsUnconfirmed": 577,
     "acceptedFullSixItemFiveRuneSpellLoadouts": 0
   },
   "rules": [
@@ -52,13 +52,18 @@
       "cnHeroId": 10002,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Baron: The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/aatrox/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Jungle",
@@ -846,19 +851,29 @@
       "cnHeroId": 10071,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Jungle: The Diamond+ Jungle role block says updated 2026-12-06; the page is explicitly patch 7.3f with global stats updated 2026-12-03. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/darius/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Baron role block says updated 2026-12-06; the page is explicitly patch 7.3f with global stats updated 2026-12-03. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-06",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Jungle",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/darius/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Jungle role block says updated 2026-12-06; the page is explicitly patch 7.3f with global stats updated 2026-12-03. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-06",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Mid",
@@ -1555,19 +1570,29 @@
       "cnHeroId": 10054,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Explicit 7.3f profile; current 7.3h build not confirmed.",
+      "pageReason": "Jungle: The Diamond+ Jungle build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/gwen/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "reason": "The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Jungle",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/gwen/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "reason": "The Diamond+ Jungle build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Mid",
@@ -1880,13 +1905,18 @@
       "cnHeroId": 10040,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Baron: The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/jax/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Jungle",
@@ -1919,13 +1949,18 @@
       "cnHeroId": 10101,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Mid: The Diamond+ Mid build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/jayce/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Jungle",
@@ -1935,9 +1970,14 @@
         },
         {
           "lane": "Mid",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/jayce/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Mid build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Duo (ADC)",
@@ -2879,7 +2919,7 @@
       "cnHeroId": 10003,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Explicit 7.3f profile; current 7.3h build not confirmed.",
+      "pageReason": "Support: The Diamond+ Support role block says updated 2026-12-06; the page is explicitly patch 7.3f with global stats updated 2026-12-03. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -2895,9 +2935,14 @@
         },
         {
           "lane": "Mid",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/lux/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "reason": "The Diamond+ Mid build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Duo (ADC)",
@@ -2907,9 +2952,14 @@
         },
         {
           "lane": "Support",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/lux/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "reason": "The Diamond+ Support role block says updated 2026-12-06; the page is explicitly patch 7.3f with global stats updated 2026-12-03. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-06",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         }
       ]
     },
@@ -4432,14 +4482,18 @@
       "cnHeroId": 10068,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Baron and Support core rows are available but explicitly 7.3f; no current 7.3h rows accepted.",
+      "pageReason": "Support: The Diamond+ Support build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
           "status": "stale_observation_only",
           "observedPatch": "7.3f",
           "sourceUrl": "https://wrchina.gg/c/sett/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "reason": "The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Jungle",
@@ -4464,7 +4518,11 @@
           "status": "stale_observation_only",
           "observedPatch": "7.3f",
           "sourceUrl": "https://wrchina.gg/c/sett/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "reason": "The Diamond+ Support build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         }
       ]
     },
@@ -4594,14 +4652,18 @@
       "cnHeroId": 10125,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Explicitly 7.3f; player sample captured 2026-11-28.",
+      "pageReason": "Baron: The Diamond+ Baron role block is dated 2026-12-03 on a page explicitly labeled patch 7.3f; historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
           "status": "stale_observation_only",
           "observedPatch": "7.3f",
           "sourceUrl": "https://wrchina.gg/c/sion/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "reason": "The Diamond+ Baron role block is dated 2026-12-03 on a page explicitly labeled patch 7.3f; historical only, not current 7.3h.",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Jungle",
