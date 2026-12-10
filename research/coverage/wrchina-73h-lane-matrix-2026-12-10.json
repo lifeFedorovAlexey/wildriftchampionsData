@@ -33,8 +33,8 @@
     "championPagesQueried": 140,
     "previouslyPublishedChampionsSkipped": 4,
     "laneSlots": 720,
-    "currentLaneSlotsConfirmed": 32,
-    "staleLaneObservations": 106,
+    "currentLaneSlotsConfirmed": 33,
+    "staleLaneObservations": 105,
     "previouslyPublishedLaneSlotsSkipped": 19,
     "otherLaneSlotsUnconfirmed": 563,
     "acceptedFullSixItemFiveRuneSpellLoadouts": 0
@@ -4973,8 +4973,8 @@
       "slug": "soraka",
       "cnHeroId": 10097,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Support core-item/rune excerpt is explicitly 7.3f; excluded from current 7.3h data.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
@@ -5002,10 +5002,38 @@
         },
         {
           "lane": "Support",
-          "status": "stale_observation_only",
-          "observedPatch": "7.3f",
-          "sourceUrl": "https://wrchina.gg/c/soraka/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "status": "confirmed_current_7_3h_core_triples",
+          "region": "China",
+          "rank": "Diamond+",
+          "sourceUrl": "https://wrchina.gg/?champ=10097",
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-09",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Black Mist Scythe",
+                "Diadem of Songs",
+                "Harmonic Echo"
+              ],
+              "usageSharePercent": 15.58
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Black Mist Scythe",
+                "Diadem of Songs",
+                "Ardent Censer"
+              ],
+              "usageSharePercent": 12.89
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Bulwark of the Mountain",
+                "Harmonic Echo",
+                "Ardent Censer"
+              ],
+              "usageSharePercent": 10.13
+            }
+          ]
         }
       ]
     },
