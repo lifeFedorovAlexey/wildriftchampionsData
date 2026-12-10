@@ -36,7 +36,7 @@ export const internationalCreators = [
   {
     id: "naru", name: "Naru", countryCode: "tr", country: "Турция",
     channelUrl: "https://www.youtube.com/@NaruLoL",
-    description: "Турецкий мидер: в Wild Rift пробует чемпионов на практике, а в ПК League of Legends разбирает матчи Worlds.",
-    sourceUrls: ["https://www.youtube.com/@NaruLoL/videos", "https://www.youtube.com/watch?v=wOZzA4EZp3o"],
+    description: "Иногда выпускает геймплей Wild Rift на своём канале. Для Wild Rift TR записал гайд по Хвэю.",
+    sourceUrls: ["https://www.youtube.com/@NaruLoL/videos", "https://www.youtube.com/watch?v=wmEolhZUz5I"],
   },
 ];
