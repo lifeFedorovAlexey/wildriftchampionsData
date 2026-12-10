@@ -295,7 +295,7 @@ const videoPublication = new Map([
   ["COWPzm1vHLk", "2026-12-07"],
   ["acMCkml2wU8", "2026-12-07"],
   ["LxLnYGpbgP0", "2026-11-29"],
-  ["62sPlBFk5FU", "2026-12-04T16:39:41-08:00"],
+  ["62sPlBFk5FU", "2026-12-05"],
   ["-JxMsd34i88", "2026-12-05"],
   ["cLrTjk9OHM0", "2026-12-03"],
   ["AUV-vjrLl3c", "2026-12-06"],
