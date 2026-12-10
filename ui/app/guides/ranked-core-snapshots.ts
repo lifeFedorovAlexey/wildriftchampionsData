@@ -264,24 +264,8 @@ export const rankedCoreSnapshots = [
       ["7,57%", "Bulwark of the Mountain + Radiant Virtue + Warmog's Armor"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "galio", lane: "mid", source: "https://wrchina.gg/c/galio/",
-    cores: [
-      ["23,39%", "Hollow Radiance + Thornmail + Unending Despair"],
-      ["13,12%", "Luden's Echo + Rabadon's Deathcap + Infinity Orb"],
-      ["3,69%", "Imperial Mandate + Hollow Radiance + Unending Despair"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "galio", lane: "support", source: "https://wrchina.gg/c/galio/",
-    cores: [
-      ["46,75%", "Bulwark of the Mountain + Hollow Radiance + Thornmail"],
-      ["5,54%", "Bulwark of the Mountain + Shurelya's Battlesong + Force of Nature"],
-      ["3,59%", "Bulwark of the Mountain + Hollow Radiance + Unending Despair"],
-    ],
-  },
+
+
   {
     date: "2026-12-09",
     champion: "smolder", lane: "adc", source: "https://wrchina.gg/c/smolder/",
@@ -319,24 +303,8 @@ export const rankedCoreSnapshots = [
       ["6,49%", "Radiant Virtue + Thornmail + Mantle of the Twelfth Hour"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "teemo", lane: "top", source: "https://wrchina.gg/c/teemo/",
-    cores: [
-      ["13,61%", "Liandry's Torment + Nashor's Tooth + Cryptbloom"],
-      ["6,43%", "Liandry's Torment + Nashor's Tooth + Rabadon's Deathcap"],
-      ["5,22%", "Liandry's Torment + Statikk Shiv + Blackfire Torch"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "teemo", lane: "mid", source: "https://wrchina.gg/c/teemo/",
-    cores: [
-      ["10,46%", "Liandry's Torment + Statikk Shiv + Rabadon's Deathcap"],
-      ["9,61%", "Liandry's Torment + Blackfire Torch + Malignance"],
-      ["6,98%", "Liandry's Torment + Cryptbloom + Nashor's Tooth"],
-    ],
-  },
+
+
 
   {
     date: "2026-12-09",
@@ -392,15 +360,7 @@ export const rankedCoreSnapshots = [
       ["4,8%", "Bulwark of the Mountain + Zeke's Convergence + Thornmail"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "ashe", lane: "adc", source: "https://wrchina.gg/c/ashe/",
-    cores: [
-      ["15,63%", "Stormrazor + Yun Tal Wildarrows + Infinity Edge"],
-      ["7,31%", "Kraken Slayer + Stormrazor + Lord Dominik's Regards"],
-      ["4,48%", "Stormrazor + Runaan's Hurricane + Infinity Edge"],
-    ],
-  },
+
   {
     date: "2026-12-09",
     champion: "aurelion-sol", lane: "mid", source: "https://wrchina.gg/c/aurelion-sol/",
@@ -482,24 +442,8 @@ export const rankedCoreSnapshots = [
       ["4,99%", "Eclipse + Trinity Force + Death's Dance"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "jax", lane: "top", source: "https://wrchina.gg/c/jax/",
-    cores: [
-      ["12,1%", "Dusk and Dawn + Riftmaker + Sterak's Gage"],
-      ["11,79%", "Dusk and Dawn + Blade of the Ruined King + Hullbreaker"],
-      ["10,89%", "Divine Sunderer + Blade of the Ruined King + Hullbreaker"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "jax", lane: "jungle", source: "https://wrchina.gg/c/jax/",
-    cores: [
-      ["15,79%", "Blade of the Ruined King + Trinity Force + Unending Despair"],
-      ["12,78%", "Dusk and Dawn + Blade of the Ruined King + Hullbreaker"],
-      ["11,64%", "Dusk and Dawn + Nashor's Tooth + Rabadon's Deathcap"],
-    ],
-  },
+
+
   {
     date: "2026-12-09",
     champion: "jhin", lane: "adc", source: "https://wrchina.gg/c/jhin/",
@@ -637,15 +581,7 @@ export const rankedCoreSnapshots = [
       ["3,33%", "Thornmail + Iceborn Gauntlet + Amaranth Twinguard"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "maokai", lane: "support", source: "https://wrchina.gg/c/maokai/",
-    cores: [
-      ["22,84%", "Bulwark of the Mountain + Fimbulwinter + Radiant Virtue"],
-      ["11,73%", "Bulwark of the Mountain + Warmog's Armor + Thornmail"],
-      ["3,22%", "Bulwark of the Mountain + Hollow Radiance + Zeke's Convergence"],
-    ],
-  },
+
   {
     date: "2026-12-09",
     champion: "master-yi", lane: "jungle", source: "https://wrchina.gg/c/master-yi/",
@@ -1003,24 +939,8 @@ export const rankedCoreSnapshots = [
       ["9,77%", "Black Mist Scythe + Ardent Censer + Mikael’s Blessing"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "zeri", lane: "adc", source: "https://wrchina.gg/c/zeri/",
-    cores: [
-      ["16,22%", "Essence Reaver + Navori Quickblades + Lord Dominik’s Regards"],
-      ["7,93%", "Yun Tal Wildarrows + Essence Reaver + Mortal Reminder"],
-      ["7,23%", "Essence Reaver + Runaan’s Hurricane + Lord Dominik’s Regards"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "caitlyn", lane: "adc", source: "https://wrchina.gg/c/caitlyn/",
-    cores: [
-      ["15,54%", "The Collector + Hexoptics C44 + Infinity Edge"],
-      ["8,38%", "The Collector + Stormrazor + Mortal Reminder"],
-      ["7,53%", "Yun Tal Wildarrows + Infinity Edge + Lord Dominik’s Regards"],
-    ],
-  },
+
+
   {
     date: "2026-12-09",
     champion: "camille", lane: "top", source: "https://wrchina.gg/c/camille/",
@@ -1048,15 +968,7 @@ export const rankedCoreSnapshots = [
       ["6,48%", "Youmuu’s Ghostblade + Muramana + Serpent’s Fang"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "lucian", lane: "adc", source: "https://wrchina.gg/c/lucian/",
-    cores: [
-      ["22,03%", "Stormrazor + Essence Reaver + Lord Dominik’s Regards"],
-      ["11,77%", "Essence Reaver + Stormrazor + Mortal Reminder"],
-      ["7,62%", "Essence Reaver + Rapid Firecannon + Infinity Edge"],
-    ],
-  },
+
   {
     date: "2026-12-09",
     champion: "corki", lane: "adc", source: "https://wrchina.gg/c/corki/",
@@ -1075,15 +987,7 @@ export const rankedCoreSnapshots = [
       ["4,65%", "Essence Reaver + The Collector + Mortal Reminder"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "sivir", lane: "adc", source: "https://wrchina.gg/c/sivir/",
-    cores: [
-      ["28,66%", "The Collector + Navori Quickblades + Mortal Reminder"],
-      ["14,28%", "Yun Tal Wildarrows + Navori Quickblades + Infinity Edge"],
-      ["8,89%", "Yun Tal Wildarrows + Navori Quickblades + Mortal Reminder"],
-    ],
-  },
+
   {
     date: "2026-12-09",
     champion: "evelynn", lane: "jungle", source: "https://wrchina.gg/c/evelynn/",
@@ -1196,24 +1100,8 @@ export const rankedCoreSnapshots = [
       ["7,3%", "Black Mist Scythe + Youmuu’s Ghostblade + Edge of Night"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "veigar", lane: "mid", source: "https://wrchina.gg/c/veigar/",
-    cores: [
-      ["28,03%", "Stormsurge + Cryptbloom + Rabadon’s Deathcap"],
-      ["7,57%", "Rod of Ages + Rabadon’s Deathcap + Infinity Orb"],
-      ["6,69%", "Stormsurge + Rabadon’s Deathcap + Horizon Focus"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "veigar", lane: "support", source: "https://wrchina.gg/c/veigar/",
-    cores: [
-      ["36,19%", "Black Mist Scythe + Cryptbloom + Rabadon’s Deathcap"],
-      ["5,29%", "Black Mist Scythe + Stormsurge + Cryptbloom"],
-      ["4,52%", "Black Mist Scythe + Rod of Ages + Rabadon’s Deathcap"],
-    ],
-  },
+
+
   {
     date: "2026-12-09",
     champion: "zilean", lane: "support", source: "https://wrchina.gg/c/zilean/",
@@ -1363,15 +1251,7 @@ export const rankedCoreSnapshots = [
     ],
   },
 
-  {
-    date: "2026-12-09",
-    champion: "viktor", lane: "mid", source: "https://wrchina.gg/c/viktor/",
-    cores: [
-      ["13,56%", "Blackfire Torch + Liandry’s Torment + Void Staff"],
-      ["10,4%", "Stormsurge + Infinity Orb + Lich Bane"],
-      ["7,89%", "Luden’s Echo + Infinity Orb + Rabadon’s Deathcap"],
-    ],
-  },
+
 
 
   {
@@ -1677,6 +1557,171 @@ export const quarantinedRankedCoreSnapshots = [
       ["11,1%", "Yun Tal Wildarrows + Blade of the Ruined King + Mortal Reminder"],
       ["7,41%", "Blade of the Ruined King + Essence Reaver + Mortal Reminder"],
       ["6,65%", "Blade of the Ruined King + Essence Reaver + Lord Dominik’s Regards"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-04", sourcePatch: "7.3g",
+    champion: "galio", lane: "mid", source: "https://wrchina.gg/?champ=10099",
+    reason: "The Diamond+ role block is dated 2026-12-04 under source patch 7.3g.",
+    cores: [
+      ["23,39%", "Hollow Radiance + Thornmail + Unending Despair"],
+      ["13,12%", "Luden's Echo + Rabadon's Deathcap + Infinity Orb"],
+      ["3,69%", "Imperial Mandate + Hollow Radiance + Unending Despair"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-04", sourcePatch: "7.3g",
+    champion: "galio", lane: "support", source: "https://wrchina.gg/?champ=10099",
+    reason: "The Diamond+ role block is dated 2026-12-04 under source patch 7.3g.",
+    cores: [
+      ["46,75%", "Bulwark of the Mountain + Hollow Radiance + Thornmail"],
+      ["5,54%", "Bulwark of the Mountain + Shurelya's Battlesong + Force of Nature"],
+      ["3,59%", "Bulwark of the Mountain + Hollow Radiance + Unending Despair"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-04", sourcePatch: "not shown",
+    champion: "caitlyn", lane: "adc", source: "https://wrchina.gg/c/caitlyn/",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-04, before the 7.3h release; the block has no patch label.",
+    cores: [
+      ["15,54%", "The Collector + Hexoptics C44 + Infinity Edge"],
+      ["8,38%", "The Collector + Stormrazor + Mortal Reminder"],
+      ["7,53%", "Yun Tal Wildarrows + Infinity Edge + Lord Dominik’s Regards"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-11-15", sourcePatch: "7.3f",
+    champion: "lucian", lane: "adc", source: "https://wrchina.gg/c/lucian/",
+    reason: "The source page is patch 7.3f and the Diamond+ role block is dated 2026-11-15.",
+    cores: [
+      ["22,03%", "Stormrazor + Essence Reaver + Lord Dominik’s Regards"],
+      ["11,77%", "Essence Reaver + Stormrazor + Mortal Reminder"],
+      ["7,62%", "Essence Reaver + Rapid Firecannon + Infinity Edge"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-08", sourcePatch: "7.3g",
+    champion: "teemo", lane: "top", source: "https://wrchina.gg/?champ=10046",
+    reason: "The Diamond+ role block is dated 2026-12-08 under source patch 7.3g.",
+    cores: [
+      ["13,61%", "Liandry's Torment + Nashor's Tooth + Cryptbloom"],
+      ["6,43%", "Liandry's Torment + Nashor's Tooth + Rabadon's Deathcap"],
+      ["5,22%", "Liandry's Torment + Statikk Shiv + Blackfire Torch"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-08", sourcePatch: "7.3g",
+    champion: "teemo", lane: "mid", source: "https://wrchina.gg/?champ=10046",
+    reason: "The Diamond+ role block is dated 2026-12-08 under source patch 7.3g.",
+    cores: [
+      ["10,46%", "Liandry's Torment + Statikk Shiv + Rabadon's Deathcap"],
+      ["9,61%", "Liandry's Torment + Blackfire Torch + Malignance"],
+      ["6,98%", "Liandry's Torment + Cryptbloom + Nashor's Tooth"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-08", sourcePatch: "not shown",
+    champion: "ashe", lane: "adc", source: "https://wrchina.gg/c/ashe/",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-08, before the 7.3h release; no patch label is shown with the block.",
+    cores: [
+      ["15,63%", "Stormrazor + Yun Tal Wildarrows + Infinity Edge"],
+      ["7,31%", "Kraken Slayer + Stormrazor + Lord Dominik's Regards"],
+      ["4,48%", "Stormrazor + Runaan's Hurricane + Infinity Edge"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-06", sourcePatch: "not shown",
+    champion: "jax", lane: "top", source: "https://wrchina.gg/c/jax/",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-06, before the 7.3h release.",
+    cores: [
+      ["12,1%", "Dusk and Dawn + Riftmaker + Sterak's Gage"],
+      ["11,79%", "Dusk and Dawn + Blade of the Ruined King + Hullbreaker"],
+      ["10,89%", "Divine Sunderer + Blade of the Ruined King + Hullbreaker"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-06", sourcePatch: "not shown",
+    champion: "jax", lane: "jungle", source: "https://wrchina.gg/c/jax/",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-06, before the 7.3h release.",
+    cores: [
+      ["15,79%", "Blade of the Ruined King + Trinity Force + Unending Despair"],
+      ["12,78%", "Dusk and Dawn + Blade of the Ruined King + Hullbreaker"],
+      ["11,64%", "Dusk and Dawn + Nashor's Tooth + Rabadon's Deathcap"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-03", sourcePatch: "7.3f",
+    champion: "maokai", lane: "support", source: "https://wrchina.gg/c/maokai/",
+    reason: "The source page is patch 7.3f and the Diamond+ role block is dated 2026-12-03.",
+    cores: [
+      ["22,84%", "Bulwark of the Mountain + Fimbulwinter + Radiant Virtue"],
+      ["11,73%", "Bulwark of the Mountain + Warmog's Armor + Thornmail"],
+      ["3,22%", "Bulwark of the Mountain + Hollow Radiance + Zeke's Convergence"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-11-30", sourcePatch: "7.3f",
+    champion: "zeri", lane: "adc", source: "https://wrchina.gg/c/zeri/",
+    reason: "The role block is dated 2026-11-30 and the source page is patch 7.3f.",
+    cores: [
+      ["16,22%", "Essence Reaver + Navori Quickblades + Lord Dominik’s Regards"],
+      ["7,93%", "Yun Tal Wildarrows + Essence Reaver + Mortal Reminder"],
+      ["7,23%", "Essence Reaver + Runaan’s Hurricane + Lord Dominik’s Regards"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-03", sourcePatch: "not shown",
+    champion: "sivir", lane: "adc", source: "https://wrchina.gg/c/sivir/",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-03, before the 7.3h release.",
+    cores: [
+      ["28,66%", "The Collector + Navori Quickblades + Mortal Reminder"],
+      ["14,28%", "Yun Tal Wildarrows + Navori Quickblades + Infinity Edge"],
+      ["8,89%", "Yun Tal Wildarrows + Navori Quickblades + Mortal Reminder"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-09", sourcePatch: "7.3g",
+    champion: "veigar", lane: "mid", source: "https://wrchina.gg/?champ=10122",
+    reason: "The Diamond+ role block is dated 2026-12-09 but the source dataset is explicitly 7.3g.",
+    cores: [
+      ["28,03%", "Stormsurge + Cryptbloom + Rabadon’s Deathcap"],
+      ["7,57%", "Rod of Ages + Rabadon’s Deathcap + Infinity Orb"],
+      ["6,69%", "Stormsurge + Rabadon’s Deathcap + Horizon Focus"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-09", sourcePatch: "7.3g",
+    champion: "veigar", lane: "support", source: "https://wrchina.gg/?champ=10122",
+    reason: "The Diamond+ role block is dated 2026-12-09 but the source dataset is explicitly 7.3g.",
+    cores: [
+      ["36,19%", "Black Mist Scythe + Cryptbloom + Rabadon’s Deathcap"],
+      ["5,29%", "Black Mist Scythe + Stormsurge + Cryptbloom"],
+      ["4,52%", "Black Mist Scythe + Rod of Ages + Rabadon’s Deathcap"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-09", sourcePatch: "7.3g",
+    champion: "viktor", lane: "mid", source: "https://wrchina.gg/?champ=10144",
+    reason: "The Diamond+ role block is dated 2026-12-09 but the source dataset is explicitly 7.3g.",
+    cores: [
+      ["13,56%", "Blackfire Torch + Liandry’s Torment + Void Staff"],
+      ["10,4%", "Stormsurge + Infinity Orb + Lich Bane"],
+      ["7,89%", "Luden’s Echo + Infinity Orb + Rabadon’s Deathcap"],
     ],
   },
 ] as const;
