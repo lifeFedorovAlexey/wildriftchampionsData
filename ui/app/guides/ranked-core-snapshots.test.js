@@ -517,7 +517,7 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   const renektonBaron = confirmed.find(({ slug, lane }) => slug === "renekton" && lane === "Baron");
   assert.deepEqual(renektonBaron.rows.map(({ usageSharePercent }) => usageSharePercent), [13.6, 12.76]);
   assert.match(renektonBaron.rows[1].note, /6.94%.*omit.*do not sum/);
-  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-10").length, 24);
+  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-10").length, 25);
   assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 18);
   assert.ok(confirmed.every(({ rank, region, rows }) =>
     rank === "Diamond+" && region === "China" && rows.length >= 2 && rows.every(({ itemsInSourceDisplayOrder, usageSharePercent }) =>
