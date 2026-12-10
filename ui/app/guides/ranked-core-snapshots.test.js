@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 test("ranked core snapshots keep source dates and verified role trios", () => {
   const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
   const dates = [...snapshots.matchAll(/^    date: "(\d{4}-\d{2}-\d{2})",$/gm)].map(([, date]) => date);
-  assert.equal(dates.length, 100);
+  assert.equal(dates.length, 110);
   assert.ok(dates.every((date) => date === "2026-12-09"));
 
   for (const [champion, lane] of [
@@ -95,6 +95,16 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     ["ambessa", "top"],
     ["ambessa", "jungle"],
     ["aurora", "mid"],
+    ["riven", "top"],
+    ["riven", "jungle"],
+    ["irelia", "top"],
+    ["jayce", "top"],
+    ["jayce", "mid"],
+    ["rakan", "support"],
+    ["senna", "support"],
+    ["sion", "top"],
+    ["syndra", "mid"],
+    ["samira", "adc"],
     ["miss-fortune", "adc"],
   ]) {
     assert.match(snapshots, new RegExp('champion: "' + champion + '", lane: "' + lane + '"'));
@@ -136,7 +146,12 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "15,93%", "11,02%", "8,89%", "8,85%", "5,11%", "32,18%", "12,35%", "3,19%",
     "20,86%", "5,33%", "3,9%", "21,67%", "8,34%", "2,99%", "19,32%", "8,64%",
     "5,3%", "10,72%", "10,53%", "9,18%", "34,77%", "5,35%", "20,97%", "14,6%",
-    "4,85%", "27,64%", "14,32%"
+    "4,85%", "27,64%", "14,32%",
+    "25,88%", "6,74%", "30,25%", "12,67%", "11,39%", "8,35%",
+    "6,28%", "12,49%", "11,49%", "3,72%", "9,79%", "6,85%",
+    "24,28%", "5,74%", "10%", "9,75%", "7,37%", "8,12%",
+    "7,03%", "23,35%", "19,5%", "17,34%", "41,19%", "23,74%",
+    "4,46%"
   ]) {
     assert.ok(snapshots.includes('["' + rate + '"'), rate);
   }
@@ -172,5 +187,5 @@ test("ranked core snapshots do not repeat unordered item trios per role and date
     assert.ok(rowCount >= 2 && rowCount <= 3, `unexpected core row count for ${champion} ${lane}: ${rowCount}`);
   }
 
-  assert.equal(blockCount, 100);
+  assert.equal(blockCount, 110);
 });
