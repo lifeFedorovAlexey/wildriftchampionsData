@@ -1864,6 +1864,7 @@ export const rankedCoreSnapshotEvidence: Readonly<Record<string, RankedCoreEvide
   "poppy|top": "confirmed",
   "pyke|support": "unconfirmed",
   "rakan|support": "historical_observation",
+  "rammus|jungle": "confirmed",
   "reksai|jungle": "confirmed",
   "rell|support": "historical_observation",
   "renekton|top": "confirmed",

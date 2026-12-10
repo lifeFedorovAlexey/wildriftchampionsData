@@ -235,7 +235,7 @@ test("stale 7.3h role rows are quarantined with source provenance", () => {
     roleKeys.add(key);
     const activeRole = new RegExp('date: "([^"]+)",\n    champion: "' + champion + '", lane: "' + lane + '"').exec(active);
     if (activeRole) {
-      assert.ok(["shyvana|jungle", "talon|jungle"].includes(key), `unexpected active role with stale history: ${key}`);
+      assert.ok(["rammus|jungle", "shyvana|jungle", "talon|jungle"].includes(key), `unexpected active role with stale history: ${key}`);
       assert.ok(activeRole[1] > sourceDate, `active evidence must be newer than quarantined history: ${key}`);
     }
   }
@@ -278,9 +278,9 @@ test("ranked core snapshots do not repeat unordered item trios per role and date
     totalRowCount += rowCount;
   }
 
-  assert.equal(blockCount, 133);
-  assert.equal(new Set([...snapshots.matchAll(blockPattern)].map(([, , champion]) => champion)).size, 109);
-  assert.equal(totalRowCount, 396);
+  assert.equal(blockCount, 134);
+  assert.equal(new Set([...snapshots.matchAll(blockPattern)].map(([, , champion]) => champion)).size, 110);
+  assert.equal(totalRowCount, 399);
 });
 
 test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", () => {
@@ -309,15 +309,14 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   assert.equal(confirmed.length, 43);
   const expectedFreshAdditions = [
     ["janna", "Support", "support", "https://wrchina.gg/c/janna/", [
+      [19.45, "19,45%", ["Black Mist Scythe", "Ardent Censer", "Harmonic Echo"]],
+      [9.59, "9,59%", ["Bulwark of the Mountain", "Diadem of Songs", "Warmog's Armor"]],
+      [7.86, "7,86%", ["Bulwark of the Mountain", "Ardent Censer", "Harmonic Echo"]],
+    ]],
     ["rammus", "Jungle", "jungle", "https://wrchina.gg/c/rammus/", [
       [19.61, "19,61%", ["Thornmail", "Iceborn Gauntlet", "Amaranth Twinguard"]],
       [17.29, "17,29%", ["Thornmail", "Dawnshroud", "Iceborn Gauntlet"]],
       [5.55, "5,55%", ["Thornmail", "Frozen Heart", "Amaranth Twinguard"]],
-    ]],
-
-      [19.45, "19,45%", ["Black Mist Scythe", "Ardent Censer", "Harmonic Echo"]],
-      [9.59, "9,59%", ["Bulwark of the Mountain", "Diadem of Songs", "Warmog's Armor"]],
-      [7.86, "7,86%", ["Bulwark of the Mountain", "Ardent Censer", "Harmonic Echo"]],
     ]],
     ["senna", "Support", "support", "https://wrchina.gg/c/senna/", [
       [9.78, "9,78%", ["Black Mist Scythe", "Statikk Shiv", "Rapid Firecannon"]],
@@ -560,7 +559,7 @@ test("active ranked cores retain baseline keys and agree with role-level evidenc
     assert.ok(rows.length >= 2 && rows.length <= 3);
     blocks.set(key, { date, url, rows });
   }
-  const baseline = ["ahri|mid","alistar|support","amumu|jungle","annie|mid","aurelion-sol|mid","aurora|mid","blitzcrank|support","braum|support","camille|top","chogath|jungle","chogath|top","corki|adc","darius|jungle","darius|top","dr-mundo|jungle","dr-mundo|top","draven|adc","ekko|jungle","ekko|mid","evelynn|jungle","ezreal|adc","fiddlesticks|jungle","fiora|top","fizz|jungle","fizz|mid","garen|top","gnar|top","graves|jungle","gwen|jungle","gwen|top","hecarim|jungle","heimerdinger|mid","hwei|mid","hwei|support","irelia|top","janna|support","jarvan-iv|jungle","jayce|mid","jayce|top","jhin|adc","jinx|adc","kaisa|adc","karma|support","kassadin|mid","katarina|mid","kayle|top","kayn|jungle","kennen|mid","kennen|top","khazix|jungle","kindred|jungle","kogmaw|adc","ksante|top","lee-sin|jungle","leona|support","lillia|jungle","lissandra|mid","lulu|support","malphite|support","malphite|top","master-yi|jungle","milio|support","miss-fortune|adc","mordekaiser|top","nami|support","nasus|top","nautilus|support","nautilus|top","nidalee|jungle","nocturne|jungle","norra|mid","nunu-and-willump|jungle","olaf|jungle","olaf|top","orianna|mid","ornn|support","ornn|top","pantheon|jungle","poppy|top","pyke|support","rakan|support","reksai|jungle","rell|support","renekton|top","rengar|jungle","rumble|top","ryze|mid","samira|adc","senna|support","seraphine|support","shyvana|jungle","sion|top","skarner|jungle","smolder|adc","smolder|top","sona|support","soraka|support","sylas|jungle","sylas|mid","sylas|top","syndra|mid","taliyah|mid","talon|jungle","thresh|support","tristana|adc","tryndamere|jungle","tryndamere|top","twisted-fate|mid","urgot|top","varus|adc","vayne|adc","vayne|top","velkoz|mid","velkoz|support","vex|mid","viego|jungle","vi|jungle","vladimir|mid","vladimir|top","warwick|jungle","xayah|adc","xin-zhao|jungle","yone|jungle","yone|mid","yone|top","yunara|adc","yuumi|support","zed|jungle","zed|mid","ziggs|mid","zilean|support","zyra|mid","zyra|support"];
+  const baseline = ["ahri|mid","alistar|support","amumu|jungle","annie|mid","aurelion-sol|mid","aurora|mid","blitzcrank|support","braum|support","camille|top","chogath|jungle","chogath|top","corki|adc","darius|jungle","darius|top","dr-mundo|jungle","dr-mundo|top","draven|adc","ekko|jungle","ekko|mid","evelynn|jungle","ezreal|adc","fiddlesticks|jungle","fiora|top","fizz|jungle","fizz|mid","garen|top","gnar|top","graves|jungle","gwen|jungle","gwen|top","hecarim|jungle","heimerdinger|mid","hwei|mid","hwei|support","irelia|top","janna|support","jarvan-iv|jungle","jayce|mid","jayce|top","jhin|adc","jinx|adc","kaisa|adc","karma|support","kassadin|mid","katarina|mid","kayle|top","kayn|jungle","kennen|mid","kennen|top","khazix|jungle","kindred|jungle","kogmaw|adc","ksante|top","lee-sin|jungle","leona|support","lillia|jungle","lissandra|mid","lulu|support","malphite|support","malphite|top","master-yi|jungle","milio|support","miss-fortune|adc","mordekaiser|top","nami|support","nasus|top","nautilus|support","nautilus|top","nidalee|jungle","nocturne|jungle","norra|mid","nunu-and-willump|jungle","olaf|jungle","olaf|top","orianna|mid","ornn|support","ornn|top","pantheon|jungle","poppy|top","pyke|support","rakan|support","rammus|jungle","reksai|jungle","rell|support","renekton|top","rengar|jungle","rumble|top","ryze|mid","samira|adc","senna|support","seraphine|support","shyvana|jungle","sion|top","skarner|jungle","smolder|adc","smolder|top","sona|support","soraka|support","sylas|jungle","sylas|mid","sylas|top","syndra|mid","taliyah|mid","talon|jungle","thresh|support","tristana|adc","tryndamere|jungle","tryndamere|top","twisted-fate|mid","urgot|top","varus|adc","vayne|adc","vayne|top","velkoz|mid","velkoz|support","vex|mid","viego|jungle","vi|jungle","vladimir|mid","vladimir|top","warwick|jungle","xayah|adc","xin-zhao|jungle","yone|jungle","yone|mid","yone|top","yunara|adc","yuumi|support","zed|jungle","zed|mid","ziggs|mid","zilean|support","zyra|mid","zyra|support"];
   for (const key of baseline) assert.ok(blocks.has(key), "baseline role removed without explicit review: " + key);
   const evidenceText = text.split("export const rankedCoreSnapshotEvidence:")[1];
   assert.ok(evidenceText);
