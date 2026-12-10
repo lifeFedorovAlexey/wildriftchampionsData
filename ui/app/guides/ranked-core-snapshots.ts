@@ -1343,6 +1343,33 @@ export const rankedCoreSnapshots = [
       ["8,48%", "Black Mist Scythe + Infinity Orb + Echoes of Helia"],
     ],
   },
+  {
+    date: "2026-12-10",
+    champion: "morgana", lane: "support", source: "https://wrchina.gg/c/morgana/",
+    cores: [
+      ["24,92%", "Black Mist Scythe + Blackfire Torch + Liandry's Torment"],
+      ["19,63%", "Black Mist Scythe + Blackfire Torch + Rylai's Crystal Scepter"],
+      ["6,59%", "Black Mist Scythe + Diadem of Songs + Echoes of Helia"],
+    ],
+  },
+  {
+    date: "2026-12-10",
+    champion: "aatrox", lane: "jungle", source: "https://wrchina.gg/c/aatrox/",
+    cores: [
+      ["15,24%", "Stridebreaker + The Collector + Lord Dominik's Regards"],
+      ["14,43%", "Youmuu's Ghostblade + Sundered Sky + Lord Dominik's Regards"],
+      ["5,87%", "Eclipse + Serylda's Grudge + Death's Dance"],
+    ],
+  },
+  {
+    date: "2026-12-10",
+    champion: "lux", lane: "mid", source: "https://wrchina.gg/c/lux/",
+    cores: [
+      ["59,32%", "Luden's Echo + Infinity Orb + Rabadon's Deathcap"],
+      ["5,64%", "Luden's Echo + Infinity Orb + Zhonya's Hourglass"],
+      ["4,7%", "Luden's Echo + Infinity Orb + Morellonomicon"],
+    ],
+  },
 ] as const;
 
 export const quarantinedRankedCoreSnapshots = [
