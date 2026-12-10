@@ -42,7 +42,6 @@
 ## Кандидаты без подтверждённого текста
 
 Это очередь, не полученные расшифровки и не просмотренные полностью ролики:
-- INQ: текущий кандидат `-JxMsd34i88` снят из очереди: текст полностью разобран и внесён выше.
 - Крч Wild Rift: Bz8-bigjgio, AUV-vjrLl3c, hkL-HebqEwo, XF6JeJy9ST8.
 - SOSASUMBA: cLrTjk9OHM0, gWVVHGePtdA, 44VCr9krWBs, 4_gAkBkMH8E.
 - Усатый Wild Rift: wiMXzi89UXo, IzlQ6cBnuyw, e9NEoppGDfU, ZX6FOVdNfWA, AwoPL29e6mo, ihLJx9tfEH8, mAsuZ_WcPrg, xfgCcwiYKsU.
