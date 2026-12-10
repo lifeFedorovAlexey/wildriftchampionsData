@@ -24,7 +24,8 @@
     "basic-ftp": "6.2.4",
     "minimatch@>=7 <12": "^11.0.1",
     "glob@>=9 <15": "^14.0.2",
-    "undici": "^7.24.0"
+    "undici": "^7.24.0",
+    "css-what": "8.1.0"
   },
   "dependencies": {
     "cheerio": "^1.2.0",
