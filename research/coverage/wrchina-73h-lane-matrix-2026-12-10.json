@@ -33,8 +33,8 @@
     "championPagesQueried": 140,
     "previouslyPublishedChampionsSkipped": 4,
     "laneSlots": 720,
-    "currentLaneSlotsConfirmed": 39,
-    "staleLaneObservations": 100,
+    "currentLaneSlotsConfirmed": 40,
+    "staleLaneObservations": 99,
     "previouslyPublishedLaneSlotsSkipped": 19,
     "otherLaneSlotsUnconfirmed": 562,
     "acceptedFullSixItemFiveRuneSpellLoadouts": 0
@@ -1017,8 +1017,8 @@
       "slug": "draven",
       "cnHeroId": 10077,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Duo (ADC): The Diamond+ Duo (ADC) build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
@@ -1040,14 +1040,31 @@
         },
         {
           "lane": "Duo (ADC)",
-          "status": "stale_observation_only",
-          "sourceUrl": "https://wrchina.gg/c/draven/",
-          "reason": "The Diamond+ Duo (ADC) build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
-          "observedPatch": "7.3f",
-          "sourceDate": "2026-12-08",
-          "pageStatsUpdatedDate": "2026-12-08",
+          "status": "confirmed_current_7_3h_core_triples",
           "region": "China",
-          "rank": "Diamond+"
+          "rank": "Diamond+",
+          "sourceUrl": "https://wrchina.gg/c/draven/",
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-09",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Essence Reaver",
+                "The Collector",
+                "Infinity Edge"
+              ],
+              "usageSharePercent": 19.84
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "The Collector",
+                "Essence Reaver",
+                "Lord Dominik's Regards"
+              ],
+              "usageSharePercent": 9.6,
+              "note": "The source also shows this same unordered item composition in another order at 6.89%; omit that duplicate and do not sum the shares."
+            }
+          ]
         },
         {
           "lane": "Support",
