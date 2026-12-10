@@ -157,7 +157,7 @@ export const rankedCoreSnapshots = [
     cores: [
       ["50,23%", "Kraken Slayer + Guinsoo's Rageblade + Terminus"],
       ["10,63%", "Kraken Slayer + Blade of the Ruined King + Guinsoo's Rageblade"],
-      ["7,75%", "Kraken Slayer + Guinsoo's Rageblade + Blade of the Ruined King"],
+      ["3,78%", "Kraken Slayer + Guinsoo's Rageblade + Runaan's Hurricane"],
     ],
   },
   {
@@ -184,7 +184,7 @@ export const rankedCoreSnapshots = [
     cores: [
       ["45,8%", "Lich Bane + Rabadon's Deathcap + Infinity Orb"],
       ["9,07%", "Lich Bane + Stormsurge + Rabadon's Deathcap"],
-      ["6,54%", "Lich Bane + Infinity Orb + Rabadon's Deathcap"],
+      ["5,55%", "Lich Bane + Rabadon's Deathcap + Zhonya's Hourglass"],
     ],
   },
   {
@@ -210,8 +210,8 @@ export const rankedCoreSnapshots = [
     champion: "wukong", lane: "top", source: "https://wrchina.gg/c/wukong/",
     cores: [
       ["7,07%", "Sunfire Aegis + Divine Sunderer + Thornmail"],
-      ["5,92%", "Sunfire Aegis + Thornmail + Divine Sunderer"],
       ["3,85%", "Hollow Radiance + Divine Sunderer + Thornmail"],
+      ["2,49%", "Divine Sunderer + Hollow Radiance + Amaranth Twinguard"],
     ],
   },
   {
@@ -256,7 +256,7 @@ export const rankedCoreSnapshots = [
     cores: [
       ["18,77%", "Cosmic Drive + Hextech Rocketbelt + Rabadon's Deathcap"],
       ["14,31%", "Stormsurge + Cosmic Drive + Rabadon's Deathcap"],
-      ["3,28%", "Cosmic Drive + Stormsurge + Rabadon's Deathcap"],
+      ["2,63%", "Cosmic Drive + Rabadon's Deathcap + Riftmaker"],
     ],
   },
   {
@@ -264,8 +264,8 @@ export const rankedCoreSnapshots = [
     champion: "zyra", lane: "support", source: "https://wrchina.gg/c/zyra/",
     cores: [
       ["25,15%", "Black Mist Scythe + Liandry's Torment + Rylai's Crystal Scepter"],
-      ["18,19%", "Black Mist Scythe + Rylai's Crystal Scepter + Liandry's Torment"],
       ["14,38%", "Black Mist Scythe + Liandry's Torment + Morellonomicon"],
+      ["9,46%", "Black Mist Scythe + Blackfire Torch + Liandry's Torment"],
     ],
   },
   {
@@ -310,7 +310,7 @@ export const rankedCoreSnapshots = [
     cores: [
       ["23,39%", "Hollow Radiance + Thornmail + Unending Despair"],
       ["13,12%", "Luden's Echo + Rabadon's Deathcap + Infinity Orb"],
-      ["4,94%", "Hollow Radiance + Unending Despair + Thornmail"],
+      ["3,69%", "Imperial Mandate + Hollow Radiance + Unending Despair"],
     ],
   },
   {
@@ -319,7 +319,7 @@ export const rankedCoreSnapshots = [
     cores: [
       ["46,75%", "Bulwark of the Mountain + Hollow Radiance + Thornmail"],
       ["5,54%", "Bulwark of the Mountain + Shurelya's Battlesong + Force of Nature"],
-      ["4,43%", "Bulwark of the Mountain + Thornmail + Hollow Radiance"],
+      ["3,59%", "Bulwark of the Mountain + Hollow Radiance + Unending Despair"],
     ],
   },
   {
@@ -400,7 +400,7 @@ export const rankedCoreSnapshots = [
     cores: [
       ["17,05%", "Eclipse + Death's Dance + Serylda's Grudge"],
       ["8,22%", "Eclipse + Sundered Sky + Serylda's Grudge"],
-      ["7,23%", "Eclipse + Serylda's Grudge + Death's Dance"],
+      ["5,55%", "Eclipse + Sundered Sky + Death's Dance"],
     ],
   },
   {
@@ -516,8 +516,8 @@ export const rankedCoreSnapshots = [
     champion: "ekko", lane: "jungle", source: "https://wrchina.gg/c/ekko/",
     cores: [
       ["44,9%", "Nashor's Tooth + Dusk and Dawn + Rabadon's Deathcap"],
-      ["19,25%", "Nashor's Tooth + Rabadon's Deathcap + Dusk and Dawn"],
-      ["4,04%", "Dusk and Dawn + Nashor's Tooth + Rabadon's Deathcap"],
+      ["2,97%", "Nashor's Tooth + Dusk and Dawn + Morellonomicon"],
+      ["2,44%", "Dusk and Dawn + Rabadon's Deathcap + Cryptbloom"],
     ],
   },
   {
@@ -525,8 +525,8 @@ export const rankedCoreSnapshots = [
     champion: "ekko", lane: "mid", source: "https://wrchina.gg/c/ekko/",
     cores: [
       ["31,02%", "Dusk and Dawn + Nashor's Tooth + Rabadon's Deathcap"],
-      ["10,94%", "Nashor's Tooth + Rabadon's Deathcap + Dusk and Dawn"],
       ["7,39%", "Dusk and Dawn + Hextech Rocketbelt + Rabadon's Deathcap"],
+      ["2,75%", "Dusk and Dawn + Nashor's Tooth + Morellonomicon"],
     ],
   },
   {
@@ -534,8 +534,8 @@ export const rankedCoreSnapshots = [
     champion: "fiora", lane: "top", source: "https://wrchina.gg/c/fiora/",
     cores: [
       ["25,03%", "Eclipse + Trinity Force + Hullbreaker"],
-      ["6,35%", "Trinity Force + Hullbreaker + Eclipse"],
       ["5,25%", "Eclipse + Trinity Force + Blade of the Ruined King"],
+      ["4,99%", "Eclipse + Trinity Force + Death's Dance"],
     ],
   },
   {
@@ -562,7 +562,7 @@ export const rankedCoreSnapshots = [
     cores: [
       ["19,94%", "The Collector + Stormrazor + Infinity Edge"],
       ["18,53%", "The Collector + Infinity Edge + Rapid Firecannon"],
-      ["7,88%", "The Collector + Rapid Firecannon + Infinity Edge"],
+      ["7,79%", "The Collector + Stormrazor + Lord Dominik's Regards"],
     ],
   },
   {
@@ -606,8 +606,8 @@ export const rankedCoreSnapshots = [
     champion: "gwen", lane: "top", source: "https://wrchina.gg/c/gwen/",
     cores: [
       ["22,5%", "Dusk and Dawn + Riftmaker + Rabadon's Deathcap"],
-      ["15,74%", "Riftmaker + Dusk and Dawn + Rabadon's Deathcap"],
       ["5,79%", "Riftmaker + Nashor's Tooth + Rabadon's Deathcap"],
+      ["5,26%", "Nashor's Tooth + Dusk and Dawn + Rabadon's Deathcap"],
     ],
   },
   {
@@ -616,7 +616,7 @@ export const rankedCoreSnapshots = [
     cores: [
       ["38,05%", "Rod of Ages + Seraph's Embrace + Rabadon's Deathcap"],
       ["14,48%", "Rod of Ages + Seraph's Embrace + Malignance"],
-      ["12,6%", "Seraph's Embrace + Rod of Ages + Rabadon's Deathcap"],
+      ["3,82%", "Seraph's Embrace + Rod of Ages + Zhonya's Hourglass"],
     ],
   },
   {
@@ -643,7 +643,7 @@ export const rankedCoreSnapshots = [
     cores: [
       ["32,61%", "Guinsoo's Rageblade + Navori Quickblades + Runaan's Hurricane"],
       ["22,61%", "Guinsoo's Rageblade + Navori Quickblades + Terminus"],
-      ["6,76%", "Guinsoo's Rageblade + Runaan's Hurricane + Navori Quickblades"],
+      ["6,3%", "Guinsoo's Rageblade + Runaan's Hurricane + Blade of the Ruined King"],
     ],
   },
   {
@@ -661,7 +661,7 @@ export const rankedCoreSnapshots = [
     cores: [
       ["39,21%", "Liandry's Torment + Blackfire Torch + Rabadon's Deathcap"],
       ["16,21%", "Liandry's Torment + Rabadon's Deathcap + Riftmaker"],
-      ["4,91%", "Blackfire Torch + Liandry's Torment + Rabadon's Deathcap"],
+      ["3,12%", "Liandry's Torment + Blackfire Torch + Morellonomicon"],
     ],
   },
   {
@@ -688,7 +688,7 @@ export const rankedCoreSnapshots = [
     cores: [
       ["58,19%", "Luden's Echo + Infinity Orb + Rabadon's Deathcap"],
       ["6,18%", "Luden's Echo + Infinity Orb + Zhonya's Hourglass"],
-      ["5,1%", "Luden's Echo + Rabadon's Deathcap + Infinity Orb"],
+      ["5%", "Luden's Echo + Infinity Orb + Morellonomicon"],
     ],
   },
   {
@@ -705,8 +705,8 @@ export const rankedCoreSnapshots = [
     champion: "malphite", lane: "top", source: "https://wrchina.gg/c/malphite/",
     cores: [
       ["26,6%", "Thornmail + Iceborn Gauntlet + Frozen Heart"],
-      ["12,24%", "Iceborn Gauntlet + Thornmail + Frozen Heart"],
       ["5,08%", "Thornmail + Iceborn Gauntlet + Force of Nature"],
+      ["3,33%", "Thornmail + Iceborn Gauntlet + Amaranth Twinguard"],
     ],
   },
   {
@@ -723,8 +723,8 @@ export const rankedCoreSnapshots = [
     champion: "master-yi", lane: "jungle", source: "https://wrchina.gg/c/master-yi/",
     cores: [
       ["31,71%", "Kraken Slayer + Guinsoo's Rageblade + Blade of the Ruined King"],
-      ["16,99%", "Kraken Slayer + Blade of the Ruined King + Guinsoo's Rageblade"],
       ["6,44%", "Kraken Slayer + Guinsoo's Rageblade + Black Cleaver"],
+      ["3,02%", "Blade of the Ruined King + The Collector + Lord Dominik's Regards"],
     ],
   },
   {
@@ -732,8 +732,8 @@ export const rankedCoreSnapshots = [
     champion: "morgana", lane: "mid", source: "https://wrchina.gg/c/morgana/",
     cores: [
       ["45,84%", "Blackfire Torch + Liandry's Torment + Rylai's Crystal Scepter"],
-      ["7,03%", "Blackfire Torch + Rylai's Crystal Scepter + Liandry's Torment"],
       ["4,43%", "Liandry's Torment + Rylai's Crystal Scepter + Infinity Orb"],
+      ["4,3%", "Blackfire Torch + Liandry's Torment + Morellonomicon"],
     ],
   },
   {
