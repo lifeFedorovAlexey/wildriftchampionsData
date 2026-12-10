@@ -6,7 +6,7 @@ import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalSt
 
 import { ASSISTANT_MINIMIZED, CLOSE_CLIP, DANCE_CLIPS, IDLE_CLIP } from "./assistant-config";
 import { assistantAssetUrl, prepareAssistantClip } from "./assistant-media";
-import { assistantPlayback, initialPlayback, quietIdleDelay } from "./assistant-playback.js";
+import { assistantPlayback, initialPlayback, newsPreviewDelay, NEWS_PREVIEW_MS } from "./assistant-playback.js";
 import SpriteAnimator from "./SpriteAnimator";
 import styles from "./VirtualAssistant.module.css";
 
@@ -35,18 +35,17 @@ function subscribeToMotion(listener: () => void) {
   return () => media.removeEventListener("change", listener);
 }
 
-function saveMinimized(minimized: boolean) {
+function savePreference(preference: string) {
   try {
-    localStorage.setItem(ASSISTANT_MINIMIZED, minimized ? "1" : "0");
+    localStorage.setItem(ASSISTANT_MINIMIZED, preference);
   } catch {
     // The control still works when browser storage is disabled.
   }
 }
 
-function NewsBubble({ news, hideNews }: { news: AssistantNewsItem[]; hideNews: () => void }) {
+function NewsBubble({ news }: { news: AssistantNewsItem[] }) {
   return (
     <section className={styles.bubble} aria-label="Новости игры и сайта">
-      <button type="button" className={styles.bubbleClose} onClick={hideNews} aria-label="Скрыть новости">−</button>
       <h2 className={styles.name}>Что нового</h2>
       <ul className={styles.newsList}>
         {news.map((newsItem) => (
@@ -63,7 +62,9 @@ function NewsBubble({ news, hideNews }: { news: AssistantNewsItem[]; hideNews: (
 
 export default function VirtualAssistant({ news }: { news: AssistantNewsItem[] }) {
   const [mounted, setMounted] = useState(false);
-  const [showNews, setShowNews] = useState(true);
+  const [preference, setPreference] = useState<string | null>("0");
+  const [isPreview, setIsPreview] = useState(false);
+  const assistant = useRef<HTMLElement>(null);
   const [playback, dispatch] = useReducer(assistantPlayback, undefined, initialPlayback);
   const focusRestoreOnClose = useRef(false);
   const restoreButton = useRef<HTMLButtonElement>(null);
@@ -72,22 +73,45 @@ export default function VirtualAssistant({ news }: { news: AssistantNewsItem[] }
   const canAnimate = pageVisible && !reduceMotion;
   const { phase, pending, playbackId } = playback;
 
-  const requestDance = useCallback(() => {
-    if (!pageIsVisible() || prefersReducedMotion()) return;
-    dispatch({ type: "dance", clipCount: DANCE_CLIPS.length, randomValue: Math.random() });
-  }, []);
+  const hasNews = news.length > 0;
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
+      let stored = null;
       try {
-        if (localStorage.getItem(ASSISTANT_MINIMIZED) === "1") dispatch({ type: "minimize" });
+        stored = localStorage.getItem(ASSISTANT_MINIMIZED);
       } catch {
-        // There is no preference to restore when storage is disabled.
+        // Browser storage is optional; manual controls still work.
       }
+      setPreference(stored);
+      if (stored !== "0") dispatch({ type: "minimize" });
       setMounted(true);
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (!mounted || !pageVisible || !hasNews || phase !== "minimized") return;
+    const delay = newsPreviewDelay(preference, Date.now());
+    if (delay === null) return;
+    const timer = window.setTimeout(() => {
+      setIsPreview(true);
+      dispatch({ type: "restore" });
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [hasNews, mounted, pageVisible, phase, preference]);
+
+  useEffect(() => {
+    if (!isPreview || !pageVisible) return;
+    const timer = window.setTimeout(() => {
+      focusRestoreOnClose.current = assistant.current?.contains(document.activeElement) ?? false;
+      setPreference("preview-dismissed");
+      savePreference("preview-dismissed");
+      setIsPreview(false);
+      dispatch({ type: "minimize" });
+    }, NEWS_PREVIEW_MS);
+    return () => window.clearTimeout(timer);
+  }, [isPreview, pageVisible]);
 
   useEffect(() => {
     if (phase !== "minimized" || !focusRestoreOnClose.current) return;
@@ -106,12 +130,6 @@ export default function VirtualAssistant({ news }: { news: AssistantNewsItem[] }
   }), []);
 
   useEffect(() => {
-    if (!mounted || !canAnimate || phase !== "idle" || pending) return;
-    const timer = window.setTimeout(requestDance, quietIdleDelay(Math.random()));
-    return () => window.clearTimeout(timer);
-  }, [canAnimate, mounted, pending, phase, requestDance]);
-
-  useEffect(() => {
     if (!pending || pending.ready || !canAnimate) return;
     const requestedClip = pending.kind === "close" ? CLOSE_CLIP : DANCE_CLIPS[pending.index];
     if (!requestedClip) return;
@@ -126,21 +144,31 @@ export default function VirtualAssistant({ news }: { news: AssistantNewsItem[] }
 
   const onBoundary = useCallback((id: number) => dispatch({ type: "boundary", playbackId: id }), []);
 
+  const saveManualPreference = (value: string) => {
+    setIsPreview(false);
+    setPreference(value);
+    savePreference(value);
+  };
+
+  const danceRequest = () => canAnimate
+    ? { type: "dance", clipCount: DANCE_CLIPS.length, randomValue: Math.random() }
+    : undefined;
+
   const minimize = () => {
     focusRestoreOnClose.current = true;
-    saveMinimized(true);
+    saveManualPreference(`closed:${Date.now()}`);
     dispatch({ type: "close", reduceMotion });
   };
 
   const restore = () => {
-    saveMinimized(false);
-    setShowNews(true);
-    dispatch({ type: "restore" });
+    saveManualPreference("0");
+    dispatch({ type: "restore", dance: danceRequest() });
   };
 
   const dance = () => {
-    setShowNews(true);
-    if (canAnimate) requestDance();
+    if (isPreview) saveManualPreference("0");
+    const request = danceRequest();
+    if (request) dispatch(request);
   };
 
   if (!mounted) return null;
@@ -155,9 +183,9 @@ export default function VirtualAssistant({ news }: { news: AssistantNewsItem[] }
   const closeQueued = phase === "closing" || pending?.kind === "close";
 
   return (
-    <aside className={styles.assistant} aria-label="Новости от Люкс">
+    <aside ref={assistant} className={styles.assistant} aria-label="Новости от Люкс">
       <div className={styles.controlRail}>
-        {showNews && !closeQueued && news.length > 0 ? <NewsBubble news={news} hideNews={() => setShowNews(false)} /> : null}
+        {!closeQueued && hasNews ? <NewsBubble news={news} /> : null}
         <button
           type="button"
           className={styles.minimizeButton}
