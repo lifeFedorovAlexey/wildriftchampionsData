@@ -306,10 +306,6 @@ export default function TierlistInqPage() {
   return (
     <PageWrapper
       title="Тир-лист с настраеваемыми весами от INQ"
-      paragraphs={[
-        "Этот раздел позволяет получить тир-лист под конкретные условия: ранг, линия или фильтры.",
-        "В алгоритмах расчета используется формула от INQ с возможностью настройки весов параметров.",
-      ]}
     >
       {error ? (
         <div style={{ padding: "var(--space-3)", opacity: 0.9 }}>{error}</div>

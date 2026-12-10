@@ -40,9 +40,8 @@
   height: 1.4rem;
   place-items: center;
   flex: 0 0 auto;
-  border: 1px solid rgba(164, 219, 255, .46);
-  border-radius: 50%;
-  background: rgba(17, 29, 53, .8);
+  border: 0;
+  background: transparent;
   color: #a4dbff;
   font: inherit;
   font-size: .82rem;
