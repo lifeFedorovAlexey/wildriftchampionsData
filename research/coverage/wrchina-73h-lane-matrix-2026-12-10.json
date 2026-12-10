@@ -33,8 +33,8 @@
     "championPagesQueried": 140,
     "previouslyPublishedChampionsSkipped": 4,
     "laneSlots": 720,
-    "currentLaneSlotsConfirmed": 33,
-    "staleLaneObservations": 105,
+    "currentLaneSlotsConfirmed": 34,
+    "staleLaneObservations": 104,
     "previouslyPublishedLaneSlotsSkipped": 19,
     "otherLaneSlotsUnconfirmed": 563,
     "acceptedFullSixItemFiveRuneSpellLoadouts": 0
@@ -1141,8 +1141,8 @@
       "slug": "ezreal",
       "cnHeroId": 10098,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Duo (ADC): The Diamond+ Duo (ADC) role block is dated 2026-12-08, before the 7.3h release on 2026-12-09; the page excerpt does not expose an explicit patch label. Historical observation only.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
@@ -1164,13 +1164,38 @@
         },
         {
           "lane": "Duo (ADC)",
-          "status": "stale_observation_only",
-          "sourceUrl": "https://wrchina.gg/c/ezreal/",
-          "reason": "The Diamond+ Duo (ADC) role block is dated 2026-12-08, before the 7.3h release on 2026-12-09; the page excerpt does not expose an explicit patch label. Historical observation only.",
-          "observedPatch": null,
-          "sourceDate": "2026-12-08",
+          "status": "confirmed_current_7_3h_core_triples",
           "region": "China",
-          "rank": "Diamond+"
+          "rank": "Diamond+",
+          "sourceUrl": "https://wrchina.gg/c/ezreal/",
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-09",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Muramana",
+                "Trinity Force",
+                "Serylda's Grudge"
+              ],
+              "usageSharePercent": 23.83
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Muramana",
+                "Essence Reaver",
+                "Mortal Reminder"
+              ],
+              "usageSharePercent": 12.09
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Muramana",
+                "Trinity Force",
+                "Mortal Reminder"
+              ],
+              "usageSharePercent": 9.51
+            }
+          ]
         },
         {
           "lane": "Support",

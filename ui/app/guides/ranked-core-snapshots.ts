@@ -28,6 +28,15 @@ export const rankedCoreSnapshots = [
     ],
   },
   {
+    date: "2026-12-09",
+    champion: "ezreal", lane: "adc", source: "https://wrchina.gg/c/ezreal/",
+    cores: [
+      ["23,83%", "Muramana + Trinity Force + Serylda's Grudge"],
+      ["12,09%", "Muramana + Essence Reaver + Mortal Reminder"],
+      ["9,51%", "Muramana + Trinity Force + Mortal Reminder"],
+    ],
+  },
+  {
     date: "2026-12-10",
     champion: "nocturne", lane: "jungle", source: "https://wrchina.gg/c/nocturne/",
     cores: [
@@ -1460,17 +1469,6 @@ export const quarantinedRankedCoreSnapshots = [
       ["13,95%", "Dusk and Dawn + Guinsoo’s Rageblade + Death’s Dance"],
       ["9,71%", "Statikk Shiv + Dusk and Dawn + Riftmaker"],
       ["3,37%", "Heartsteel + Warmog’s Armor + Unending Despair"],
-    ],
-  },
-  {
-    capturedDate: "2026-12-09",
-    sourceDate: "2026-12-08", sourcePatch: "not shown",
-    champion: "ezreal", lane: "adc", source: "https://wrchina.gg/c/ezreal/",
-    reason: "The latest visible Diamond+ role block is dated 2026-12-08, before the 7.3h release; the block has no patch label.",
-    cores: [
-      ["23,83%", "Muramana + Trinity Force + Serylda's Grudge"],
-      ["12,09%", "Muramana + Essence Reaver + Mortal Reminder"],
-      ["9,51%", "Muramana + Trinity Force + Mortal Reminder"],
     ],
   },
   {
