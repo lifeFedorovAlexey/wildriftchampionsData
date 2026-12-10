@@ -19,7 +19,10 @@ test("creator catalog has distinct public channel links and original invitations
 
 test("only the champion's verified archival opinions are shown, with exact source links", () => {
   assert.equal(archivePatch, "7.3g");
-  assert.deepEqual(opinionsForChampion("akali"), []);
+  assert.deepEqual(opinionsForChampion("akali").map(({ author, time, publishedDate, sourceUrl }) =>
+    [author.id, time, publishedDate, sourceUrl]), [[
+    "sosa", "30:40", "2026-12-03", "https://www.youtube.com/watch?v=cLrTjk9OHM0&t=1840s",
+  ]]);
   assert.equal(new Set(archiveOpinions.map(([slug, author, videoId, seconds]) => `${slug}:${author}:${videoId}:${seconds}`)).size, archiveOpinions.length);
   for (const [slug, authorId, videoId, seconds, opinion] of archiveOpinions) {
     const expectedSourceUrl = `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`;
@@ -59,13 +62,13 @@ test("only the champion's verified archival opinions are shown, with exact sourc
 
 test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 49);
+  assert.equal(opinions.length, 50);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
-  assert.deepEqual(slugs, ["ahri", "ashe", "aurora", "braum", "darius", "garen", "heimerdinger", "irelia", "kaisa", "khazix", "lee-sin", "lucian", "master-yi", "pantheon", "poppy", "reksai", "senna", "smolder", "sylas", "twisted-fate", "vayne", "zed"]);
+  assert.deepEqual(slugs, ["akali", "ahri", "ashe", "aurora", "braum", "darius", "garen", "heimerdinger", "irelia", "kaisa", "khazix", "lee-sin", "lucian", "master-yi", "pantheon", "poppy", "reksai", "senna", "smolder", "sylas", "twisted-fate", "vayne", "zed"]);
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
     const expectedCounts = {
-      ahri: 1, ashe: 1, aurora: 4, braum: 2, darius: 1, garen: 5, heimerdinger: 2, irelia: 5, kaisa: 1,
+      akali: 1, ahri: 1, ashe: 1, aurora: 4, braum: 2, darius: 1, garen: 5, heimerdinger: 2, irelia: 5, kaisa: 1,
       khazix: 1, "lee-sin": 1, lucian: 1, "master-yi": 1, pantheon: 1, poppy: 1, reksai: 5,
       senna: 1, smolder: 4, sylas: 4, "twisted-fate": 1, vayne: 5, zed: 1,
     };
@@ -157,7 +160,7 @@ test("original publication dates sort newest first without inventing missing tim
 
 test("patch statistics count a source video only once across its opinions", () => {
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
-    { version: "7.3g", authors: 7, videos: 15, champions: 22, opinions: 49 });
+    { version: "7.3g", authors: 7, videos: 15, champions: 23, opinions: 50 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
     { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
@@ -317,7 +320,7 @@ test("p0oh's fully reviewed 7.3g match analysis keeps five separate timed opinio
     ["poppy", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=4810s", "1:20:10", "2026-12-07", null],
     ["zed", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=5701s", "1:35:01", "2026-12-07", null],
   ]);
-  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 49);
+  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 50);
 });
 
 test("international catalog uses sourced regions, local flags, and separate creator links", () => {
