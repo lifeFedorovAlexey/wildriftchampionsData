@@ -62,7 +62,7 @@ test("only the champion's verified archival opinions are shown, with exact sourc
 
 test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 98);
+  assert.equal(opinions.length, 103);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
   assert.deepEqual(slugs, ["ahri","akali","ambessa","ashe","aurora","brand","braum","caitlyn","corki","darius","draven","ekko","ezreal","garen","graves","heimerdinger","irelia","jarvan-iv","jhin","jinx","kaisa","kalista","khazix","kogmaw","lee-sin","leona","lissandra","lucian","master-yi","miss-fortune","mordekaiser","pantheon","poppy","reksai","samira","senna","sett","shen","sivir","smolder","sylas","tristana","twisted-fate","twitch","varus","vayne","volibear","wukong","xayah","yone","zed","zeri"]);
   for (const slug of slugs) {
@@ -70,7 +70,7 @@ test("patch opinions match their guides and are never copied to later patches", 
     const expectedCounts = {
       akali: 1, ahri: 1, ashe: 2, aurora: 4, braum: 2, caitlyn: 1, corki: 1, darius: 3, draven: 1, ekko: 1,
       ezreal: 1, garen: 5, graves: 1, heimerdinger: 2, irelia: 6, "jarvan-iv": 1, jhin: 1, jinx: 1, kaisa: 2,
-      kalista: 2, khazix: 1, kogmaw: 1, "lee-sin": 1, lucian: 2, "master-yi": 1, "miss-fortune": 1, mordekaiser: 1,
+      kalista: 2, khazix: 1, kogmaw: 1, "lee-sin": 1, lucian: 2, "master-yi": 6, "miss-fortune": 1, mordekaiser: 1,
       pantheon: 1, poppy: 1, reksai: 9, samira: 1, senna: 1, sett: 1, shen: 2, sivir: 1, smolder: 7, sylas: 5,
       ambessa: 1, brand: 2, leona: 1, lissandra: 1,
       tristana: 1, twitch: 1, "twisted-fate": 1, varus: 1, vayne: 6, volibear: 1, wukong: 1, xayah: 2, yone: 1, zed: 1, zeri: 1,
@@ -235,7 +235,7 @@ test("personazh’s fully reviewed 7.3g sources keep their exact dates, champion
 
 test("patch statistics count a source video only once across its opinions", () => {
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
-    { version: "7.3g", authors: 9, videos: 24, champions: 52, opinions: 98 });
+    { version: "7.3g", authors: 9, videos: 24, champions: 52, opinions: 103 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
     { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
@@ -395,7 +395,7 @@ test("p0oh's fully reviewed 7.3g match analysis keeps five separate timed opinio
     ["poppy", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=4810s", "1:20:10", "2026-12-07", null],
     ["zed", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=5701s", "1:35:01", "2026-12-07", null],
   ]);
-  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 98);
+  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 103);
 });
 
 test("international catalog uses sourced regions, local flags, and separate creator links", () => {
@@ -441,7 +441,7 @@ test("Infirst’s fully reviewed 7.3g source keeps four author-attributed evalua
     ["darius", "4ydCXEouXS0", "3:43", "2026-12-02"],
   ]);
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 9, videos: 24, champions: 52, opinions: 98,
+    version: "7.3g", authors: 9, videos: 24, champions: 52, opinions: 103,
   });
 });
 
@@ -459,7 +459,7 @@ test("Infirst’s fully reviewed December 6 commentary keeps five contextual cha
   ]);
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 9, videos: 24, champions: 52, opinions: 98,
+    version: "7.3g", authors: 9, videos: 24, champions: 52, opinions: 103,
   });
 });
 
@@ -478,6 +478,25 @@ test("Infirst’s fully reviewed November 29 commentary keeps five contextual op
   ]);
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 9, videos: 24, champions: 52, opinions: 98,
+    version: "7.3g", authors: 9, videos: 24, champions: 52, opinions: 103,
+  });
+});
+
+test("Rebengga’s fully reviewed December 6 Master Yi guide keeps six distinct contextual opinions", () => {
+  const entries = opinionsForPatch("7.3g").filter(({ author, sourceUrl }) =>
+    author.id === "rebengga" && new URL(sourceUrl).searchParams.get("v") === "7jUjsoTrWE0");
+  assert.deepEqual(entries.map(({ championSlug, time, publishedDate, sourceUrl }) => [
+    championSlug, time, publishedDate, new URL(sourceUrl).searchParams.get("t"),
+  ]), [
+    ["master-yi", "0:47", "2026-12-06", "47s"],
+    ["master-yi", "3:36", "2026-12-06", "216s"],
+    ["master-yi", "4:26", "2026-12-06", "266s"],
+    ["master-yi", "6:08", "2026-12-06", "368s"],
+    ["master-yi", "7:55", "2026-12-06", "475s"],
+    ["master-yi", "16:06", "2026-12-06", "966s"],
+  ]);
+  assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
+  assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
+    version: "7.3g", authors: 9, videos: 24, champions: 52, opinions: 103,
   });
 });
