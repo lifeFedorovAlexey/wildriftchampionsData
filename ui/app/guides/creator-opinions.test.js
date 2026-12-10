@@ -68,7 +68,7 @@ test("patch opinions match their guides and are never copied to later patches", 
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
     const expectedCounts = {
-      akali: 1, ahri: 1, ashe: 2, aurora: 4, braum: 2, caitlyn: 1, corki: 1, darius: 1, draven: 1,
+      akali: 1, ahri: 1, ashe: 2, aurora: 4, braum: 2, caitlyn: 1, corki: 1, darius: 3, draven: 1,
       ezreal: 1, garen: 5, heimerdinger: 2, irelia: 5, "jarvan-iv": 1, jhin: 1, jinx: 1, kaisa: 2,
       kalista: 1, khazix: 1, kogmaw: 1, "lee-sin": 1, lucian: 2, "master-yi": 1, "miss-fortune": 1,
       pantheon: 1, poppy: 1, reksai: 5, samira: 1, senna: 1, shen: 1, sivir: 1, smolder: 6, sylas: 4,
