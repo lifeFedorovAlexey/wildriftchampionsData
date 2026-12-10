@@ -937,7 +937,6 @@ export const rankedCoreSnapshots = [
     cores: [
       ["19,84%", "Essence Reaver + The Collector + Infinity Edge"],
       ["9,6%", "The Collector + Essence Reaver + Lord Dominik’s Regards"],
-      ["4,65%", "Essence Reaver + The Collector + Mortal Reminder"],
     ],
   },
 
