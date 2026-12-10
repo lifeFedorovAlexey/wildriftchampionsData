@@ -290,9 +290,9 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     previouslyPublishedChampionsSkipped: 4,
     laneSlots: 720,
     currentLaneSlotsConfirmed: 32,
-    staleLaneObservations: 82,
+    staleLaneObservations: 92,
     previouslyPublishedLaneSlotsSkipped: 19,
-    otherLaneSlotsUnconfirmed: 587,
+    otherLaneSlotsUnconfirmed: 577,
     acceptedFullSixItemFiveRuneSpellLoadouts: 0,
   });
   const confirmed = current.entries.flatMap(({ slug, laneChecks }) => laneChecks
@@ -300,18 +300,32 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     .map(({ lane, statsUpdated, rank, region, rows }) => ({ slug, lane, statsUpdated, rank, region, rows })));
   assert.equal(confirmed.length, 32);
   const expectedStale = [
-    ["amumu", "Jungle", "7.3f", "2026-11-26"],
-    ["ezreal", "Duo (ADC)", null, "2026-12-08"],
-    ["jhin", "Duo (ADC)", "7.3f", "2026-11-22"],
-    ["morgana", "Mid", "7.3f", "2026-12-03"],
-    ["morgana", "Support", "7.3f", "2026-12-03"],
+    ["amumu", "Jungle", "7.3f", "2026-11-26", "2026-11-26"],
+    ["ezreal", "Duo (ADC)", null, "2026-12-08", null],
+    ["jhin", "Duo (ADC)", "7.3f", "2026-11-22", "2026-11-22"],
+    ["morgana", "Mid", "7.3f", "2026-12-03", "2026-12-03"],
+    ["morgana", "Support", "7.3f", "2026-12-03", "2026-12-03"],
+    ["aatrox", "Baron", "7.3f", "2026-12-03", "2026-12-03"],
+    ["darius", "Baron", "7.3f", "2026-12-06", "2026-12-03"],
+    ["darius", "Jungle", "7.3f", "2026-12-06", "2026-12-03"],
+    ["lux", "Mid", "7.3f", "2026-12-03", "2026-12-03"],
+    ["lux", "Support", "7.3f", "2026-12-06", "2026-12-03"],
+    ["jax", "Baron", "7.3f", "2026-12-03", "2026-12-03"],
+    ["gwen", "Baron", "7.3f", "2026-12-03", "2026-12-03"],
+    ["gwen", "Jungle", "7.3f", "2026-12-03", "2026-12-03"],
+    ["jayce", "Baron", "7.3f", "2026-12-03", "2026-12-03"],
+    ["jayce", "Mid", "7.3f", "2026-12-03", "2026-12-03"],
+    ["sion", "Baron", "7.3f", "2026-12-03", "2026-12-03"],
+    ["sett", "Baron", "7.3f", "2026-12-03", "2026-12-03"],
+    ["sett", "Support", "7.3f", "2026-12-03", "2026-12-03"],
   ];
-  for (const [slug, lane, patch, sourceDate] of expectedStale) {
+  for (const [slug, lane, patch, sourceDate, pageDate] of expectedStale) {
     const entry = current.entries.find((candidate) => candidate.slug === slug);
     const cell = entry.laneChecks.find((candidate) => candidate.lane === lane);
     assert.equal(cell.status, "stale_observation_only");
     assert.equal(cell.observedPatch, patch);
     assert.equal(cell.sourceDate, sourceDate);
+    assert.equal(cell.pageStatsUpdatedDate ?? null, pageDate);
     assert.equal(cell.region, "China");
     assert.equal(cell.rank, "Diamond+");
     assert.match(cell.sourceUrl, /^https:\/\/wrchina\.gg\//);
