@@ -97,7 +97,8 @@
   inline-size: 1.85rem;
   block-size: 1.85rem;
   list-style: none;
-  border-radius: 50%;
+  border: 0;
+  background: transparent;
   color: #a4dbff;
   cursor: pointer;
 }

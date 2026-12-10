@@ -3,7 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import PageWrapper from "@/components/PageWrapper";
 import CreatorAvatar from "../CreatorAvatar";
-import { creators, opinionPatchesByAuthor, opinionStatsByPatch } from "../creator-opinions.js";
+import { opinionPatchesByAuthor, opinionStatsByPatch } from "../creator-opinions.js";
+import { catalogCreators } from "../creator-catalog.js";
 import { creatorChannelRegions } from "../creator-channel-regions.js";
 import { creatorProfilesByAuthor } from "../creator-profiles.js";
 import { internationalCreators, internationalRegionSource } from "../international-creators.js";
@@ -29,7 +30,7 @@ export default function GuideCreatorsPage() {
         <section className={styles.catalogAuthors} aria-labelledby="guide-creators-title">
           <h2 id="guide-creators-title">Русскоязычные авторы</h2>
           <ul className={styles.catalogCards}>
-            {creators.map((author) => (
+            {catalogCreators.map((author) => (
               <CreatorCard
                 key={author.id}
                 author={author}
@@ -62,7 +63,7 @@ export default function GuideCreatorsPage() {
             <div className={styles.catalogDisclosureBody}>
               <p>В каталог попадают YouTube-каналы с числом подписчиков больше 1 000.</p>
               <p>Плашка с номером патча означает, что мы добавили проверенное мнение из видео автора.
-                В гайдах и патчноутах ссылка «Смотреть» ведёт на точный момент в ролике.</p>
+                Таймкод в гайде и ссылка «Смотреть» в патчноуте ведут на точный момент в ролике.</p>
               <p>В первом списке флаг показывает страну из профиля канала на YouTube, а не гражданство автора.
                 Если страна в профиле не указана, флага нет.</p>
               <p>Выжимки подготовлены с помощью ИИ. Возможны ошибки: сверяйтесь с роликом по таймкоду.</p>
