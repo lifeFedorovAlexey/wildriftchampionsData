@@ -290,9 +290,9 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     previouslyPublishedChampionsSkipped: 4,
     laneSlots: 720,
     currentLaneSlotsConfirmed: 32,
-    staleLaneObservations: 103,
+    staleLaneObservations: 106,
     previouslyPublishedLaneSlotsSkipped: 19,
-    otherLaneSlotsUnconfirmed: 566,
+    otherLaneSlotsUnconfirmed: 563,
     acceptedFullSixItemFiveRuneSpellLoadouts: 0,
   });
   const confirmed = current.entries.flatMap(({ slug, laneChecks }) => laneChecks
@@ -339,6 +339,11 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     ["syndra", "Mid", "7.3f", "2026-12-09", "2026-12-09"],
     ["singed", "Baron", "7.3f", "2026-12-09", "2026-12-09"],
     ["twitch", "Jungle", "7.3f", "2026-12-03", "2026-12-03"],
+    ["ashe", "Duo (ADC)", "7.3f", "2026-12-08", "2026-12-08"],
+    ["draven", "Duo (ADC)", "7.3f", "2026-12-08", "2026-12-08"],
+    ["blitzcrank", "Support", "7.3f", "2026-12-08", "2026-12-08"],
+    ["irelia", "Baron", "7.3f", "2026-12-08", "2026-12-08"],
+    ["yuumi", "Support", "7.3f", "2026-12-08", "2026-12-08"],
   ];
   for (const [slug, lane, patch, sourceDate, pageDate] of expectedStale) {
     const entry = current.entries.find((candidate) => candidate.slug === slug);
