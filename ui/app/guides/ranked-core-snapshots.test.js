@@ -207,6 +207,25 @@ test("stale 7.3h role rows are quarantined with source provenance", () => {
 });
 
 
+
+
+test("Wukong and Volibear quarantine reasons match the captured block dates", () => {
+  const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
+  const quarantine = snapshots.split("export const quarantinedRankedCoreSnapshots = [")[1];
+  assert.ok(quarantine, "quarantine export is present");
+  const rows = [...quarantine.matchAll(/capturedDate: "([^"]+)",\n    sourceDate: "([^"]+)", sourcePatch: "([^"]+)",\n    champion: "(wukong|volibear)", lane: "(top|jungle)", source: "([^"]+)",\n    reason: "([^"]+)",/g)];
+  assert.equal(rows.length, 4);
+  for (const [, capturedDate, sourceDate, sourcePatch, champion, lane, source, reason] of rows) {
+    assert.equal(capturedDate, "2026-12-09");
+    assert.equal(sourceDate, "2026-12-03");
+    assert.equal(sourcePatch, "7.3h");
+    assert.equal(reason, "The verified Diamond+ role block is dated 2026-12-03, before the 7.3h release.");
+    assert.doesNotMatch(reason, /2026-12-08/);
+    assert.match(source, /^https:\/\/wrchina\.gg\//);
+    assert.ok(["top", "jungle"].includes(lane), champion);
+  }
+});
+
 test("ranked core snapshots do not repeat unordered item trios per role and date", () => {
   const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
   const blockPattern = /  \{\n    date: "([^"]+)",\n    champion: "([^"]+)", lane: "([^"]+)", source: "[^"]+",\n    cores: \[\n([\s\S]*?)\n    \],\n  \},/g;
