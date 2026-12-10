@@ -290,15 +290,32 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     previouslyPublishedChampionsSkipped: 4,
     laneSlots: 720,
     currentLaneSlotsConfirmed: 32,
-    staleLaneObservations: 77,
+    staleLaneObservations: 82,
     previouslyPublishedLaneSlotsSkipped: 19,
-    otherLaneSlotsUnconfirmed: 592,
+    otherLaneSlotsUnconfirmed: 587,
     acceptedFullSixItemFiveRuneSpellLoadouts: 0,
   });
   const confirmed = current.entries.flatMap(({ slug, laneChecks }) => laneChecks
     .filter(({ status }) => status === "confirmed_current_7_3h_core_triples")
     .map(({ lane, statsUpdated, rank, region, rows }) => ({ slug, lane, statsUpdated, rank, region, rows })));
   assert.equal(confirmed.length, 32);
+  const expectedStale = [
+    ["amumu", "Jungle", "7.3f", "2026-11-26"],
+    ["ezreal", "Duo (ADC)", null, "2026-12-08"],
+    ["jhin", "Duo (ADC)", "7.3f", "2026-11-22"],
+    ["morgana", "Mid", "7.3f", "2026-12-03"],
+    ["morgana", "Support", "7.3f", "2026-12-03"],
+  ];
+  for (const [slug, lane, patch, sourceDate] of expectedStale) {
+    const entry = current.entries.find((candidate) => candidate.slug === slug);
+    const cell = entry.laneChecks.find((candidate) => candidate.lane === lane);
+    assert.equal(cell.status, "stale_observation_only");
+    assert.equal(cell.observedPatch, patch);
+    assert.equal(cell.sourceDate, sourceDate);
+    assert.equal(cell.region, "China");
+    assert.equal(cell.rank, "Diamond+");
+    assert.match(cell.sourceUrl, /^https:\/\/wrchina\.gg\//);
+  }
   const seen = new Set();
   for (const { slug, lane, rows } of confirmed) {
     for (const row of rows) {
