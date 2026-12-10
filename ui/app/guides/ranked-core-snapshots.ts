@@ -1233,7 +1233,7 @@ export const quarantinedRankedCoreSnapshots = [
     capturedDate: "2026-12-09",
     sourceDate: "2026-12-03", sourcePatch: "7.3h",
     champion: "wukong", lane: "top", source: "https://wrchina.gg/c/wukong/",
-    reason: "The latest visible Diamond+ role block is dated 2026-12-08, before the 7.3h release.",
+    reason: "The verified Diamond+ role block is dated 2026-12-03, before the 7.3h release.",
     cores: [
       ["7,07%", "Sunfire Aegis + Divine Sunderer + Thornmail"],
       ["3,85%", "Hollow Radiance + Divine Sunderer + Thornmail"],
@@ -1244,7 +1244,7 @@ export const quarantinedRankedCoreSnapshots = [
     capturedDate: "2026-12-09",
     sourceDate: "2026-12-03", sourcePatch: "7.3h",
     champion: "wukong", lane: "jungle", source: "https://wrchina.gg/c/wukong/",
-    reason: "The latest visible Diamond+ role block is dated 2026-12-08, before the 7.3h release.",
+    reason: "The verified Diamond+ role block is dated 2026-12-03, before the 7.3h release.",
     cores: [
       ["21,14%", "Trinity Force + Sundered Sky + Black Cleaver"],
       ["8,01%", "Trinity Force + Serpent's Fang + Mortal Reminder"],
@@ -1453,7 +1453,7 @@ export const quarantinedRankedCoreSnapshots = [
     capturedDate: "2026-12-09",
     sourceDate: "2026-12-03", sourcePatch: "7.3h",
     champion: "volibear", lane: "top", source: "https://wrchina.gg/c/volibear/",
-    reason: "The latest visible Diamond+ role block is dated 2026-12-08, before the 7.3h release.",
+    reason: "The verified Diamond+ role block is dated 2026-12-03, before the 7.3h release.",
     cores: [
       ["18,61%", "Heartsteel + Statikk Shiv + Dusk and Dawn"],
       ["3,8%", "Heartsteel + Hullbreaker + Unending Despair"],
@@ -1464,7 +1464,7 @@ export const quarantinedRankedCoreSnapshots = [
     capturedDate: "2026-12-09",
     sourceDate: "2026-12-03", sourcePatch: "7.3h",
     champion: "volibear", lane: "jungle", source: "https://wrchina.gg/c/volibear/",
-    reason: "The latest visible Diamond+ role block is dated 2026-12-08, before the 7.3h release.",
+    reason: "The verified Diamond+ role block is dated 2026-12-03, before the 7.3h release.",
     cores: [
       ["13,95%", "Dusk and Dawn + Guinsoo’s Rageblade + Death’s Dance"],
       ["9,71%", "Statikk Shiv + Dusk and Dawn + Riftmaker"],
