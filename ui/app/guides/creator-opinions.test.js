@@ -81,8 +81,8 @@ test("patch opinions match their guides and are never copied to later patches", 
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
     const expectedCounts = {
       akali: 1, ahri: 2, ashe: 2, aurora: 4, azir: 1, braum: 2, caitlyn: 1, corki: 1, darius: 3, draven: 1, ekko: 1,
-      ezreal: 1, garen: 5, graves: 1, heimerdinger: 2, irelia: 6, "jarvan-iv": 1, jayce: 1, jhin: 1, jinx: 1, kaisa: 2,
-      kalista: 2, khazix: 1, kogmaw: 1, ksante: 1, "lee-sin": 1, lucian: 2, "master-yi": 6, "miss-fortune": 1, mordekaiser: 1, olaf: 1,
+      ezreal: 1, garen: 5, graves: 1, heimerdinger: 3, irelia: 6, "jarvan-iv": 1, jayce: 1, jhin: 1, jinx: 1, kaisa: 2,
+      kalista: 2, khazix: 1, kogmaw: 1, ksante: 1, "lee-sin": 2, lucian: 2, "master-yi": 6, "miss-fortune": 1, mordekaiser: 1, olaf: 1,
       pantheon: 1, poppy: 1, reksai: 12, samira: 1, senna: 1, sett: 1, shen: 2, sivir: 1, smolder: 7, sylas: 5, syndra: 1,
       ambessa: 3, brand: 2, leona: 1, lissandra: 1,
       tristana: 1, twitch: 1, "twisted-fate": 1, varus: 1, vayne: 6, volibear: 1, wukong: 1, xayah: 2, yasuo: 1, yone: 1, yuumi: 1, zed: 1, zeri: 1,
