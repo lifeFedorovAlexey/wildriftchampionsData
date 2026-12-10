@@ -4063,17 +4063,8 @@
                 "Hullbreaker"
               ],
               "usageSharePercent": 12.76,
-              "winRatePercent": 51.6
-            },
-            {
-              "itemsInSourceDisplayOrder": [
-                "Blade of the Ruined King",
-                "Hullbreaker",
-                "Mortal Reminder"
-              ],
-              "usageSharePercent": 6.94,
-              "winRatePercent": 52.3,
-              "note": "Same item composition as the previous row in a different displayed order; retained as a separate source row, not summed or interpreted as purchase order."
+              "winRatePercent": 51.6,
+              "note": "The source also shows this same item composition in another order at 6.94%; omit that duplicate and do not sum the shares."
             }
           ]
         },

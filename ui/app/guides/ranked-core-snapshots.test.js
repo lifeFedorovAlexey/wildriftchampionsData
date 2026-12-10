@@ -297,8 +297,22 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   });
   const confirmed = current.entries.flatMap(({ slug, laneChecks }) => laneChecks
     .filter(({ status }) => status === "confirmed_current_7_3h_core_triples")
-    .map(({ statsUpdated, rank, region, rows }) => ({ slug, statsUpdated, rank, region, rows })));
+    .map(({ lane, statsUpdated, rank, region, rows }) => ({ slug, lane, statsUpdated, rank, region, rows })));
   assert.equal(confirmed.length, 32);
+  const seen = new Set();
+  for (const { slug, lane, rows } of confirmed) {
+    for (const row of rows) {
+      const items = row.itemsInSourceDisplayOrder
+        .map((item) => item.normalize("NFKC").toLowerCase().replace(/[’‘`]/g, "'").replace(/\\s+/g, " ").trim())
+        .sort();
+      const key = [slug, lane, items.join("|")].join("|");
+      assert.equal(seen.has(key), false, "duplicate unordered evidence trio for " + slug + " " + lane + ": " + items.join(" + "));
+      seen.add(key);
+    }
+  }
+  const renektonBaron = confirmed.find(({ slug, lane }) => slug === "renekton" && lane === "Baron");
+  assert.deepEqual(renektonBaron.rows.map(({ usageSharePercent }) => usageSharePercent), [13.6, 12.76]);
+  assert.match(renektonBaron.rows[1].note, /6.94%.*omit.*do not sum/);
   assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-10").length, 20);
   assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 12);
   assert.ok(confirmed.every(({ rank, region, rows }) =>
