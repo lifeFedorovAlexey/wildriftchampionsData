@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 test("ranked core snapshots keep source dates and verified role trios", () => {
   const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
   const dates = [...snapshots.matchAll(/^    date: "(\d{4}-\d{2}-\d{2})",$/gm)].map(([, date]) => date);
-  assert.equal(dates.length, 85);
+  assert.equal(dates.length, 97);
   assert.ok(dates.every((date) => date === "2026-12-09"));
 
   for (const [champion, lane] of [
@@ -80,6 +80,18 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     ["morgana", "mid"],
     ["morgana", "support"],
     ["milio", "support"],
+    ["nami", "support"],
+    ["nasus", "top"],
+    ["nautilus", "support"],
+    ["nautilus", "top"],
+    ["nidalee", "jungle"],
+    ["norra", "mid"],
+    ["nunu-and-willump", "jungle"],
+    ["olaf", "jungle"],
+    ["olaf", "top"],
+    ["ornn", "top"],
+    ["ornn", "support"],
+    ["pantheon", "jungle"],
     ["miss-fortune", "adc"],
   ]) {
     assert.match(snapshots, new RegExp('champion: "' + champion + '", lane: "' + lane + '"'));
@@ -116,7 +128,11 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "58,19%", "6,18%", "5%", "18,96%", "14,63%", "6,76%", "26,6%", "5,08%",
     "3,33%", "22,84%", "11,73%", "3,22%", "31,71%", "6,44%", "3,02%", "45,84%",
     "4,43%", "4,3%", "24,57%", "20,44%", "6,71%", "37,88%", "22,79%", "5,44%",
-    "25,21%", "7,48%"
+    "25,21%", "7,48%", "19,7%", "17,73%", "5,78%", "14,69%", "4,32%", "14,94%",
+    "13,8%", "10,33%", "22,04%", "4%", "39,6%", "19,55%", "2,45%", "16,68%",
+    "15,93%", "11,02%", "8,89%", "8,85%", "5,11%", "32,18%", "12,35%", "3,19%",
+    "20,86%", "5,33%", "3,9%", "21,67%", "8,34%", "2,99%", "19,32%", "8,64%",
+    "5,3%", "10,72%", "10,53%", "9,18%"
   ]) {
     assert.ok(snapshots.includes('["' + rate + '"'), rate);
   }
@@ -152,5 +168,5 @@ test("ranked core snapshots do not repeat unordered item trios per role and date
     assert.ok(rowCount >= 2 && rowCount <= 3, `unexpected core row count for ${champion} ${lane}: ${rowCount}`);
   }
 
-  assert.equal(blockCount, 85);
+  assert.equal(blockCount, 97);
 });

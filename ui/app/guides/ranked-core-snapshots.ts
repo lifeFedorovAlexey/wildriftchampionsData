@@ -763,6 +763,114 @@ export const rankedCoreSnapshots = [
       ["7,48%", "The Collector + Stormrazor + Mortal Reminder"],
     ],
   },
+  {
+    date: "2026-12-09",
+    champion: "nami", lane: "support", source: "https://wrchina.gg/c/nami/",
+    cores: [
+      ["19,7%", "Black Mist Scythe + Diadem of Songs + Echoes of Helia"],
+      ["17,73%", "Black Mist Scythe + Echoes of Helia + Ardent Censer"],
+      ["5,78%", "Black Mist Scythe + Imperial Mandate + Ardent Censer"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "nasus", lane: "top", source: "https://wrchina.gg/c/nasus/",
+    cores: [
+      ["14,69%", "Divine Sunderer + Sundered Sky + Serylda’s Grudge"],
+      ["7,36%", "Sundered Sky + Trinity Force + Thornmail"],
+      ["4,32%", "Trinity Force + Sundered Sky + Amaranth Twinguard"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "nautilus", lane: "support", source: "https://wrchina.gg/c/nautilus/",
+    cores: [
+      ["14,94%", "Bulwark of the Mountain + Zeke’s Convergence + Frozen Heart"],
+      ["13,8%", "Bulwark of the Mountain + Warmog’s Armor + Zeke’s Convergence"],
+      ["10,33%", "Bulwark of the Mountain + Warmog’s Armor + Frozen Heart"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "nautilus", lane: "top", source: "https://wrchina.gg/c/nautilus/",
+    cores: [
+      ["22,04%", "Thornmail + Hollow Radiance + Frozen Heart"],
+      ["4,6%", "Heartsteel + Thornmail + Hollow Radiance"],
+      ["4%", "Sunfire Aegis + Frozen Heart + Force of Nature"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "nidalee", lane: "jungle", source: "https://wrchina.gg/c/nidalee/",
+    cores: [
+      ["39,6%", "Lich Bane + Infinity Orb + Rabadon's Deathcap"],
+      ["19,55%", "Lich Bane + Stormsurge + Infinity Orb"],
+      ["2,45%", "Lich Bane + Infinity Orb + Zhonya's Hourglass"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "norra", lane: "mid", source: "https://wrchina.gg/c/norra/",
+    cores: [
+      ["16,68%", "Luden’s Echo + Horizon Focus + Rabadon’s Deathcap"],
+      ["15,93%", "Luden’s Echo + Horizon Focus + Banshee’s Veil"],
+      ["11,02%", "Luden’s Echo + Infinity Orb + Rabadon’s Deathcap"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "nunu-and-willump", lane: "jungle", source: "https://wrchina.gg/c/nunu-willump/",
+    cores: [
+      ["8,89%", "Sunfire Aegis + Randuin’s Omen + Force of Nature"],
+      ["8,85%", "Heartsteel + Radiant Virtue + Frozen Heart"],
+      ["5,11%", "Lich Bane + Rabadon’s Deathcap + Infinity Orb"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "olaf", lane: "jungle", source: "https://wrchina.gg/c/olaf/",
+    cores: [
+      ["32,18%", "Trinity Force + Zeke’s Convergence + Death’s Dance"],
+      ["12,35%", "Trinity Force + Death’s Dance + Sterak’s Gage"],
+      ["3,19%", "Trinity Force + Zeke’s Convergence + Force of Nature"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "olaf", lane: "top", source: "https://wrchina.gg/c/olaf/",
+    cores: [
+      ["20,86%", "Trinity Force + Zeke’s Convergence + Hullbreaker"],
+      ["5,33%", "Trinity Force + Zeke’s Convergence + Goredrinker"],
+      ["3,9%", "Trinity Force + Zeke’s Convergence + Sterak’s Gage"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "ornn", lane: "top", source: "https://wrchina.gg/c/ornn/",
+    cores: [
+      ["21,67%", "Heartsteel + Sunfire Aegis + Thornmail"],
+      ["8,34%", "Sunfire Aegis + Radiant Virtue + Warmog’s Armor"],
+      ["2,99%", "Heartsteel + Sunfire Aegis + Kaenic Rookern"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "ornn", lane: "support", source: "https://wrchina.gg/c/ornn/",
+    cores: [
+      ["19,32%", "Bulwark of the Mountain + Warmog’s Armor + Radiant Virtue"],
+      ["8,64%", "Bulwark of the Mountain + Heartsteel + Sunfire Aegis"],
+      ["5,3%", "Bulwark of the Mountain + Heartsteel + Hollow Radiance"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "pantheon", lane: "jungle", source: "https://wrchina.gg/c/pantheon/",
+    cores: [
+      ["10,72%", "Eclipse + Black Cleaver + Sundered Sky"],
+      ["10,53%", "Youmuu’s Ghostblade + Eclipse + Mortal Reminder"],
+      ["9,18%", "Duskblade of Draktharr + Blade of the Ruined King + Mortal Reminder"],
+    ],
+  },
 ] as const;
 
 export function hasRankedCoreSnapshot(championSlug: string) {
