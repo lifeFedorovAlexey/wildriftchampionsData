@@ -1067,7 +1067,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
         <section className={styles.panel} aria-labelledby="ranked-core-items">
           <h2 id="ranked-core-items" className={styles.panelTitle}>Ядра сборок: три предмета</h2>
           <p className={styles.riftEmptyState}>
-            Китай · Алмаз+ · {selectedRiftLaneLabel} · срез <time dateTime={rankedCoreSnapshot.date}>{rankedCoreSnapshot.date.slice(8, 10)}.{rankedCoreSnapshot.date.slice(5, 7)}.{rankedCoreSnapshot.date.slice(0, 4)}</time>
+            Китай · Алмаз+ · {selectedRiftLaneLabel} · патч {rankedCoreSnapshotPatch} · таблица обновлена <time dateTime={rankedCoreSnapshot.date}>{rankedCoreSnapshot.date.slice(8, 10)}.{rankedCoreSnapshot.date.slice(5, 7)}.{rankedCoreSnapshot.date.slice(0, 4)}</time>
           </p>
           <dl className={styles.rankedPatchGuide}>
             {rankedCoreSnapshot.cores.map(([pickRate, items, itemSlugs]) => {
