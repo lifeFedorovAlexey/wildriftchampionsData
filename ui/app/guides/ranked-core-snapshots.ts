@@ -11,6 +11,15 @@ export const rankedCoreSnapshots = [
     ],
   },
   {
+    date: "2026-12-10",
+    champion: "rammus", lane: "jungle", source: "https://wrchina.gg/c/rammus/",
+    cores: [
+      ["19,61%", "Thornmail + Iceborn Gauntlet + Amaranth Twinguard"],
+      ["17,29%", "Thornmail + Dawnshroud + Iceborn Gauntlet"],
+      ["5,55%", "Thornmail + Frozen Heart + Amaranth Twinguard"],
+    ],
+  },
+  {
     date: "2026-12-09",
     champion: "vayne", lane: "top", source: "https://wrchina.gg/c/vayne/",
     cores: [
