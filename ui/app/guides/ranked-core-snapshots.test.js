@@ -221,7 +221,7 @@ test("stale 7.3h role rows are quarantined with source provenance", () => {
   assert.ok(quarantine, "quarantine export is present");
   const entries = [...quarantine.matchAll(/capturedDate: "([^"]+)",\n    sourceDate: "([^"]+)", sourcePatch: "([^"]+)",\n    champion: "([^"]+)", lane: "([^"]+)", source: "([^"]+)",/g)];
   assert.equal(entries.length, 22);
-  assert.equal(new Set(entries.map(([, , , champion]) => champion)).size, 12);
+  assert.equal(new Set(entries.map(([, , , , champion]) => champion)).size, 12);
   const roleKeys = new Set();
   for (const [, capturedDate, sourceDate, sourcePatch, champion, lane, source] of entries) {
     assert.equal(capturedDate, "2026-12-09");
