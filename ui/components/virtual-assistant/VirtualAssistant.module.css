@@ -64,7 +64,7 @@
   max-height: min(var(--news-max-height),
     calc(var(--viewport-height) - var(--character-size) - var(--layout-gap)));
   overflow: auto;
-  padding: 14px 34px 14px 16px;
+  padding: 14px 16px;
   border: 1px solid rgba(154, 209, 255, 0.36);
   border-radius: 16px;
   background: linear-gradient(145deg, #121a35, #11152a);
@@ -101,7 +101,6 @@
   text-underline-offset: 2px;
 }
 
-.bubbleClose,
 .minimizeButton,
 .restoreButton {
   display: grid;
@@ -112,18 +111,6 @@
   color: #d8eaff;
   cursor: pointer;
   pointer-events: auto;
-}
-
-.bubbleClose {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border-color: transparent;
-  background: transparent;
-  font-size: 22px;
 }
 
 .minimizeButton {
@@ -137,8 +124,7 @@
 
 .characterButton:focus-visible,
 .restoreButton:focus-visible,
-.minimizeButton:focus-visible,
-.bubbleClose:focus-visible {
+.minimizeButton:focus-visible {
   outline: 2px solid #a5dcff;
   outline-offset: 2px;
 }

@@ -1,81 +1,139 @@
 .section {
   display: grid;
-  gap: 1rem;
-  padding: clamp(1rem, 3vw, 1.5rem);
+  gap: .7rem;
+  padding: clamp(.75rem, 2vw, 1.2rem);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-xl);
-  background: linear-gradient(155deg, #13213a, #0b1020 72%);
+  background: #0f1426;
   color: #f0f4fc;
 }
 
-.heading {
+.heading, .authorHeader, .headingLabel {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  gap: .45rem;
+  min-width: 0;
+}
+
+.heading, .authorHeader {
+  position: relative;
+}
+
+.heading {
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: .75rem;
 }
 
-.heading h2, .card h3 {
+.heading h2, .authorHeader h3 {
   margin: 0;
 }
 
-.heading h2 {
-  margin-top: .2rem;
+.authorHeader h3 {
+  font-size: .95rem;
+  overflow-wrap: anywhere;
 }
 
-.heading p, .card p {
-  margin: 0;
-  line-height: 1.55;
-}
-
-.heading p, .invitation {
-  color: #bdcbe2;
-}
-
-.patch {
-  display: inline-block;
-  color: #f0cb87;
-  font-weight: 650;
-  font-size: .82rem;
-}
-
-.cards {
+.cards, .opinionLines {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
-  gap: .8rem;
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
+.cards {
+  gap: .5rem;
+}
+
 .card {
   display: grid;
-  gap: .6rem;
   align-content: start;
+  gap: .35rem;
   min-width: 0;
-  padding: .9rem;
+  padding: .55rem .75rem .65rem;
   border: 1px solid var(--border-soft);
-  border-radius: .85rem;
+  border-radius: .7rem;
   background: #151f35;
   overflow-wrap: anywhere;
 }
 
-.action {
-  width: fit-content;
-  max-width: 100%;
-  padding: .28rem 0;
-  color: #a4dbff;
-  text-decoration: underline;
-  text-underline-offset: .22em;
-  overflow-wrap: anywhere;
+.patch {
+  display: inline-block;
+  margin-bottom: .15rem;
+  color: #f0cb87;
+  font-weight: 650;
+  font-size: .73rem;
 }
 
-.action:focus-visible {
+.opinionLines {
+  gap: .25rem;
+  font-size: .91rem;
+  line-height: 1.48;
+}
+
+.opinionLines li + li {
+  border-top: 1px solid var(--border-soft);
+  padding-top: .25rem;
+}
+
+.action, .source {
+  color: #a4dbff;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+}
+
+.source {
+  white-space: nowrap;
+  font-size: .84em;
+}
+
+.action:focus-visible, .source:focus-visible, .patch:focus-visible, .infoSummary:focus-visible {
   outline: 2px solid #a4dbff;
   outline-offset: 3px;
 }
 
+.infoSummary {
+  display: grid;
+  place-items: center;
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  list-style: none;
+  border-radius: 50%;
+  color: #a4dbff;
+  cursor: pointer;
+}
+
+.infoSummary::-webkit-details-marker {
+  display: none;
+}
+
+.infoPanel {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: calc(100% + .2rem);
+  inset-inline-start: 0;
+  inline-size: min(20rem, 100%);
+  padding: .65rem .75rem;
+  border: 1px solid #455471;
+  border-radius: .55rem;
+  background: #182239;
+  box-shadow: 0 .35rem 1rem #050817a0;
+  color: #d6dff0;
+  font-size: .85rem;
+  line-height: 1.45;
+}
+
+.infoPanel p {
+  margin: .2rem 0 0;
+}
+
+.opinionDate {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* Compact creator directory */
 .catalogSection {
@@ -208,6 +266,7 @@
 }
 
 .catalogAuthors {
+  container: creator-catalog / inline-size;
   min-width: 0;
 }
 
@@ -264,6 +323,30 @@
   overflow-wrap: anywhere;
 }
 
+.catalogCountry {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--text-soft);
+  font-size: .78rem;
+}
+
+.catalogCountry img {
+  display: block;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.catalogRegionNote {
+  margin: .55rem 0 0;
+  color: var(--text-soft);
+  font-size: .8rem;
+}
+
+.catalogRegionNote a {
+  color: #a4dbff;
+}
+
 .catalogPatchList {
   display: flex;
   flex-wrap: wrap;
@@ -281,6 +364,8 @@
 }
 
 .catalogDescription {
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   color: var(--text-soft);
   font-size: .9rem;
@@ -294,11 +379,19 @@
   font-size: .88rem;
 }
 
-@media (max-width: 40rem) {
+@container creator-catalog (max-width: 55rem) {
+  .catalogCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container creator-catalog (max-width: 36rem) {
   .catalogCards {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
+@media (max-width: 40rem) {
   .catalogStatsTable,
   .catalogStatsTable tbody {
     display: block;
