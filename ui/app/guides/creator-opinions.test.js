@@ -134,7 +134,7 @@ test("Усатый’s December 2 stream has five new contextual claims with exa
 
 test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 143);
+  assert.equal(opinions.length, 147);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
   assert.deepEqual(slugs, ["ahri","akali","ambessa","ashe","aurora","brand","braum","caitlyn","chogath","corki","darius","draven","ekko","ezreal","galio","garen","graves","heimerdinger","irelia","jarvan-iv","jayce","jhin","jinx","kaisa","kalista","khazix","kindred","kogmaw","ksante","lee-sin","leona","lissandra","lucian","malphite","master-yi","miss-fortune","mordekaiser","olaf","pantheon","poppy","reksai","riven","samira","senna","sett","shen","sivir","smolder","sylas","syndra","tristana","twisted-fate","twitch","urgot","varus","vayne","vi","volibear","wukong","xayah","yasuo","yone","yuumi","zed","zeri"]);
   for (const slug of slugs) {
@@ -345,7 +345,7 @@ test("personazh’s fully reviewed 7.3g sources keep their exact dates, champion
 
 test("patch statistics count a source video only once across its opinions", () => {
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
-    { version: "7.3g", authors: 10, videos: 28, champions: 65, opinions: 143 });
+    { version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
     { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
@@ -505,7 +505,7 @@ test("p0oh's fully reviewed 7.3g match analysis keeps five separate timed opinio
     ["poppy", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=4810s", "1:20:10", "2026-12-07", null],
     ["zed", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=5701s", "1:35:01", "2026-12-07", null],
   ]);
-  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 143);
+  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 147);
 });
 
 test("international catalog uses sourced regions, local flags, and separate creator links", () => {
@@ -551,7 +551,7 @@ test("Infirst’s fully reviewed 7.3g source keeps four author-attributed evalua
     ["darius", "4ydCXEouXS0", "3:43", "2026-12-02"],
   ]);
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 10, videos: 28, champions: 65, opinions: 143,
+    version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147,
   });
 });
 
@@ -569,7 +569,7 @@ test("Infirst’s fully reviewed December 6 commentary keeps five contextual cha
   ]);
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 10, videos: 28, champions: 65, opinions: 143,
+    version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147,
   });
 });
 
@@ -588,7 +588,7 @@ test("Infirst’s fully reviewed November 29 commentary keeps five contextual op
   ]);
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 10, videos: 28, champions: 65, opinions: 143,
+    version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147,
   });
 });
 
@@ -607,7 +607,7 @@ test("Rebengga’s fully reviewed December 6 Master Yi guide keeps six distinct 
   ]);
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 10, videos: 28, champions: 65, opinions: 143,
+    version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147,
   });
 });
 
@@ -626,7 +626,7 @@ test("SOSASUMBA's December 2 stream keeps three distinct contextual 7.3g opinion
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.equal(opinionsForPatch("7.3h").some(({ sourceUrl }) => sourceUrl.includes("gWVVHGePtdA")), false);
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 10, videos: 28, champions: 65, opinions: 143,
+    version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147,
   });
 });
 
@@ -647,7 +647,7 @@ test("Unfrknown's December 7 stream keeps contextual K'Sante, Ambessa and Jayce 
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.equal(opinionsForPatch("7.3h").some(({ sourceUrl }) => sourceUrl.includes("1NJ5JUKB-UE")), false);
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 10, videos: 28, champions: 65, opinions: 143,
+    version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147,
   });
 });
 
@@ -676,6 +676,6 @@ test("Rebengga’s fully reviewed December 7 stream keeps thirteen distinct cont
   assert.equal(galioOpinion?.opinion, "Считает Галио естественным контрпиком для AP-ассассинов.");
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 10, videos: 28, champions: 65, opinions: 143,
+    version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147,
   });
 });
