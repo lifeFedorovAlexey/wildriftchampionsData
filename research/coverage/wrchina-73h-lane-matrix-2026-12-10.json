@@ -2996,7 +2996,7 @@
       "cnHeroId": 10139,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "The selected card is explicitly labeled 7.3g with data dated 2026-12-09. Its Diamond+ Mid block is also dated 2026-12-09, but the page does not explicitly associate that block with 7.3h, so it is not accepted as current.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -3013,8 +3013,8 @@
         {
           "lane": "Mid",
           "status": "not_confirmed_for_7_3h",
-          "sourceUrl": "https://wrchina.gg/c/mel/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "sourceUrl": "https://wrchina.gg/?champ=10139",
+          "reason": "The selected card is labeled 7.3g; the Diamond+ Mid block says upd. 2026-12-09 but does not explicitly tie the table to 7.3h. Excluded from current 7.3h coverage."
         },
         {
           "lane": "Duo (ADC)",
