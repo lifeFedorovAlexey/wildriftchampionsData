@@ -23,14 +23,14 @@
     "@google/model-viewer": "^4.4.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
-    "cheerio": "^1.2.0",
     "next": "^16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
     "recharts": "^3.11.3",
     "styled-components": "^6.7.0",
-    "wildriftchampions": "file:.."
+    "wildriftchampions": "file:..",
+    "jsdom": "^31.0.1"
   },
   "overrides": {
     "minimatch@>=7 <12": "^11.0.1",
@@ -39,8 +39,7 @@
     "sharp": "^0.35.5",
     "@next/eslint-plugin-next": {
       "fast-glob": "file:../../../tools/next-eslint-glob"
-    },
-    "css-what": "8.1.0"
+    }
   },
   "devDependencies": {
     "@eslint/compat": "^2.1.1",

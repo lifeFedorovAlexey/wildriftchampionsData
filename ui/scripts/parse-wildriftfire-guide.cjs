@@ -3,7 +3,7 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const https = require("node:https");
-const cheerio = require("cheerio");
+const { JSDOM } = require("jsdom");
 const {
   WILDRIFTFIRE_GUIDE_SLUG_ALIASES,
   repairGuideText,
@@ -21,6 +21,101 @@ const OUTPUT_ROOT = path.join(
   "wildriftfire",
   "guides",
 );
+
+class DomQuery {
+  constructor(nodes = [], previous = null) {
+    this.nodes = nodes.filter(Boolean);
+    this.previous = previous;
+  }
+
+  get length() {
+    return this.nodes.length;
+  }
+
+  first() {
+    return new DomQuery(this.nodes.slice(0, 1), this);
+  }
+
+  last() {
+    return new DomQuery(this.nodes.slice(-1), this);
+  }
+
+  attr(name) {
+    return this.nodes[0]?.getAttribute?.(name) ?? undefined;
+  }
+
+  text() {
+    return this.nodes.map((node) => node.textContent || "").join("");
+  }
+
+  children(selector) {
+    const children = this.nodes.flatMap((node) =>
+      Array.from(node.children || []).filter(
+        (child) => !selector || child.matches(selector),
+      ),
+    );
+    return new DomQuery(children, this);
+  }
+
+  find(selector) {
+    const descendants = this.nodes.flatMap((node) =>
+      Array.from(node.querySelectorAll(selector)),
+    );
+    return new DomQuery(descendants, this);
+  }
+
+  toArray() {
+    return this.nodes.slice();
+  }
+
+  each(callback) {
+    this.nodes.forEach(callback);
+    return this;
+  }
+
+  not(selector) {
+    return new DomQuery(
+      this.nodes.filter((node) => !node.matches(selector)),
+      this,
+    );
+  }
+
+  clone() {
+    return new DomQuery(
+      this.nodes.map((node) => node.cloneNode(true)),
+      this,
+    );
+  }
+
+  remove() {
+    for (const node of this.nodes) {
+      node.parentNode?.removeChild(node);
+    }
+    return this;
+  }
+
+  end() {
+    return this.previous || new DomQuery();
+  }
+
+  hasClass(className) {
+    return this.nodes[0]?.classList?.contains(className) || false;
+  }
+}
+
+function loadHtml(markup) {
+  const document = new JSDOM(markup).window.document;
+
+  return function query(selector) {
+    if (selector instanceof DomQuery) return selector;
+    if (typeof selector === "string") {
+      return new DomQuery(Array.from(document.querySelectorAll(selector)));
+    }
+    if (Array.isArray(selector)) return new DomQuery(selector);
+    if (selector?.nodeType) return new DomQuery([selector]);
+    return new DomQuery();
+  };
+}
 
 function warnSlugLookup({ service, requestedSlug, candidateSlug = "", source = "", status = "" }) {
   const parts = [
@@ -333,6 +428,17 @@ function parseGuideVariants($) {
     .filter((variant) => variant.guideId);
 }
 
+function findChampionRelationSection($, root, heading) {
+  return (
+    $(root)
+      .find(".wf-champion__data__counters")
+      .toArray()
+      .find((section) =>
+        cleanText($(section).find("h2").first().text()).includes(heading),
+      ) || []
+  );
+}
+
 function parseVariantData($, guideId) {
   const pickRoot = (selector) => {
     const byGuideId = $(`${selector}[data-guide-id="${guideId}"]`).first();
@@ -381,11 +487,11 @@ function parseVariantData($, guideId) {
     skillOrder: parseSkillOrder($, skillsRoot),
     counters: parseChampionCards(
       $,
-      skillsRoot.find('.wf-champion__data__counters:has(h2:contains("Countered By"))').first(),
+      findChampionRelationSection($, skillsRoot, "Countered By"),
     ),
     synergies: parseChampionCards(
       $,
-      skillsRoot.find('.wf-champion__data__counters:has(h2:contains("Synergizes With"))').first(),
+      findChampionRelationSection($, skillsRoot, "Synergizes With"),
     ),
   };
 }
@@ -486,7 +592,7 @@ function parseChapters($) {
 function parseTooltipPayload(html) {
   if (!html) return null;
 
-  const $ = cheerio.load(html);
+  const $ = loadHtml(html);
   const root = $(".tt").first();
 
   if (!root.length) return null;
@@ -751,7 +857,7 @@ function buildDictionaries(data) {
 }
 
 function parseGuide(html, sourceUrl, requestedSlug) {
-  const $ = cheerio.load(html);
+  const $ = loadHtml(html);
   const info = parseInfoMap($);
   const championName = cleanText($(".champion__desc .name").first().text());
   const championTitle = cleanText($(".champion__desc .title").first().text());

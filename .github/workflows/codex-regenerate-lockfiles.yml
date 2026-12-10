@@ -1,0 +1,45 @@
+name: Temporary lockfile regeneration
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - package.json
+      - ui/package.json
+      - .github/workflows/codex-regenerate-lockfiles.yml
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+      - name: Regenerate root lock
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Regenerate UI lock
+        run: npm install --prefix ui --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Install to validate dependency trees
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix ui --ignore-scripts --no-audit --no-fund
+      - name: Check dependency trees, audits, and SBOMs
+        run: |
+          npm ls
+          npm --prefix ui ls
+          npm audit --audit-level=moderate
+          npm --prefix ui audit --audit-level=moderate
+          npm sbom --sbom-format=cyclonedx > root.cdx.json
+          npm --prefix ui sbom --sbom-format=cyclonedx > ui.cdx.json
+      - name: Print generated lockfiles for the GitHub-only update
+        run: |
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          for label, filename in (("ROOT", "package-lock.json"), ("UI", "ui/package-lock.json")):
+              encoded = base64.b64encode(Path(filename).read_bytes()).decode("ascii")
+              for index in range(0, len(encoded), 3000):
+                  print(f"LOCKFILE_{label}_{index // 3000:04d}={encoded[index:index + 3000]}")
+          PY
