@@ -34,9 +34,9 @@
     "previouslyPublishedChampionsSkipped": 4,
     "laneSlots": 720,
     "currentLaneSlotsConfirmed": 32,
-    "staleLaneObservations": 98,
+    "staleLaneObservations": 103,
     "previouslyPublishedLaneSlotsSkipped": 19,
-    "otherLaneSlotsUnconfirmed": 571,
+    "otherLaneSlotsUnconfirmed": 566,
     "acceptedFullSixItemFiveRuneSpellLoadouts": 0
   },
   "rules": [
@@ -202,7 +202,7 @@
       "cnHeroId": 10100,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Mid: The Diamond+ Mid build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -218,9 +218,14 @@
         },
         {
           "lane": "Mid",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/akshan/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Mid build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-09",
+          "pageStatsUpdatedDate": "2026-12-09",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Duo (ADC)",
@@ -729,13 +734,18 @@
       "cnHeroId": 10055,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Baron: The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/camille/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-09",
+          "pageStatsUpdatedDate": "2026-12-09",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Jungle",
@@ -817,7 +827,7 @@
       "cnHeroId": 10060,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Duo (ADC): The Diamond+ Duo (ADC) build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -839,9 +849,14 @@
         },
         {
           "lane": "Duo (ADC)",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/corki/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Duo (ADC) build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-09",
+          "pageStatsUpdatedDate": "2026-12-09",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Support",
@@ -905,7 +920,7 @@
       "cnHeroId": 10013,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Jungle: The Diamond+ Jungle build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -915,9 +930,14 @@
         },
         {
           "lane": "Jungle",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/diana/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Jungle build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-09",
+          "pageStatsUpdatedDate": "2026-12-09",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Mid",
@@ -2678,7 +2698,7 @@
       "cnHeroId": 10044,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Support: The Diamond+ Support build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -2706,9 +2726,14 @@
         },
         {
           "lane": "Support",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/leona/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Support build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-09",
+          "pageStatsUpdatedDate": "2026-12-09",
+          "region": "China",
+          "rank": "Diamond+"
         }
       ]
     },
@@ -4602,7 +4627,7 @@
       "cnHeroId": 10049,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Fresh stats timestamp does not change the explicit 7.3f label; selected card data is 7.3g.",
+      "pageReason": "Jungle: The Diamond+ Jungle build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -4615,7 +4640,11 @@
           "status": "stale_observation_only",
           "observedPatch": "7.3f",
           "sourceUrl": "https://wrchina.gg/c/shyvana/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "reason": "The Diamond+ Jungle build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
+          "sourceDate": "2026-12-09",
+          "pageStatsUpdatedDate": "2026-12-09",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Mid",
@@ -4642,14 +4671,18 @@
       "cnHeroId": 10096,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Baron core-item/rune excerpt is explicitly 7.3f despite the fresh stats timestamp.",
+      "pageReason": "Baron: The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
           "status": "stale_observation_only",
           "observedPatch": "7.3f",
           "sourceUrl": "https://wrchina.gg/c/singed/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "reason": "The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
+          "sourceDate": "2026-12-09",
+          "pageStatsUpdatedDate": "2026-12-09",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Jungle",
@@ -5049,7 +5082,7 @@
       "cnHeroId": 10024,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Mid core-item/rune excerpt is explicitly 7.3f despite the fresh stats timestamp.",
+      "pageReason": "Mid: The Diamond+ Mid build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -5068,7 +5101,11 @@
           "status": "stale_observation_only",
           "observedPatch": "7.3f",
           "sourceUrl": "https://wrchina.gg/c/syndra/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "reason": "The Diamond+ Mid build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
+          "sourceDate": "2026-12-09",
+          "pageStatsUpdatedDate": "2026-12-09",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Duo (ADC)",
@@ -5133,7 +5170,7 @@
       "cnHeroId": 10128,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Fresh stats timestamp does not change the explicit 7.3f label; selected card data is 7.3g.",
+      "pageReason": "Jungle: The Diamond+ Jungle build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -5146,7 +5183,11 @@
           "status": "stale_observation_only",
           "observedPatch": "7.3f",
           "sourceUrl": "https://wrchina.gg/c/talon/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "reason": "The Diamond+ Jungle build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
+          "sourceDate": "2026-12-09",
+          "pageStatsUpdatedDate": "2026-12-09",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Mid",
@@ -5485,7 +5526,7 @@
       "cnHeroId": 10053,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Explicitly 7.3f; selected card snapshot is older 7.3g.",
+      "pageReason": "Jungle: The Diamond+ Jungle build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -5498,7 +5539,11 @@
           "status": "stale_observation_only",
           "observedPatch": "7.3f",
           "sourceUrl": "https://wrchina.gg/c/twitch/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "reason": "The Diamond+ Jungle build section is explicitly patch 7.3f; page stats were updated 2026-12-03. Historical only, not current 7.3h.",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Mid",
