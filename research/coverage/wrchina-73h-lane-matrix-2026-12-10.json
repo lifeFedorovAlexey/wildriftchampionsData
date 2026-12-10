@@ -34,9 +34,9 @@
     "previouslyPublishedChampionsSkipped": 4,
     "laneSlots": 720,
     "currentLaneSlotsConfirmed": 32,
-    "staleLaneObservations": 77,
+    "staleLaneObservations": 82,
     "previouslyPublishedLaneSlotsSkipped": 19,
-    "otherLaneSlotsUnconfirmed": 592,
+    "otherLaneSlotsUnconfirmed": 587,
     "acceptedFullSixItemFiveRuneSpellLoadouts": 0
   },
   "rules": [
@@ -314,7 +314,7 @@
       "cnHeroId": 10004,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Jungle: The Diamond+ Jungle build section is on patch 7.3f; page stats were updated 2026-11-26. Historical observation only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -324,9 +324,14 @@
         },
         {
           "lane": "Jungle",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/amumu/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Jungle build section is on patch 7.3f; page stats were updated 2026-11-26. Historical observation only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-11-26",
+          "pageStatsUpdatedDate": "2026-11-26",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Mid",
@@ -1077,7 +1082,7 @@
       "cnHeroId": 10098,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Duo (ADC): The Diamond+ Duo (ADC) role block is dated 2026-12-08, before the 7.3h release on 2026-12-09; the page excerpt does not expose an explicit patch label. Historical observation only.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -1099,9 +1104,13 @@
         },
         {
           "lane": "Duo (ADC)",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/ezreal/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Duo (ADC) role block is dated 2026-12-08, before the 7.3h release on 2026-12-09; the page excerpt does not expose an explicit patch label. Historical observation only.",
+          "observedPatch": null,
+          "sourceDate": "2026-12-08",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Support",
@@ -1949,7 +1958,7 @@
       "cnHeroId": 10022,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Duo (ADC): The Diamond+ Duo (ADC) build section is explicitly on patch 7.3f and stats were updated 2026-11-22. Historical observation only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -1971,9 +1980,14 @@
         },
         {
           "lane": "Duo (ADC)",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/jhin/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Duo (ADC) build section is explicitly on patch 7.3f and stats were updated 2026-11-22. Historical observation only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-11-22",
+          "pageStatsUpdatedDate": "2026-11-22",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Support",
@@ -3183,7 +3197,7 @@
       "cnHeroId": 10028,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Excerpt exposed individual item/rune frequencies and a leaderboard snapshot, but no patch-labelled lane build table; do not treat individual item frequency as a triple.",
+      "pageReason": "Excerpt exposed individual item/rune frequencies and a leaderboard snapshot, but no patch-labelled lane build table; do not treat individual item frequency as a triple. Mid: The Diamond+ Mid build section is explicitly on patch 7.3f and stats were updated 2026-12-03. Historical observation only, not current 7.3h. Support: The Diamond+ Support build section is explicitly on patch 7.3f and stats were updated 2026-12-03. Historical observation only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -3199,9 +3213,14 @@
         },
         {
           "lane": "Mid",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/morgana/",
-          "reason": "Excerpt exposed individual item/rune frequencies and a leaderboard snapshot, but no patch-labelled lane build table; do not treat individual item frequency as a triple."
+          "reason": "The Diamond+ Mid build section is explicitly on patch 7.3f and stats were updated 2026-12-03. Historical observation only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Duo (ADC)",
@@ -3211,9 +3230,14 @@
         },
         {
           "lane": "Support",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/morgana/",
-          "reason": "Excerpt exposed individual item/rune frequencies and a leaderboard snapshot, but no patch-labelled lane build table; do not treat individual item frequency as a triple."
+          "reason": "The Diamond+ Support build section is explicitly on patch 7.3f and stats were updated 2026-12-03. Historical observation only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         }
       ]
     },
