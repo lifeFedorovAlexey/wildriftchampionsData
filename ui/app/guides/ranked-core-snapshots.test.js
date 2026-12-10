@@ -279,6 +279,7 @@ test("ranked core snapshots do not repeat unordered item trios per role and date
 });
 
 test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", () => {
+  const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
   const current = JSON.parse(readFileSync(new URL("../../../research/coverage/wrchina-73h-lane-matrix-2026-12-10.json", import.meta.url), "utf8"));
   const historical = JSON.parse(readFileSync(new URL("../../../research/coverage/wrchina-73h-lane-matrix-2026-12-09.json", import.meta.url), "utf8"));
   assert.equal(current.snapshotDate, "2026-12-10");
@@ -290,8 +291,8 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     championPagesQueried: 140,
     previouslyPublishedChampionsSkipped: 4,
     laneSlots: 720,
-    currentLaneSlotsConfirmed: 33,
-    staleLaneObservations: 105,
+    currentLaneSlotsConfirmed: 35,
+    staleLaneObservations: 103,
     previouslyPublishedLaneSlotsSkipped: 19,
     otherLaneSlotsUnconfirmed: 563,
     acceptedFullSixItemFiveRuneSpellLoadouts: 0,
@@ -299,7 +300,7 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   const confirmed = current.entries.flatMap(({ slug, laneChecks }) => laneChecks
     .filter(({ status }) => status === "confirmed_current_7_3h_core_triples")
     .map(({ lane, statsUpdated, rank, region, rows }) => ({ slug, lane, statsUpdated, rank, region, rows })));
-  assert.equal(confirmed.length, 33);
+  assert.equal(confirmed.length, 35);
   const expectedStale = [
     ["amumu", "Jungle", "7.3f", "2026-11-26", "2026-11-26"],
     ["jhin", "Duo (ADC)", "7.3f", "2026-11-22", "2026-11-22"],
@@ -342,8 +343,6 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     ["ashe", "Duo (ADC)", "7.3f", "2026-12-08", "2026-12-08"],
     ["draven", "Duo (ADC)", "7.3f", "2026-12-08", "2026-12-08"],
     ["blitzcrank", "Support", "7.3f", "2026-12-08", "2026-12-08"],
-    ["irelia", "Baron", "7.3f", "2026-12-08", "2026-12-08"],
-    ["yuumi", "Support", "7.3f", "2026-12-08", "2026-12-08"],
   ];
   for (const [slug, lane, patch, sourceDate, pageDate] of expectedStale) {
     const entry = current.entries.find((candidate) => candidate.slug === slug);
@@ -367,6 +366,43 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
       seen.add(key);
     }
   }
+  const ireliaBaron = confirmed.find(({ slug, lane }) => slug === "irelia" && lane === "Baron");
+  assert.ok(ireliaBaron);
+  assert.equal(ireliaBaron.statsUpdated, "2026-12-09");
+  assert.equal(ireliaBaron.rank, "Diamond+");
+  assert.equal(ireliaBaron.region, "China");
+  assert.deepEqual(ireliaBaron.rows.map(({ itemsInSourceDisplayOrder, usageSharePercent }) => ({
+    items: itemsInSourceDisplayOrder,
+    share: usageSharePercent,
+  })), [
+    { items: ["Trinity Force", "Blade of The Ruined King", "Death's Dance"], share: 10.89 },
+    { items: ["Blade of The Ruined King", "Hullbreaker", "Kraken Slayer"], share: 8.35 },
+    { items: ["Blade of The Ruined King", "Hullbreaker", "Terminus"], share: 6.28 },
+  ]);
+  const ireliaCell = current.entries.find(({ slug }) => slug === "irelia").laneChecks.find(({ lane }) => lane === "Baron");
+  assert.equal(ireliaCell.observedPatch, "7.3h");
+  assert.equal(ireliaCell.sourceUrl, "https://wrchina.gg/c/irelia/");
+  assert.ok(snapshots.includes('champion: "irelia", lane: "top", source: "https://wrchina.gg/c/irelia/'));
+  assert.ok(snapshots.includes('["10,89%", "Trinity Force + Blade of The Ruined King + Death\'s Dance"]'));
+
+  const yuumiSupport = confirmed.find(({ slug, lane }) => slug === "yuumi" && lane === "Support");
+  assert.ok(yuumiSupport);
+  assert.equal(yuumiSupport.statsUpdated, "2026-12-09");
+  assert.equal(yuumiSupport.rank, "Diamond+");
+  assert.equal(yuumiSupport.region, "China");
+  assert.deepEqual(yuumiSupport.rows.map(({ itemsInSourceDisplayOrder, usageSharePercent }) => ({
+    items: itemsInSourceDisplayOrder,
+    share: usageSharePercent,
+  })), [
+    { items: ["Black Mist Scythe", "Ardent Censer", "Harmonic Echo"], share: 28.46 },
+    { items: ["Black Mist Scythe", "Diadem of Songs", "Ardent Censer"], share: 25.99 },
+    { items: ["Black Mist Scythe", "Ardent Censer", "Mikael's Blessing"], share: 9.77 },
+  ]);
+  const yuumiCell = current.entries.find(({ slug }) => slug === "yuumi").laneChecks.find(({ lane }) => lane === "Support");
+  assert.equal(yuumiCell.observedPatch, "7.3h");
+  assert.equal(yuumiCell.sourceUrl, "https://wrchina.gg/c/yuumi/");
+  assert.ok(snapshots.includes('champion: "yuumi", lane: "support", source: "https://wrchina.gg/c/yuumi/'));
+  assert.ok(snapshots.includes('["9,77%", "Black Mist Scythe + Ardent Censer + Mikael’s Blessing"]'));
   const ezrealAdc = confirmed.find(({ slug, lane }) => slug === "ezreal" && lane === "Duo (ADC)");
   assert.ok(ezrealAdc);
   assert.equal(ezrealAdc.statsUpdated, "2026-12-09");
@@ -386,7 +422,7 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   assert.deepEqual(renektonBaron.rows.map(({ usageSharePercent }) => usageSharePercent), [13.6, 12.76]);
   assert.match(renektonBaron.rows[1].note, /6.94%.*omit.*do not sum/);
   assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-10").length, 20);
-  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 13);
+  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 15);
   assert.ok(confirmed.every(({ rank, region, rows }) =>
     rank === "Diamond+" && region === "China" && rows.length >= 2 && rows.every(({ itemsInSourceDisplayOrder, usageSharePercent }) =>
       itemsInSourceDisplayOrder.length === 3 && Number.isFinite(usageSharePercent))));
