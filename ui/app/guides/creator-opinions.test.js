@@ -454,7 +454,7 @@ test("p0oh's fully reviewed 7.3g match analysis keeps five separate timed opinio
     ["poppy", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=4810s", "1:20:10", "2026-12-07", null],
     ["zed", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=5701s", "1:35:01", "2026-12-07", null],
   ]);
-  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 122);
+  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 124);
 });
 
 test("international catalog uses sourced regions, local flags, and separate creator links", () => {
