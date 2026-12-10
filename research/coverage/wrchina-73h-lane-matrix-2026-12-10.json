@@ -34,9 +34,9 @@
     "previouslyPublishedChampionsSkipped": 4,
     "laneSlots": 720,
     "currentLaneSlotsConfirmed": 32,
-    "staleLaneObservations": 69,
+    "staleLaneObservations": 77,
     "previouslyPublishedLaneSlotsSkipped": 19,
-    "otherLaneSlotsUnconfirmed": 600,
+    "otherLaneSlotsUnconfirmed": 592,
     "acceptedFullSixItemFiveRuneSpellLoadouts": 0
   },
   "rules": [
@@ -509,7 +509,7 @@
       "cnHeroId": 10105,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "The page is explicitly labeled 7.3f; the current homepage says Bard has no current Diamond+ ranked data, which is not treated as evidence that Bard is unplayed.",
+      "pageReason": "Support: The page has a 7.3h badge, but its Diamond+ Support build section is within stats updated 2026-12-03, before the 7.3h release; stale only.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -537,9 +537,14 @@
         },
         {
           "lane": "Support",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/bard/",
-          "reason": "The page is explicitly labeled 7.3f; the current homepage says Bard has no current Diamond+ ranked data, which is not treated as evidence that Bard is unplayed."
+          "reason": "The page has a 7.3h badge, but its Diamond+ Support build section is within stats updated 2026-12-03, before the 7.3h release; stale only.",
+          "observedPatch": "7.3h",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         }
       ]
     },
@@ -587,7 +592,7 @@
       "cnHeroId": 10119,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Mid: The Diamond+ Mid role block says upd. 2026-12-08, while page stats say 2026-12-03; both dates precede the 7.3h release, so stale only.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -603,9 +608,14 @@
         },
         {
           "lane": "Mid",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/brand/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Mid role block says upd. 2026-12-08, while page stats say 2026-12-03; both dates precede the 7.3h release, so stale only.",
+          "observedPatch": "7.3h",
+          "sourceDate": "2026-12-08",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Duo (ADC)",
@@ -743,19 +753,29 @@
       "cnHeroId": 10088,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Baron: The page has a 7.3h badge, but its Diamond+ Baron build section is within stats updated 2026-12-03, before the 7.3h release; stale only. Jungle: The page has a 7.3h badge, but its Diamond+ Jungle build section is within stats updated 2026-12-03, before the 7.3h release; stale only.",
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/chogath/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The page has a 7.3h badge, but its Diamond+ Baron build section is within stats updated 2026-12-03, before the 7.3h release; stale only.",
+          "observedPatch": "7.3h",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Jungle",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/chogath/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The page has a 7.3h badge, but its Diamond+ Jungle build section is within stats updated 2026-12-03, before the 7.3h release; stale only.",
+          "observedPatch": "7.3h",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Mid",
@@ -1297,7 +1317,7 @@
       "cnHeroId": 10099,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Mid: The page carries a 7.3h badge, but its Diamond+ Mid table/page stats are dated 2026-12-03, before the 7.3h release; stale only.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -1313,9 +1333,14 @@
         },
         {
           "lane": "Mid",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/galio/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The page carries a 7.3h badge, but its Diamond+ Mid table/page stats are dated 2026-12-03, before the 7.3h release; stale only.",
+          "observedPatch": "7.3h",
+          "sourceDate": "2026-12-03",
+          "pageStatsUpdatedDate": "2026-12-03",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Duo (ADC)",
@@ -3114,13 +3139,18 @@
       "cnHeroId": 10035,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Baron: The Diamond+ Baron table is explicitly on patch 7.3f and updated 2026-12-05; historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/mordekaiser/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Baron table is explicitly on patch 7.3f and updated 2026-12-05; historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-05",
+          "pageStatsUpdatedDate": "2026-12-05",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Jungle",
@@ -4687,13 +4717,18 @@
       "cnHeroId": 10138,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Baron: The Diamond+ Baron role block is dated 2026-12-05, before the 7.3h release; stale only. Duo (ADC): The Diamond+ Duo (ADC) role block is dated 2026-12-05, before the 7.3h release; stale only.",
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/smolder/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Baron role block is dated 2026-12-05, before the 7.3h release; stale only.",
+          "observedPatch": "7.3h",
+          "sourceDate": "2026-12-05",
+          "pageStatsUpdatedDate": "2026-12-05",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Jungle",
@@ -4709,9 +4744,14 @@
         },
         {
           "lane": "Duo (ADC)",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/smolder/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Duo (ADC) role block is dated 2026-12-05, before the 7.3h release; stale only.",
+          "observedPatch": "7.3h",
+          "sourceDate": "2026-12-05",
+          "pageStatsUpdatedDate": "2026-12-05",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Support",
