@@ -72,9 +72,25 @@ test("SOSASUMBA’s November 28 stream adds one verified, dated Olaf opinion", (
   assert.match(entries[0].opinion, /Олафа/);
 });
 
+test("Усатый’s December 8 stream adds two dated, contextual opinions", () => {
+  const entries = opinionsForPatch("7.3g").filter(({ author, sourceUrl }) =>
+    author.id === "usaty" && new URL(sourceUrl).searchParams.get("v") === "yrO7LGDqyl8")
+    .sort((a, b) => Number(new URL(a.sourceUrl).searchParams.get("t").slice(0, -1)) -
+      Number(new URL(b.sourceUrl).searchParams.get("t").slice(0, -1)));
+  assert.deepEqual(entries.map(({ championSlug, time, publishedDate, sourceUrl }) => [
+    championSlug, time, publishedDate, new URL(sourceUrl).searchParams.get("t"),
+  ]), [
+    ["khazix", "10:59", "2026-12-08", "659s"],
+    ["khazix", "17:05", "2026-12-08", "1025s"],
+    ["varus", "38:35", "2026-12-08", "2315s"],
+  ]);
+  assert.match(entries[1].opinion, /выгоднее прокачать E/);
+  assert.match(entries[2].opinion, /Варуса/);
+});
+
 test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 122);
+  assert.equal(opinions.length, 124);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
   assert.deepEqual(slugs, ["ahri","akali","ambessa","ashe","aurora","brand","braum","caitlyn","corki","darius","draven","ekko","ezreal","garen","graves","heimerdinger","irelia","jarvan-iv","jayce","jhin","jinx","kaisa","kalista","khazix","kogmaw","ksante","lee-sin","leona","lissandra","lucian","master-yi","miss-fortune","mordekaiser","olaf","pantheon","poppy","reksai","samira","senna","sett","shen","sivir","smolder","sylas","syndra","tristana","twisted-fate","twitch","varus","vayne","volibear","wukong","xayah","yasuo","yone","yuumi","zed","zeri"]);
   for (const slug of slugs) {
@@ -82,10 +98,10 @@ test("patch opinions match their guides and are never copied to later patches", 
     const expectedCounts = {
       akali: 1, ahri: 2, ashe: 2, aurora: 4, braum: 2, caitlyn: 1, corki: 1, darius: 3, draven: 1, ekko: 1,
       ezreal: 1, garen: 5, graves: 1, heimerdinger: 3, irelia: 6, "jarvan-iv": 1, jayce: 1, jhin: 1, jinx: 1, kaisa: 2,
-      kalista: 2, khazix: 1, kogmaw: 1, ksante: 1, "lee-sin": 2, lucian: 2, "master-yi": 6, "miss-fortune": 1, mordekaiser: 1, olaf: 1,
+      kalista: 2, khazix: 2, kogmaw: 1, ksante: 1, "lee-sin": 2, lucian: 2, "master-yi": 6, "miss-fortune": 1, mordekaiser: 1, olaf: 1,
       pantheon: 1, poppy: 1, reksai: 16, samira: 1, senna: 1, sett: 1, shen: 2, sivir: 1, smolder: 7, sylas: 6, syndra: 1,
       ambessa: 3, brand: 2, leona: 1, lissandra: 1,
-      tristana: 1, twitch: 1, "twisted-fate": 1, varus: 1, vayne: 6, volibear: 1, wukong: 1, xayah: 2, yasuo: 1, yone: 1, yuumi: 1, zed: 1, zeri: 1,
+      tristana: 1, twitch: 1, "twisted-fate": 1, varus: 2, vayne: 6, volibear: 1, wukong: 1, xayah: 2, yasuo: 1, yone: 1, yuumi: 1, zed: 1, zeri: 1,
     };
     assert.equal(forChampion.length, expectedCounts[slug]);
     assert.deepEqual(forChampion, opinionsForChampion(slug).filter(({ patchVersion }) => patchVersion === archivePatch));
@@ -278,7 +294,7 @@ test("personazh’s fully reviewed 7.3g sources keep their exact dates, champion
 
 test("patch statistics count a source video only once across its opinions", () => {
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
-    { version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 122 });
+    { version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 124 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
     { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
@@ -438,7 +454,7 @@ test("p0oh's fully reviewed 7.3g match analysis keeps five separate timed opinio
     ["poppy", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=4810s", "1:20:10", "2026-12-07", null],
     ["zed", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=5701s", "1:35:01", "2026-12-07", null],
   ]);
-  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 122);
+  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 124);
 });
 
 test("international catalog uses sourced regions, local flags, and separate creator links", () => {
@@ -484,7 +500,7 @@ test("Infirst’s fully reviewed 7.3g source keeps four author-attributed evalua
     ["darius", "4ydCXEouXS0", "3:43", "2026-12-02"],
   ]);
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 122,
+    version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 124,
   });
 });
 
@@ -502,7 +518,7 @@ test("Infirst’s fully reviewed December 6 commentary keeps five contextual cha
   ]);
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 122,
+    version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 124,
   });
 });
 
@@ -521,7 +537,7 @@ test("Infirst’s fully reviewed November 29 commentary keeps five contextual op
   ]);
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 122,
+    version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 124,
   });
 });
 
@@ -540,7 +556,7 @@ test("Rebengga’s fully reviewed December 6 Master Yi guide keeps six distinct 
   ]);
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 122,
+    version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 124,
   });
 });
 
@@ -559,7 +575,7 @@ test("SOSASUMBA's December 2 stream keeps three distinct contextual 7.3g opinion
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.equal(opinionsForPatch("7.3h").some(({ sourceUrl }) => sourceUrl.includes("gWVVHGePtdA")), false);
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 122,
+    version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 124,
   });
 });
 
@@ -580,6 +596,6 @@ test("Unfrknown's December 7 stream keeps contextual K'Sante, Ambessa and Jayce 
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.equal(opinionsForPatch("7.3h").some(({ sourceUrl }) => sourceUrl.includes("1NJ5JUKB-UE")), false);
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 122,
+    version: "7.3g", authors: 10, videos: 27, champions: 58, opinions: 124,
   });
 });
