@@ -10,6 +10,7 @@ export const rankedCoreSnapshots = [
       ["8,48%", "Bulwark of the Mountain + Imperial Mandate + Ardent Censer"],
     ],
   },
+
   {
     date: "2026-12-09",
     champion: "vayne", lane: "top", source: "https://wrchina.gg/c/vayne/",
@@ -18,6 +19,7 @@ export const rankedCoreSnapshots = [
       ["5,75%", "Kraken Slayer + Guinsoo’s Rageblade + Blade of the Ruined King"],
     ],
   },
+
   {
     date: "2026-12-09",
     champion: "vayne", lane: "adc", source: "https://wrchina.gg/c/vayne/",
@@ -27,6 +29,7 @@ export const rankedCoreSnapshots = [
       ["7,59%", "Kraken Slayer + Stormrazor + Bloodthirster"],
     ],
   },
+
   {
     date: "2026-12-09",
     champion: "ezreal", lane: "adc", source: "https://wrchina.gg/c/ezreal/",
@@ -36,6 +39,7 @@ export const rankedCoreSnapshots = [
       ["9,51%", "Muramana + Trinity Force + Mortal Reminder"],
     ],
   },
+
   {
     date: "2026-12-10",
     champion: "nocturne", lane: "jungle", source: "https://wrchina.gg/c/nocturne/",
@@ -45,6 +49,7 @@ export const rankedCoreSnapshots = [
       ["3,08%", "Duskblade of Draktharr + Serpent's Fang + Fiendhunter Bolts"],
     ],
   },
+
   {
     date: "2026-12-09",
     champion: "katarina", lane: "mid", source: "https://wrchina.gg/c/katarina/",
@@ -54,6 +59,7 @@ export const rankedCoreSnapshots = [
       ["8,76%", "Infinity Orb + Rabadon’s Deathcap + Void Staff"],
     ],
   },
+
   {
     date: "2026-12-09",
     champion: "renekton", lane: "top", source: "https://wrchina.gg/c/renekton/",
@@ -62,6 +68,7 @@ export const rankedCoreSnapshots = [
       ["12,76%", "Blade of the Ruined King + Mortal Reminder + Hullbreaker", ["blade-of-the-ruined-king", "mortal-reminder", "hullbreaker"]],
     ],
   },
+
   {
     date: "2026-12-09",
     champion: "vex", lane: "mid", source: "https://wrchina.gg/?champ=10141",
@@ -71,6 +78,7 @@ export const rankedCoreSnapshots = [
       ["7,69%", "Stormsurge + Infinity Orb + Zhonya's Hourglass", ["stormsurge", "infinity-orb", "zhonyas-hourglass"]],
     ],
   },
+
   {
     date: "2026-12-09",
     champion: "twisted-fate", lane: "mid", source: "https://wrchina.gg/c/twisted-fate/",
@@ -80,6 +88,7 @@ export const rankedCoreSnapshots = [
       ["7,42%", "Nashor's Tooth + Stormsurge + Infinity Orb", ["nashors-tooth", "stormsurge", "infinity-orb"]],
     ],
   },
+
   {
     date: "2026-12-09",
     champion: "varus", lane: "adc", source: "https://wrchina.gg/c/varus/",
@@ -89,6 +98,7 @@ export const rankedCoreSnapshots = [
       ["6,42%", "Blade of the Ruined King + Guinsoo's Rageblade + Runaan's Hurricane", ["blade-of-the-ruined-king", "guinsoos-rageblade", "runaans-hurricane"]],
     ],
   },
+
   {
     date: "2026-12-09",
     champion: "lissandra", lane: "mid", source: "https://wrchina.gg/c/lissandra/",
@@ -98,6 +108,7 @@ export const rankedCoreSnapshots = [
       ["5,93%", "Malignance + Cryptobloom + Rabadon's Deathcap", ["malignance", null, "rabadons-deathcap"]],
     ],
   },
+
   {
     date: "2026-12-09",
     champion: "xayah", lane: "adc", source: "https://wrchina.gg/c/xayah/",
@@ -107,6 +118,7 @@ export const rankedCoreSnapshots = [
       ["4,11%", "Stormrazor + Yun Tal Wildarrows + Infinity Edge"],
     ],
   },
+
   {
     date: "2026-12-09",
     champion: "urgot", lane: "top", source: "https://wrchina.gg/c/urgot/",
@@ -116,6 +128,7 @@ export const rankedCoreSnapshots = [
       ["6,13%", "Heartsteel + Titanic Hydra + Gargoyle Stoneplate"],
     ],
   },
+
   {
     date: "2026-12-09",
     champion: "poppy", lane: "top", source: "https://wrchina.gg/c/poppy/",
@@ -125,6 +138,7 @@ export const rankedCoreSnapshots = [
       ["4,44%", "Sunfire Aegis + Thornmail + Unending Despair"],
     ],
   },
+
   {
     date: "2026-12-10",
     champion: "garen", lane: "top", source: "https://wrchina.gg/c/garen/",
@@ -134,15 +148,7 @@ export const rankedCoreSnapshots = [
       ["2,34%", "Black Cleaver + Hullbreaker + Force of Nature"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "mordekaiser", lane: "top", source: "https://wrchina.gg/c/mordekaiser/",
-    cores: [
-      ["10,75%", "Riftmaker + Dusk and Dawn + Void Staff"],
-      ["6,59%", "Riftmaker + Hextech Rocketbelt + Void Staff"],
-      ["5,79%", "Dusk and Dawn + Abyssal Mask + Riftmaker"],
-    ],
-  },
+
   {
     date: "2026-12-10",
     champion: "ahri", lane: "mid", source: "https://wrchina.gg/c/ahri/",
@@ -152,6 +158,7 @@ export const rankedCoreSnapshots = [
       ["3,37%", "Luden's Echo + Malignance + Rabadon's Deathcap"],
     ],
   },
+
   {
     date: "2026-12-10",
     champion: "kaisa", lane: "adc", source: "https://wrchina.gg/c/kaisa/",
@@ -161,6 +168,7 @@ export const rankedCoreSnapshots = [
       ["3,79%", "Kraken Slayer + Guinsoo's Rageblade + Runaan's Hurricane"],
     ],
   },
+
   {
     date: "2026-12-10",
     champion: "reksai", lane: "jungle", source: "https://wrchina.gg/c/reksai/",
@@ -180,6 +188,7 @@ export const rankedCoreSnapshots = [
       ["6,24%", "Lich Bane + Rabadon's Deathcap + Zhonya's Hourglass"],
     ],
   },
+
   {
     date: "2026-12-10",
     champion: "fizz", lane: "mid", source: "https://wrchina.gg/c/fizz/",
@@ -189,6 +198,7 @@ export const rankedCoreSnapshots = [
       ["8,26%", "Lich Bane + Rabadon's Deathcap + Zhonya's Hourglass"],
     ],
   },
+
   {
     date: "2026-12-10",
     champion: "yunara", lane: "adc", source: "https://wrchina.gg/c/yunara/",
@@ -199,9 +209,6 @@ export const rankedCoreSnapshots = [
     ],
   },
 
-
-
-
   {
     date: "2026-12-10",
     champion: "vladimir", lane: "mid", source: "https://wrchina.gg/c/vladimir/",
@@ -211,6 +218,7 @@ export const rankedCoreSnapshots = [
       ["7,18%", "Stormsurge + Infinity Orb + Cryptbloom"],
     ],
   },
+
   {
     date: "2026-12-10",
     champion: "vladimir", lane: "top", source: "https://wrchina.gg/c/vladimir/",
@@ -220,188 +228,7 @@ export const rankedCoreSnapshots = [
       ["2,87%", "Stormsurge + Infinity Orb + Rabadon's Deathcap"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "zyra", lane: "support", source: "https://wrchina.gg/c/zyra/",
-    cores: [
-      ["25,15%", "Black Mist Scythe + Liandry's Torment + Rylai's Crystal Scepter"],
-      ["14,38%", "Black Mist Scythe + Liandry's Torment + Morellonomicon"],
-      ["9,46%", "Black Mist Scythe + Blackfire Torch + Liandry's Torment"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "zyra", lane: "mid", source: "https://wrchina.gg/c/zyra/",
-    cores: [
-      ["23,25%", "Liandry's Torment + Rylai's Crystal Scepter + Cryptbloom"],
-      ["13,52%", "Blackfire Torch + Liandry's Torment + Rylai's Crystal Scepter"],
-      ["8%", "Liandry's Torment + Rylai's Crystal Scepter + Morellonomicon"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "zed", lane: "jungle", source: "https://wrchina.gg/c/zed/",
-    cores: [
-      ["45,19%", "Youmuu's Ghostblade + Eclipse + Serylda's Grudge"],
-      ["7,19%", "Eclipse + Serpent's Fang + Serylda's Grudge"],
-      ["4,49%", "Youmuu's Ghostblade + Eclipse + Mortal Reminder"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "zed", lane: "mid", source: "https://wrchina.gg/c/zed/",
-    cores: [
-      ["22,95%", "Eclipse + Serpent's Fang + Serylda's Grudge"],
-      ["13,52%", "Eclipse + Trinity Force + Serylda's Grudge"],
-      ["10,37%", "Youmuu's Ghostblade + Eclipse + Serylda's Grudge"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "braum", lane: "support", source: "https://wrchina.gg/c/braum/",
-    cores: [
-      ["24,99%", "Bulwark of the Mountain + Knight's Vow + Radiant Virtue"],
-      ["11,5%", "Bulwark of the Mountain + Warmog's Armor + Knight's Vow"],
-      ["7,57%", "Bulwark of the Mountain + Radiant Virtue + Warmog's Armor"],
-    ],
-  },
 
-
-  {
-    date: "2026-12-09",
-    champion: "smolder", lane: "adc", source: "https://wrchina.gg/c/smolder/",
-    cores: [
-      ["44,23%", "Muramana + Trinity Force + Serylda's Grudge"],
-      ["10,04%", "Muramana + Iceborn Gauntlet + Serylda's Grudge"],
-      ["7,44%", "Muramana + Trinity Force + Mortal Reminder"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "smolder", lane: "top", source: "https://wrchina.gg/c/smolder/",
-    cores: [
-      ["28,92%", "Muramana + Trinity Force + Serylda's Grudge"],
-      ["14,82%", "Muramana + Iceborn Gauntlet + Serylda's Grudge"],
-      ["4,2%", "Muramana + Trinity Force + Mortal Reminder"],
-    ],
-  },
-
-  {
-    date: "2026-12-09",
-    champion: "thresh", lane: "support", source: "https://wrchina.gg/c/thresh/",
-    cores: [
-      ["14,24%", "Bulwark of the Mountain + Warmog's Armor + Randuin's Omen"],
-      ["13,98%", "Bulwark of the Mountain + Warmog's Armor + Force of Nature"],
-      ["6,58%", "Bulwark of the Mountain + Fimbulwinter + Warmog's Armor"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "amumu", lane: "jungle", source: "https://wrchina.gg/c/amumu/",
-    cores: [
-      ["8,66%", "Thornmail + Kaenic Rookern + Randuin's Omen"],
-      ["7,23%", "Hollow Radiance + Thornmail + Amaranth Twinguard"],
-      ["6,49%", "Radiant Virtue + Thornmail + Mantle of the Twelfth Hour"],
-    ],
-  },
-
-
-
-
-
-
-
-  {
-    date: "2026-12-09",
-    champion: "annie", lane: "mid", source: "https://wrchina.gg/c/annie/",
-    cores: [
-      ["41,06%", "Malignance + Hextech Rocketbelt + Rabadon's Deathcap"],
-      ["10,88%", "Luden's Echo + Hextech Rocketbelt + Rabadon's Deathcap"],
-      ["3,57%", "Malignance + Hextech Rocketbelt + Morellonomicon"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "alistar", lane: "support", source: "https://wrchina.gg/c/alistar/",
-    cores: [
-      ["25,34%", "Bulwark of the Mountain + Zeke's Convergence + Radiant Virtue"],
-      ["5,47%", "Bulwark of the Mountain + Radiant Virtue + Warmog's Armor"],
-      ["4,8%", "Bulwark of the Mountain + Zeke's Convergence + Thornmail"],
-    ],
-  },
-
-  {
-    date: "2026-12-09",
-    champion: "aurelion-sol", lane: "mid", source: "https://wrchina.gg/c/aurelion-sol/",
-    cores: [
-      ["16,73%", "Rylai's Crystal Scepter + Liandry's Torment + Cryptbloom"],
-      ["11,33%", "Rylai's Crystal Scepter + Liandry's Torment + Infinity Orb"],
-      ["11,05%", "Rylai's Crystal Scepter + Infinity Orb + Rabadon's Deathcap"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "blitzcrank", lane: "support", source: "https://wrchina.gg/c/blitzcrank/",
-    cores: [
-      ["17,48%", "Bulwark of the Mountain + Radiant Virtue + Amaranth Twinguard"],
-      ["10,01%", "Bulwark of the Mountain + Yordle Trap + Warmog's Armor"],
-      ["9,26%", "Bulwark of the Mountain + Yordle Trap + Dead Man's Plate"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "chogath", lane: "jungle", source: "https://wrchina.gg/c/chogath/",
-    cores: [
-      ["18,48%", "Heartsteel + Sunfire Aegis + Gargoyle Stoneplate"],
-      ["15,01%", "Cosmic Drive + Thornmail + Unending Despair"],
-      ["6,91%", "Cosmic Drive + Riftmaker + Thornmail"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "chogath", lane: "top", source: "https://wrchina.gg/c/chogath/",
-    cores: [
-      ["24,66%", "Heartsteel + Unending Despair + Gargoyle Stoneplate"],
-      ["7,52%", "Heartsteel + Hollow Radiance + Thornmail"],
-      ["6,65%", "Heartsteel + Unending Despair + Thornmail"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "darius", lane: "top", source: "https://wrchina.gg/c/darius/",
-    cores: [
-      ["14,29%", "Stridebreaker + Sterak's Gage + Sundered Sky"],
-      ["10,35%", "Stridebreaker + Sterak's Gage + Amaranth Twinguard"],
-      ["7,43%", "Stridebreaker + Mortal Reminder + Sterak's Gage"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "darius", lane: "jungle", source: "https://wrchina.gg/c/darius/",
-    cores: [
-      ["17,98%", "Trinity Force + Sterak's Gage + Amaranth Twinguard"],
-      ["7,73%", "Trinity Force + The Collector + Galeforce"],
-      ["5,62%", "Trinity Force + Sterak's Gage + Death's Dance"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "ekko", lane: "jungle", source: "https://wrchina.gg/c/ekko/",
-    cores: [
-      ["44,9%", "Nashor's Tooth + Dusk and Dawn + Rabadon's Deathcap"],
-      ["2,97%", "Nashor's Tooth + Dusk and Dawn + Morellonomicon"],
-      ["2,44%", "Dusk and Dawn + Rabadon's Deathcap + Cryptbloom"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "ekko", lane: "mid", source: "https://wrchina.gg/c/ekko/",
-    cores: [
-      ["31,02%", "Dusk and Dawn + Nashor's Tooth + Rabadon's Deathcap"],
-      ["7,39%", "Dusk and Dawn + Hextech Rocketbelt + Rabadon's Deathcap"],
-      ["2,75%", "Dusk and Dawn + Nashor's Tooth + Morellonomicon"],
-    ],
-  },
   {
     date: "2026-12-09",
     champion: "fiora", lane: "top", source: "https://wrchina.gg/c/fiora/",
@@ -412,16 +239,6 @@ export const rankedCoreSnapshots = [
     ],
   },
 
-
-  {
-    date: "2026-12-09",
-    champion: "jhin", lane: "adc", source: "https://wrchina.gg/c/jhin/",
-    cores: [
-      ["19,94%", "The Collector + Stormrazor + Infinity Edge"],
-      ["18,53%", "The Collector + Infinity Edge + Rapid Firecannon"],
-      ["7,79%", "The Collector + Stormrazor + Lord Dominik's Regards"],
-    ],
-  },
   {
     date: "2026-12-10",
     champion: "jinx", lane: "adc", source: "https://wrchina.gg/c/jinx/",
@@ -431,6 +248,7 @@ export const rankedCoreSnapshots = [
       ["7,68%", "The Collector + Yun Tal Wildarrows + Lord Dominik's Regards"],
     ],
   },
+
   {
     date: "2026-12-10",
     champion: "lee-sin", lane: "jungle", source: "https://wrchina.gg/c/lee-sin/",
@@ -440,87 +258,7 @@ export const rankedCoreSnapshots = [
       ["8,32%", "Youmuu's Ghostblade + Serpent's Fang + Serylda's Grudge"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "graves", lane: "jungle", source: "https://wrchina.gg/c/graves/",
-    cores: [
-      ["34,43%", "The Collector + Stormrazor + Lord Dominik's Regards"],
-      ["7,59%", "The Collector + Stormrazor + Mortal Reminder"],
-      ["6,82%", "The Collector + Bloodthirster + Lord Dominik's Regards"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "gwen", lane: "jungle", source: "https://wrchina.gg/c/gwen/",
-    cores: [
-      ["61,32%", "Nashor's Tooth + Dusk and Dawn + Rabadon's Deathcap"],
-      ["5,48%", "Nashor's Tooth + Dusk and Dawn + Morellonomicon"],
-      ["4,6%", "Nashor's Tooth + Dusk and Dawn + Riftmaker"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "gwen", lane: "top", source: "https://wrchina.gg/c/gwen/",
-    cores: [
-      ["22,5%", "Dusk and Dawn + Riftmaker + Rabadon's Deathcap"],
-      ["5,79%", "Riftmaker + Nashor's Tooth + Rabadon's Deathcap"],
-      ["5,26%", "Nashor's Tooth + Dusk and Dawn + Rabadon's Deathcap"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "kassadin", lane: "mid", source: "https://wrchina.gg/c/kassadin/",
-    cores: [
-      ["38,05%", "Rod of Ages + Seraph's Embrace + Rabadon's Deathcap"],
-      ["14,48%", "Rod of Ages + Seraph's Embrace + Malignance"],
-      ["3,82%", "Seraph's Embrace + Rod of Ages + Zhonya's Hourglass"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "kayle", lane: "top", source: "https://wrchina.gg/c/kayle/",
-    cores: [
-      ["14,1%", "Nashor's Tooth + Dusk and Dawn + Rabadon's Deathcap"],
-      ["12,46%", "Kraken Slayer + Stormrazor + Lord Dominik's Regards"],
-      ["6,97%", "Nashor's Tooth + Infinity Orb + Rabadon's Deathcap"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "khazix", lane: "jungle", source: "https://wrchina.gg/c/khazix/",
-    cores: [
-      ["22%", "Youmuu's Ghostblade + Serpent's Fang + Serylda's Grudge"],
-      ["12,34%", "Youmuu's Ghostblade + Eclipse + Serylda's Grudge"],
-      ["6,35%", "Youmuu's Ghostblade + Duskblade of Draktharr + Serylda's Grudge"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "kogmaw", lane: "adc", source: "https://wrchina.gg/c/kogmaw/",
-    cores: [
-      ["32,61%", "Guinsoo's Rageblade + Navori Quickblades + Runaan's Hurricane"],
-      ["22,61%", "Guinsoo's Rageblade + Navori Quickblades + Terminus"],
-      ["6,3%", "Guinsoo's Rageblade + Runaan's Hurricane + Blade of the Ruined King"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "leona", lane: "support", source: "https://wrchina.gg/c/leona/",
-    cores: [
-      ["20,35%", "Bulwark of the Mountain + Heartsteel + Radiant Virtue"],
-      ["10,58%", "Bulwark of the Mountain + Sunfire Aegis + Radiant Virtue"],
-      ["5,27%", "Bulwark of the Mountain + Dawnshroud + Gargoyle Stoneplate"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "lillia", lane: "jungle", source: "https://wrchina.gg/c/lillia/",
-    cores: [
-      ["39,21%", "Liandry's Torment + Blackfire Torch + Rabadon's Deathcap"],
-      ["16,21%", "Liandry's Torment + Rabadon's Deathcap + Riftmaker"],
-      ["3,12%", "Liandry's Torment + Blackfire Torch + Morellonomicon"],
-    ],
-  },
+
   {
     date: "2026-12-10",
     champion: "lulu", lane: "support", source: "https://wrchina.gg/c/lulu/",
@@ -531,64 +269,6 @@ export const rankedCoreSnapshots = [
     ],
   },
 
-
-  {
-    date: "2026-12-09",
-    champion: "malphite", lane: "support", source: "https://wrchina.gg/c/malphite/",
-    cores: [
-      ["18,96%", "Bulwark of the Mountain + Radiant Virtue + Locket of the Iron Solari"],
-      ["14,63%", "Bulwark of the Mountain + Zeke's Convergence + Thornmail"],
-      ["6,76%", "Black Mist Scythe + Luden's Echo + Malignance"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "malphite", lane: "top", source: "https://wrchina.gg/c/malphite/",
-    cores: [
-      ["26,6%", "Thornmail + Iceborn Gauntlet + Frozen Heart"],
-      ["5,08%", "Thornmail + Iceborn Gauntlet + Force of Nature"],
-      ["3,33%", "Thornmail + Iceborn Gauntlet + Amaranth Twinguard"],
-    ],
-  },
-
-  {
-    date: "2026-12-09",
-    champion: "master-yi", lane: "jungle", source: "https://wrchina.gg/c/master-yi/",
-    cores: [
-      ["31,71%", "Kraken Slayer + Guinsoo's Rageblade + Blade of the Ruined King"],
-      ["6,44%", "Kraken Slayer + Guinsoo's Rageblade + Black Cleaver"],
-      ["3,02%", "Blade of the Ruined King + The Collector + Lord Dominik's Regards"],
-    ],
-  },
-
-
-  {
-    date: "2026-12-09",
-    champion: "milio", lane: "support", source: "https://wrchina.gg/c/milio/",
-    cores: [
-      ["37,88%", "Black Mist Scythe + Ardent Censer + Harmonic Echo"],
-      ["22,79%", "Bulwark of the Mountain + Ardent Censer + Harmonic Echo"],
-      ["5,44%", "Black Mist Scythe + Ardent Censer + Mikael's Blessing"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "miss-fortune", lane: "adc", source: "https://wrchina.gg/c/miss-fortune/",
-    cores: [
-      ["25,21%", "Duskblade of Draktharr + The Collector + Mortal Reminder"],
-      ["7,54%", "The Collector + Essence Reaver + Infinity Edge"],
-      ["7,48%", "The Collector + Stormrazor + Mortal Reminder"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "nami", lane: "support", source: "https://wrchina.gg/c/nami/",
-    cores: [
-      ["19,7%", "Black Mist Scythe + Diadem of Songs + Echoes of Helia"],
-      ["17,73%", "Black Mist Scythe + Echoes of Helia + Ardent Censer"],
-      ["5,78%", "Black Mist Scythe + Imperial Mandate + Ardent Censer"],
-    ],
-  },
   {
     date: "2026-12-10",
     champion: "nasus", lane: "top", source: "https://wrchina.gg/c/nasus/",
@@ -598,181 +278,7 @@ export const rankedCoreSnapshots = [
       ["4,09%", "Sundered Sky + Trinity Force + Serylda’s Grudge"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "nautilus", lane: "support", source: "https://wrchina.gg/c/nautilus/",
-    cores: [
-      ["14,94%", "Bulwark of the Mountain + Zeke’s Convergence + Frozen Heart"],
-      ["13,8%", "Bulwark of the Mountain + Warmog’s Armor + Zeke’s Convergence"],
-      ["10,33%", "Bulwark of the Mountain + Warmog’s Armor + Frozen Heart"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "nautilus", lane: "top", source: "https://wrchina.gg/c/nautilus/",
-    cores: [
-      ["22,04%", "Thornmail + Hollow Radiance + Frozen Heart"],
-      ["4,6%", "Heartsteel + Thornmail + Hollow Radiance"],
-      ["4%", "Sunfire Aegis + Frozen Heart + Force of Nature"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "nidalee", lane: "jungle", source: "https://wrchina.gg/c/nidalee/",
-    cores: [
-      ["39,6%", "Lich Bane + Infinity Orb + Rabadon's Deathcap"],
-      ["19,55%", "Lich Bane + Stormsurge + Infinity Orb"],
-      ["2,45%", "Lich Bane + Infinity Orb + Zhonya's Hourglass"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "norra", lane: "mid", source: "https://wrchina.gg/c/norra/",
-    cores: [
-      ["16,68%", "Luden’s Echo + Horizon Focus + Rabadon’s Deathcap"],
-      ["15,93%", "Luden’s Echo + Horizon Focus + Banshee’s Veil"],
-      ["11,02%", "Luden’s Echo + Infinity Orb + Rabadon’s Deathcap"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "nunu-and-willump", lane: "jungle", source: "https://wrchina.gg/c/nunu-willump/",
-    cores: [
-      ["8,89%", "Sunfire Aegis + Randuin’s Omen + Force of Nature"],
-      ["8,85%", "Heartsteel + Radiant Virtue + Frozen Heart"],
-      ["5,11%", "Lich Bane + Rabadon’s Deathcap + Infinity Orb"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "olaf", lane: "jungle", source: "https://wrchina.gg/c/olaf/",
-    cores: [
-      ["32,18%", "Trinity Force + Zeke’s Convergence + Death’s Dance"],
-      ["12,35%", "Trinity Force + Death’s Dance + Sterak’s Gage"],
-      ["3,19%", "Trinity Force + Zeke’s Convergence + Force of Nature"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "olaf", lane: "top", source: "https://wrchina.gg/c/olaf/",
-    cores: [
-      ["20,86%", "Trinity Force + Zeke’s Convergence + Hullbreaker"],
-      ["5,33%", "Trinity Force + Zeke’s Convergence + Goredrinker"],
-      ["3,9%", "Trinity Force + Zeke’s Convergence + Sterak’s Gage"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "ornn", lane: "top", source: "https://wrchina.gg/c/ornn/",
-    cores: [
-      ["21,67%", "Heartsteel + Sunfire Aegis + Thornmail"],
-      ["8,34%", "Sunfire Aegis + Radiant Virtue + Warmog’s Armor"],
-      ["2,99%", "Heartsteel + Sunfire Aegis + Kaenic Rookern"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "ornn", lane: "support", source: "https://wrchina.gg/c/ornn/",
-    cores: [
-      ["19,32%", "Bulwark of the Mountain + Warmog’s Armor + Radiant Virtue"],
-      ["8,64%", "Bulwark of the Mountain + Heartsteel + Sunfire Aegis"],
-      ["5,3%", "Bulwark of the Mountain + Heartsteel + Hollow Radiance"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "pantheon", lane: "jungle", source: "https://wrchina.gg/c/pantheon/",
-    cores: [
-      ["10,72%", "Eclipse + Black Cleaver + Sundered Sky"],
-      ["10,53%", "Youmuu’s Ghostblade + Eclipse + Mortal Reminder"],
-      ["9,18%", "Duskblade of Draktharr + Blade of the Ruined King + Mortal Reminder"],
-    ],
-  },
 
-
-  {
-    date: "2026-12-09",
-    champion: "aurora", lane: "mid", source: "https://wrchina.gg/c/aurora/",
-    cores: [
-      ["27,64%", "Luden's Echo + Stormsurge + Rabadon's Deathcap"],
-      ["14,32%", "Infinity Orb + Stormsurge + Rabadon's Deathcap"],
-      ["9,5%", "Infinity Orb + Luden's Echo + Rabadon's Deathcap"],
-    ],
-  },
-
-
-  {
-    date: "2026-12-09",
-    champion: "irelia", lane: "top", source: "https://wrchina.gg/c/irelia/",
-    cores: [
-      ["10,89%", "Trinity Force + Blade of The Ruined King + Death's Dance"],
-      ["8,35%", "Blade of The Ruined King + Hullbreaker + Kraken Slayer"],
-      ["6,28%", "Blade of The Ruined King + Hullbreaker + Terminus"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "jayce", lane: "top", source: "https://wrchina.gg/c/jayce/",
-    cores: [
-      ["12,49%", "Eclipse + Hullbreaker + Serylda's Grudge"],
-      ["11,49%", "Eclipse + Serpent's Fang + Serylda's Grudge"],
-      ["3,72%", "Muramana + Serpent's Fang + Serylda's Grudge"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "jayce", lane: "mid", source: "https://wrchina.gg/c/jayce/",
-    cores: [
-      ["9,79%", "The Collector + Essence Reaver + Infinity Edge"],
-      ["7,17%", "Youmuu's Ghostblade + Serpent's Fang + Serylda's Grudge"],
-      ["6,85%", "Youmuu's Ghostblade + Edge of Night + Serpent's Fang"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "rakan", lane: "support", source: "https://wrchina.gg/c/rakan/",
-    cores: [
-      ["24,28%", "Bulwark of the Mountain + Zeke's Convergence + Warmog's Armor"],
-      ["5,74%", "Bulwark of the Mountain + Imperial Mandate + Warmog's Armor"],
-      ["3,29%", "Bulwark of the Mountain + Imperial Mandate + Hextech Rocketbelt"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "senna", lane: "support", source: "https://wrchina.gg/c/senna/",
-    cores: [
-      ["10%", "Black Mist Scythe + Statikk Shiv + Rapid Firecannon"],
-      ["9,75%", "Black Mist Scythe + Stormrazor + Mortal Reminder"],
-      ["7,37%", "Black Mist Scythe + Statikk Shiv + Mortal Reminder"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "sion", lane: "top", source: "https://wrchina.gg/c/sion/",
-    cores: [
-      ["8,12%", "Unending Despair + Warmog's Armor + Thornmail"],
-      ["7,03%", "Sunfire Aegis + Thornmail + Unending Despair"],
-      ["5,35%", "Thornmail + Hollow Radiance + Unending Despair"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "syndra", lane: "mid", source: "https://wrchina.gg/c/syndra/",
-    cores: [
-      ["23,35%", "Stormsurge + Infinity Orb + Rabadon's Deathcap"],
-      ["19,5%", "Stormsurge + Rabadon's Deathcap + Void Staff"],
-      ["17,34%", "Stormsurge + Infinity Orb + Cryptbloom"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "samira", lane: "adc", source: "https://wrchina.gg/c/samira/",
-    cores: [
-      ["41,19%", "The Collector + Infinity Edge + Lord Dominik's Regards"],
-      ["23,74%", "The Collector + Infinity Edge + Mortal Reminder"],
-      ["4,46%", "The Collector + Infinity Edge + Bloodthirster"],
-    ],
-  },
   {
     date: "2026-12-09",
     champion: "soraka", lane: "support", source: "https://wrchina.gg/?champ=10097",
@@ -783,52 +289,6 @@ export const rankedCoreSnapshots = [
     ],
   },
 
-
-  {
-    date: "2026-12-09",
-    champion: "rell", lane: "support", source: "https://wrchina.gg/c/rell/",
-    cores: [
-      ["16,67%", "Bulwark of the Mountain + Zeke's Convergence + Radiant Virtue"],
-      ["13,87%", "Bulwark of the Mountain + Zeke's Convergence + Gargoyle Stoneplate"],
-      ["10,17%", "Bulwark of the Mountain + Radiant Virtue + Warmog's Armor"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "taliyah", lane: "mid", source: "https://wrchina.gg/c/taliyah/",
-    cores: [
-      ["36,37%", "Luden's Echo + Infinity Orb + Rabadon's Deathcap"],
-      ["11,29%", "Infinity Orb + Rabadon's Deathcap + Cryptbloom"],
-      ["3,1%", "Luden's Echo + Infinity Orb + Morellonomicon"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "sylas", lane: "jungle", source: "https://wrchina.gg/c/sylas/",
-    cores: [
-      ["21,8%", "Lich Bane + Hextech Rocketbelt + Rabadon's Deathcap"],
-      ["20,45%", "Lich Bane + Infinity Orb + Rabadon's Deathcap"],
-      ["6,35%", "Essence Reaver + The Collector + Infinity Edge"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "sylas", lane: "mid", source: "https://wrchina.gg/c/sylas/",
-    cores: [
-      ["20,53%", "Lich Bane + Infinity Orb + Rabadon's Deathcap"],
-      ["10,41%", "Hextech Rocketbelt + Cosmic Drive + Riftmaker"],
-      ["6,78%", "Lich Bane + Rabadon's Deathcap + Void Staff"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "sylas", lane: "top", source: "https://wrchina.gg/c/sylas/",
-    cores: [
-      ["15,63%", "Hextech Rocketbelt + Riftmaker + Rabadon's Deathcap"],
-      ["6,62%", "Riftmaker + Dusk and Dawn + Unending Despair"],
-      ["6,24%", "Hextech Rocketbelt + Riftmaker + Cosmic Drive"],
-    ],
-  },
   {
     date: "2026-12-10",
     champion: "hwei", lane: "mid", source: "https://wrchina.gg/c/hwei/",
@@ -838,6 +298,7 @@ export const rankedCoreSnapshots = [
       ["7,87%", "Luden’s Echo + Cryptbloom + Rabadon’s Deathcap"],
     ],
   },
+
   {
     date: "2026-12-10",
     champion: "hwei", lane: "support", source: "https://wrchina.gg/c/hwei/",
@@ -847,6 +308,7 @@ export const rankedCoreSnapshots = [
       ["5,56%", "Black Mist Scythe + Blackfire Torch + Rabadon’s Deathcap"],
     ],
   },
+
   {
     date: "2026-12-10",
     champion: "tristana", lane: "adc", source: "https://wrchina.gg/c/tristana/",
@@ -856,6 +318,7 @@ export const rankedCoreSnapshots = [
       ["7,95%", "Kraken Slayer + Guinsoo's Rageblade + Blade of The Ruined King"],
     ],
   },
+
   {
     date: "2026-12-10",
     champion: "tryndamere", lane: "jungle", source: "https://wrchina.gg/c/tryndamere/",
@@ -865,6 +328,7 @@ export const rankedCoreSnapshots = [
       ["4,43%", "Stormrazor + The Collector + Mortal Reminder"],
     ],
   },
+
   {
     date: "2026-12-10",
     champion: "tryndamere", lane: "top", source: "https://wrchina.gg/c/tryndamere/",
@@ -874,6 +338,7 @@ export const rankedCoreSnapshots = [
       ["5,47%", "Blade of The Ruined King + Stormrazor + Infinity Edge"],
     ],
   },
+
   {
     date: "2026-12-10",
     champion: "viego", lane: "jungle", source: "https://wrchina.gg/c/viego/",
@@ -883,279 +348,7 @@ export const rankedCoreSnapshots = [
       ["6,12%", "Essence Reaver + The Collector + Mortal Reminder"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "yuumi", lane: "support", source: "https://wrchina.gg/c/yuumi/",
-    cores: [
-      ["28,46%", "Black Mist Scythe + Ardent Censer + Harmonic Echo"],
-      ["25,99%", "Black Mist Scythe + Diadem of Songs + Ardent Censer"],
-      ["9,77%", "Black Mist Scythe + Ardent Censer + Mikael’s Blessing"],
-    ],
-  },
 
-
-  {
-    date: "2026-12-09",
-    champion: "camille", lane: "top", source: "https://wrchina.gg/c/camille/",
-    cores: [
-      ["20,37%", "Trinity Force + Hullbreaker + Serpent’s Fang"],
-      ["9,36%", "Trinity Force + Eclipse + Spear of Shojin"],
-      ["6%", "Trinity Force + Hullbreaker + Sterak’s Gage"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "karma", lane: "support", source: "https://wrchina.gg/c/karma/",
-    cores: [
-      ["11,42%", "Black Mist Scythe + Echoes of Helia + Ardent Censer"],
-      ["7,02%", "Black Mist Scythe + Luden’s Echo + Morellonomicon"],
-      ["5,5%", "Black Mist Scythe + Ardent Censer + Mikael’s Blessing"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "kayn", lane: "jungle", source: "https://wrchina.gg/c/kayn/",
-    cores: [
-      ["12,21%", "Serpent’s Fang + Eclipse + Serylda’s Grudge"],
-      ["8,26%", "Duskblade of Draktharr + Serpent’s Fang + Serylda’s Grudge"],
-      ["6,48%", "Youmuu’s Ghostblade + Muramana + Serpent’s Fang"],
-    ],
-  },
-
-  {
-    date: "2026-12-09",
-    champion: "corki", lane: "adc", source: "https://wrchina.gg/c/corki/",
-    cores: [
-      ["20,04%", "Essence Reaver + Stormrazor + Lord Dominik’s Regards"],
-      ["16,87%", "Essence Reaver + Stormrazor + Infinity Edge"],
-      ["16,83%", "Essence Reaver + Stormrazor + Mortal Reminder"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "evelynn", lane: "jungle", source: "https://wrchina.gg/c/evelynn/",
-    cores: [
-      ["29,75%", "Lich Bane + Rabadon’s Deathcap + Infinity Orb"],
-      ["21,76%", "Lich Bane + Stormsurge + Rabadon’s Deathcap"],
-      ["11,51%", "Lich Bane + Infinity Orb + Hextech Rocketbelt"],
-    ],
-  },
-
-
-  {
-    date: "2026-12-09",
-    champion: "yone", lane: "top", source: "https://wrchina.gg/c/yone/",
-    cores: [
-      ["21,77%", "Blade of the Ruined King + Lord Dominik’s Regards + Infinity Edge"],
-      ["6,27%", "Blade of the Ruined King + Yun Tal Wildarrows + Mortal Reminder"],
-      ["5,31%", "Blade of the Ruined King + Mortal Reminder + Infinity Edge"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "yone", lane: "mid", source: "https://wrchina.gg/c/yone/",
-    cores: [
-      ["18,5%", "Blade of the Ruined King + Essence Reaver + Navori Quickblades"],
-      ["11,02%", "Blade of the Ruined King + Navori Quickblades + Lord Dominik’s Regards"],
-      ["7,84%", "Blade of the Ruined King + Yun Tal Wildarrows + Lord Dominik’s Regards"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "yone", lane: "jungle", source: "https://wrchina.gg/c/yone/",
-    cores: [
-      ["21,07%", "Blade of the Ruined King + Immortal Shieldbow + Lord Dominik’s Regards"],
-      ["13,02%", "Blade of the Ruined King + Immortal Shieldbow + Mortal Reminder"],
-      ["10,55%", "Blade of the Ruined King + Mortal Reminder + Navori Quickblades"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "sona", lane: "support", source: "https://wrchina.gg/c/sona/",
-    cores: [
-      ["19,93%", "Black Mist Scythe + Diadem of Songs + Staff of Flowing Water"],
-      ["11,55%", "Black Mist Scythe + Diadem of Songs + Ardent Censer"],
-      ["9,13%", "Bulwark of the Mountain + Diadem of Songs + Ardent Censer"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "fiddlesticks", lane: "jungle", source: "https://wrchina.gg/c/fiddlesticks/",
-    cores: [
-      ["14,44%", "Hextech Rocketbelt + Liandry’s Torment + Thornmail"],
-      ["8,9%", "Hextech Rocketbelt + Infinity Orb + Hollow Radiance"],
-      ["7,03%", "Hextech Rocketbelt + Malignance + Liandry’s Torment"],
-    ],
-  },
-
-  {
-    date: "2026-12-09",
-    champion: "hecarim", lane: "jungle", source: "https://wrchina.gg/c/hecarim/",
-    cores: [
-      ["32,15%", "Muramana + Black Cleaver + Spear of Shojin"],
-      ["17,08%", "Muramana + Black Cleaver + Death’s Dance"],
-      ["11,45%", "Muramana + Trinity Force + Black Cleaver"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "jarvan-iv", lane: "jungle", source: "https://wrchina.gg/c/jarvan-iv/",
-    cores: [
-      ["15,95%", "Trinity Force + Radiant Virtue + Force of Nature"],
-      ["9,51%", "Trinity Force + Sundered Sky + Black Cleaver"],
-      ["7,51%", "Youmuu’s Ghostblade + Trinity Force + Serylda’s Grudge"],
-    ],
-  },
-
-
-  {
-    date: "2026-12-09",
-    champion: "kennen", lane: "top", source: "https://wrchina.gg/c/kennen/",
-    cores: [
-      ["11,5%", "Kraken Slayer + Blade of the Ruined King + Terminus"],
-      ["10,39%", "Kraken Slayer + Blade of the Ruined King + Guinsoo’s Rageblade"],
-      ["7,04%", "Infinity Orb + Banshee’s Veil + Rabadon’s Deathcap"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "kennen", lane: "mid", source: "https://wrchina.gg/c/kennen/",
-    cores: [
-      ["15,46%", "Stormsurge + Hextech Rocketbelt + Rabadon’s Deathcap"],
-      ["11,95%", "Infinity Orb + Hextech Rocketbelt + Rabadon’s Deathcap"],
-      ["7,83%", "Infinity Orb + Banshee’s Veil + Rabadon’s Deathcap"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "pyke", lane: "support", source: "https://wrchina.gg/c/pyke/",
-    cores: [
-      ["33,95%", "Black Mist Scythe + Youmuu’s Ghostblade + Serpent’s Fang"],
-      ["21,64%", "Black Mist Scythe + Youmuu’s Ghostblade + Duskblade of Draktharr"],
-      ["7,3%", "Black Mist Scythe + Youmuu’s Ghostblade + Edge of Night"],
-    ],
-  },
-
-
-  {
-    date: "2026-12-09",
-    champion: "zilean", lane: "support", source: "https://wrchina.gg/c/zilean/",
-    cores: [
-      ["21,13%", "Black Mist Scythe + Luden’s Echo + Horizon Focus"],
-      ["15,15%", "Black Mist Scythe + Echoes of Helia + Ardent Censer"],
-      ["11,93%", "Black Mist Scythe + Luden’s Echo + Imperial Mandate"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "rumble", lane: "top", source: "https://wrchina.gg/c/rumble/",
-    cores: [
-      ["16,77%", "Liandry’s Torment + Stormsurge + Infinity Orb"],
-      ["7,42%", "Liandry’s Torment + Hextech Rocketbelt + Bloodletter’s Curse"],
-      ["6,65%", "Liandry’s Torment + Infinity Orb + Rabadon’s Deathcap"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "ryze", lane: "mid", source: "https://wrchina.gg/c/ryze/",
-    cores: [
-      ["34,81%", "Seraph’s Embrace + Rod of Ages + Rabadon’s Deathcap"],
-      ["12,67%", "Seraph’s Embrace + Infinity Orb + Rabadon’s Deathcap"],
-      ["7,8%", "Seraph’s Embrace + Rod of Ages + Banshee’s Veil"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "seraphine", lane: "support", source: "https://wrchina.gg/c/seraphine/",
-    cores: [
-      ["20,84%", "Black Mist Scythe + Echoes of Helia + Ardent Censer"],
-      ["20,71%", "Black Mist Scythe + Imperial Mandate + Rylai’s Crystal Scepter"],
-      ["2,93%", "Bulwark of the Mountain + Imperial Mandate + Rylai’s Crystal Scepter"],
-    ],
-  },
-
-
-  {
-    date: "2026-12-09",
-    champion: "velkoz", lane: "mid", source: "https://wrchina.gg/c/velkoz/",
-    cores: [
-      ["25,54%", "Stormsurge + Infinity Orb + Rabadon’s Deathcap"],
-      ["22,4%", "Luden’s Echo + Infinity Orb + Rabadon’s Deathcap"],
-      ["9,04%", "Blackfire Torch + Infinity Orb + Rabadon’s Deathcap"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "velkoz", lane: "support", source: "https://wrchina.gg/c/velkoz/",
-    cores: [
-      ["21,77%", "Black Mist Scythe + Horizon Focus + Infinity Orb"],
-      ["16,35%", "Black Mist Scythe + Luden’s Echo + Infinity Orb"],
-      ["4,5%", "Black Mist Scythe + Horizon Focus + Rabadon’s Deathcap"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "vi", lane: "jungle", source: "https://wrchina.gg/c/vi/",
-    cores: [
-      ["19,83%", "Trinity Force + Sundered Sky + Death’s Dance"],
-      ["7,18%", "Trinity Force + Death’s Dance + Mortal Reminder"],
-      ["6,25%", "Trinity Force + Sterak’s Gage + Serylda’s Grudge"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "kindred", lane: "jungle", source: "https://wrchina.gg/c/kindred/",
-    cores: [
-      ["19,13%", "Essence Reaver + Stormrazor + Mortal Reminder"],
-      ["15,25%", "Essence Reaver + The Collector + Rapid Firecannon"],
-      ["7,91%", "Kraken Slayer + The Collector + Mortal Reminder"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "dr-mundo", lane: "top", source: "https://wrchina.gg/c/dr-mundo/",
-    cores: [
-      ["22,62%", "Heartsteel + Sunfire Aegis + Thornmail"],
-      ["8,82%", "Heartsteel + Unending Despair + Thornmail"],
-      ["6,07%", "Heartsteel + Hollow Radiance + Thornmail"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "dr-mundo", lane: "jungle", source: "https://wrchina.gg/c/dr-mundo/",
-    cores: [
-      ["48,01%", "Heartsteel + Sunfire Aegis + Thornmail"],
-      ["3,48%", "Heartsteel + Sunfire Aegis + Mantle of the Twelfth Hour"],
-      ["3,29%", "Heartsteel + Sunfire Aegis + Unending Despair"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "gnar", lane: "top", source: "https://wrchina.gg/c/gnar/",
-    cores: [
-      ["34%", "Trinity Force + Black Cleaver + Sterak’s Gage"],
-      ["4,38%", "Trinity Force + Black Cleaver + Thornmail"],
-      ["3,39%", "Trinity Force + Black Cleaver + Amaranth Twinguard"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "heimerdinger", lane: "mid", source: "https://wrchina.gg/c/heimerdinger/",
-    cores: [
-      ["28,1%", "Malignance + Stormsurge + Rabadon’s Deathcap"],
-      ["5,53%", "Rylai’s Crystal Scepter + Liandry’s Torment + Banshee’s Veil"],
-      ["3,63%", "Malignance + Stormsurge + Morellonomicon"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "ksante", lane: "top", source: "https://wrchina.gg/c/ksante/",
-    cores: [
-      ["22,18%", "Iceborn Gauntlet + Unending Despair + Amaranth Twinguard"],
-      ["8,28%", "Thornmail + Iceborn Gauntlet + Unending Despair"],
-      ["7,23%", "Thornmail + Gargoyle Stoneplate + Amaranth Twinguard"],
-    ],
-  },
   {
     date: "2026-12-09",
     champion: "orianna", lane: "mid", source: "https://wrchina.gg/c/orianna/",
@@ -1165,16 +358,6 @@ export const rankedCoreSnapshots = [
       ["12,42%", "Seraph’s Embrace + Blackfire Torch + Rabadon’s Deathcap"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "rengar", lane: "jungle", source: "https://wrchina.gg/c/rengar/",
-    cores: [
-      ["27,99%", "Essence Reaver + Infinity Edge + Lord Dominik’s Regards"],
-      ["12,37%", "Essence Reaver + The Collector + Lord Dominik’s Regards"],
-      ["4,66%", "Essence Reaver + Infinity Edge + Mortal Reminder"],
-    ],
-  },
-
 
   {
     date: "2026-12-09",
@@ -1186,27 +369,6 @@ export const rankedCoreSnapshots = [
     ],
   },
 
-
-
-
-  {
-    date: "2026-12-09",
-    champion: "warwick", lane: "jungle", source: "https://wrchina.gg/c/warwick/",
-    cores: [
-      ["52,55%", "Kraken Slayer + Blade of the Ruined King + Dusk and Dawn"],
-      ["5,06%", "Kraken Slayer + Blade of the Ruined King + Terminus"],
-      ["3,72%", "Kraken Slayer + Heartsteel + Blade of the Ruined King"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "xin-zhao", lane: "jungle", source: "https://wrchina.gg/c/xin-zhao/",
-    cores: [
-      ["21,89%", "Eclipse + Serpent’s Fang + Death’s Dance"],
-      ["7,62%", "Trinity Force + Hullbreaker + Lord Dominik’s Regards"],
-      ["6,16%", "Youmuu’s Ghostblade + Trinity Force + Edge of Night"],
-    ],
-  },
   {
     date: "2026-12-09",
     champion: "ziggs", lane: "mid", source: "https://wrchina.gg/c/ziggs/",
