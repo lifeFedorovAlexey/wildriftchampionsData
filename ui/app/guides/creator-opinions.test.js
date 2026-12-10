@@ -74,7 +74,7 @@ test("SOSASUMBA’s November 28 stream adds one verified, dated Olaf opinion", (
 
 test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 114);
+  assert.equal(opinions.length, 118);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
   assert.deepEqual(slugs, ["ahri","akali","ambessa","ashe","aurora","brand","braum","caitlyn","corki","darius","draven","ekko","ezreal","garen","graves","heimerdinger","irelia","jarvan-iv","jayce","jhin","jinx","kaisa","kalista","khazix","kogmaw","ksante","lee-sin","leona","lissandra","lucian","master-yi","miss-fortune","mordekaiser","olaf","pantheon","poppy","reksai","samira","senna","sett","shen","sivir","smolder","sylas","syndra","tristana","twisted-fate","twitch","varus","vayne","volibear","wukong","xayah","yasuo","yone","zed","zeri"]);
   for (const slug of slugs) {
@@ -434,7 +434,7 @@ test("p0oh's fully reviewed 7.3g match analysis keeps five separate timed opinio
     ["poppy", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=4810s", "1:20:10", "2026-12-07", null],
     ["zed", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=5701s", "1:35:01", "2026-12-07", null],
   ]);
-  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 114);
+  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 118);
 });
 
 test("international catalog uses sourced regions, local flags, and separate creator links", () => {
