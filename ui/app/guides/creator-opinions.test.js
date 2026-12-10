@@ -126,7 +126,7 @@ test("original publication dates sort newest first without inventing missing tim
   assert.ok(streamOpinion);
   assert.equal(streamOpinion.time, "52:30");
   assert.equal(streamOpinion.publishedDate, "2026-12-05");
-  assert.match(streamOpinion.opinion, /не связывает оценку с конкретной правкой 7\\.3g/);
+  assert.match(streamOpinion.opinion, /не связывает оценку с конкретной правкой 7\.3g/);
   assert.equal(garen.filter(({ publishedDate }) => publishedDate === "2026-11-25").length, 4);
 });
 
