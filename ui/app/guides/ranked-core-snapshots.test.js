@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 test("ranked core snapshots keep source dates and verified role trios", () => {
   const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
   const dates = [...snapshots.matchAll(/^    date: "(\d{4}-\d{2}-\d{2})",$/gm)].map(([, date]) => date);
-  assert.equal(dates.length, 110);
+  assert.equal(dates.length, 118);
   assert.ok(dates.every((date) => date === "2026-12-09"));
 
   for (const [champion, lane] of [
@@ -105,6 +105,14 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     ["sion", "top"],
     ["syndra", "mid"],
     ["samira", "adc"],
+    ["soraka", "support"],
+    ["sett", "top"],
+    ["sett", "support"],
+    ["rell", "support"],
+    ["taliyah", "mid"],
+    ["sylas", "jungle"],
+    ["sylas", "mid"],
+    ["sylas", "top"],
     ["miss-fortune", "adc"],
   ]) {
     assert.match(snapshots, new RegExp('champion: "' + champion + '", lane: "' + lane + '"'));
@@ -151,7 +159,31 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "6,28%", "12,49%", "11,49%", "3,72%", "9,79%", "6,85%",
     "24,28%", "5,74%", "10%", "9,75%", "7,37%", "8,12%",
     "7,03%", "23,35%", "19,5%", "17,34%", "41,19%", "23,74%",
-    "4,46%"
+    "4,46%",
+    "15,58%",
+    "12,89%",
+    "10,13%",
+    "25,3%",
+    "6,05%",
+    "2,8%",
+    "45,82%",
+    "12,03%",
+    "3,77%",
+    "16,67%",
+    "13,87%",
+    "10,17%",
+    "36,37%",
+    "11,29%",
+    "3,1%",
+    "21,8%",
+    "20,45%",
+    "6,35%",
+    "20,53%",
+    "10,41%",
+    "6,78%",
+    "15,63%",
+    "6,62%",
+    "6,24%"
   ]) {
     assert.ok(snapshots.includes('["' + rate + '"'), rate);
   }
@@ -187,5 +219,5 @@ test("ranked core snapshots do not repeat unordered item trios per role and date
     assert.ok(rowCount >= 2 && rowCount <= 3, `unexpected core row count for ${champion} ${lane}: ${rowCount}`);
   }
 
-  assert.equal(blockCount, 110);
+  assert.equal(blockCount, 118);
 });

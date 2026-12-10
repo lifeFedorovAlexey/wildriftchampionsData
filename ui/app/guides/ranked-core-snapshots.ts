@@ -988,6 +988,78 @@ export const rankedCoreSnapshots = [
       ["4,46%", "The Collector + Infinity Edge + Bloodthirster"],
     ],
   },
+  {
+    date: "2026-12-09",
+    champion: "soraka", lane: "support", source: "https://wrchina.gg/c/soraka/",
+    cores: [
+      ["15,58%", "Black Mist Scythe + Diadem of Songs + Harmonic Echo"],
+      ["12,89%", "Black Mist Scythe + Diadem of Songs + Ardent Censer"],
+      ["10,13%", "Bulwark of the Mountain + Harmonic Echo + Ardent Censer"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "sett", lane: "top", source: "https://wrchina.gg/c/sett/",
+    cores: [
+      ["25,3%", "Stridebreaker + Hullbreaker + Overlord's Bloodmail"],
+      ["6,05%", "Heartsteel + Overlord's Bloodmail + Stridebreaker"],
+      ["2,8%", "Stridebreaker + Black Cleaver + Overlord's Bloodmail"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "sett", lane: "support", source: "https://wrchina.gg/c/sett/",
+    cores: [
+      ["45,82%", "Bulwark of the Mountain + Heartsteel + Overlord's Bloodmail"],
+      ["12,03%", "Bulwark of the Mountain + Stridebreaker + Overlord's Bloodmail"],
+      ["3,77%", "Bulwark of the Mountain + Heartsteel + Stridebreaker"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "rell", lane: "support", source: "https://wrchina.gg/c/rell/",
+    cores: [
+      ["16,67%", "Bulwark of the Mountain + Zeke's Convergence + Radiant Virtue"],
+      ["13,87%", "Bulwark of the Mountain + Zeke's Convergence + Gargoyle Stoneplate"],
+      ["10,17%", "Bulwark of the Mountain + Radiant Virtue + Warmog's Armor"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "taliyah", lane: "mid", source: "https://wrchina.gg/c/taliyah/",
+    cores: [
+      ["36,37%", "Luden's Echo + Infinity Orb + Rabadon's Deathcap"],
+      ["11,29%", "Infinity Orb + Rabadon's Deathcap + Cryptbloom"],
+      ["3,1%", "Luden's Echo + Infinity Orb + Morellonomicon"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "sylas", lane: "jungle", source: "https://wrchina.gg/c/sylas/",
+    cores: [
+      ["21,8%", "Lich Bane + Hextech Rocketbelt + Rabadon's Deathcap"],
+      ["20,45%", "Lich Bane + Infinity Orb + Rabadon's Deathcap"],
+      ["6,35%", "Essence Reaver + The Collector + Infinity Edge"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "sylas", lane: "mid", source: "https://wrchina.gg/c/sylas/",
+    cores: [
+      ["20,53%", "Lich Bane + Infinity Orb + Rabadon's Deathcap"],
+      ["10,41%", "Hextech Rocketbelt + Cosmic Drive + Riftmaker"],
+      ["6,78%", "Lich Bane + Rabadon's Deathcap + Void Staff"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "sylas", lane: "top", source: "https://wrchina.gg/c/sylas/",
+    cores: [
+      ["15,63%", "Hextech Rocketbelt + Riftmaker + Rabadon's Deathcap"],
+      ["6,62%", "Riftmaker + Dusk and Dawn + Unending Despair"],
+      ["6,24%", "Hextech Rocketbelt + Riftmaker + Cosmic Drive"],
+    ],
+  },
 ] as const;
 
 export function hasRankedCoreSnapshot(championSlug: string) {
