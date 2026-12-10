@@ -484,7 +484,7 @@ test("p0oh's fully reviewed 7.3g match analysis keeps five separate timed opinio
     ["poppy", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=4810s", "1:20:10", "2026-12-07", null],
     ["zed", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=5701s", "1:35:01", "2026-12-07", null],
   ]);
-  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 130);
+  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 143);
 });
 
 test("international catalog uses sourced regions, local flags, and separate creator links", () => {
@@ -651,6 +651,8 @@ test("Rebengga’s fully reviewed December 7 stream keeps thirteen distinct cont
     ["vi", "1:57:59", "2026-12-07", null, "7079s"],
     ["smolder", "2:00:21", "2026-12-07", null, "7221s"],
   ]);
+  const galioOpinion = entries.find(({ championSlug, time }) => championSlug === "galio" && time === "57:07");
+  assert.equal(galioOpinion?.opinion, "Считает Галио естественным контрпиком для AP-ассассинов.");
   assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
     version: "7.3g", authors: 10, videos: 28, champions: 65, opinions: 143,
