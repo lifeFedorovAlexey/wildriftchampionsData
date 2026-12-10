@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 test("ranked core snapshots keep source dates and verified role trios", () => {
   const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
   const dates = [...snapshots.matchAll(/^    date: "(\d{4}-\d{2}-\d{2})",$/gm)].map(([, date]) => date);
-  assert.equal(dates.length, 141);
+  assert.equal(dates.length, 161);
   assert.ok(dates.every((date) => date === "2026-12-09"));
 
   for (const [champion, lane] of [
@@ -137,6 +137,26 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     ["yone", "mid"],
     ["yone", "jungle"],
     ["sona", "support"],
+    ["fiddlesticks", "jungle"],
+    ["shyvana", "jungle"],
+    ["hecarim", "jungle"],
+    ["jarvan-iv", "jungle"],
+    ["kalista", "top"],
+    ["kalista", "adc"],
+    ["kennen", "top"],
+    ["kennen", "mid"],
+    ["pyke", "support"],
+    ["veigar", "mid"],
+    ["veigar", "support"],
+    ["zilean", "support"],
+    ["rumble", "top"],
+    ["ryze", "mid"],
+    ["seraphine", "support"],
+    ["twitch", "adc"],
+    ["twitch", "jungle"],
+    ["velkoz", "mid"],
+    ["velkoz", "support"],
+    ["vi", "jungle"],
   ]) {
     assert.match(snapshots, new RegExp('champion: "' + champion + '", lane: "' + lane + '"'));
   }
@@ -206,7 +226,7 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "6,78%",
     "15,63%",
     "6,62%",
-    "6,24%"
+    "6,24%",
     "18,62%",
     "16,32%",
     "8,35%",
@@ -310,5 +330,5 @@ test("ranked core snapshots do not repeat unordered item trios per role and date
     assert.ok(rowCount >= 2 && rowCount <= 3, `unexpected core row count for ${champion} ${lane}: ${rowCount}`);
   }
 
-  assert.equal(blockCount, 141);
+  assert.equal(blockCount, 161);
 });
