@@ -1060,6 +1060,213 @@ export const rankedCoreSnapshots = [
       ["6,24%", "Hextech Rocketbelt + Riftmaker + Cosmic Drive"],
     ],
   },
+  {
+    date: "2026-12-09",
+    champion: "hwei", lane: "mid", source: "https://wrchina.gg/c/hwei/",
+    cores: [
+      ["18,62%", "Blackfire Torch + Rabadon’s Deathcap + Infinity Orb"],
+      ["16,32%", "Blackfire Torch + Infinity Orb + Liandry’s Torment"],
+      ["8,35%", "Luden’s Echo + Cryptbloom + Rabadon’s Deathcap"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "hwei", lane: "support", source: "https://wrchina.gg/c/hwei/",
+    cores: [
+      ["30,58%", "Black Mist Scythe + Blackfire Torch + Horizon Focus"],
+      ["12,82%", "Black Mist Scythe + Blackfire Torch + Infinity Orb"],
+      ["5,57%", "Black Mist Scythe + Blackfire Torch + Rabadon’s Deathcap"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "tristana", lane: "adc", source: "https://wrchina.gg/c/tristana/",
+    cores: [
+      ["14,48%", "Stormrazor + Yun Tal Wildarrows + Infinity Edge"],
+      ["8,24%", "Stormrazor + Yun Tal Wildarrows + Mortal Reminder"],
+      ["7,43%", "Kraken Slayer + Guinsoo’s Rageblade + Blade of the Ruined King"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "tryndamere", lane: "jungle", source: "https://wrchina.gg/c/tryndamere/",
+    cores: [
+      ["24,7%", "Blade of the Ruined King + Stormrazor + Infinity Edge"],
+      ["8,33%", "Yun Tal Wildarrows + Fiendhunter Bolts + Blade of the Ruined King"],
+      ["4,67%", "Blade of the Ruined King + Stormrazor + Mortal Reminder"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "tryndamere", lane: "top", source: "https://wrchina.gg/c/tryndamere/",
+    cores: [
+      ["26,66%", "Blade of the Ruined King + Mortal Reminder + Stormrazor"],
+      ["8,06%", "Blade of the Ruined King + Phantom Dancer + Infinity Edge"],
+      ["5,68%", "Blade of the Ruined King + Stormrazor + Infinity Edge"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "viego", lane: "jungle", source: "https://wrchina.gg/c/viego/",
+    cores: [
+      ["41,46%", "Essence Reaver + The Collector + Lord Dominik’s Regards"],
+      ["16,03%", "The Collector + Infinity Edge + Lord Dominik’s Regards"],
+      ["6,17%", "Essence Reaver + The Collector + Mortal Reminder"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "yuumi", lane: "support", source: "https://wrchina.gg/c/yuumi/",
+    cores: [
+      ["28,46%", "Black Mist Scythe + Ardent Censer + Harmonic Echo"],
+      ["25,99%", "Black Mist Scythe + Diadem of Songs + Ardent Censer"],
+      ["9,77%", "Black Mist Scythe + Ardent Censer + Mikael’s Blessing"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "zeri", lane: "adc", source: "https://wrchina.gg/c/zeri/",
+    cores: [
+      ["16,22%", "Essence Reaver + Navori Quickblades + Lord Dominik’s Regards"],
+      ["7,93%", "Yun Tal Wildarrows + Essence Reaver + Mortal Reminder"],
+      ["7,23%", "Essence Reaver + Runaan’s Hurricane + Lord Dominik’s Regards"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "caitlyn", lane: "adc", source: "https://wrchina.gg/c/caitlyn/",
+    cores: [
+      ["15,54%", "The Collector + Hexoptics C44 + Infinity Edge"],
+      ["8,38%", "The Collector + Stormrazor + Mortal Reminder"],
+      ["7,53%", "Yun Tal Wildarrows + Infinity Edge + Lord Dominik’s Regards"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "camille", lane: "top", source: "https://wrchina.gg/c/camille/",
+    cores: [
+      ["20,37%", "Trinity Force + Hullbreaker + Serpent’s Fang"],
+      ["9,36%", "Trinity Force + Eclipse + Spear of Shojin"],
+      ["6%", "Trinity Force + Hullbreaker + Sterak’s Gage"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "karma", lane: "support", source: "https://wrchina.gg/c/karma/",
+    cores: [
+      ["11,42%", "Black Mist Scythe + Echoes of Helia + Ardent Censer"],
+      ["7,02%", "Black Mist Scythe + Luden’s Echo + Morellonomicon"],
+      ["5,5%", "Black Mist Scythe + Ardent Censer + Mikael’s Blessing"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "kayn", lane: "jungle", source: "https://wrchina.gg/c/kayn/",
+    cores: [
+      ["12,21%", "Serpent’s Fang + Eclipse + Serylda’s Grudge"],
+      ["8,26%", "Duskblade of Draktharr + Serpent’s Fang + Serylda’s Grudge"],
+      ["6,48%", "Youmuu’s Ghostblade + Muramana + Serpent’s Fang"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "lucian", lane: "adc", source: "https://wrchina.gg/c/lucian/",
+    cores: [
+      ["22,03%", "Stormrazor + Essence Reaver + Lord Dominik’s Regards"],
+      ["11,77%", "Essence Reaver + Stormrazor + Mortal Reminder"],
+      ["7,62%", "Essence Reaver + Rapid Firecannon + Infinity Edge"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "corki", lane: "adc", source: "https://wrchina.gg/c/corki/",
+    cores: [
+      ["20,04%", "Essence Reaver + Stormrazor + Lord Dominik’s Regards"],
+      ["16,87%", "Essence Reaver + Stormrazor + Infinity Edge"],
+      ["16,83%", "Essence Reaver + Stormrazor + Mortal Reminder"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "draven", lane: "adc", source: "https://wrchina.gg/c/draven/",
+    cores: [
+      ["19,84%", "Essence Reaver + The Collector + Infinity Edge"],
+      ["9,6%", "The Collector + Essence Reaver + Lord Dominik’s Regards"],
+      ["4,65%", "Essence Reaver + The Collector + Mortal Reminder"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "sivir", lane: "adc", source: "https://wrchina.gg/c/sivir/",
+    cores: [
+      ["28,66%", "The Collector + Navori Quickblades + Mortal Reminder"],
+      ["14,28%", "Yun Tal Wildarrows + Navori Quickblades + Infinity Edge"],
+      ["8,89%", "Yun Tal Wildarrows + Navori Quickblades + Mortal Reminder"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "evelynn", lane: "jungle", source: "https://wrchina.gg/c/evelynn/",
+    cores: [
+      ["29,75%", "Lich Bane + Rabadon’s Deathcap + Infinity Orb"],
+      ["21,76%", "Lich Bane + Stormsurge + Rabadon’s Deathcap"],
+      ["11,51%", "Lich Bane + Infinity Orb + Hextech Rocketbelt"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "yasuo", lane: "mid", source: "https://wrchina.gg/c/yasuo/",
+    cores: [
+      ["21,73%", "Blade of the Ruined King + Essence Reaver + Mortal Reminder"],
+      ["7,62%", "Blade of the Ruined King + Essence Reaver + Lord Dominik’s Regards"],
+      ["3,4%", "Stormrazor + Goredrinker + Mortal Reminder"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "yasuo", lane: "top", source: "https://wrchina.gg/c/yasuo/",
+    cores: [
+      ["11,1%", "Yun Tal Wildarrows + Blade of the Ruined King + Mortal Reminder"],
+      ["7,41%", "Blade of the Ruined King + Essence Reaver + Mortal Reminder"],
+      ["6,65%", "Blade of the Ruined King + Essence Reaver + Lord Dominik’s Regards"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "yone", lane: "top", source: "https://wrchina.gg/c/yone/",
+    cores: [
+      ["21,77%", "Blade of the Ruined King + Lord Dominik’s Regards + Infinity Edge"],
+      ["6,27%", "Blade of the Ruined King + Yun Tal Wildarrows + Mortal Reminder"],
+      ["5,31%", "Blade of the Ruined King + Mortal Reminder + Infinity Edge"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "yone", lane: "mid", source: "https://wrchina.gg/c/yone/",
+    cores: [
+      ["18,5%", "Blade of the Ruined King + Essence Reaver + Navori Quickblades"],
+      ["11,02%", "Blade of the Ruined King + Navori Quickblades + Lord Dominik’s Regards"],
+      ["7,84%", "Blade of the Ruined King + Yun Tal Wildarrows + Lord Dominik’s Regards"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "yone", lane: "jungle", source: "https://wrchina.gg/c/yone/",
+    cores: [
+      ["21,07%", "Blade of the Ruined King + Immortal Shieldbow + Lord Dominik’s Regards"],
+      ["13,02%", "Blade of the Ruined King + Immortal Shieldbow + Mortal Reminder"],
+      ["10,55%", "Blade of the Ruined King + Mortal Reminder + Navori Quickblades"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "sona", lane: "support", source: "https://wrchina.gg/c/sona/",
+    cores: [
+      ["19,93%", "Black Mist Scythe + Diadem of Songs + Staff of Flowing Water"],
+      ["11,55%", "Black Mist Scythe + Diadem of Songs + Ardent Censer"],
+      ["9,13%", "Bulwark of the Mountain + Diadem of Songs + Ardent Censer"],
+    ],
+  },
 ] as const;
 
 export function hasRankedCoreSnapshot(championSlug: string) {
