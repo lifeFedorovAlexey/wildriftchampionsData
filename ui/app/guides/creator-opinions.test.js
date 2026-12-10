@@ -440,6 +440,6 @@ test("Infirst’s fully reviewed 7.3g source keeps four author-attributed evalua
     ["darius", "4ydCXEouXS0", "3:43", "2026-12-02"],
   ]);
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 9, videos: 21, champions: 42, opinions: 83,
+    version: "7.3g", authors: 9, videos: 22, champions: 44, opinions: 88,
   });
 });
