@@ -775,7 +775,7 @@ export const rankedCoreSnapshots = [
   },
   {
     date: "2026-12-09",
-    champion: "soraka", lane: "support", source: "https://wrchina.gg/c/soraka/",
+    champion: "soraka", lane: "support", source: "https://wrchina.gg/?champ=10097",
     cores: [
       ["15,58%", "Black Mist Scythe + Diadem of Songs + Harmonic Echo"],
       ["12,89%", "Black Mist Scythe + Diadem of Songs + Ardent Censer"],
