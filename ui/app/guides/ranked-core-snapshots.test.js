@@ -7,8 +7,8 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
   const currentSnapshots = snapshots.split("export const quarantinedRankedCoreSnapshots = [")[0];
   const dates = [...currentSnapshots.matchAll(/^    date: "(\d{4}-\d{2}-\d{2})",$/gm)].map(([, date]) => date);
   assert.equal(dates.length, 147);
-  assert.equal(dates.filter((date) => date === "2026-12-09").length, 104);
-  assert.equal(dates.filter((date) => date === "2026-12-10").length, 43);
+  assert.equal(dates.filter((date) => date === "2026-12-09").length, 101);
+  assert.equal(dates.filter((date) => date === "2026-12-10").length, 46);
   assert.ok(dates.every((date) => ["2026-12-09", "2026-12-10"].includes(date)));
 
   for (const [champion, lane] of [
@@ -139,7 +139,7 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
 
   for (const rate of [
     "10,01%", "10,03%", "10,04%", "10,1%", "10,13%", "10,17%", "10,33%", "10,37%",
-    "10,39%", "10,41%", "10,44%", "10,49%", "10,53%", "10,55%", "10,58%", "10,72%",
+    "10,39%", "10,41%", "10,44%", "10,49%", "10,53%", "10,55%", "10,72%",
     "10,73%", "10,8%", "10,82%", "10,88%", "10,89%", "11,02%", "11,05%", "11,08%",
     "11,13%", "11,29%", "11,33%", "11,36%", "11,42%", "11,45%", "11,49%", "11,5%",
     "11,51%", "11,55%", "11,76%", "11,85%", "11,93%", "11,95%", "12,09%", "12,21%",
@@ -150,12 +150,12 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "14,79%", "14,82%", "14,94%", "15,01%", "15,15%", "15,18%", "15,23%", "15,25%",
     "15,35%", "15,46%", "15,56%", "15,58%", "15,63%", "15,93%", "15,95%", "15,96%",
     "16,2%", "16,21%", "16,31%", "16,35%", "16,67%", "16,68%", "16,73%", "16,77%",
-    "16,83%", "16,87%", "16,89%", "16,93%", "17,08%", "17,09%", "17,34%", "17,48%",
+    "16,83%", "16,89%", "16,93%", "17,08%", "17,09%", "17,34%", "17,48%",
     "17,73%", "18%", "18,07%", "18,27%", "18,48%", "18,5%", "18,71%",
     "18,9%", "18,96%", "19,13%", "19,14%", "19,32%", "19,5%", "19,53%", "19,55%",
     "19,7%", "19,83%", "19,84%", "19,93%", "2,34%", "2,44%", "2,45%",
     "2,56%", "2,59%", "2,75%", "2,85%", "2,87%", "2,93%", "2,97%", "2,99%",
-    "20,03%", "20,04%", "20,17%", "20,35%", "20,37%", "20,43%", "20,45%", "20,53%",
+    "20,03%", "20,17%", "20,43%", "20,45%", "20,53%",
     "20,59%", "20,62%", "20,71%", "20,84%", "20,86%", "20,93%", "21,07%", "21,13%",
     "21,23%", "21,64%", "21,67%", "21,75%", "21,76%", "21,77%", "21,8%", "21,89%",
     "22%", "22,04%", "22,18%", "22,4%", "22,5%", "22,61%", "22,62%", "22,79%",
@@ -171,7 +171,7 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "4,44%", "4,46%", "4,49%", "4,5%", "4,6%", "4,66%", "4,8%", "4,91%",
     "4,99%", "41,06%", "41,19%", "43,23%", "43,51%", "44,23%", "44,9%", "45,19%",
     "45,45%", "46,34%", "47,8%", "48,01%", "5,06%", "5,08%", "5,11%", "5,25%",
-    "5,26%", "5,27%", "5,3%", "5,31%", "5,33%", "5,35%", "5,44%", "5,47%",
+    "5,26%", "5,3%", "5,31%", "5,33%", "5,35%", "5,44%", "5,47%",
     "5,48%", "5,5%", "5,53%", "5,55%", "5,56%", "5,67%", "5,74%", "5,75%",
     "5,76%", "5,78%", "5,79%", "5,88%", "5,93%", "50,63%", "52,55%", "6%",
     "6,07%", "6,12%", "6,13%", "6,16%", "6,24%", "6,25%", "6,27%", "6,28%",
@@ -184,13 +184,13 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "7,94%", "7,95%", "8%", "8,04%", "8,05%", "8,12%", "8,21%", "8,26%",
     "8,28%", "8,32%", "8,34%", "8,35%", "8,43%", "8,48%", "8,64%",
     "8,69%", "8,76%", "8,82%", "8,83%", "8,85%", "8,88%", "8,89%", "8,9%",
-    "8,98%", "9,04%", "9,1%", "9,13%", "9,18%", "9,26%", "9,36%", "9,41%",
+    "8,98%", "9,04%", "9,1%", "9,13%", "9,18%", "9,26%", "9,41%",
     "9,42%", "9,43%", "9,46%", "9,48%", "9,5%", "9,51%", "9,6%", "9,65%",
     "9,77%", "9,78%", "9,79%",
     "16,38%", "19,17%", "19,42%", "24,52%", "47,06%", "4,42%", "4,93%", "6,32%",
     "6,45%", "7,27%", "8,58%", "13,81%",
   
-    "24,92%", "19,63%", "6,59%", "15,24%", "14,43%", "5,87%", "59,32%", "5,64%", "4,7%",]) {
+    "24,92%", "19,63%", "6,59%", "15,24%", "14,43%", "5,87%", "59,32%", "5,64%", "4,7%", "20,82%", "7,93%", "20,74%", "17,85%", "20,83%", "10,24%", "5,29%",]) {
     assert.ok(currentSnapshots.includes('["' + rate + '"'), rate);
   }
 });
@@ -201,7 +201,7 @@ test("2026-12-10 China Diamond+ rows match the verified role blocks", () => {
   const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
   const currentSnapshots = snapshots.split("export const quarantinedRankedCoreSnapshots = [")[0];
   const freshDates = [...currentSnapshots.matchAll(/^    date: "2026-12-10",$/gm)];
-  assert.equal(freshDates.length, 43);
+  assert.equal(freshDates.length, 46);
   for (const expected of [
     "    date: \"2026-12-10\",\n    champion: \"garen\", lane: \"top\", source: \"https://wrchina.gg/c/garen/\",\n    cores: [\n      [\"16,35%\", \"Black Cleaver + Hullbreaker + Dead Man's Plate\"],\n      [\"2,85%\", \"Black Cleaver + Hullbreaker + Thornmail\"],\n      [\"2,34%\", \"Black Cleaver + Hullbreaker + Force of Nature\"],\n    ],\n  },",
     "    date: \"2026-12-10\",\n    champion: \"ahri\", lane: \"mid\", source: \"https://wrchina.gg/c/ahri/\",\n    cores: [\n      [\"45,45%\", \"Luden's Echo + Lich Bane + Rabadon's Deathcap\"],\n      [\"11,85%\", \"Malignance + Infinity Orb + Rabadon's Deathcap\"],\n      [\"3,37%\", \"Luden's Echo + Malignance + Rabadon's Deathcap\"],\n    ],\n  },",
@@ -322,8 +322,8 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     championPagesQueried: 140,
     previouslyPublishedChampionsSkipped: 4,
     laneSlots: 720,
-    currentLaneSlotsConfirmed: 60,
-    staleLaneObservations: 84,
+    currentLaneSlotsConfirmed: 63,
+    staleLaneObservations: 81,
     previouslyPublishedLaneSlotsSkipped: 19,
     otherLaneSlotsUnconfirmed: 557,
     acceptedFullSixItemFiveRuneSpellLoadouts: 0,
@@ -332,7 +332,7 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   const confirmed = current.entries.flatMap(({ slug, laneChecks }) => laneChecks
     .filter(({ status }) => status === "confirmed_current_7_3h_core_triples")
     .map(({ lane, statsUpdated, rank, region, rows }) => ({ slug, lane, statsUpdated, rank, region, rows })));
-  assert.equal(confirmed.length, 60);
+  assert.equal(confirmed.length, 63);
   const expectedFreshAdditions = [
     ["senna", "Support", "support", "https://wrchina.gg/c/senna/", [
       [9.78, "9,78%", ["Black Mist Scythe", "Statikk Shiv", "Rapid Firecannon"]],
@@ -449,6 +449,21 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
       [5.64, "5,64%", ["Luden's Echo", "Infinity Orb", "Zhonya's Hourglass"]],
       [4.7, "4,7%", ["Luden's Echo", "Infinity Orb", "Morellonomicon"]],
     ]],
+    ["camille", "Baron", "top", "https://wrchina.gg/c/camille/", [
+      [20.82, "20,82%", ["Trinity Force", "Hullbreaker", "Serpent's Fang"]],
+      [7.93, "7,93%", ["Trinity Force", "Eclipse", "Spear of Shojin"]],
+      [6, "6%", ["Trinity Force", "Hullbreaker", "Sterak’s Gage"]],
+    ]],
+    ["corki", "Duo (ADC)", "adc", "https://wrchina.gg/c/corki/", [
+      [20.74, "20,74%", ["Essence Reaver", "Stormrazor", "Lord Dominik's Regards"]],
+      [17.85, "17,85%", ["Essence Reaver", "Stormrazor", "Infinity Edge"]],
+      [16.83, "16,83%", ["Essence Reaver", "Stormrazor", "Mortal Reminder"]],
+    ]],
+    ["leona", "Support", "support", "https://wrchina.gg/c/leona/", [
+      [20.83, "20,83%", ["Bulwark of the Mountain", "Heartsteel", "Radiant Virtue"]],
+      [10.24, "10,24%", ["Bulwark of the Mountain", "Sunfire Aegis", "Radiant Virtue"]],
+      [5.29, "5,29%", ["Bulwark of the Mountain", "Dawnshroud", "Gargoyle Stoneplate"]],
+    ]],
   ];
   for (const [slug, lane, snapshotLane, url, rows] of expectedFreshAdditions) {
     const cell = current.entries.find((entry) => entry.slug === slug)
@@ -485,11 +500,8 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     ["olaf", "Jungle", "7.3f", "2026-12-03", "2026-12-03"],
     ["dr-mundo", "Baron", "7.3f", "2026-12-03", "2026-12-03"],
     ["annie", "Mid", "7.3f", "2026-11-22", "2026-11-22"],
-    ["corki", "Duo (ADC)", "7.3f", "2026-12-09", "2026-12-09"],
     ["akshan", "Mid", "7.3f", "2026-12-09", "2026-12-09"],
     ["diana", "Jungle", "7.3f", "2026-12-09", "2026-12-09"],
-    ["camille", "Baron", "7.3f", "2026-12-09", "2026-12-09"],
-    ["leona", "Support", "7.3f", "2026-12-09", "2026-12-09"],
     ["sion", "Baron", "7.3f", "2026-12-03", "2026-12-03"],
     ["sett", "Baron", "7.3f", "2026-12-03", "2026-12-03"],
     ["sett", "Support", "7.3f", "2026-12-03", "2026-12-03"],
@@ -623,7 +635,7 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   const renektonBaron = confirmed.find(({ slug, lane }) => slug === "renekton" && lane === "Baron");
   assert.deepEqual(renektonBaron.rows.map(({ usageSharePercent }) => usageSharePercent), [13.6, 12.76]);
   assert.match(renektonBaron.rows[1].note, /6.94%.*omit.*do not sum/);
-  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-10").length, 43);
+  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-10").length, 46);
   assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 17);
   assert.ok(confirmed.every(({ rank, region, rows }) =>
     rank === "Diamond+" && region === "China" && rows.length >= 2 && rows.every(({ itemsInSourceDisplayOrder, usageSharePercent }) =>

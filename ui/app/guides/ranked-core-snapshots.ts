@@ -504,12 +504,12 @@ export const rankedCoreSnapshots = [
     ],
   },
   {
-    date: "2026-12-09",
+    date: "2026-12-10",
     champion: "leona", lane: "support", source: "https://wrchina.gg/c/leona/",
     cores: [
-      ["20,35%", "Bulwark of the Mountain + Heartsteel + Radiant Virtue"],
-      ["10,58%", "Bulwark of the Mountain + Sunfire Aegis + Radiant Virtue"],
-      ["5,27%", "Bulwark of the Mountain + Dawnshroud + Gargoyle Stoneplate"],
+      ["20,83%", "Bulwark of the Mountain + Heartsteel + Radiant Virtue"],
+      ["10,24%", "Bulwark of the Mountain + Sunfire Aegis + Radiant Virtue"],
+      ["5,29%", "Bulwark of the Mountain + Dawnshroud + Gargoyle Stoneplate"],
     ],
   },
   {
@@ -895,11 +895,11 @@ export const rankedCoreSnapshots = [
 
 
   {
-    date: "2026-12-09",
+    date: "2026-12-10",
     champion: "camille", lane: "top", source: "https://wrchina.gg/c/camille/",
     cores: [
-      ["20,37%", "Trinity Force + Hullbreaker + Serpent’s Fang"],
-      ["9,36%", "Trinity Force + Eclipse + Spear of Shojin"],
+      ["20,82%", "Trinity Force + Hullbreaker + Serpent's Fang"],
+      ["7,93%", "Trinity Force + Eclipse + Spear of Shojin"],
       ["6%", "Trinity Force + Hullbreaker + Sterak’s Gage"],
     ],
   },
@@ -923,11 +923,11 @@ export const rankedCoreSnapshots = [
   },
 
   {
-    date: "2026-12-09",
+    date: "2026-12-10",
     champion: "corki", lane: "adc", source: "https://wrchina.gg/c/corki/",
     cores: [
-      ["20,04%", "Essence Reaver + Stormrazor + Lord Dominik’s Regards"],
-      ["16,87%", "Essence Reaver + Stormrazor + Infinity Edge"],
+      ["20,74%", "Essence Reaver + Stormrazor + Lord Dominik's Regards"],
+      ["17,85%", "Essence Reaver + Stormrazor + Infinity Edge"],
       ["16,83%", "Essence Reaver + Stormrazor + Mortal Reminder"],
     ],
   },

@@ -18,7 +18,7 @@
     "name": "WR China Meta",
     "url": "https://wrchina.gg/",
     "accessMethod": "Pointwise inspection of public champion-page HTML for the 2026-12-10 additions; earlier rows retain their recorded per-row provenance.",
-    "caveat": "The 2026-12-10 role blocks for Senna, Shyvana, Talon, Mordekaiser, Mel, Master Yi, Caitlyn, Ashe, Darius, Maokai, Wukong, Volibear, Amumu, Jhin, Morgana, Aatrox, and Lux were checked individually in public WR China champion-page HTML with explicit 7.3h, China Diamond+, lane, and updated-2026-12-10 labels; multiple visible role blocks were recorded separately where present. Earlier rows retain their own per-row provenance. No /api or mass scrape was used.",
+    "caveat": "The 2026-12-10 role blocks for Senna, Shyvana, Talon, Mordekaiser, Mel, Master Yi, Caitlyn, Ashe, Darius, Maokai, Wukong, Volibear, Amumu, Jhin, Morgana, Aatrox, Lux, Camille, Corki, and Leona were checked individually in public WR China champion-page HTML with explicit 7.3h, China Diamond+, lane, and updated-2026-12-10 labels; multiple visible role blocks were recorded separately where present. Earlier rows retain their own per-row provenance. No /api or mass scrape was used.",
     "selectedCardLookupNote": "Two selected-card URLs for Miss Fortune and Morgana were searched by exact champion ID; the index returned unrelated cards or no result. No selected-card content was used."
   },
   "roster": {
@@ -33,8 +33,8 @@
     "championPagesQueried": 140,
     "previouslyPublishedChampionsSkipped": 4,
     "laneSlots": 720,
-    "currentLaneSlotsConfirmed": 60,
-    "staleLaneObservations": 84,
+    "currentLaneSlotsConfirmed": 63,
+    "staleLaneObservations": 81,
     "previouslyPublishedLaneSlotsSkipped": 19,
     "otherLaneSlotsUnconfirmed": 557,
     "acceptedFullSixItemFiveRuneSpellLoadouts": 0
@@ -880,19 +880,45 @@
       "slug": "camille",
       "cnHeroId": 10055,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Baron: The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "stale_observation_only",
+          "status": "confirmed_current_7_3h_core_triples",
           "sourceUrl": "https://wrchina.gg/c/camille/",
-          "reason": "The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
-          "observedPatch": "7.3f",
-          "sourceDate": "2026-12-09",
-          "pageStatsUpdatedDate": "2026-12-09",
+          "observedPatch": "7.3h",
+          "sourceDate": "2026-12-10",
+          "pageStatsUpdatedDate": "2026-12-10",
           "region": "China",
-          "rank": "Diamond+"
+          "rank": "Diamond+",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Trinity Force",
+                "Hullbreaker",
+                "Serpent's Fang"
+              ],
+              "usageSharePercent": 20.82
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Trinity Force",
+                "Eclipse",
+                "Spear of Shojin"
+              ],
+              "usageSharePercent": 7.93
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Trinity Force",
+                "Hullbreaker",
+                "Sterak’s Gage"
+              ],
+              "usageSharePercent": 6
+            }
+          ]
         },
         {
           "lane": "Jungle",
@@ -973,8 +999,8 @@
       "slug": "corki",
       "cnHeroId": 10060,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Duo (ADC): The Diamond+ Duo (ADC) build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
@@ -996,14 +1022,40 @@
         },
         {
           "lane": "Duo (ADC)",
-          "status": "stale_observation_only",
+          "status": "confirmed_current_7_3h_core_triples",
           "sourceUrl": "https://wrchina.gg/c/corki/",
-          "reason": "The Diamond+ Duo (ADC) build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
-          "observedPatch": "7.3f",
-          "sourceDate": "2026-12-09",
-          "pageStatsUpdatedDate": "2026-12-09",
+          "observedPatch": "7.3h",
+          "sourceDate": "2026-12-10",
+          "pageStatsUpdatedDate": "2026-12-10",
           "region": "China",
-          "rank": "Diamond+"
+          "rank": "Diamond+",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Essence Reaver",
+                "Stormrazor",
+                "Lord Dominik's Regards"
+              ],
+              "usageSharePercent": 20.74
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Essence Reaver",
+                "Stormrazor",
+                "Infinity Edge"
+              ],
+              "usageSharePercent": 17.85
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Essence Reaver",
+                "Stormrazor",
+                "Mortal Reminder"
+              ],
+              "usageSharePercent": 16.83
+            }
+          ]
         },
         {
           "lane": "Support",
@@ -2994,8 +3046,8 @@
       "slug": "leona",
       "cnHeroId": 10044,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Support: The Diamond+ Support build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
@@ -3023,14 +3075,40 @@
         },
         {
           "lane": "Support",
-          "status": "stale_observation_only",
+          "status": "confirmed_current_7_3h_core_triples",
           "sourceUrl": "https://wrchina.gg/c/leona/",
-          "reason": "The Diamond+ Support build section is explicitly patch 7.3f; page stats were updated 2026-12-09. Historical only, not current 7.3h.",
-          "observedPatch": "7.3f",
-          "sourceDate": "2026-12-09",
-          "pageStatsUpdatedDate": "2026-12-09",
+          "observedPatch": "7.3h",
+          "sourceDate": "2026-12-10",
+          "pageStatsUpdatedDate": "2026-12-10",
           "region": "China",
-          "rank": "Diamond+"
+          "rank": "Diamond+",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Bulwark of the Mountain",
+                "Heartsteel",
+                "Radiant Virtue"
+              ],
+              "usageSharePercent": 20.83
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Bulwark of the Mountain",
+                "Sunfire Aegis",
+                "Radiant Virtue"
+              ],
+              "usageSharePercent": 10.24
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Bulwark of the Mountain",
+                "Dawnshroud",
+                "Gargoyle Stoneplate"
+              ],
+              "usageSharePercent": 5.29
+            }
+          ]
         }
       ]
     },
