@@ -7,8 +7,8 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
   const currentSnapshots = snapshots.split("export const quarantinedRankedCoreSnapshots = [")[0];
   const dates = [...currentSnapshots.matchAll(/^    date: "(\d{4}-\d{2}-\d{2})",$/gm)].map(([, date]) => date);
   assert.equal(dates.length, 133);
-  assert.equal(dates.filter((date) => date === "2026-12-09").length, 110);
-  assert.equal(dates.filter((date) => date === "2026-12-10").length, 23);
+  assert.equal(dates.filter((date) => date === "2026-12-09").length, 109);
+  assert.equal(dates.filter((date) => date === "2026-12-10").length, 24);
   assert.ok(dates.every((date) => ["2026-12-09", "2026-12-10"].includes(date)));
 
   for (const [champion, lane] of [
@@ -192,7 +192,7 @@ test("2026-12-10 China Diamond+ rows match the verified role blocks", () => {
   const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
   const currentSnapshots = snapshots.split("export const quarantinedRankedCoreSnapshots = [")[0];
   const freshDates = [...currentSnapshots.matchAll(/^    date: "2026-12-10",$/gm)];
-  assert.equal(freshDates.length, 23);
+  assert.equal(freshDates.length, 24);
   for (const expected of [
     "    date: \"2026-12-10\",\n    champion: \"garen\", lane: \"top\", source: \"https://wrchina.gg/c/garen/\",\n    cores: [\n      [\"16,35%\", \"Black Cleaver + Hullbreaker + Dead Man's Plate\"],\n      [\"2,85%\", \"Black Cleaver + Hullbreaker + Thornmail\"],\n      [\"2,34%\", \"Black Cleaver + Hullbreaker + Force of Nature\"],\n    ],\n  },",
     "    date: \"2026-12-10\",\n    champion: \"ahri\", lane: \"mid\", source: \"https://wrchina.gg/c/ahri/\",\n    cores: [\n      [\"45,45%\", \"Luden's Echo + Lich Bane + Rabadon's Deathcap\"],\n      [\"11,85%\", \"Malignance + Infinity Orb + Rabadon's Deathcap\"],\n      [\"3,37%\", \"Luden's Echo + Malignance + Rabadon's Deathcap\"],\n    ],\n  },",
@@ -307,6 +307,11 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     .map(({ lane, statsUpdated, rank, region, rows }) => ({ slug, lane, statsUpdated, rank, region, rows })));
   assert.equal(confirmed.length, 42);
   const expectedFreshAdditions = [
+    ["janna", "Support", "support", "https://wrchina.gg/c/janna/", [
+      [19.45, "19,45%", ["Black Mist Scythe", "Ardent Censer", "Harmonic Echo"]],
+      [9.59, "9,59%", ["Bulwark of the Mountain", "Diadem of Songs", "Warmog's Armor"]],
+      [7.86, "7,86%", ["Bulwark of the Mountain", "Ardent Censer", "Harmonic Echo"]],
+    ]],
     ["senna", "Support", "support", "https://wrchina.gg/c/senna/", [
       [9.78, "9,78%", ["Black Mist Scythe", "Statikk Shiv", "Rapid Firecannon"]],
       [8.98, "8,98%", ["Black Mist Scythe", "Stormrazor", "Hexoptics C44"]],
@@ -506,8 +511,8 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   const renektonBaron = confirmed.find(({ slug, lane }) => slug === "renekton" && lane === "Baron");
   assert.deepEqual(renektonBaron.rows.map(({ usageSharePercent }) => usageSharePercent), [13.6, 12.76]);
   assert.match(renektonBaron.rows[1].note, /6.94%.*omit.*do not sum/);
-  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-10").length, 23);
-  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 19);
+  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-10").length, 24);
+  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 18);
   assert.ok(confirmed.every(({ rank, region, rows }) =>
     rank === "Diamond+" && region === "China" && rows.length >= 2 && rows.every(({ itemsInSourceDisplayOrder, usageSharePercent }) =>
       itemsInSourceDisplayOrder.length === 3 && Number.isFinite(usageSharePercent))));

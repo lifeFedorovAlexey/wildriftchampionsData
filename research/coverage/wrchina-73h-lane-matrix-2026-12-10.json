@@ -18,7 +18,7 @@
     "name": "WR China Meta",
     "url": "https://wrchina.gg/",
     "accessMethod": "Pointwise inspection of public champion-page HTML for the 2026-12-10 additions; earlier rows retain their recorded per-row provenance.",
-    "caveat": "The new Senna, Shyvana, and Talon rows were checked directly in public WR China champion-page HTML with explicit 7.3h and 2026-12-10 labels. Earlier entries retain their own recorded dates and patch evidence. No /api or mass scrape was used. Follow-up on 2026-12-10: Janna Support and Katarina Mid were independently corroborated in champion-matched public indexed text; original page-sweep counts are retained (four champions initially skipped). PR #231 matching rows and the unmerged #274 candidate rows are separate evidence records, not new confirmed lane statuses. Stale observations do not identify the origin of the active catalogue row without a matching trio and share.",
+    "caveat": "The new Senna, Shyvana, and Talon rows were checked directly in public WR China champion-page HTML with explicit 7.3h and 2026-12-10 labels. Earlier entries retain their own recorded dates and patch evidence. No /api or mass scrape was used. Follow-up on 2026-12-10: Janna Support and Katarina Mid were independently corroborated in champion-matched public indexed text; original page-sweep counts are retained (four champions initially skipped). PR #231 matching rows and the unmerged #274 candidate rows are separate evidence records, not new confirmed lane statuses. Stale observations do not identify the origin of the active catalogue row without a matching trio and share. Follow-up on 2026-12-10: Janna Support's canonical page index exposes a distinct Diamond+ Support block explicitly marked patch 7.3h and updated 2026-12-10; direct page open was unavailable through the web tool, and the separate Top-30 cards dated 2026-11-28 were not used. The underlying match window remains unverified.",
     "selectedCardLookupNote": "Two selected-card URLs for Miss Fortune and Morgana were searched by exact champion ID; the index returned unrelated cards or no result. No selected-card content was used."
   },
   "roster": {
@@ -2416,11 +2416,11 @@
         {
           "lane": "Support",
           "status": "confirmed_current_7_3h_core_triples",
-          "sourceUrl": "https://wrchina.gg/?champ=10075",
+          "sourceUrl": "https://wrchina.gg/c/janna/",
           "observedPatch": "7.3h",
           "region": "China",
           "rank": "Diamond+",
-          "statsUpdated": "2026-12-09",
+          "statsUpdated": "2026-12-10",
           "rows": [
             {
               "itemsInSourceDisplayOrder": [
@@ -2428,26 +2428,26 @@
                 "Ardent Censer",
                 "Harmonic Echo"
               ],
-              "usageSharePercent": 20.62,
-              "winRatePercent": 56.1
+              "usageSharePercent": 19.45,
+              "winRatePercent": 54
             },
             {
               "itemsInSourceDisplayOrder": [
                 "Bulwark of the Mountain",
                 "Diadem of Songs",
-                "Warmog’s Armor"
+                "Warmog's Armor"
               ],
-              "usageSharePercent": 9.77,
-              "winRatePercent": 50.7
+              "usageSharePercent": 9.59,
+              "winRatePercent": 48.5
             },
             {
               "itemsInSourceDisplayOrder": [
                 "Bulwark of the Mountain",
-                "Imperial Mandate",
-                "Ardent Censer"
+                "Ardent Censer",
+                "Harmonic Echo"
               ],
-              "usageSharePercent": 8.48,
-              "winRatePercent": 49.6
+              "usageSharePercent": 7.86,
+              "winRatePercent": 55.7
             }
           ],
           "verification": {
