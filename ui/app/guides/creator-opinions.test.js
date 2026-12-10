@@ -136,7 +136,7 @@ test("patch opinions match their guides and are never copied to later patches", 
   const opinions = opinionsForPatch("7.3g");
   assert.equal(opinions.length, 147);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
-  assert.deepEqual(slugs, ["ahri","akali","ambessa","ashe","aurora","brand","braum","caitlyn","chogath","corki","darius","draven","ekko","ezreal","galio","garen","graves","heimerdinger","irelia","jarvan-iv","jayce","jhin","jinx","kaisa","kalista","khazix","kindred","kogmaw","ksante","lee-sin","leona","lissandra","lucian","malphite","master-yi","miss-fortune","mordekaiser","nidalee","nocturne","olaf","pantheon","poppy","reksai","riven","samira","senna","sett","shen","sivir","smolder","sylas","syndra","tristana","twisted-fate","twitch","urgot","varus","vayne","vi","volibear","wukong","xayah","yasuo","yone","yuumi","zed","zeri"]);
+  assert.deepEqual(slugs, ["ahri","akali","ambessa","ashe","aurora","brand","braum","caitlyn","chogath","corki","darius","draven","ekko","ezreal","galio","garen","graves","heimerdinger","irelia","jarvan-iv","jayce","jhin","jinx","kaisa","kalista","khazix","kindred","kogmaw","ksante","lee-sin","leona","lissandra","lucian","malphite","master-yi","miss-fortune","mordekaiser","nidalee","nocturne","olaf","pantheon","poppy","reksai","riven","samira","senna","sett","shen","sivir","smolder","sylas","syndra","tristana","tryndamere","twisted-fate","twitch","urgot","varus","vayne","vi","volibear","wukong","xayah","yasuo","yone","yuumi","zed","zeri"]);
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
     const expectedCounts = {
