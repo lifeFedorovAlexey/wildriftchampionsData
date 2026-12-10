@@ -18,7 +18,7 @@
     "name": "WR China Meta",
     "url": "https://wrchina.gg/",
     "accessMethod": "Pointwise inspection of public champion-page HTML for the 2026-12-10 additions; earlier rows retain their recorded per-row provenance.",
-    "caveat": "The new Senna, Shyvana, and Talon rows were checked directly in public WR China champion-page HTML with explicit 7.3h and 2026-12-10 labels. Earlier entries retain their own recorded dates and patch evidence. No /api or mass scrape was used.",
+    "caveat": "The 2026-12-10 rows for Senna, Shyvana, Talon, Mordekaiser, Mel, Master Yi, Caitlyn, Ashe, Darius, Maokai, Wukong, and Volibear were checked individually in public WR China champion-page HTML with explicit 7.3h, China Diamond+, lane, and 2026-12-10 role-block labels. Earlier rows retain their own per-row provenance. No /api or mass scrape was used.",
     "selectedCardLookupNote": "Two selected-card URLs for Miss Fortune and Morgana were searched by exact champion ID; the index returned unrelated cards or no result. No selected-card content was used."
   },
   "roster": {
@@ -33,10 +33,10 @@
     "championPagesQueried": 140,
     "previouslyPublishedChampionsSkipped": 4,
     "laneSlots": 720,
-    "currentLaneSlotsConfirmed": 40,
-    "staleLaneObservations": 99,
+    "currentLaneSlotsConfirmed": 52,
+    "staleLaneObservations": 91,
     "previouslyPublishedLaneSlotsSkipped": 19,
-    "otherLaneSlotsUnconfirmed": 562,
+    "otherLaneSlotsUnconfirmed": 558,
     "acceptedFullSixItemFiveRuneSpellLoadouts": 0
   },
   "rules": [
@@ -411,43 +411,67 @@
       "slug": "ashe",
       "cnHeroId": 10079,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Duo (ADC): The Diamond+ Duo (ADC) build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/ashe/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Duo (ADC); no distinct 7.3h build row was verified for Baron. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Jungle",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/ashe/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Duo (ADC); no distinct 7.3h build row was verified for Jungle. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Mid",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/ashe/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Duo (ADC); no distinct 7.3h build row was verified for Mid. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Duo (ADC)",
-          "status": "stale_observation_only",
-          "sourceUrl": "https://wrchina.gg/c/ashe/",
-          "reason": "The Diamond+ Duo (ADC) build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
-          "observedPatch": "7.3f",
-          "sourceDate": "2026-12-08",
-          "pageStatsUpdatedDate": "2026-12-08",
+          "status": "confirmed_current_7_3h_core_triples",
           "region": "China",
-          "rank": "Diamond+"
+          "rank": "Diamond+",
+          "sourceUrl": "https://wrchina.gg/c/ashe/",
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Stormrazor",
+                "Yun Tal Wildarrows",
+                "Infinity Edge"
+              ],
+              "usageSharePercent": 15.96
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Kraken Slayer",
+                "Stormrazor",
+                "Lord Dominik's Regards"
+              ],
+              "usageSharePercent": 7.59
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Stormrazor",
+                "Runaan's Hurricane",
+                "Infinity Edge"
+              ],
+              "usageSharePercent": 4.3
+            }
+          ]
         },
         {
           "lane": "Support",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/ashe/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Duo (ADC); no distinct 7.3h build row was verified for Support. This is not evidence the lane is unplayed."
         }
       ]
     },
@@ -704,38 +728,67 @@
       "slug": "caitlyn",
       "cnHeroId": 10112,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/caitlyn/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Duo (ADC); no distinct 7.3h build row was verified for Baron. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Jungle",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/caitlyn/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Duo (ADC); no distinct 7.3h build row was verified for Jungle. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Mid",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/caitlyn/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Duo (ADC); no distinct 7.3h build row was verified for Mid. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Duo (ADC)",
-          "status": "not_confirmed_for_7_3h",
+          "status": "confirmed_current_7_3h_core_triples",
+          "region": "China",
+          "rank": "Diamond+",
           "sourceUrl": "https://wrchina.gg/c/caitlyn/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "The Collector",
+                "Hexoptics C44",
+                "Infinity Edge"
+              ],
+              "usageSharePercent": 15.56
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "The Collector",
+                "Stormrazor",
+                "Mortal Reminder"
+              ],
+              "usageSharePercent": 8.83
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Yun Tal Wildarrows",
+                "Infinity Edge",
+                "Lord Dominik's Regards"
+              ],
+              "usageSharePercent": 6.88
+            }
+          ]
         },
         {
           "lane": "Support",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/caitlyn/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Duo (ADC); no distinct 7.3h build row was verified for Support. This is not evidence the lane is unplayed."
         }
       ]
     },
@@ -880,48 +933,96 @@
       "slug": "darius",
       "cnHeroId": 10071,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Jungle: The Diamond+ Jungle role block says updated 2026-12-06; the page is explicitly patch 7.3f with global stats updated 2026-12-03. Historical only, not current 7.3h.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "stale_observation_only",
-          "sourceUrl": "https://wrchina.gg/c/darius/",
-          "reason": "The Diamond+ Baron role block says updated 2026-12-06; the page is explicitly patch 7.3f with global stats updated 2026-12-03. Historical only, not current 7.3h.",
-          "observedPatch": "7.3f",
-          "sourceDate": "2026-12-06",
-          "pageStatsUpdatedDate": "2026-12-03",
+          "status": "confirmed_current_7_3h_core_triples",
           "region": "China",
-          "rank": "Diamond+"
+          "rank": "Diamond+",
+          "sourceUrl": "https://wrchina.gg/c/darius/",
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Stridebreaker",
+                "Sterak's Gage",
+                "Sundered Sky"
+              ],
+              "usageSharePercent": 14.72
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Stridebreaker",
+                "Sterak's Gage",
+                "Amaranth Twinguard"
+              ],
+              "usageSharePercent": 10.03
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Stridebreaker",
+                "Mortal Reminder",
+                "Sterak's Gage"
+              ],
+              "usageSharePercent": 7.37
+            }
+          ]
         },
         {
           "lane": "Jungle",
-          "status": "stale_observation_only",
-          "sourceUrl": "https://wrchina.gg/c/darius/",
-          "reason": "The Diamond+ Jungle role block says updated 2026-12-06; the page is explicitly patch 7.3f with global stats updated 2026-12-03. Historical only, not current 7.3h.",
-          "observedPatch": "7.3f",
-          "sourceDate": "2026-12-06",
-          "pageStatsUpdatedDate": "2026-12-03",
+          "status": "confirmed_current_7_3h_core_triples",
           "region": "China",
-          "rank": "Diamond+"
+          "rank": "Diamond+",
+          "sourceUrl": "https://wrchina.gg/c/darius/",
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Trinity Force",
+                "Sterak's Gage",
+                "Amaranth Twinguard"
+              ],
+              "usageSharePercent": 18.27
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Trinity Force",
+                "The Collector",
+                "Galeforce"
+              ],
+              "usageSharePercent": 9.42
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Trinity Force",
+                "Sterak's Gage",
+                "Death's Dance"
+              ],
+              "usageSharePercent": 5.55
+            }
+          ]
         },
         {
           "lane": "Mid",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/darius/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Baron and Jungle; no distinct 7.3h build row was verified for Mid. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Duo (ADC)",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/darius/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Baron and Jungle; no distinct 7.3h build row was verified for Duo (ADC). This is not evidence the lane is unplayed."
         },
         {
           "lane": "Support",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/darius/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Baron and Jungle; no distinct 7.3h build row was verified for Support. This is not evidence the lane is unplayed."
         }
       ]
     },
@@ -3126,38 +3227,67 @@
       "slug": "maokai",
       "cnHeroId": 10074,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Explicit 7.3f profile; current 7.3h build not confirmed.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/maokai/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "reason": "The current public 7.3h Diamond+ page confirms Support; no distinct 7.3h build row was verified for Baron. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Jungle",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/maokai/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "reason": "The current public 7.3h Diamond+ page confirms Support; no distinct 7.3h build row was verified for Jungle. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Mid",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/maokai/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "reason": "The current public 7.3h Diamond+ page confirms Support; no distinct 7.3h build row was verified for Mid. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Duo (ADC)",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/maokai/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "reason": "The current public 7.3h Diamond+ page confirms Support; no distinct 7.3h build row was verified for Duo (ADC). This is not evidence the lane is unplayed."
         },
         {
           "lane": "Support",
-          "status": "not_confirmed_for_7_3h",
+          "status": "confirmed_current_7_3h_core_triples",
+          "region": "China",
+          "rank": "Diamond+",
           "sourceUrl": "https://wrchina.gg/c/maokai/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Bulwark of the Mountain",
+                "Fimbulwinter",
+                "Radiant Virtue"
+              ],
+              "usageSharePercent": 24.42
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Bulwark of the Mountain",
+                "Warmog's Armor",
+                "Thornmail"
+              ],
+              "usageSharePercent": 11.76
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Bulwark of the Mountain",
+                "Hollow Radiance",
+                "Zeke's Convergence"
+              ],
+              "usageSharePercent": 3.31
+            }
+          ]
         }
       ]
     },
@@ -3165,38 +3295,67 @@
       "slug": "master-yi",
       "cnHeroId": 10070,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Explicit 7.3f profile; current 7.3h build not confirmed.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/master-yi/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "reason": "The current public 7.3h Diamond+ page confirms Jungle; no distinct 7.3h build row was verified for Baron. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Jungle",
-          "status": "not_confirmed_for_7_3h",
+          "status": "confirmed_current_7_3h_core_triples",
+          "region": "China",
+          "rank": "Diamond+",
           "sourceUrl": "https://wrchina.gg/c/master-yi/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Kraken Slayer",
+                "Guinsoo's Rageblade",
+                "Blade of The Ruined King"
+              ],
+              "usageSharePercent": 33.17
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Kraken Slayer",
+                "Guinsoo's Rageblade",
+                "Black Cleaver"
+              ],
+              "usageSharePercent": 5.67
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Blade of The Ruined King",
+                "The Collector",
+                "Lord Dominik's Regards"
+              ],
+              "usageSharePercent": 2.59
+            }
+          ]
         },
         {
           "lane": "Mid",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/master-yi/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "reason": "The current public 7.3h Diamond+ page confirms Jungle; no distinct 7.3h build row was verified for Mid. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Duo (ADC)",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/master-yi/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "reason": "The current public 7.3h Diamond+ page confirms Jungle; no distinct 7.3h build row was verified for Duo (ADC). This is not evidence the lane is unplayed."
         },
         {
           "lane": "Support",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/master-yi/",
-          "reason": "Explicit 7.3f profile; current 7.3h build not confirmed."
+          "reason": "The current public 7.3h Diamond+ page confirms Jungle; no distinct 7.3h build row was verified for Support. This is not evidence the lane is unplayed."
         }
       ]
     },
@@ -3204,38 +3363,67 @@
       "slug": "mel",
       "cnHeroId": 10139,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "The selected card is explicitly labeled 7.3g with data dated 2026-12-09. Its Diamond+ Mid block is also dated 2026-12-09, but the page does not explicitly associate that block with 7.3h, so it is not accepted as current.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/mel/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Mid; no distinct 7.3h build row was verified for Baron. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Jungle",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/mel/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Mid; no distinct 7.3h build row was verified for Jungle. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Mid",
-          "status": "not_confirmed_for_7_3h",
-          "sourceUrl": "https://wrchina.gg/?champ=10139",
-          "reason": "The selected card is labeled 7.3g; the Diamond+ Mid block says upd. 2026-12-09 but does not explicitly tie the table to 7.3h. Excluded from current 7.3h coverage."
+          "status": "confirmed_current_7_3h_core_triples",
+          "region": "China",
+          "rank": "Diamond+",
+          "sourceUrl": "https://wrchina.gg/c/mel/",
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Blackfire Torch",
+                "Liandry's Torment",
+                "Void Staff"
+              ],
+              "usageSharePercent": 16.2
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Luden's Echo",
+                "Cryptbloom",
+                "Rabadon's Deathcap"
+              ],
+              "usageSharePercent": 9.48
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Blackfire Torch",
+                "Cryptbloom",
+                "Rabadon's Deathcap"
+              ],
+              "usageSharePercent": 8.69
+            }
+          ]
         },
         {
           "lane": "Duo (ADC)",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/mel/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Mid; no distinct 7.3h build row was verified for Duo (ADC). This is not evidence the lane is unplayed."
         },
         {
           "lane": "Support",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/mel/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Mid; no distinct 7.3h build row was verified for Support. This is not evidence the lane is unplayed."
         }
       ]
     },
@@ -3322,43 +3510,67 @@
       "slug": "mordekaiser",
       "cnHeroId": 10035,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Baron: The Diamond+ Baron table is explicitly on patch 7.3f and updated 2026-12-05; historical only, not current 7.3h.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "stale_observation_only",
-          "sourceUrl": "https://wrchina.gg/c/mordekaiser/",
-          "reason": "The Diamond+ Baron table is explicitly on patch 7.3f and updated 2026-12-05; historical only, not current 7.3h.",
-          "observedPatch": "7.3f",
-          "sourceDate": "2026-12-05",
-          "pageStatsUpdatedDate": "2026-12-05",
+          "status": "confirmed_current_7_3h_core_triples",
           "region": "China",
-          "rank": "Diamond+"
+          "rank": "Diamond+",
+          "sourceUrl": "https://wrchina.gg/c/mordekaiser/",
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Riftmaker",
+                "Dusk and Dawn",
+                "Void Staff"
+              ],
+              "usageSharePercent": 10.8
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Riftmaker",
+                "Hextech Rocketbelt",
+                "Void Staff"
+              ],
+              "usageSharePercent": 7.28
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Dusk and Dawn",
+                "Abyssal Mask",
+                "Riftmaker"
+              ],
+              "usageSharePercent": 5.88
+            }
+          ]
         },
         {
           "lane": "Jungle",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/mordekaiser/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Baron; no distinct 7.3h build row was verified for Jungle. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Mid",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/mordekaiser/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Baron; no distinct 7.3h build row was verified for Mid. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Duo (ADC)",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/mordekaiser/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Baron; no distinct 7.3h build row was verified for Duo (ADC). This is not evidence the lane is unplayed."
         },
         {
           "lane": "Support",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/mordekaiser/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The current public 7.3h Diamond+ page confirms Baron; no distinct 7.3h build row was verified for Support. This is not evidence the lane is unplayed."
         }
       ]
     },
@@ -6334,40 +6546,96 @@
       "slug": "volibear",
       "cnHeroId": 10058,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "The excerpt did not surface an explicit patch label. Player sample is dated 2026-11-28; therefore current 7.3h is not established.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "stale_observation_only",
-          "observedPatch": null,
+          "status": "confirmed_current_7_3h_core_triples",
+          "region": "China",
+          "rank": "Diamond+",
           "sourceUrl": "https://wrchina.gg/c/volibear/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Heartsteel",
+                "Statikk Shiv",
+                "Dusk and Dawn"
+              ],
+              "usageSharePercent": 18.71
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Heartsteel",
+                "Hullbreaker",
+                "Unending Despair"
+              ],
+              "usageSharePercent": 3.91
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Heartsteel",
+                "Dusk and Dawn",
+                "Guinsoo's Rageblade"
+              ],
+              "usageSharePercent": 3.51
+            }
+          ]
         },
         {
           "lane": "Jungle",
-          "status": "stale_observation_only",
-          "observedPatch": null,
+          "status": "confirmed_current_7_3h_core_triples",
+          "region": "China",
+          "rank": "Diamond+",
           "sourceUrl": "https://wrchina.gg/c/volibear/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Dusk and Dawn",
+                "Guinsoo's Rageblade",
+                "Death's Dance"
+              ],
+              "usageSharePercent": 15.35
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Statikk Shiv",
+                "Dusk and Dawn",
+                "Riftmaker"
+              ],
+              "usageSharePercent": 6.69
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Dusk and Dawn",
+                "Navori Quickblades",
+                "Hullbreaker"
+              ],
+              "usageSharePercent": 3.75
+            }
+          ]
         },
         {
           "lane": "Mid",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/volibear/",
-          "reason": "The excerpt did not surface an explicit patch label. Player sample is dated 2026-11-28; therefore current 7.3h is not established."
+          "reason": "The current public 7.3h Diamond+ page confirms Baron and Jungle; no distinct 7.3h build row was verified for Mid. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Duo (ADC)",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/volibear/",
-          "reason": "The excerpt did not surface an explicit patch label. Player sample is dated 2026-11-28; therefore current 7.3h is not established."
+          "reason": "The current public 7.3h Diamond+ page confirms Baron and Jungle; no distinct 7.3h build row was verified for Duo (ADC). This is not evidence the lane is unplayed."
         },
         {
           "lane": "Support",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/volibear/",
-          "reason": "The excerpt did not surface an explicit patch label. Player sample is dated 2026-11-28; therefore current 7.3h is not established."
+          "reason": "The current public 7.3h Diamond+ page confirms Baron and Jungle; no distinct 7.3h build row was verified for Support. This is not evidence the lane is unplayed."
         }
       ]
     },
@@ -6415,40 +6683,96 @@
       "slug": "wukong",
       "cnHeroId": 10009,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Explicitly 7.3f; player sample captured 2026-11-28.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "stale_observation_only",
-          "observedPatch": "7.3f",
+          "status": "confirmed_current_7_3h_core_triples",
+          "region": "China",
+          "rank": "Diamond+",
           "sourceUrl": "https://wrchina.gg/c/wukong/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Sunfire Aegis",
+                "Divine Sunderer",
+                "Thornmail"
+              ],
+              "usageSharePercent": 6.78
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Hollow Radiance",
+                "Divine Sunderer",
+                "Thornmail"
+              ],
+              "usageSharePercent": 3.83
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Trinity Force",
+                "Eclipse",
+                "Mortal Reminder"
+              ],
+              "usageSharePercent": 2.56
+            }
+          ]
         },
         {
           "lane": "Jungle",
-          "status": "stale_observation_only",
-          "observedPatch": "7.3f",
+          "status": "confirmed_current_7_3h_core_triples",
+          "region": "China",
+          "rank": "Diamond+",
           "sourceUrl": "https://wrchina.gg/c/wukong/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Trinity Force",
+                "Sundered Sky",
+                "Black Cleaver"
+              ],
+              "usageSharePercent": 20.59
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Eclipse",
+                "Sundered Sky",
+                "Mortal Reminder"
+              ],
+              "usageSharePercent": 7.94
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Trinity Force",
+                "Serpent's Fang",
+                "Mortal Reminder"
+              ],
+              "usageSharePercent": 7.91
+            }
+          ]
         },
         {
           "lane": "Mid",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/wukong/",
-          "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+          "reason": "The current public 7.3h Diamond+ page confirms Baron and Jungle; no distinct 7.3h build row was verified for Mid. This is not evidence the lane is unplayed."
         },
         {
           "lane": "Duo (ADC)",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/wukong/",
-          "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+          "reason": "The current public 7.3h Diamond+ page confirms Baron and Jungle; no distinct 7.3h build row was verified for Duo (ADC). This is not evidence the lane is unplayed."
         },
         {
           "lane": "Support",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/wukong/",
-          "reason": "Explicitly 7.3f; player sample captured 2026-11-28."
+          "reason": "The current public 7.3h Diamond+ page confirms Baron and Jungle; no distinct 7.3h build row was verified for Support. This is not evidence the lane is unplayed."
         }
       ]
     },
