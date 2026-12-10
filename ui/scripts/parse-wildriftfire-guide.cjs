@@ -69,7 +69,7 @@ class DomQuery {
   }
 
   each(callback) {
-    this.nodes.forEach(callback);
+    this.nodes.forEach((node, index) => callback(index, node));
     return this;
   }
 
