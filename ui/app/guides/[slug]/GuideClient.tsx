@@ -13,7 +13,7 @@ import {
   mordekaiserBaronPlan,
   selectUnassignedGuideArchive,
 } from "../guide-available-content.js";
-import { rankedCoreSnapshotPatch, rankedCoreSnapshots } from "../ranked-core-snapshots";
+import { rankedCoreSnapshotEvidence, rankedCoreSnapshotPatch, rankedCoreSnapshots } from "../ranked-core-snapshots";
 import { resolveGuideAbilityTooltip } from "../guide-ability-tooltip.js";
 import { rankedGearNotes } from "../ranked-patch-gear.js";
 import { containsRemovedRankedEntity, rankedGuideNotes } from "../ranked-patch-guide.js";
@@ -871,6 +871,9 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   const rankedCoreSnapshot = latestPatch === rankedCoreSnapshotPatch && selectedRiftRank === "diamond_plus" && !approved
     ? rankedCoreSnapshots.find(({ champion, lane }) => champion === guide.champion.slug && lane === selectedRiftLane)
     : undefined;
+  const rankedCoreEvidenceStatus = rankedCoreSnapshot
+    ? rankedCoreSnapshotEvidence[`${rankedCoreSnapshot.champion}|${rankedCoreSnapshot.lane}`] ?? "unconfirmed"
+    : "unconfirmed";
   const selectedMatchupEntries = selectedMatchups[0]?.entries || [];
   const bestMatchups = selectedMatchupEntries
     .slice()
@@ -1067,7 +1070,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
         <section className={styles.panel} aria-labelledby="ranked-core-items">
           <h2 id="ranked-core-items" className={styles.panelTitle}>Ядра сборок: три предмета</h2>
           <p className={styles.riftEmptyState}>
-            Китай · Алмаз+ · {selectedRiftLaneLabel} · патч {rankedCoreSnapshotPatch} · таблица обновлена <time dateTime={rankedCoreSnapshot.date}>{rankedCoreSnapshot.date.slice(8, 10)}.{rankedCoreSnapshot.date.slice(5, 7)}.{rankedCoreSnapshot.date.slice(0, 4)}</time>
+            Китай · Алмаз+ · {selectedRiftLaneLabel} · {rankedCoreEvidenceStatus === "confirmed" ? `патч ${rankedCoreSnapshotPatch} · таблица обновлена` : "датировка источника не подтверждена · дата записи в каталоге"} <time dateTime={rankedCoreSnapshot.date}>{rankedCoreSnapshot.date.slice(8, 10)}.{rankedCoreSnapshot.date.slice(5, 7)}.{rankedCoreSnapshot.date.slice(0, 4)}</time>
           </p>
           <dl className={styles.rankedPatchGuide}>
             {rankedCoreSnapshot.cores.map(([pickRate, items, itemSlugs]) => {
@@ -1106,7 +1109,13 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
           <p className={styles.riftEmptyState}>
             Доля выбора относится к строке источника, а не к полному билду. Порядок покупки не указан.
             Варианты из тех же предметов не дублируются, их доли не суммируются.
-            Источник отмечает срез как 7.3h, но не указывает, все ли матчи сыграны после выхода патча.{" "}
+            {rankedCoreEvidenceStatus === "confirmed"
+              ? "Источник отмечает срез как 7.3h, но не указывает, все ли матчи сыграны после выхода патча."
+              : rankedCoreEvidenceStatus === "prior_pr_evidence"
+                ? "Данные сохранены по принятому PR; повторная сверка источника не завершена."
+                : rankedCoreEvidenceStatus === "historical_observation"
+                  ? "В реестре есть историческое наблюдение; актуальность этих троек для 7.3h не подтверждена."
+                  : "Актуальность этих троек для 7.3h пока не подтверждена. Данные сохранены без изменений."}{" "}
             <a href={rankedCoreSnapshot.source}>WR China Meta ↗</a>
           </p>
         </section>
