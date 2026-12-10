@@ -291,8 +291,8 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     championPagesQueried: 140,
     previouslyPublishedChampionsSkipped: 4,
     laneSlots: 720,
-    currentLaneSlotsConfirmed: 35,
-    staleLaneObservations: 103,
+    currentLaneSlotsConfirmed: 36,
+    staleLaneObservations: 102,
     previouslyPublishedLaneSlotsSkipped: 19,
     otherLaneSlotsUnconfirmed: 563,
     acceptedFullSixItemFiveRuneSpellLoadouts: 0,
@@ -300,7 +300,7 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   const confirmed = current.entries.flatMap(({ slug, laneChecks }) => laneChecks
     .filter(({ status }) => status === "confirmed_current_7_3h_core_triples")
     .map(({ lane, statsUpdated, rank, region, rows }) => ({ slug, lane, statsUpdated, rank, region, rows })));
-  assert.equal(confirmed.length, 35);
+  assert.equal(confirmed.length, 36);
   const expectedStale = [
     ["amumu", "Jungle", "7.3f", "2026-11-26", "2026-11-26"],
     ["jhin", "Duo (ADC)", "7.3f", "2026-11-22", "2026-11-22"],
@@ -418,11 +418,29 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   ]);
   const ezrealCell = current.entries.find(({ slug }) => slug === "ezreal").laneChecks.find(({ lane }) => lane === "Duo (ADC)");
   assert.equal(ezrealCell.observedPatch, "7.3h");
+  const sorakaSupport = confirmed.find(({ slug, lane }) => slug === "soraka" && lane === "Support");
+  assert.ok(sorakaSupport);
+  assert.equal(sorakaSupport.statsUpdated, "2026-12-09");
+  assert.equal(sorakaSupport.rank, "Diamond+");
+  assert.equal(sorakaSupport.region, "China");
+  assert.deepEqual(sorakaSupport.rows.map(({ itemsInSourceDisplayOrder, usageSharePercent }) => ({
+    items: itemsInSourceDisplayOrder,
+    share: usageSharePercent,
+  })), [
+    { items: ["Black Mist Scythe", "Diadem of Songs", "Harmonic Echo"], share: 15.58 },
+    { items: ["Black Mist Scythe", "Diadem of Songs", "Ardent Censer"], share: 12.89 },
+    { items: ["Bulwark of the Mountain", "Harmonic Echo", "Ardent Censer"], share: 10.13 },
+  ]);
+  const sorakaCell = current.entries.find(({ slug }) => slug === "soraka").laneChecks.find(({ lane }) => lane === "Support");
+  assert.equal(sorakaCell.observedPatch, "7.3h");
+  assert.equal(sorakaCell.sourceUrl, "https://wrchina.gg/?champ=10097");
+  assert.equal(current.entries.find(({ slug }) => slug === "soraka").pageReason, null);
+  assert.ok(snapshots.includes('champion: "soraka", lane: "support", source: "https://wrchina.gg/?champ=10097"'));
   const renektonBaron = confirmed.find(({ slug, lane }) => slug === "renekton" && lane === "Baron");
   assert.deepEqual(renektonBaron.rows.map(({ usageSharePercent }) => usageSharePercent), [13.6, 12.76]);
   assert.match(renektonBaron.rows[1].note, /6.94%.*omit.*do not sum/);
   assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-10").length, 20);
-  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 15);
+  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 16);
   assert.ok(confirmed.every(({ rank, region, rows }) =>
     rank === "Diamond+" && region === "China" && rows.length >= 2 && rows.every(({ itemsInSourceDisplayOrder, usageSharePercent }) =>
       itemsInSourceDisplayOrder.length === 3 && Number.isFinite(usageSharePercent))));
