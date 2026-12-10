@@ -337,15 +337,7 @@ export const rankedCoreSnapshots = [
       ["6,98%", "Liandry's Torment + Cryptbloom + Nashor's Tooth"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "ezreal", lane: "adc", source: "https://wrchina.gg/c/ezreal/",
-    cores: [
-      ["23,83%", "Muramana + Trinity Force + Serylda's Grudge"],
-      ["12,09%", "Muramana + Essence Reaver + Mortal Reminder"],
-      ["9,51%", "Muramana + Trinity Force + Mortal Reminder"],
-    ],
-  },
+
   {
     date: "2026-12-09",
     champion: "aatrox", lane: "top", source: "https://wrchina.gg/c/aatrox/",
@@ -1101,24 +1093,8 @@ export const rankedCoreSnapshots = [
       ["11,51%", "Lich Bane + Infinity Orb + Hextech Rocketbelt"],
     ],
   },
-  {
-    date: "2026-12-09",
-    champion: "yasuo", lane: "mid", source: "https://wrchina.gg/c/yasuo/",
-    cores: [
-      ["21,73%", "Blade of the Ruined King + Essence Reaver + Mortal Reminder"],
-      ["7,62%", "Blade of the Ruined King + Essence Reaver + Lord Dominik’s Regards"],
-      ["3,4%", "Stormrazor + Goredrinker + Mortal Reminder"],
-    ],
-  },
-  {
-    date: "2026-12-09",
-    champion: "yasuo", lane: "top", source: "https://wrchina.gg/c/yasuo/",
-    cores: [
-      ["11,1%", "Yun Tal Wildarrows + Blade of the Ruined King + Mortal Reminder"],
-      ["7,41%", "Blade of the Ruined King + Essence Reaver + Mortal Reminder"],
-      ["6,65%", "Blade of the Ruined King + Essence Reaver + Lord Dominik’s Regards"],
-    ],
-  },
+
+
   {
     date: "2026-12-09",
     champion: "yone", lane: "top", source: "https://wrchina.gg/c/yone/",
@@ -1668,6 +1644,39 @@ export const quarantinedRankedCoreSnapshots = [
       ["13,95%", "Dusk and Dawn + Guinsoo’s Rageblade + Death’s Dance"],
       ["9,71%", "Statikk Shiv + Dusk and Dawn + Riftmaker"],
       ["3,37%", "Heartsteel + Warmog’s Armor + Unending Despair"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-08", sourcePatch: "not shown",
+    champion: "ezreal", lane: "adc", source: "https://wrchina.gg/c/ezreal/",
+    reason: "The latest visible Diamond+ role block is dated 2026-12-08, before the 7.3h release; the block has no patch label.",
+    cores: [
+      ["23,83%", "Muramana + Trinity Force + Serylda's Grudge"],
+      ["12,09%", "Muramana + Essence Reaver + Mortal Reminder"],
+      ["9,51%", "Muramana + Trinity Force + Mortal Reminder"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-08", sourcePatch: "7.3g",
+    champion: "yasuo", lane: "mid", source: "https://wrchina.gg/?champ=10037",
+    reason: "The Diamond+ role block is dated 2026-12-08 and the source dataset is explicitly 7.3g.",
+    cores: [
+      ["21,73%", "Blade of the Ruined King + Essence Reaver + Mortal Reminder"],
+      ["7,62%", "Blade of the Ruined King + Essence Reaver + Lord Dominik’s Regards"],
+      ["3,4%", "Stormrazor + Goredrinker + Mortal Reminder"],
+    ],
+  },
+  {
+    capturedDate: "2026-12-09",
+    sourceDate: "2026-12-08", sourcePatch: "7.3g",
+    champion: "yasuo", lane: "top", source: "https://wrchina.gg/?champ=10037",
+    reason: "The Diamond+ role block is dated 2026-12-08 and the source dataset is explicitly 7.3g.",
+    cores: [
+      ["11,1%", "Yun Tal Wildarrows + Blade of the Ruined King + Mortal Reminder"],
+      ["7,41%", "Blade of the Ruined King + Essence Reaver + Mortal Reminder"],
+      ["6,65%", "Blade of the Ruined King + Essence Reaver + Lord Dominik’s Regards"],
     ],
   },
 ] as const;
