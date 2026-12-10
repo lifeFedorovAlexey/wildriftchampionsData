@@ -1,3 +1,4 @@
+import { catalogCreators } from "./creator-catalog.js";
 import { internationalCreators, internationalRegionSource } from "./international-creators.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -36,6 +37,16 @@ test("creator catalog has distinct public channel links and original invitations
     assert.match(creator.channelUrl, /^https:\/\/www\.youtube\.com\/@[\w-]+$/);
     assert.ok(creator.invitation.length > 20);
   }
+});
+
+test("the public catalog omits dropped channels without removing their source records", () => {
+  assert.deepEqual(catalogCreators.map(({ id }) => id), [
+    "inq", "kp4", "kazur", "rebengga", "personazh", "infirst",
+    "valhalla", "pooh", "unfr", "usaty", "sosa", "sharp",
+  ]);
+  assert.equal(creators.length, 21);
+  const page = readFileSync(new URL("./creators/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /catalogCreators\.map/);
 });
 
 test("only the champion's verified archival opinions are shown, with exact source links", () => {
