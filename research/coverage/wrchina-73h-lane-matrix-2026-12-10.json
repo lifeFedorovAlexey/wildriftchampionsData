@@ -33,8 +33,8 @@
     "championPagesQueried": 140,
     "previouslyPublishedChampionsSkipped": 4,
     "laneSlots": 720,
-    "currentLaneSlotsConfirmed": 35,
-    "staleLaneObservations": 103,
+    "currentLaneSlotsConfirmed": 37,
+    "staleLaneObservations": 101,
     "previouslyPublishedLaneSlotsSkipped": 19,
     "otherLaneSlotsUnconfirmed": 563,
     "acceptedFullSixItemFiveRuneSpellLoadouts": 0
@@ -1878,19 +1878,43 @@
       "slug": "irelia",
       "cnHeroId": 10094,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Baron: The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
-          "status": "stale_observation_only",
-          "observedPatch": "7.3f",
-          "sourceUrl": "https://wrchina.gg/c/irelia/",
-          "reason": "The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
-          "sourceDate": "2026-12-08",
-          "pageStatsUpdatedDate": "2026-12-08",
+          "status": "confirmed_current_7_3h_core_triples",
           "region": "China",
-          "rank": "Diamond+"
+          "rank": "Diamond+",
+          "sourceUrl": "https://wrchina.gg/c/irelia/",
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-09",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Trinity Force",
+                "Blade of The Ruined King",
+                "Death's Dance"
+              ],
+              "usageSharePercent": 10.89
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Blade of The Ruined King",
+                "Hullbreaker",
+                "Kraken Slayer"
+              ],
+              "usageSharePercent": 8.35
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Blade of The Ruined King",
+                "Hullbreaker",
+                "Terminus"
+              ],
+              "usageSharePercent": 6.28
+            }
+          ]
         },
         {
           "lane": "Jungle",
@@ -6612,8 +6636,8 @@
       "slug": "yuumi",
       "cnHeroId": 10020,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Support: The Diamond+ Support build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": null,
       "laneChecks": [
         {
           "lane": "Baron",
@@ -6641,14 +6665,38 @@
         },
         {
           "lane": "Support",
-          "status": "stale_observation_only",
-          "observedPatch": "7.3f",
-          "sourceUrl": "https://wrchina.gg/c/yuumi/",
-          "reason": "The Diamond+ Support build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
-          "sourceDate": "2026-12-08",
-          "pageStatsUpdatedDate": "2026-12-08",
+          "status": "confirmed_current_7_3h_core_triples",
           "region": "China",
-          "rank": "Diamond+"
+          "rank": "Diamond+",
+          "sourceUrl": "https://wrchina.gg/c/yuumi/",
+          "observedPatch": "7.3h",
+          "statsUpdated": "2026-12-09",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Black Mist Scythe",
+                "Ardent Censer",
+                "Harmonic Echo"
+              ],
+              "usageSharePercent": 28.46
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Black Mist Scythe",
+                "Diadem of Songs",
+                "Ardent Censer"
+              ],
+              "usageSharePercent": 25.99
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Black Mist Scythe",
+                "Ardent Censer",
+                "Mikael's Blessing"
+              ],
+              "usageSharePercent": 9.77
+            }
+          ]
         }
       ]
     },
