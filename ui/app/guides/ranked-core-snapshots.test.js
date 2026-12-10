@@ -307,6 +307,7 @@ test("ranked core snapshots do not repeat unordered item trios per role and date
   const seen = new Set();
   const blockKeys = new Set();
   let blockCount = 0;
+  let totalRowCount = 0;
 
   for (const [, date, champion, lane, coreBlock] of snapshots.matchAll(blockPattern)) {
     blockCount += 1;
@@ -328,7 +329,9 @@ test("ranked core snapshots do not repeat unordered item trios per role and date
       seen.add(key);
     }
     assert.ok(rowCount >= 2 && rowCount <= 3, `unexpected core row count for ${champion} ${lane}: ${rowCount}`);
+    totalRowCount += rowCount;
   }
 
   assert.equal(blockCount, 161);
+  assert.equal(totalRowCount, 480);
 });
