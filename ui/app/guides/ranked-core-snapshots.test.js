@@ -6,8 +6,8 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
   const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
   const currentSnapshots = snapshots.split("export const quarantinedRankedCoreSnapshots = [")[0];
   const dates = [...currentSnapshots.matchAll(/^    date: "(\d{4}-\d{2}-\d{2})",$/gm)].map(([, date]) => date);
-  assert.equal(dates.length, 131);
-  assert.equal(dates.filter((date) => date === "2026-12-09").length, 111);
+  assert.equal(dates.length, 130);
+  assert.equal(dates.filter((date) => date === "2026-12-09").length, 110);
   assert.equal(dates.filter((date) => date === "2026-12-10").length, 20);
   assert.ok(dates.every((date) => ["2026-12-09", "2026-12-10"].includes(date)));
 
@@ -99,7 +99,6 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     ["karma", "support"],
     ["kayn", "jungle"],
     ["corki", "adc"],
-    ["draven", "adc"],
     ["ezreal", "adc"],
     ["evelynn", "jungle"],
     ["yone", "top"],
@@ -150,7 +149,7 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "16,77%", "16,83%", "16,87%", "17,08%", "17,09%", "17,34%", "17,48%", "17,73%",
     "17,98%", "18%", "18,07%", "18,48%", "18,5%", "18,53%", "18,9%", "18,96%",
     "19,13%", "19,14%", "19,32%", "19,5%", "19,53%", "19,55%", "19,7%", "19,83%",
-    "19,84%", "19,93%", "19,94%", "2,34%", "2,44%", "2,45%", "2,75%", "2,85%",
+    "19,93%", "19,94%", "2,34%", "2,44%", "2,45%", "2,75%", "2,85%",
     "2,87%", "2,93%", "2,97%", "2,99%", "20,03%", "20,04%", "20,17%", "20,35%",
     "20,37%", "20,43%", "20,45%", "20,53%", "20,62%", "20,71%", "20,84%", "20,86%",
     "20,93%", "21,07%", "21,13%", "21,23%", "21,64%", "21,67%", "21,75%", "21,76%",
@@ -164,7 +163,7 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "31,71%", "32,15%", "32,18%", "32,61%", "33,95%", "34%", "34,43%", "34,81%",
     "36,37%", "36,39%", "37,88%", "38,05%", "39,21%", "39,6%", "4%", "4,09%",
     "4,11%", "4,2%", "4,38%", "4,43%", "4,44%", "4,46%", "4,49%", "4,5%",
-    "4,6%", "4,65%", "4,66%", "4,8%", "4,99%", "41,06%", "41,19%", "43,23%",
+    "4,6%", "4,66%", "4,8%", "4,99%", "41,06%", "41,19%", "43,23%",
     "43,51%", "44,23%", "44,9%", "45,19%", "45,45%", "46,34%", "47,8%", "48,01%",
     "5,06%", "5,08%", "5,11%", "5,25%", "5,26%", "5,27%", "5,3%", "5,31%",
     "5,33%", "5,35%", "5,44%", "5,47%", "5,48%", "5,5%", "5,53%", "5,56%",
@@ -180,7 +179,7 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "8,21%", "8,26%", "8,28%", "8,32%", "8,34%", "8,35%", "8,43%", "8,48%",
     "8,64%", "8,66%", "8,76%", "8,82%", "8,85%", "8,89%", "8,9%", "9,04%",
     "9,1%", "9,13%", "9,18%", "9,26%", "9,36%", "9,41%", "9,43%", "9,46%",
-    "9,5%", "9,51%", "9,6%", "9,65%", "9,75%", "9,77%", "9,79%"
+    "9,5%", "9,51%", "9,65%", "9,75%", "9,77%", "9,79%"
   ]) {
     assert.ok(currentSnapshots.includes('["' + rate + '"'), rate);
   }
@@ -213,6 +212,20 @@ test("2026-12-10 China Diamond+ rows match the verified role blocks", () => {
     "    date: \"2026-12-10\",\n    champion: \"hwei\", lane: \"support\", source: \"https://wrchina.gg/c/hwei/\",\n    cores: [\n      [\"31,04%\", \"Black Mist Scythe + Blackfire Torch + Horizon Focus\"],\n      [\"12,86%\", \"Black Mist Scythe + Blackfire Torch + Infinity Orb\"],\n      [\"5,56%\", \"Black Mist Scythe + Blackfire Torch + Rabadon’s Deathcap\"],\n    ],\n  },","    date: \"2026-12-10\",\n    champion: \"fizz\", lane: \"jungle\", source: \"https://wrchina.gg/c/fizz/\",\n    cores: [\n      [\"47,8%\", \"Lich Bane + Rabadon's Deathcap + Infinity Orb\"],\n      [\"7,09%\", \"Lich Bane + Stormsurge + Rabadon's Deathcap\"],\n      [\"6,24%\", \"Lich Bane + Rabadon's Deathcap + Zhonya's Hourglass\"],","    date: \"2026-12-10\",\n    champion: \"fizz\", lane: \"mid\", source: \"https://wrchina.gg/c/fizz/\",\n    cores: [\n      [\"20,93%\", \"Lich Bane + Rabadon's Deathcap + Void Staff\"],\n      [\"18,07%\", \"Lich Bane + Rabadon's Deathcap + Infinity Orb\"],\n      [\"8,26%\", \"Lich Bane + Rabadon's Deathcap + Zhonya's Hourglass\"],","    date: \"2026-12-10\",\n    champion: \"reksai\", lane: \"jungle\", source: \"https://wrchina.gg/c/reksai/\",\n    cores: [\n      [\"12,43%\", \"The Collector + Mortal Reminder + Infinity Edge\"],\n      [\"9,43%\", \"Trinity Force + Stridebreaker + Black Cleaver\"],\n      [\"4,2%\", \"Trinity Force + Stridebreaker + Death's Dance\"],"]) {
     assert.ok(currentSnapshots.includes(expected), expected);
   }
+});
+
+test("Draven 7.3f evidence is excluded from active 7.3h guides", () => {
+  const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
+  const active = snapshots.split("export const quarantinedRankedCoreSnapshots = [")[0];
+  assert.doesNotMatch(active, /champion: "draven", lane: "adc"/);
+
+  const coverage = JSON.parse(readFileSync(new URL("../../../research/coverage/wrchina-73h-lane-matrix-2026-12-10.json", import.meta.url), "utf8"));
+  const draven = coverage.entries.find((entry) => entry.slug === "draven");
+  const duo = draven.laneChecks.find((entry) => entry.lane === "Duo (ADC)");
+  assert.equal(duo.status, "stale_observation_only");
+  assert.equal(duo.observedPatch, "7.3f");
+  assert.equal(duo.sourceDate, "2026-12-08");
+  assert.equal(duo.pageStatsUpdatedDate, "2026-12-08");
 });
 
 test("stale 7.3h role rows are quarantined with source provenance", () => {
@@ -273,9 +286,9 @@ test("ranked core snapshots do not repeat unordered item trios per role and date
     totalRowCount += rowCount;
   }
 
-  assert.equal(blockCount, 131);
-  assert.equal(new Set([...snapshots.matchAll(blockPattern)].map(([, , champion]) => champion)).size, 107);
-  assert.equal(totalRowCount, 391);
+  assert.equal(blockCount, 130);
+  assert.equal(new Set([...snapshots.matchAll(blockPattern)].map(([, , champion]) => champion)).size, 106);
+  assert.equal(totalRowCount, 388);
 });
 
 test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", () => {

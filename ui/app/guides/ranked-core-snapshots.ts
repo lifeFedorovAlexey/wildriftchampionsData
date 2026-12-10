@@ -933,16 +933,6 @@ export const rankedCoreSnapshots = [
   },
   {
     date: "2026-12-09",
-    champion: "draven", lane: "adc", source: "https://wrchina.gg/c/draven/",
-    cores: [
-      ["19,84%", "Essence Reaver + The Collector + Infinity Edge"],
-      ["9,6%", "The Collector + Essence Reaver + Lord Dominik’s Regards"],
-      ["4,65%", "Essence Reaver + The Collector + Mortal Reminder"],
-    ],
-  },
-
-  {
-    date: "2026-12-09",
     champion: "evelynn", lane: "jungle", source: "https://wrchina.gg/c/evelynn/",
     cores: [
       ["29,75%", "Lich Bane + Rabadon’s Deathcap + Infinity Orb"],
