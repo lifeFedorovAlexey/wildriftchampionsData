@@ -871,6 +871,33 @@ export const rankedCoreSnapshots = [
       ["9,18%", "Duskblade of Draktharr + Blade of the Ruined King + Mortal Reminder"],
     ],
   },
+  {
+    date: "2026-12-09",
+    champion: "ambessa", lane: "top", source: "https://wrchina.gg/c/ambessa/",
+    cores: [
+      ["34,77%", "Eclipse + Serylda's Grudge + Death's Dance"],
+      ["5,47%", "Eclipse + Sundered Sky + Spear of Shojin"],
+      ["5,35%", "Eclipse + Serylda's Grudge + Spear of Shojin"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "ambessa", lane: "jungle", source: "https://wrchina.gg/c/ambessa/",
+    cores: [
+      ["20,97%", "Eclipse + Death's Dance + Serylda's Grudge"],
+      ["14,6%", "Eclipse + Spear of Shojin + Serylda's Grudge"],
+      ["4,85%", "Eclipse + Sundered Sky + Serylda's Grudge"],
+    ],
+  },
+  {
+    date: "2026-12-09",
+    champion: "aurora", lane: "mid", source: "https://wrchina.gg/c/aurora/",
+    cores: [
+      ["27,64%", "Luden's Echo + Stormsurge + Rabadon's Deathcap"],
+      ["14,32%", "Infinity Orb + Stormsurge + Rabadon's Deathcap"],
+      ["9,5%", "Infinity Orb + Luden's Echo + Rabadon's Deathcap"],
+    ],
+  },
 ] as const;
 
 export function hasRankedCoreSnapshot(championSlug: string) {
