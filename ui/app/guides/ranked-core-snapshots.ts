@@ -296,12 +296,12 @@ export const rankedCoreSnapshots = [
     ],
   },
   {
-    date: "2026-12-09",
+    date: "2026-12-10",
     champion: "amumu", lane: "jungle", source: "https://wrchina.gg/c/amumu/",
     cores: [
-      ["8,66%", "Thornmail + Kaenic Rookern + Randuin's Omen"],
-      ["7,23%", "Hollow Radiance + Thornmail + Amaranth Twinguard"],
-      ["6,49%", "Radiant Virtue + Thornmail + Mantle of the Twelfth Hour"],
+      ["8,58%", "Thornmail + Kaenic Rookern + Randuin's Omen"],
+      ["7,27%", "Hollow Radiance + Thornmail + Amaranth Twinguard"],
+      ["6,45%", "Radiant Virtue + Thornmail + Mantle of the Twelfth Hour"],
     ],
   },
 
@@ -414,12 +414,12 @@ export const rankedCoreSnapshots = [
 
 
   {
-    date: "2026-12-09",
+    date: "2026-12-10",
     champion: "jhin", lane: "adc", source: "https://wrchina.gg/c/jhin/",
     cores: [
-      ["19,94%", "The Collector + Stormrazor + Infinity Edge"],
-      ["18,53%", "The Collector + Infinity Edge + Rapid Firecannon"],
-      ["7,79%", "The Collector + Stormrazor + Lord Dominik's Regards"],
+      ["19,42%", "The Collector + Infinity Edge + Rapid Firecannon"],
+      ["19,17%", "The Collector + Stormrazor + Infinity Edge"],
+      ["7,69%", "The Collector + Stormrazor + Lord Dominik's Regards"],
     ],
   },
   {
@@ -1314,6 +1314,33 @@ export const rankedCoreSnapshots = [
       ["15,35%", "Dusk and Dawn + Guinsoo's Rageblade + Death's Dance"],
       ["6,69%", "Statikk Shiv + Dusk and Dawn + Riftmaker"],
       ["3,75%", "Dusk and Dawn + Navori Quickblades + Hullbreaker"],
+    ],
+  },
+  {
+    date: "2026-12-10",
+    champion: "morgana", lane: "mid", source: "https://wrchina.gg/c/morgana/",
+    cores: [
+      ["47,06%", "Blackfire Torch + Liandry's Torment + Rylai's Crystal Scepter"],
+      ["4,93%", "Liandry's Torment + Rylai's Crystal Scepter + Infinity Orb"],
+      ["4,42%", "Blackfire Torch + Liandry's Torment + Morellonomicon"],
+    ],
+  },
+  {
+    date: "2026-12-10",
+    champion: "aatrox", lane: "top", source: "https://wrchina.gg/c/aatrox/",
+    cores: [
+      ["16,38%", "Eclipse + Death's Dance + Serylda's Grudge"],
+      ["8,64%", "Eclipse + Sundered Sky + Serylda's Grudge"],
+      ["6,32%", "Eclipse + Sundered Sky + Death's Dance"],
+    ],
+  },
+  {
+    date: "2026-12-10",
+    champion: "lux", lane: "support", source: "https://wrchina.gg/c/lux/",
+    cores: [
+      ["24,52%", "Black Mist Scythe + Luden's Echo + Horizon Focus"],
+      ["13,81%", "Black Mist Scythe + Luden's Echo + Infinity Orb"],
+      ["8,48%", "Black Mist Scythe + Infinity Orb + Echoes of Helia"],
     ],
   },
 ] as const;
