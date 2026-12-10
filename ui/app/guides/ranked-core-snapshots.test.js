@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 test("ranked core snapshots keep source dates and verified role trios", () => {
   const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
   const dates = [...snapshots.matchAll(/^    date: "(\d{4}-\d{2}-\d{2})",$/gm)].map(([, date]) => date);
-  assert.equal(dates.length, 161);
+  assert.equal(dates.length, 179);
   assert.ok(dates.every((date) => date === "2026-12-09"));
 
   for (const [champion, lane] of [
@@ -157,6 +157,24 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     ["velkoz", "mid"],
     ["velkoz", "support"],
     ["vi", "jungle"],
+    ["kindred", "jungle"],
+    ["dr-mundo", "top"],
+    ["dr-mundo", "jungle"],
+    ["gnar", "top"],
+    ["heimerdinger", "mid"],
+    ["ksante", "top"],
+    ["orianna", "mid"],
+    ["rengar", "jungle"],
+    ["shen", "jungle"],
+    ["shen", "top"],
+    ["skarner", "jungle"],
+    ["talon", "jungle"],
+    ["viktor", "mid"],
+    ["volibear", "top"],
+    ["volibear", "jungle"],
+    ["warwick", "jungle"],
+    ["xin-zhao", "jungle"],
+    ["ziggs", "mid"],
   ]) {
     assert.match(snapshots, new RegExp('champion: "' + champion + '", lane: "' + lane + '"'));
   }
@@ -295,6 +313,60 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "19,93%",
     "11,55%",
     "9,13%",
+    "19,13%",
+    "15,25%",
+    "7,91%",
+    "22,62%",
+    "8,82%",
+    "6,07%",
+    "48,01%",
+    "3,48%",
+    "3,29%",
+    "34%",
+    "4,38%",
+    "3,39%",
+    "28,1%",
+    "5,53%",
+    "3,63%",
+    "22,18%",
+    "8,28%",
+    "7,23%",
+    "14,36%",
+    "13,79%",
+    "12,42%",
+    "27,99%",
+    "12,37%",
+    "4,66%",
+    "15,96%",
+    "9,86%",
+    "7,72%",
+    "13,02%",
+    "12,39%",
+    "8,8%",
+    "17,73%",
+    "10,44%",
+    "3,84%",
+    "15,17%",
+    "11,02%",
+    "9,66%",
+    "13,56%",
+    "10,4%",
+    "7,89%",
+    "18,61%",
+    "3,8%",
+    "3,4%",
+    "13,95%",
+    "9,71%",
+    "3,37%",
+    "52,55%",
+    "5,06%",
+    "3,72%",
+    "21,89%",
+    "7,62%",
+    "6,16%",
+    "24,2%",
+    "20,43%",
+    "5,76%",
   ]) {
     assert.ok(snapshots.includes('["' + rate + '"'), rate);
   }
@@ -332,6 +404,6 @@ test("ranked core snapshots do not repeat unordered item trios per role and date
     totalRowCount += rowCount;
   }
 
-  assert.equal(blockCount, 161);
-  assert.equal(totalRowCount, 480);
+  assert.equal(blockCount, 179);
+  assert.equal(totalRowCount, 534);
 });
