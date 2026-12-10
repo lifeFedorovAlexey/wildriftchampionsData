@@ -62,17 +62,17 @@ test("only the champion's verified archival opinions are shown, with exact sourc
 
 test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 88);
+  assert.equal(opinions.length, 93);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
-  assert.deepEqual(slugs, ["ahri", "akali", "ashe", "aurora", "braum", "caitlyn", "corki", "darius", "draven", "ezreal", "garen", "graves", "heimerdinger", "irelia", "jarvan-iv", "jhin", "jinx", "kaisa", "kalista", "khazix", "kogmaw", "lee-sin", "lucian", "master-yi", "miss-fortune", "pantheon", "poppy", "reksai", "samira", "senna", "shen", "sivir", "smolder", "sylas", "tristana", "twisted-fate", "twitch", "varus", "vayne", "wukong", "xayah", "yone", "zed", "zeri"]);
+  assert.deepEqual(slugs, ["ahri", "akali", "ashe", "aurora", "braum", "caitlyn", "corki", "darius", "draven", "ekko", "ezreal", "garen", "graves", "heimerdinger", "irelia", "jarvan-iv", "jhin", "jinx", "kaisa", "kalista", "khazix", "kogmaw", "lee-sin", "lucian", "master-yi", "miss-fortune", "mordekaiser", "pantheon", "poppy", "reksai", "samira", "senna", "sett", "shen", "sivir", "smolder", "sylas", "tristana", "twisted-fate", "twitch", "varus", "vayne", "volibear", "wukong", "xayah", "yone", "zed", "zeri"]);
   for (const slug of slugs) {
     const forChampion = opinions.filter(({ championSlug }) => championSlug === slug);
     const expectedCounts = {
-      akali: 1, ahri: 1, ashe: 2, aurora: 4, braum: 2, caitlyn: 1, corki: 1, darius: 3, draven: 1,
+      akali: 1, ahri: 1, ashe: 2, aurora: 4, braum: 2, caitlyn: 1, corki: 1, darius: 3, draven: 1, ekko: 1,
       ezreal: 1, garen: 5, graves: 1, heimerdinger: 2, irelia: 6, "jarvan-iv": 1, jhin: 1, jinx: 1, kaisa: 2,
-      kalista: 2, khazix: 1, kogmaw: 1, "lee-sin": 1, lucian: 2, "master-yi": 1, "miss-fortune": 1,
-      pantheon: 1, poppy: 1, reksai: 9, samira: 1, senna: 1, shen: 1, sivir: 1, smolder: 7, sylas: 5,
-      tristana: 1, twitch: 1, "twisted-fate": 1, varus: 1, vayne: 6, wukong: 1, xayah: 2, yone: 1, zed: 1, zeri: 1,
+      kalista: 2, khazix: 1, kogmaw: 1, "lee-sin": 1, lucian: 2, "master-yi": 1, "miss-fortune": 1, mordekaiser: 1,
+      pantheon: 1, poppy: 1, reksai: 9, samira: 1, senna: 1, sett: 1, shen: 1, sivir: 1, smolder: 7, sylas: 5,
+      tristana: 1, twitch: 1, "twisted-fate": 1, varus: 1, vayne: 6, volibear: 1, wukong: 1, xayah: 2, yone: 1, zed: 1, zeri: 1,
     };
     assert.equal(forChampion.length, expectedCounts[slug]);
     assert.deepEqual(forChampion, opinionsForChampion(slug).filter(({ patchVersion }) => patchVersion === archivePatch));
@@ -234,7 +234,7 @@ test("personazh’s fully reviewed 7.3g sources keep their exact dates, champion
 
 test("patch statistics count a source video only once across its opinions", () => {
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
-    { version: "7.3g", authors: 9, videos: 22, champions: 44, opinions: 88 });
+    { version: "7.3g", authors: 9, videos: 23, champions: 49, opinions: 93 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
     { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
@@ -394,7 +394,7 @@ test("p0oh's fully reviewed 7.3g match analysis keeps five separate timed opinio
     ["poppy", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=4810s", "1:20:10", "2026-12-07", null],
     ["zed", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=5701s", "1:35:01", "2026-12-07", null],
   ]);
-  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 88);
+  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 93);
 });
 
 test("international catalog uses sourced regions, local flags, and separate creator links", () => {
@@ -429,7 +429,7 @@ test("catalog flags use public channel country and omit unspecified regions", as
 });
 
 test("Infirst’s fully reviewed 7.3g source keeps four author-attributed evaluations and its original date", () => {
-  const entries = opinionsForPatch("7.3g").filter(({ author }) => author.id === "infirst");
+  const entries = opinionsForPatch("7.3g").filter(({ author, sourceUrl }) => author.id === "infirst" && new URL(sourceUrl).searchParams.get("v") === "4ydCXEouXS0");
   assert.deepEqual(entries.map(({ championSlug, sourceUrl, time, publishedDate }) => {
     const source = new URL(sourceUrl);
     return [championSlug, source.searchParams.get("v"), time, publishedDate];
@@ -440,6 +440,24 @@ test("Infirst’s fully reviewed 7.3g source keeps four author-attributed evalua
     ["darius", "4ydCXEouXS0", "3:43", "2026-12-02"],
   ]);
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
-    version: "7.3g", authors: 9, videos: 22, champions: 44, opinions: 88,
+    version: "7.3g", authors: 9, videos: 23, champions: 49, opinions: 93,
+  });
+});
+
+test("Infirst’s fully reviewed December 6 commentary keeps five contextual champion opinions", () => {
+  const entries = opinionsForPatch("7.3g").filter(({ author, sourceUrl }) =>
+    author.id === "infirst" && new URL(sourceUrl).searchParams.get("v") === "scFzrrJV4zw");
+  assert.deepEqual(entries.map(({ championSlug, time, publishedDate, sourceUrl }) => [
+    championSlug, time, publishedDate, new URL(sourceUrl).searchParams.get("t"),
+  ]), [
+    ["ekko", "2:11", "2026-12-06", "131s"],
+    ["volibear", "2:54", "2026-12-06", "174s"],
+    ["shen", "8:27", "2026-12-06", "507s"],
+    ["mordekaiser", "14:25", "2026-12-06", "865s"],
+    ["sett", "14:49", "2026-12-06", "889s"],
+  ]);
+  assert.ok(entries.every(({ patchVersion }) => patchVersion === "7.3g"));
+  assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
+    version: "7.3g", authors: 9, videos: 23, champions: 49, opinions: 93,
   });
 });
