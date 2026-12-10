@@ -39,7 +39,8 @@
     "sharp": "^0.35.5",
     "@next/eslint-plugin-next": {
       "fast-glob": "file:../../../tools/next-eslint-glob"
-    }
+    },
+    "css-what": "8.1.0"
   },
   "devDependencies": {
     "@eslint/compat": "^2.1.1",
