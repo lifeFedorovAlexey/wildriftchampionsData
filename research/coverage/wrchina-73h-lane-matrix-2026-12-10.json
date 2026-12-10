@@ -34,9 +34,9 @@
     "previouslyPublishedChampionsSkipped": 4,
     "laneSlots": 720,
     "currentLaneSlotsConfirmed": 32,
-    "staleLaneObservations": 103,
+    "staleLaneObservations": 106,
     "previouslyPublishedLaneSlotsSkipped": 19,
-    "otherLaneSlotsUnconfirmed": 566,
+    "otherLaneSlotsUnconfirmed": 563,
     "acceptedFullSixItemFiveRuneSpellLoadouts": 0
   },
   "rules": [
@@ -412,7 +412,7 @@
       "cnHeroId": 10079,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Duo (ADC): The Diamond+ Duo (ADC) build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -434,9 +434,14 @@
         },
         {
           "lane": "Duo (ADC)",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/ashe/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Duo (ADC) build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-08",
+          "pageStatsUpdatedDate": "2026-12-08",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Support",
@@ -573,7 +578,7 @@
       "cnHeroId": 10033,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Support: The Diamond+ Support build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -601,9 +606,14 @@
         },
         {
           "lane": "Support",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/blitzcrank/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Support build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-08",
+          "pageStatsUpdatedDate": "2026-12-08",
+          "region": "China",
+          "rank": "Diamond+"
         }
       ]
     },
@@ -1008,7 +1018,7 @@
       "cnHeroId": 10077,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "No explicit 7.3h build row accepted from the available pointwise page text.",
+      "pageReason": "Duo (ADC): The Diamond+ Duo (ADC) build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -1030,9 +1040,14 @@
         },
         {
           "lane": "Duo (ADC)",
-          "status": "not_confirmed_for_7_3h",
+          "status": "stale_observation_only",
           "sourceUrl": "https://wrchina.gg/c/draven/",
-          "reason": "No champion-matched current 7.3h lane build was established in the permitted pointwise text results; absence is not evidence that the champion is unplayed."
+          "reason": "The Diamond+ Duo (ADC) build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
+          "observedPatch": "7.3f",
+          "sourceDate": "2026-12-08",
+          "pageStatsUpdatedDate": "2026-12-08",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Support",
@@ -1822,14 +1837,18 @@
       "cnHeroId": 10094,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "The champion page is explicitly 7.3f; the selected card is 7.3g, not 7.3h.",
+      "pageReason": "Baron: The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
           "status": "stale_observation_only",
           "observedPatch": "7.3f",
           "sourceUrl": "https://wrchina.gg/c/irelia/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "reason": "The Diamond+ Baron build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
+          "sourceDate": "2026-12-08",
+          "pageStatsUpdatedDate": "2026-12-08",
+          "region": "China",
+          "rank": "Diamond+"
         },
         {
           "lane": "Jungle",
@@ -6524,7 +6543,7 @@
       "cnHeroId": 10020,
       "pageReview": "queried",
       "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Explicitly 7.3f; selected card snapshot is 7.3g.",
+      "pageReason": "Support: The Diamond+ Support build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
       "laneChecks": [
         {
           "lane": "Baron",
@@ -6555,7 +6574,11 @@
           "status": "stale_observation_only",
           "observedPatch": "7.3f",
           "sourceUrl": "https://wrchina.gg/c/yuumi/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "reason": "The Diamond+ Support build section is explicitly patch 7.3f; page stats were updated 2026-12-08. Historical only, not current 7.3h.",
+          "sourceDate": "2026-12-08",
+          "pageStatsUpdatedDate": "2026-12-08",
+          "region": "China",
+          "rank": "Diamond+"
         }
       ]
     },
