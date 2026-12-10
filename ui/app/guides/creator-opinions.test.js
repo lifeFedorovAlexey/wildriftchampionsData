@@ -62,7 +62,7 @@ test("only the champion's verified archival opinions are shown, with exact sourc
 
 test("patch opinions match their guides and are never copied to later patches", () => {
   const opinions = opinionsForPatch("7.3g");
-  assert.equal(opinions.length, 74);
+  assert.equal(opinions.length, 78);
   const slugs = [...new Set(opinions.map(({ championSlug }) => championSlug))].sort();
   assert.deepEqual(slugs, ["ahri", "akali", "ashe", "aurora", "braum", "caitlyn", "corki", "darius", "draven", "ezreal", "garen", "heimerdinger", "irelia", "jarvan-iv", "jhin", "jinx", "kaisa", "kalista", "khazix", "kogmaw", "lee-sin", "lucian", "master-yi", "miss-fortune", "pantheon", "poppy", "reksai", "samira", "senna", "sivir", "smolder", "sylas", "tristana", "twisted-fate", "twitch", "varus", "vayne", "xayah", "zed", "zeri"]);
   for (const slug of slugs) {
@@ -197,7 +197,7 @@ test("personazh’s fully reviewed 7.3g sources keep their exact dates, champion
 
 test("patch statistics count a source video only once across its opinions", () => {
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
-    { version: "7.3g", authors: 8, videos: 18, champions: 40, opinions: 74 });
+    { version: "7.3g", authors: 9, videos: 19, champions: 41, opinions: 78 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
     { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
 });
@@ -357,7 +357,7 @@ test("p0oh's fully reviewed 7.3g match analysis keeps five separate timed opinio
     ["poppy", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=4810s", "1:20:10", "2026-12-07", null],
     ["zed", "https://www.youtube.com/watch?v=COWPzm1vHLk&t=5701s", "1:35:01", "2026-12-07", null],
   ]);
-  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 74);
+  assert.equal(opinionStatsByPatch().find(({ version }) => version === "7.3g")?.opinions, 78);
 });
 
 test("international catalog uses sourced regions, local flags, and separate creator links", () => {
@@ -389,4 +389,20 @@ test("catalog flags use public channel country and omit unspecified regions", as
   }
   const page = readFileSync(new URL("./creators/page.tsx", import.meta.url), "utf8");
   assert.match(page, /region=\{creatorChannelRegions\[author\.id/);
+});
+
+test("Infirst’s fully reviewed 7.3g source keeps four author-attributed evaluations and its original date", () => {
+  const entries = opinionsForPatch("7.3g").filter(({ author }) => author.id === "infirst");
+  assert.deepEqual(entries.map(({ championSlug, sourceUrl, time, publishedDate }) => {
+    const source = new URL(sourceUrl);
+    return [championSlug, source.searchParams.get("v"), time, publishedDate];
+  }), [
+    ["shen", "4ydCXEouXS0", "1:08", "2026-12-02"],
+    ["wukong", "4ydCXEouXS0", "1:33", "2026-12-02"],
+    ["darius", "4ydCXEouXS0", "3:04", "2026-12-02"],
+    ["darius", "4ydCXEouXS0", "3:43", "2026-12-02"],
+  ]);
+  assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
+    version: "7.3g", authors: 9, videos: 19, champions: 41, opinions: 78,
+  });
 });
