@@ -109,14 +109,6 @@ export const rankedCoreSnapshots = [
   },
   {
     date: "2026-12-09",
-    champion: "nilah", lane: "jungle", source: "https://wrchina.gg/c/nilah/",
-    cores: [
-      ["40,61%", "Essence Reaver + The Collector + Lord Dominik's Regards"],
-      ["11,14%", "Essence Reaver + The Collector + Mortal Reminder"],
-    ],
-  },
-  {
-    date: "2026-12-09",
     champion: "poppy", lane: "top", source: "https://wrchina.gg/c/poppy/",
     cores: [
       ["17,09%", "Heartsteel + Sunfire Aegis + Thornmail"],
