@@ -18,11 +18,6 @@ export default async function HomePage() {
     <div className={styles.page}>
       <section className={styles.hero}>
         <h1 className={styles.title}>Статистика чемпионов</h1>
-        <p className={styles.lead}>
-          Здесь собраны ключевые метрики по Wild Rift: винрейты, популярность и
-          эффективность чемпионов. Данные обновляются регулярно, чтобы можно было
-          быстро понять, что сейчас реально работает в игре.
-        </p>
       </section>
 
       <WinratesClient
