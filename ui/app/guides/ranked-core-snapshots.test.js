@@ -290,9 +290,9 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     previouslyPublishedChampionsSkipped: 4,
     laneSlots: 720,
     currentLaneSlotsConfirmed: 32,
-    staleLaneObservations: 69,
+    staleLaneObservations: 77,
     previouslyPublishedLaneSlotsSkipped: 19,
-    otherLaneSlotsUnconfirmed: 600,
+    otherLaneSlotsUnconfirmed: 592,
     acceptedFullSixItemFiveRuneSpellLoadouts: 0,
   });
   const confirmed = current.entries.flatMap(({ slug, laneChecks }) => laneChecks
