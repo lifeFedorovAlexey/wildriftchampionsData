@@ -2,12 +2,21 @@ export const rankedCoreSnapshotPatch = "7.3h";
 
 export const rankedCoreSnapshots = [
   {
-    date: "2026-12-09",
-    champion: "janna", lane: "support", source: "https://wrchina.gg/?champ=10075",
+    date: "2026-12-10",
+    champion: "janna", lane: "support", source: "https://wrchina.gg/c/janna/",
     cores: [
-      ["20,62%", "Black Mist Scythe + Ardent Censer + Harmonic Echo"],
-      ["9,77%", "Bulwark of the Mountain + Diadem of Songs + Warmog’s Armor"],
-      ["8,48%", "Bulwark of the Mountain + Imperial Mandate + Ardent Censer"],
+      ["19,45%", "Black Mist Scythe + Ardent Censer + Harmonic Echo"],
+      ["9,59%", "Bulwark of the Mountain + Diadem of Songs + Warmog's Armor"],
+      ["7,86%", "Bulwark of the Mountain + Ardent Censer + Harmonic Echo"],
+    ],
+  },
+  {
+    date: "2026-12-10",
+    champion: "rammus", lane: "jungle", source: "https://wrchina.gg/c/rammus/",
+    cores: [
+      ["19,61%", "Thornmail + Iceborn Gauntlet + Amaranth Twinguard"],
+      ["17,29%", "Thornmail + Dawnshroud + Iceborn Gauntlet"],
+      ["5,55%", "Thornmail + Frozen Heart + Amaranth Twinguard"],
     ],
   },
   {
@@ -1855,6 +1864,7 @@ export const rankedCoreSnapshotEvidence: Readonly<Record<string, RankedCoreEvide
   "poppy|top": "confirmed",
   "pyke|support": "unconfirmed",
   "rakan|support": "historical_observation",
+  "rammus|jungle": "confirmed",
   "reksai|jungle": "confirmed",
   "rell|support": "historical_observation",
   "renekton|top": "confirmed",

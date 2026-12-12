@@ -18,7 +18,7 @@
     "name": "WR China Meta",
     "url": "https://wrchina.gg/",
     "accessMethod": "Pointwise inspection of public champion-page HTML for the 2026-12-10 additions; earlier rows retain their recorded per-row provenance.",
-    "caveat": "The new Senna, Shyvana, and Talon rows were checked directly in public WR China champion-page HTML with explicit 7.3h and 2026-12-10 labels. Earlier entries retain their own recorded dates and patch evidence. No /api or mass scrape was used. Follow-up on 2026-12-10: Janna Support and Katarina Mid were independently corroborated in champion-matched public indexed text; original page-sweep counts are retained (four champions initially skipped). PR #231 matching rows and the unmerged #274 candidate rows are separate evidence records, not new confirmed lane statuses. Stale observations do not identify the origin of the active catalogue row without a matching trio and share.",
+    "caveat": "The new Senna, Shyvana, and Talon rows were checked directly in public WR China champion-page HTML with explicit 7.3h and 2026-12-10 labels. Earlier entries retain their own recorded dates and patch evidence. No /api or mass scrape was used. Follow-up on 2026-12-10: Janna Support and Katarina Mid were independently corroborated in champion-matched public indexed text; original page-sweep counts are retained (four champions initially skipped). PR #231 matching rows and the unmerged #274 candidate rows are separate evidence records, not new confirmed lane statuses. Stale observations do not identify the origin of the active catalogue row without a matching trio and share. Follow-up on 2026-12-10: Janna Support's canonical page index exposes a distinct Diamond+ Support block explicitly marked patch 7.3h and updated 2026-12-10; direct page open was unavailable through the web tool, and the separate Top-30 cards dated 2026-11-28 were not used. The underlying match window remains unverified. Additional pointwise check on 2026-12-10: current indexed WR China text confirms Rammus Jungle core trios; the top-player section date 2026-11-28 is separate, and the underlying match window is unverified.",
     "selectedCardLookupNote": "Two selected-card URLs for Miss Fortune and Morgana were searched by exact champion ID; the index returned unrelated cards or no result. No selected-card content was used."
   },
   "roster": {
@@ -33,8 +33,8 @@
     "championPagesQueried": 140,
     "previouslyPublishedChampionsSkipped": 4,
     "laneSlots": 720,
-    "currentLaneSlotsConfirmed": 42,
-    "staleLaneObservations": 99,
+    "currentLaneSlotsConfirmed": 43,
+    "staleLaneObservations": 98,
     "previouslyPublishedLaneSlotsSkipped": 17,
     "otherLaneSlotsUnconfirmed": 562,
     "acceptedFullSixItemFiveRuneSpellLoadouts": 0
@@ -2416,11 +2416,11 @@
         {
           "lane": "Support",
           "status": "confirmed_current_7_3h_core_triples",
-          "sourceUrl": "https://wrchina.gg/?champ=10075",
+          "sourceUrl": "https://wrchina.gg/c/janna/",
           "observedPatch": "7.3h",
           "region": "China",
           "rank": "Diamond+",
-          "statsUpdated": "2026-12-09",
+          "statsUpdated": "2026-12-10",
           "rows": [
             {
               "itemsInSourceDisplayOrder": [
@@ -2428,26 +2428,26 @@
                 "Ardent Censer",
                 "Harmonic Echo"
               ],
-              "usageSharePercent": 20.62,
-              "winRatePercent": 56.1
+              "usageSharePercent": 19.45,
+              "winRatePercent": 54
             },
             {
               "itemsInSourceDisplayOrder": [
                 "Bulwark of the Mountain",
                 "Diadem of Songs",
-                "Warmog’s Armor"
+                "Warmog's Armor"
               ],
-              "usageSharePercent": 9.77,
-              "winRatePercent": 50.7
+              "usageSharePercent": 9.59,
+              "winRatePercent": 48.5
             },
             {
               "itemsInSourceDisplayOrder": [
                 "Bulwark of the Mountain",
-                "Imperial Mandate",
-                "Ardent Censer"
+                "Ardent Censer",
+                "Harmonic Echo"
               ],
-              "usageSharePercent": 8.48,
-              "winRatePercent": 49.6
+              "usageSharePercent": 7.86,
+              "winRatePercent": 55.7
             }
           ],
           "verification": {
@@ -5245,39 +5245,76 @@
       "slug": "rammus",
       "cnHeroId": 10064,
       "pageReview": "queried",
-      "currentBuildStatus": "no_current_build_confirmed",
-      "pageReason": "Fresh stats timestamp does not change the explicit 7.3f label; sample captured 2026-11-28.",
+      "currentBuildStatus": "partial_current_core_triples",
+      "pageReason": "Current 7.3h Diamond+ build statistics updated 2026-12-10 confirm the Jungle core-trio block only; the separate top-player section is dated 2026-11-28.",
       "laneChecks": [
         {
           "lane": "Baron",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/rammus/",
-          "reason": "Fresh stats timestamp does not change the explicit 7.3f label; sample captured 2026-11-28."
+          "reason": "The current page has 7.3h statistics updated 2026-12-10, but no current core-trio block for this lane; the separate top-player section is dated 2026-11-28."
         },
         {
           "lane": "Jungle",
-          "status": "stale_observation_only",
-          "observedPatch": "7.3f",
+          "status": "confirmed_current_7_3h_core_triples",
+          "observedPatch": "7.3h",
           "sourceUrl": "https://wrchina.gg/c/rammus/",
-          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h."
+          "reason": "A lane section was visible, but its patch is old or not explicitly verified as 7.3h.",
+          "region": "China",
+          "rank": "Diamond+",
+          "statsUpdated": "2026-12-10",
+          "rows": [
+            {
+              "itemsInSourceDisplayOrder": [
+                "Thornmail",
+                "Iceborn Gauntlet",
+                "Amaranth Twinguard"
+              ],
+              "usageSharePercent": 19.61,
+              "winRatePercent": 60.4
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Thornmail",
+                "Dawnshroud",
+                "Iceborn Gauntlet"
+              ],
+              "usageSharePercent": 17.29,
+              "winRatePercent": 59.6
+            },
+            {
+              "itemsInSourceDisplayOrder": [
+                "Thornmail",
+                "Frozen Heart",
+                "Amaranth Twinguard"
+              ],
+              "usageSharePercent": 5.55,
+              "winRatePercent": 59.8
+            }
+          ],
+          "verification": {
+            "method": "champion-matched public indexed source text",
+            "checkedOn": "2026-12-10",
+            "matchWindowVerified": false
+          }
         },
         {
           "lane": "Mid",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/rammus/",
-          "reason": "Fresh stats timestamp does not change the explicit 7.3f label; sample captured 2026-11-28."
+          "reason": "The current page has 7.3h statistics updated 2026-12-10, but no current core-trio block for this lane; the separate top-player section is dated 2026-11-28."
         },
         {
           "lane": "Duo (ADC)",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/rammus/",
-          "reason": "Fresh stats timestamp does not change the explicit 7.3f label; sample captured 2026-11-28."
+          "reason": "The current page has 7.3h statistics updated 2026-12-10, but no current core-trio block for this lane; the separate top-player section is dated 2026-11-28."
         },
         {
           "lane": "Support",
           "status": "not_confirmed_for_7_3h",
           "sourceUrl": "https://wrchina.gg/c/rammus/",
-          "reason": "Fresh stats timestamp does not change the explicit 7.3f label; sample captured 2026-11-28."
+          "reason": "The current page has 7.3h statistics updated 2026-12-10, but no current core-trio block for this lane; the separate top-player section is dated 2026-11-28."
         }
       ]
     },
