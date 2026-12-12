@@ -1,3 +1,5 @@
+import { internationalCreators } from "./international-creators.js";
+
 // Editorial only: historical mobile Wild Rift commentary, never live build evidence.
 export const creators = [
   {
@@ -149,7 +151,13 @@ export const creators = [
   }
 ];
 
-const authors = new Map(creators.map((creator) => [creator.id, creator]));
+const opinionAuthors = [
+  ...creators,
+  ...internationalCreators.map(({ id, name, channelUrl, description }) => ({
+    id, name, channelUrl, headline: "О канале", invitation: description,
+  })),
+];
+const authors = new Map(opinionAuthors.map((creator) => [creator.id, creator]));
 
 export const archivePatch = "7.3g";
 export const archivePatchSource = "https://wildrift.leagueoflegends.com/ru-ru/news/game-updates/wild-rift-patch-notes-7-3g/";
@@ -313,6 +321,7 @@ export const creatorOpinionsByPatch = Object.freeze({
     ["jayce", "unfr", "1NJ5JUKB-UE", 21285, "В этой игре называет Джейса очень сильным; поясняет, что его Q может почти уничтожить хрупкую цель. Уточняет контекст матча: команда победила вчетвером против пятерых, пока соперник был AFK."],
   ],
   "7.3h": [
+    ["fizz", "emerok", "RCm5AdQH504", 301, "На Физзе в лесу советует первой прокачивать W до максимума: после баффа меньший откат помогает быстрее зачищать лагеря."],
     ["tryndamere", "inq", "kIO2JD5gXpw", 92, "Не ждёт, что усиление сильно изменит героя. До пятого уровня сопернику ещё нужно оставить окно: если Триндамир не отстал по фарму, с ультой он и так умеет давить даже под башней."],
     ["fizz", "inq", "kIO2JD5gXpw", 210, "Из правок выделяет сокращение отката Кровожадной волны. Эффект апа считает умеренным и сомневается, был ли он нужен Физзу, который и без него опасен в умелых руках."],
     ["viego", "inq", "kIO2JD5gXpw", 268, "В поздней игре считает Виего и без того сильным, поэтому не видит причины повышать базовый урон."],
@@ -360,6 +369,7 @@ const videoPublication = new Map([
   ["-NXTR7jX88k", "2026-12-09T07:17:56-08:00"],
   ["kcDbdtg3nkM", "2026-12-09T05:12:34-08:00"],
   ["pSn-xlh0m5Q", "2026-12-09T02:00:21-08:00"],
+  ["RCm5AdQH504", "2026-12-12"],
   ["H4dVig2KdMw", "2026-12-08"],
   ["7jUjsoTrWE0", "2026-12-06"],
   ["d9L3OfjQyFE", "2026-12-05"],
