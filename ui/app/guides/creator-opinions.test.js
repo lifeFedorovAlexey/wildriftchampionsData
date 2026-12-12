@@ -176,7 +176,7 @@ test("patch opinions match their guides and are never copied to later patches", 
   assert.equal(opinionsForChampion("ahri")[0].sourceUrl, "https://www.youtube.com/watch?v=9kbPa6H4x84&t=4903s");
   assert.equal(opinionsForChampion("braum")[0].sourceUrl, "https://www.youtube.com/watch?v=COWPzm1vHLk&t=3226s");
   const next = opinionsForPatch("7.3h");
-  assert.equal(next.length, 25);
+  assert.equal(next.length, 26);
   assert.ok(next.every(({ patchVersion }) => patchVersion === "7.3h"));
   const inq = next.filter(({ author }) => author.id === "inq");
   const personazh = next.filter(({ author }) => author.id === "personazh");
@@ -358,7 +358,7 @@ test("patch statistics count a source video only once across its opinions", () =
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
     { version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
-    { version: "7.3h", authors: 4, videos: 4, champions: 10, opinions: 25 });
+    { version: "7.3h", authors: 5, videos: 5, champions: 10, opinions: 26 });
 });
 
 test("creator badges include only versions with verified entries, newest first and without duplicates", () => {
@@ -372,9 +372,10 @@ test("creator badges include only versions with verified entries, newest first a
   assert.deepEqual(badges.get("infirst"), ["7.3g"]);
 });
 
-test("Fizz 7.3h opinions keep their current order and all four exact source links", () => {
+test("Fizz 7.3h opinions stay newest first and keep exact source links", () => {
   const fizz = opinionsForPatch("7.3h").filter(({ championSlug }) => championSlug === "fizz");
   assert.deepEqual(fizz.map(({ author, sourceUrl }) => [author.id, sourceUrl]), [
+    ["emerok", "https://www.youtube.com/watch?v=RCm5AdQH504&t=301s"],
     ["personazh", "https://www.youtube.com/watch?v=-NXTR7jX88k&t=97s"],
     ["kazur", "https://www.youtube.com/watch?v=kcDbdtg3nkM&t=89s"],
     ["inq", "https://www.youtube.com/watch?v=kIO2JD5gXpw&t=210s"],
@@ -689,4 +690,21 @@ test("Rebengga’s fully reviewed December 7 stream keeps thirteen distinct cont
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"), {
     version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147,
   });
+});
+
+test("Emerok's Fizz advice resolves to the existing international creator", () => {
+  const creator = internationalCreators.find(({ id }) => id === "emerok");
+  assert.ok(creator);
+  const entries = opinionsForPatch("7.3h").filter(({ author }) => author.id === creator.id);
+  assert.equal(entries.length, 1);
+  const [entry] = entries;
+  assert.equal(entry.championSlug, "fizz");
+  assert.equal(entry.author.name, creator.name);
+  assert.equal(entry.author.channelUrl, creator.channelUrl);
+  assert.equal(entry.publishedDate, "2026-12-12");
+  assert.equal(entry.publishedAt, null);
+  assert.equal(entry.time, "5:01");
+  assert.match(entry.opinion, /прокачивать W до максимума/);
+  assert.equal(opinionsForChampion("fizz")[0].sourceUrl, entry.sourceUrl);
+  assert.deepEqual(opinionPatchesByAuthor().get(creator.id), ["7.3h"]);
 });
