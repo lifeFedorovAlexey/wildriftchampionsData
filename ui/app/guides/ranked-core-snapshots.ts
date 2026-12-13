@@ -1,3 +1,5 @@
+import freshRankedEvidence from "./ranked-core-evidence-2026-12-13.json";
+
 export const rankedCoreSnapshotPatch = "7.3h";
 
 export const rankedCoreSnapshots = [
@@ -1767,7 +1769,7 @@ export const quarantinedRankedCoreSnapshots = [
 ] as const;
 
 export function hasRankedCoreSnapshot(championSlug: string) {
-  return rankedCoreSnapshots.some(({ champion }) => champion === championSlug);
+  return currentRankedCoreSnapshots.some(({ champion }) => champion === championSlug);
 }
 
 // Evidence status for the active catalogue, reconciled against the dated research matrix.
@@ -1908,3 +1910,35 @@ export const rankedCoreSnapshotEvidence: Readonly<Record<string, RankedCoreEvide
   "zyra|mid": "historical_observation",
   "zyra|support": "prior_pr_evidence",
 };
+
+const formatRankedShare = (value: number) => `${String(value).replace(".", ",")}%`;
+
+export const rankedEvidenceSlug = (name: string) => name.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const rankedRoleKey = ({ champion, lane }: { champion: string; lane: string }) => `${champion}|${lane}`;
+const refreshedKeys = new Set(freshRankedEvidence.rows.map(rankedRoleKey));
+const refreshedRankedCores = freshRankedEvidence.rows.map(({ champion, lane, statsUpdated, source, cores }) => ({
+  champion,
+  lane,
+  date: statsUpdated,
+  source,
+  cores: cores.map(([share, , names]) => {
+    const items = names as string[];
+    return [formatRankedShare(share as number), items.join(" + "), items.map(rankedEvidenceSlug)] as const;
+  }),
+}));
+
+// Keep the 10 December reconciled catalogue as history; a newer verified block replaces only its exact role.
+export const currentRankedCoreSnapshots = [
+  ...refreshedRankedCores,
+  ...rankedCoreSnapshots.filter((entry) => !refreshedKeys.has(rankedRoleKey(entry))),
+];
+export const currentRankedCoreSnapshotEvidence: Readonly<Record<string, RankedCoreEvidenceStatus>> = {
+  ...rankedCoreSnapshotEvidence,
+  ...Object.fromEntries(freshRankedEvidence.rows.map((entry) => [rankedRoleKey(entry), "confirmed" as const])),
+};
+
+export function getCurrentRankedRunePages(champion: string, lane: string) {
+  return freshRankedEvidence.rows.find((entry) => entry.champion === champion && entry.lane === lane)
+    ?.runePages.map(([share, , names]) => [formatRankedShare(share as number), names as string[]] as const) ?? [];
+}

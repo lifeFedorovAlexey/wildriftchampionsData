@@ -13,7 +13,13 @@ import {
   mordekaiserBaronPlan,
   selectUnassignedGuideArchive,
 } from "../guide-available-content.js";
-import { rankedCoreSnapshotEvidence, rankedCoreSnapshotPatch, rankedCoreSnapshots } from "../ranked-core-snapshots";
+import {
+  currentRankedCoreSnapshotEvidence as rankedCoreSnapshotEvidence,
+  currentRankedCoreSnapshots as rankedCoreSnapshots,
+  getCurrentRankedRunePages,
+  rankedCoreSnapshotPatch,
+  rankedEvidenceSlug,
+} from "../ranked-core-snapshots";
 import { resolveGuideAbilityTooltip } from "../guide-ability-tooltip.js";
 import { rankedGearNotes } from "../ranked-patch-gear.js";
 import { containsRemovedRankedEntity, rankedGuideNotes } from "../ranked-patch-guide.js";
@@ -871,6 +877,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   const rankedCoreSnapshot = latestPatch === rankedCoreSnapshotPatch && selectedRiftRank === "diamond_plus" && !approved
     ? rankedCoreSnapshots.find(({ champion, lane }) => champion === guide.champion.slug && lane === selectedRiftLane)
     : undefined;
+  const rankedRunePages = rankedCoreSnapshot ? getCurrentRankedRunePages(guide.champion.slug, selectedRiftLane) : [];
   const rankedCoreEvidenceStatus = rankedCoreSnapshot
     ? rankedCoreSnapshotEvidence[`${rankedCoreSnapshot.champion}|${rankedCoreSnapshot.lane}`] ?? "unconfirmed"
     : "unconfirmed";
@@ -1106,6 +1113,32 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
               );
             })}
           </dl>
+          {rankedRunePages.length ? (
+            <>
+              <h3>Страницы рун · отдельная статистика</h3>
+              <dl className={styles.rankedPatchGuide}>
+                {rankedRunePages.map(([pickRate, names]) => (
+                  <div key={names.join("|")}>
+                    <dt>Доля выбора: {pickRate}</dt>
+                    <dd className={styles.rankedCoreItems}>
+                      {names.map((name) => {
+                        const slug = rankedEvidenceSlug(name);
+                        const rune = runeDict?.[slug] || riftgg?.dictionaries?.runes?.[slug];
+                        const iconSrc = rune?.imageUrl ? ensureLocalAssetSrc(rune.imageUrl) : null;
+                        return (
+                          <span key={slug} className={styles.rankedCoreItem}>
+                            {iconSrc ? <Image src={iconSrc} alt="" width={24} height={24} className={styles.rankedCoreItemIcon} /> : null}
+                            <span>{rune?.name || name}</span>
+                          </span>
+                        );
+                      })}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className={styles.riftEmptyState}>Доли рун посчитаны отдельно. Они не показывают, что эти руны игрались с конкретной тройкой предметов.</p>
+            </>
+          ) : null}
           <p className={styles.riftEmptyState}>
             Доля выбора относится к строке источника, а не к полному билду. Порядок покупки не указан.
             Варианты из тех же предметов не дублируются, их доли не суммируются.

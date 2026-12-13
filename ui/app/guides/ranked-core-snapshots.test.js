@@ -605,3 +605,46 @@ test("active ranked cores retain baseline keys and agree with role-level evidenc
   assert.match(guide, /rankedCoreEvidenceStatus === "confirmed"/);
   assert.match(guide, /датировка источника не подтверждена/);
 });
+
+test("newest checked China Diamond+ role blocks override the historical data without implying full builds", async () => {
+  const raw = readFileSync(new URL("./ranked-core-evidence-2026-12-13.json", import.meta.url), "utf8");
+  const data = JSON.parse(raw);
+  assert.equal(data.patch, "7.3h");
+  assert.equal(data.region, "China");
+  assert.equal(data.rank, "Diamond+");
+  assert.equal(data.rankedMode, "Ranked");
+  assert.equal(data.fullBuildSharesVerified, false);
+  assert.equal(data.matchWindowVerified, false);
+  const expected = {
+    "orianna|mid": 14.58, "xayah|adc": 24.04, "varus|adc": 44.02, "viktor|mid": 13.41,
+    "shen|top": 13.97, "shen|jungle": 15.72, "blitzcrank|support": 19.76, "reksai|jungle": 13.68,
+    "janna|support": 19.01, "rammus|jungle": 19.47, "vex|mid": 28.93, "lissandra|mid": 23.31,
+  };
+  const actual = {};
+  for (const row of data.rows) {
+    const key = row.champion + "|" + row.lane;
+    assert.ok(!Object.hasOwn(actual, key), "duplicate current role: " + key);
+    actual[key] = row.cores[0][0];
+    assert.equal(row.statsUpdated, "2026-12-13");
+    assert.match(row.source, /^https:\/\/wrchina\.gg\/c\/[a-z]+\/$/);
+    for (const [rows, optionCount, nameCount] of [[row.cores, 3, 3], [row.runePages, row.runePages.length, 5]]) {
+      assert.equal(rows.length, optionCount);
+      assert.ok(rows.length >= 2 && rows.length <= 3);
+      const combinations = new Set();
+      for (const [pickRate, winRate, names] of rows) {
+        assert.ok(pickRate > 0 && pickRate <= 100 && winRate > 0 && winRate <= 100);
+        assert.equal(names.length, nameCount);
+        assert.equal(new Set(names).size, nameCount);
+        combinations.add([...names].sort().join("|"));
+      }
+      assert.equal(combinations.size, rows.length);
+      assert.deepEqual(rows.map(([share]) => share), rows.map(([share]) => share).sort((a, b) => b - a));
+    }
+  }
+  assert.deepEqual(actual, expected);
+  const client = readFileSync(new URL("./[slug]/GuideClient.tsx", import.meta.url), "utf8");
+  assert.match(client, /currentRankedCoreSnapshots as rankedCoreSnapshots/);
+  assert.match(client, /getCurrentRankedRunePages\(guide\.champion\.slug, selectedRiftLane\)/);
+  assert.match(client, /Ядра сборок: три предмета/);
+  assert.match(client, /Страницы рун · отдельная статистика/);
+});

@@ -1,0 +1,757 @@
+{
+  "patch": "7.3h",
+  "region": "China",
+  "rank": "Diamond+",
+  "rankedMode": "Ranked",
+  "matchWindowVerified": false,
+  "fullBuildSharesVerified": false,
+  "checkedOn": "2026-12-13",
+  "sourceNote": "Canonical champion-page HTML (China Diamond+, dated ranked build section) and matching expanded champion cards where explicitly corroborated. The separate top-player screenshot date is excluded. Rows are independent aggregates, not jointly played builds.",
+  "rows": [
+    {
+      "champion": "orianna",
+      "lane": "mid",
+      "statsUpdated": "2026-12-13",
+      "source": "https://wrchina.gg/c/orianna/",
+      "expandedSource": "https://wrchina.gg/?champ=10012",
+      "cores": [
+        [
+          14.58,
+          54.3,
+          [
+            "Seraph's Embrace",
+            "Liandry's Torment",
+            "Rabadon's Deathcap"
+          ]
+        ],
+        [
+          14.51,
+          52.9,
+          [
+            "Luden's Echo",
+            "Stormsurge",
+            "Infinity Orb"
+          ]
+        ],
+        [
+          11.04,
+          56.2,
+          [
+            "Seraph's Embrace",
+            "Blackfire Torch",
+            "Rabadon's Deathcap"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          14.77,
+          52.5,
+          [
+            "Conqueror",
+            "Botanist",
+            "Transcendence",
+            "Nimbus Cloak",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          14.25,
+          50.6,
+          [
+            "Phase Rush",
+            "Axiom Arcanist",
+            "Absolute Focus",
+            "Nimbus Cloak",
+            "Cut Down"
+          ]
+        ],
+        [
+          9.31,
+          50.7,
+          [
+            "Conqueror",
+            "Cheap Shot",
+            "Chain Assault",
+            "Eyeball Collection",
+            "Legend: Haste"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "xayah",
+      "lane": "adc",
+      "statsUpdated": "2026-12-13",
+      "source": "https://wrchina.gg/c/xayah/",
+      "expandedSource": "https://wrchina.gg/?champ=10051",
+      "cores": [
+        [
+          24.04,
+          56.1,
+          [
+            "Essence Reaver",
+            "Yun Tal Wildarrows",
+            "Infinity Edge"
+          ]
+        ],
+        [
+          21.08,
+          53.1,
+          [
+            "Essence Reaver",
+            "Navori Quickblades",
+            "Mortal Reminder"
+          ]
+        ],
+        [
+          4.09,
+          50.7,
+          [
+            "Essence Reaver",
+            "Yun Tal Wildarrows",
+            "Mortal Reminder"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          35.53,
+          52.6,
+          [
+            "Conqueror",
+            "Brutal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Bone Plating"
+          ]
+        ],
+        [
+          32.82,
+          52.4,
+          [
+            "Conqueror",
+            "Brutal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Bone Plating"
+          ]
+        ],
+        [
+          15.02,
+          49,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "varus",
+      "lane": "adc",
+      "statsUpdated": "2026-12-13",
+      "source": "https://wrchina.gg/c/varus/",
+      "cores": [
+        [
+          44.02,
+          53,
+          [
+            "Blade of The Ruined King",
+            "Guinsoo's Rageblade",
+            "Terminus"
+          ]
+        ],
+        [
+          6.46,
+          54.2,
+          [
+            "Blade of The Ruined King",
+            "Guinsoo's Rageblade",
+            "Runaan's Hurricane"
+          ]
+        ],
+        [
+          6.01,
+          50.2,
+          [
+            "Guinsoo's Rageblade",
+            "Infinity Orb",
+            "Terminus"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          35.01,
+          50.5,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Bone Plating"
+          ]
+        ],
+        [
+          25.95,
+          50.7,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "viktor",
+      "lane": "mid",
+      "statsUpdated": "2026-12-13",
+      "source": "https://wrchina.gg/c/viktor/",
+      "cores": [
+        [
+          13.41,
+          52.4,
+          [
+            "Blackfire Torch",
+            "Liandry's Torment",
+            "Void Staff"
+          ]
+        ],
+        [
+          10.34,
+          55.7,
+          [
+            "Stormsurge",
+            "Infinity Orb",
+            "Lich Bane"
+          ]
+        ],
+        [
+          9.43,
+          55.2,
+          [
+            "Luden's Echo",
+            "Infinity Orb",
+            "Rabadon's Deathcap"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          19.66,
+          50.6,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Absolute Focus",
+            "Scorch",
+            "Cut Down"
+          ]
+        ],
+        [
+          18.23,
+          50.9,
+          [
+            "Electrocute",
+            "Empowered Attack",
+            "Chain Assault",
+            "Zombie Ward",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "shen",
+      "lane": "top",
+      "statsUpdated": "2026-12-13",
+      "source": "https://wrchina.gg/c/shen/",
+      "expandedSource": "https://wrchina.gg/?champ=10118",
+      "cores": [
+        [
+          13.97,
+          58.1,
+          [
+            "Heartsteel",
+            "Hollow Radiance",
+            "Divine Sunderer"
+          ]
+        ],
+        [
+          13.2,
+          63.1,
+          [
+            "Heartsteel",
+            "Sunfire Aegis",
+            "Mantle of the Twelfth Hour"
+          ]
+        ],
+        [
+          9.43,
+          59.6,
+          [
+            "Heartsteel",
+            "Sunfire Aegis",
+            "Thornmail"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          35.81,
+          55,
+          [
+            "Grasp of the Undying",
+            "Courage of the Colossus",
+            "Second Wind",
+            "Overgrowth",
+            "Sudden Impact"
+          ]
+        ],
+        [
+          26.82,
+          51.6,
+          [
+            "Grasp of the Undying",
+            "Demolish",
+            "Bone Plating",
+            "Overgrowth",
+            "Brutal"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "shen",
+      "lane": "jungle",
+      "statsUpdated": "2026-12-13",
+      "source": "https://wrchina.gg/c/shen/",
+      "expandedSource": "https://wrchina.gg/?champ=10118",
+      "cores": [
+        [
+          15.72,
+          62,
+          [
+            "Heartsteel",
+            "Sunfire Aegis",
+            "Thornmail"
+          ]
+        ],
+        [
+          8.4,
+          59.5,
+          [
+            "Heartsteel",
+            "Divine Sunderer",
+            "Amaranth Twinguard"
+          ]
+        ],
+        [
+          7.55,
+          60.6,
+          [
+            "Hollow Radiance",
+            "Heartsteel",
+            "Unending Despair"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          38.78,
+          55.3,
+          [
+            "Grasp of the Undying",
+            "Courage of the Colossus",
+            "Second Wind",
+            "Overgrowth",
+            "Triumph"
+          ]
+        ],
+        [
+          13.4,
+          53.2,
+          [
+            "Phase Rush",
+            "Axiom Arcanist",
+            "Transcendence",
+            "Nimbus Cloak",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          9.9,
+          54.4,
+          [
+            "Fleet Footwork",
+            "Unshakeable",
+            "Second Wind",
+            "Overgrowth",
+            "Transcendence"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "blitzcrank",
+      "lane": "support",
+      "statsUpdated": "2026-12-13",
+      "source": "https://wrchina.gg/c/blitzcrank/",
+      "cores": [
+        [
+          19.76,
+          52,
+          [
+            "Bulwark of the Mountain",
+            "Radiant Virtue",
+            "Amaranth Twinguard"
+          ]
+        ],
+        [
+          9.81,
+          48.7,
+          [
+            "Bulwark of the Mountain",
+            "Yordle Trap",
+            "Warmog's Armor"
+          ]
+        ],
+        [
+          7.46,
+          48.5,
+          [
+            "Bulwark of the Mountain",
+            "Yordle Trap",
+            "Dead Man's Plate"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          41.08,
+          49.8,
+          [
+            "Ice Overlord",
+            "Courage of the Colossus",
+            "Second Wind",
+            "Unflinching",
+            "Hexflash"
+          ]
+        ],
+        [
+          9.82,
+          53.3,
+          [
+            "Ice Overlord",
+            "Courage of the Colossus",
+            "Second Wind",
+            "Unflinching",
+            "Transcendence"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "reksai",
+      "lane": "jungle",
+      "statsUpdated": "2026-12-13",
+      "source": "https://wrchina.gg/c/reksai/",
+      "cores": [
+        [
+          13.68,
+          53.3,
+          [
+            "Trinity Force",
+            "Stridebreaker",
+            "Black Cleaver"
+          ]
+        ],
+        [
+          10.35,
+          55,
+          [
+            "The Collector",
+            "Mortal Reminder",
+            "Infinity Edge"
+          ]
+        ],
+        [
+          3.12,
+          53.4,
+          [
+            "Trinity Force",
+            "Stridebreaker",
+            "Death's Dance"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          16.1,
+          51.8,
+          [
+            "Conqueror",
+            "Sudden Impact",
+            "Chain Assault",
+            "Eyeball Collection",
+            "Legend: Alacrity"
+          ]
+        ],
+        [
+          16,
+          36.9,
+          [
+            "Conqueror",
+            "Brutal",
+            "Last Stand",
+            "Legend: Alacrity",
+            "Overgrowth"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "janna",
+      "lane": "support",
+      "statsUpdated": "2026-12-13",
+      "source": "https://wrchina.gg/c/janna/",
+      "cores": [
+        [
+          19.01,
+          53.9,
+          [
+            "Black Mist Scythe",
+            "Ardent Censer",
+            "Harmonic Echo"
+          ]
+        ],
+        [
+          8.62,
+          48,
+          [
+            "Bulwark of the Mountain",
+            "Diadem of Songs",
+            "Warmog's Armor"
+          ]
+        ],
+        [
+          8.52,
+          52,
+          [
+            "Bulwark of the Mountain",
+            "Ardent Censer",
+            "Harmonic Echo"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          37.16,
+          52.4,
+          [
+            "Summon Aery",
+            "Font of Life",
+            "Bone Plating",
+            "Revitalize",
+            "Transcendence"
+          ]
+        ],
+        [
+          13.14,
+          48.6,
+          [
+            "Ice Overlord",
+            "Font of Life",
+            "Bone Plating",
+            "Revitalize",
+            "Transcendence"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "rammus",
+      "lane": "jungle",
+      "statsUpdated": "2026-12-13",
+      "source": "https://wrchina.gg/c/rammus/",
+      "cores": [
+        [
+          19.47,
+          61.4,
+          [
+            "Thornmail",
+            "Iceborn Gauntlet",
+            "Amaranth Twinguard"
+          ]
+        ],
+        [
+          17.99,
+          60.8,
+          [
+            "Thornmail",
+            "Dawnshroud",
+            "Iceborn Gauntlet"
+          ]
+        ],
+        [
+          6,
+          60.9,
+          [
+            "Thornmail",
+            "Frozen Heart",
+            "Amaranth Twinguard"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          44.22,
+          56.2,
+          [
+            "Ice Overlord",
+            "Unshakeable",
+            "Second Wind",
+            "Unflinching",
+            "Celerity"
+          ]
+        ],
+        [
+          32.36,
+          54.7,
+          [
+            "Ice Overlord",
+            "Unshakeable",
+            "Second Wind",
+            "Overgrowth",
+            "Celerity"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "vex",
+      "lane": "mid",
+      "statsUpdated": "2026-12-13",
+      "source": "https://wrchina.gg/c/vex/",
+      "cores": [
+        [
+          28.93,
+          52.1,
+          [
+            "Luden's Echo",
+            "Stormsurge",
+            "Infinity Orb"
+          ]
+        ],
+        [
+          17.4,
+          53.7,
+          [
+            "Stormsurge",
+            "Infinity Orb",
+            "Rabadon's Deathcap"
+          ]
+        ],
+        [
+          6.98,
+          50.2,
+          [
+            "Stormsurge",
+            "Infinity Orb",
+            "Zhonya's Hourglass"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          27.95,
+          48.6,
+          [
+            "Electrocute",
+            "Cheap Shot",
+            "Tyrant",
+            "Eyeball Collection",
+            "Axiom Arcanist"
+          ]
+        ],
+        [
+          23.07,
+          51.3,
+          [
+            "Electrocute",
+            "Cheap Shot",
+            "Chain Assault",
+            "Eyeball Collection",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "lissandra",
+      "lane": "mid",
+      "statsUpdated": "2026-12-13",
+      "source": "https://wrchina.gg/c/lissandra/",
+      "cores": [
+        [
+          23.31,
+          53.7,
+          [
+            "Malignance",
+            "Stormsurge",
+            "Void Staff"
+          ]
+        ],
+        [
+          13.84,
+          50.9,
+          [
+            "Malignance",
+            "Imperial Mandate",
+            "Cryptbloom"
+          ]
+        ],
+        [
+          6.11,
+          53.7,
+          [
+            "Malignance",
+            "Cryptbloom",
+            "Rabadon's Deathcap"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          36.44,
+          53,
+          [
+            "Electrocute",
+            "Axiom Arcanist",
+            "Transcendence",
+            "Gathering Storm",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          17.01,
+          50.1,
+          [
+            "Electrocute",
+            "Axiom Arcanist",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ]
+      ]
+    }
+  ]
+}
