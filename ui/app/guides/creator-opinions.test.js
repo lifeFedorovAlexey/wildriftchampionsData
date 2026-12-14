@@ -176,7 +176,7 @@ test("patch opinions match their guides and are never copied to later patches", 
   assert.equal(opinionsForChampion("ahri")[0].sourceUrl, "https://www.youtube.com/watch?v=9kbPa6H4x84&t=4903s");
   assert.equal(opinionsForChampion("braum")[0].sourceUrl, "https://www.youtube.com/watch?v=COWPzm1vHLk&t=3226s");
   const next = opinionsForPatch("7.3h");
-  assert.equal(next.length, 26);
+  assert.equal(next.length, 27);
   assert.ok(next.every(({ patchVersion }) => patchVersion === "7.3h"));
   const inq = next.filter(({ author }) => author.id === "inq");
   const personazh = next.filter(({ author }) => author.id === "personazh");
@@ -358,7 +358,7 @@ test("patch statistics count a source video only once across its opinions", () =
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
     { version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
-    { version: "7.3h", authors: 5, videos: 5, champions: 10, opinions: 26 });
+    { version: "7.3h", authors: 6, videos: 6, champions: 10, opinions: 27 });
 });
 
 test("creator badges include only versions with verified entries, newest first and without duplicates", () => {
@@ -707,4 +707,24 @@ test("Emerok's Fizz advice resolves to the existing international creator", () =
   assert.match(entry.opinion, /прокачивать W до максимума/);
   assert.equal(opinionsForChampion("fizz")[0].sourceUrl, entry.sourceUrl);
   assert.deepEqual(opinionPatchesByAuthor().get(creator.id), ["7.3h"]);
+});
+
+test("KDU's Rek’Sai opinion keeps the exact date-only metadata, attribution and source", () => {
+  const creator = internationalCreators.find(({ id }) => id === "kdu");
+  assert.ok(creator);
+  const entries = opinionsForPatch("7.3h").filter(({ author }) => author.id === creator.id);
+  assert.equal(entries.length, 1);
+  const [entry] = entries;
+  assert.deepEqual([
+    entry.patchVersion, entry.championSlug, entry.author.name, entry.author.channelUrl,
+    entry.publishedDate, entry.publishedAt, entry.time, entry.sourceUrl, entry.opinion,
+  ], [
+    "7.3h", "reksai", "KDU", creator.channelUrl, "2026-12-13", null, "57:08",
+    "https://www.youtube.com/watch?v=cVmNX8O_fco&t=3428s",
+    "Считает Рек’Сай на линии Барона сильной после недавнего усиления.",
+  ]);
+  assert.equal(opinionsForChampion("reksai")[0].sourceUrl, entry.sourceUrl);
+  assert.deepEqual(opinionPatchesByAuthor().get(creator.id), ["7.3h"]);
+  assert.equal(opinionsForPatch(archivePatch).some(({ sourceUrl }) =>
+    sourceUrl === entry.sourceUrl), false);
 });
