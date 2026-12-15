@@ -649,7 +649,7 @@ test("newest checked China Diamond+ role blocks override the historical data wit
   assert.match(client, /Страницы рун · отдельная статистика/);
 });
 
-test("15 December Leona Support adds three cores and three separate rune pages only to that role", async () => {
+test("15 December updates only the verified Leona Support and Talon Jungle builds and rune pages", async () => {
   const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
   const data = JSON.parse(read("./ranked-core-evidence-2026-12-15.json"));
   const oldData = JSON.parse(read("./ranked-core-evidence-2026-12-13.json"));
@@ -659,8 +659,9 @@ test("15 December Leona Support adds three cores and three separate rune pages o
   assert.equal(data.rankedMode, "Ranked");
   assert.equal(data.matchWindowVerified, false);
   assert.equal(data.fullBuildSharesVerified, false);
-  assert.equal(data.rows.length, 1);
-  const [row] = data.rows;
+  const leonaRows = data.rows.filter(({ champion, lane }) => champion === "leona" && lane === "support");
+  assert.equal(leonaRows.length, 1);
+  const [row] = leonaRows;
   assert.equal(row.champion, "leona");
   assert.equal(row.lane, "support");
   assert.equal(row.statsUpdated, "2026-12-15");
@@ -678,7 +679,7 @@ test("15 December Leona Support adds three cores and three separate rune pages o
       .replace(/^import december15Evidence .*;$/m, () => "const december15Evidence = " + JSON.stringify(newData) + ";"));
     return import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
   };
-  const current = await load(data);
+  const current = await load({ rows: leonaRows });
   const old = await load({ rows: [] });
   const key = (r) => r.champion === "leona" && r.lane === "support";
   const slices = current.currentRankedCoreSnapshots;
@@ -690,6 +691,26 @@ test("15 December Leona Support adds three cores and three separate rune pages o
   assert.deepEqual(current.getCurrentRankedRunePages("leona", "support").map(([share]) => share), ["24,96%", "14,35%", "9,68%"]);
   assert.deepEqual(current.getCurrentRankedRunePages("leona", "top"), []);
   assert.equal(current.currentRankedCoreSnapshotEvidence["leona|support"], "confirmed");
+
+  const isTalon = ({ champion, lane }) => champion === "talon" && lane === "jungle";
+  const talonRows = data.rows.filter(isTalon);
+  assert.equal(talonRows.length, 1);
+  const [talon] = talonRows;
+  assert.equal(talon.statsUpdated, "2026-12-15");
+  assert.equal(talon.source, "https://wrchina.gg/?champ=10128");
+  assert.deepEqual(talon.cores.map(([share, , names]) => [share, names.length]), [[20.49, 3], [9.78, 3], [9.1, 3]]);
+  assert.deepEqual(talon.runePages, [[24.04, 52.1,
+    ["Electrocute", "Sudden Impact", "Chain Assault", "Eyeball Collection", "Absolute Focus"]]]);
+  const combined = await load(data);
+  assert.equal(combined.currentRankedCoreSnapshots.length, slices.length);
+  assert.deepEqual(combined.currentRankedCoreSnapshots.filter((entry) => !isTalon(entry)),
+    slices.filter((entry) => !isTalon(entry)));
+  const activeTalon = combined.currentRankedCoreSnapshots.filter(isTalon);
+  assert.equal(activeTalon.length, 1);
+  assert.equal(activeTalon[0].date, talon.statsUpdated);
+  assert.deepEqual(combined.getCurrentRankedRunePages("talon", "jungle"),
+    [["24,04%", talon.runePages[0][2]]]);
+  assert.deepEqual(combined.getCurrentRankedRunePages("talon", "mid"), []);
 });
 
 test("ranked guide icons recover from sparse or aliased dictionaries without guessing an asset", async () => {

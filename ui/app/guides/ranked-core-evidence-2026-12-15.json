@@ -77,6 +77,55 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "talon",
+      "lane": "jungle",
+      "statsUpdated": "2026-12-15",
+      "source": "https://wrchina.gg/?champ=10128",
+      "cores": [
+        [
+          20.49,
+          51.4,
+          [
+            "Youmuu's Ghostblade",
+            "Serpent's Fang",
+            "Serylda's Grudge"
+          ]
+        ],
+        [
+          9.78,
+          50.2,
+          [
+            "Youmuu's Ghostblade",
+            "Duskblade of Draktharr",
+            "Edge of Night"
+          ]
+        ],
+        [
+          9.1,
+          54.6,
+          [
+            "Youmuu's Ghostblade",
+            "Serpent's Fang",
+            "Lord Dominik's Regards"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          24.04,
+          52.1,
+          [
+            "Electrocute",
+            "Sudden Impact",
+            "Chain Assault",
+            "Eyeball Collection",
+            "Absolute Focus"
+          ]
+        ]
+      ],
+      "runePagesNote": "Two source rows had the same rune page: the labels 凌弱 and Tyrant refer to the same rune, but the reported shares disagree. Neither row is included."
     }
   ]
 }
