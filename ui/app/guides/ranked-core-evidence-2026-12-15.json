@@ -686,6 +686,146 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "veigar",
+      "lane": "mid",
+      "statsUpdated": "2026-12-15",
+      "source": "https://wrchina.gg/c/veigar/",
+      "cores": [
+        [
+          29.92,
+          55.7,
+          [
+            "Stormsurge",
+            "Cryptbloom",
+            "Rabadon's Deathcap"
+          ]
+        ],
+        [
+          8.3,
+          52.2,
+          [
+            "Rod of Ages",
+            "Rabadon's Deathcap",
+            "Infinity Orb"
+          ]
+        ],
+        [
+          6.54,
+          51.9,
+          [
+            "Luden's Echo",
+            "Rabadon's Deathcap",
+            "Void Staff"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          41.06,
+          52.6,
+          [
+            "Electrocute",
+            "Axiom Arcanist",
+            "Transcendence",
+            "Gathering Storm",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          13.55,
+          49.6,
+          [
+            "Electrocute",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Haste",
+            "Transcendence"
+          ]
+        ],
+        [
+          13.07,
+          50.5,
+          [
+            "Electrocute",
+            "Axiom Arcanist",
+            "Transcendence",
+            "Nimbus Cloak",
+            "Legend: Haste"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "veigar",
+      "lane": "support",
+      "statsUpdated": "2026-12-15",
+      "source": "https://wrchina.gg/c/veigar/",
+      "cores": [
+        [
+          36.82,
+          51.2,
+          [
+            "Black Mist Scythe",
+            "Cryptbloom",
+            "Rabadon's Deathcap"
+          ]
+        ],
+        [
+          5.53,
+          51.8,
+          [
+            "Black Mist Scythe",
+            "Stormsurge",
+            "Cryptbloom"
+          ]
+        ],
+        [
+          4.54,
+          48.1,
+          [
+            "Black Mist Scythe",
+            "Rod of Ages",
+            "Rabadon's Deathcap"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          53.26,
+          48.4,
+          [
+            "Electrocute",
+            "Unshakeable",
+            "Bone Plating",
+            "Unflinching",
+            "Battle Zeal"
+          ]
+        ],
+        [
+          8.5,
+          49.9,
+          [
+            "Electrocute",
+            "Axiom Arcanist",
+            "Transcendence",
+            "Gathering Storm",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          6.09,
+          44.3,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Transcendence",
+            "Gathering Storm",
+            "Coup de Grace"
+          ]
+        ]
+      ]
     }
   ]
 }
