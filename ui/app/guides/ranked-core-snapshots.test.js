@@ -691,3 +691,28 @@ test("15 December Leona Support adds three cores and three separate rune pages o
   assert.deepEqual(current.getCurrentRankedRunePages("leona", "top"), []);
   assert.equal(current.currentRankedCoreSnapshotEvidence["leona|support"], "confirmed");
 });
+
+test("ranked guide icons recover from sparse or aliased dictionaries without guessing an asset", async () => {
+  const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
+  const { stripTypeScriptTypes } = await import("node:module");
+  const slugSource = read("./ranked-core-snapshots.ts").split("\n")
+    .find((line) => line.startsWith("export const rankedEvidenceSlug = ")).replace("export ", "");
+  const icons = JSON.parse(read("./ranked-guide-icons.json"));
+  const src = read("./ranked-guide-icons.ts").replace(/^import .*;\n/gm, "");
+  const js = stripTypeScriptTypes(slugSource + "\nconst verifiedIcons = " + JSON.stringify(icons) + ";\n" + src);
+  const { resolveRankedGuideEntity: resolve } = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
+
+  assert.deepEqual(resolve("items", "Heartsteel", { heartsteel: { name: "Сердце стали" } },
+    { heartsteel: { imageUrl: "/wr-api/icons/items/heartsteel.png" } }),
+  { name: "Сердце стали", imageUrl: "/wr-api/icons/items/heartsteel.png" });
+  assert.equal(resolve("items", "Amaranth Twinguard").imageUrl, icons["items:amaranth-twinguard"]);
+  assert.match(resolve("runes", "Hexflash").imageUrl, /hextech-flashtraption-image/);
+  assert.match(resolve("runes", "Unflinching").imageUrl, /perseverance-image/);
+  assert.match(resolve("runes", "Summon Aery").imageUrl, /aery-image/);
+  assert.match(resolve("items", "Gargoyle Stoneplate").imageUrl, /gargoyle-stoneplate-image/);
+  assert.deepEqual(resolve("runes", "Not a real rune"), { name: "Not a real rune", imageUrl: null });
+  const guide = read("./[slug]/GuideClient.tsx");
+  assert.match(guide, /<GuideAssetImage\s+scope="GuideClient\.rankedCoreItem"\s+src=\{item\.imageUrl\}/);
+  assert.match(guide, /<GuideAssetImage\s+scope="GuideClient\.rankedRune"\s+src=\{rune\.imageUrl\}/);
+  assert.match(guide, /ensureLocalAssetSrc\(scope, src\)/);
+});
