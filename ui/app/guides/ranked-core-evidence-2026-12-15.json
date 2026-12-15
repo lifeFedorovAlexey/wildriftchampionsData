@@ -126,6 +126,146 @@
         ]
       ],
       "runePagesNote": "Two source rows had the same rune page: the labels 凌弱 and Tyrant refer to the same rune, but the reported shares disagree. Neither row is included."
+    },
+    {
+      "champion": "mel",
+      "lane": "mid",
+      "statsUpdated": "2026-12-15",
+      "source": "https://wrchina.gg/?champ=10139",
+      "cores": [
+        [
+          14.48,
+          51,
+          [
+            "Blackfire Torch",
+            "Liandry's Torment",
+            "Void Staff"
+          ]
+        ],
+        [
+          13.91,
+          48.2,
+          [
+            "Blackfire Torch",
+            "Cryptbloom",
+            "Rabadon's Deathcap"
+          ]
+        ],
+        [
+          7.75,
+          47.4,
+          [
+            "Luden's Echo",
+            "Cryptbloom",
+            "Infinity Orb"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          20.39,
+          46.7,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          17.96,
+          48.5,
+          [
+            "Conqueror",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Haste",
+            "Transcendence"
+          ]
+        ],
+        [
+          17.45,
+          45.9,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "akshan",
+      "lane": "mid",
+      "statsUpdated": "2026-12-13",
+      "source": "https://wrchina.gg/?champ=10100",
+      "cores": [
+        [
+          19.49,
+          53.9,
+          [
+            "The Collector",
+            "Infinity Edge",
+            "Lord Dominik's Regards"
+          ]
+        ],
+        [
+          13.46,
+          51.9,
+          [
+            "Stormrazor",
+            "The Collector",
+            "Infinity Edge"
+          ]
+        ],
+        [
+          4.57,
+          49.7,
+          [
+            "The Collector",
+            "Infinity Edge",
+            "Mortal Reminder"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          35.68,
+          49.6,
+          [
+            "Press the Attack",
+            "Brutal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Bone Plating"
+          ]
+        ],
+        [
+          22.92,
+          48.4,
+          [
+            "Dark Harvest",
+            "Brutal",
+            "Coup de Grace",
+            "Legend: Bloodline",
+            "Axiom Arcanist"
+          ]
+        ],
+        [
+          3.8,
+          48.7,
+          [
+            "Press the Attack",
+            "Brutal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Sudden Impact"
+          ]
+        ]
+      ]
     }
   ]
 }
