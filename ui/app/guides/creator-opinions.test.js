@@ -174,9 +174,9 @@ test("patch opinions match their guides and are never copied to later patches", 
   ]);
   assert.match(sosaAurora.opinion, /Аврора/);
   assert.equal(opinionsForChampion("ahri")[0].sourceUrl, "https://www.youtube.com/watch?v=9kbPa6H4x84&t=4903s");
-  assert.equal(opinionsForChampion("braum")[0].sourceUrl, "https://www.youtube.com/watch?v=COWPzm1vHLk&t=3226s");
+  assert.equal(opinionsForChampion("braum").find(({ patchVersion }) => patchVersion === archivePatch).sourceUrl, "https://www.youtube.com/watch?v=COWPzm1vHLk&t=3226s");
   const next = opinionsForPatch("7.3h");
-  assert.equal(next.length, 27);
+  assert.equal(next.length, 28);
   assert.ok(next.every(({ patchVersion }) => patchVersion === "7.3h"));
   const inq = next.filter(({ author }) => author.id === "inq");
   const personazh = next.filter(({ author }) => author.id === "personazh");
@@ -358,7 +358,7 @@ test("patch statistics count a source video only once across its opinions", () =
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
     { version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
-    { version: "7.3h", authors: 6, videos: 6, champions: 10, opinions: 27 });
+    { version: "7.3h", authors: 6, videos: 7, champions: 11, opinions: 28 });
 });
 
 test("creator badges include only versions with verified entries, newest first and without duplicates", () => {
@@ -695,7 +695,7 @@ test("Rebengga’s fully reviewed December 7 stream keeps thirteen distinct cont
 test("Emerok's Fizz advice resolves to the existing international creator", () => {
   const creator = internationalCreators.find(({ id }) => id === "emerok");
   assert.ok(creator);
-  const entries = opinionsForPatch("7.3h").filter(({ author }) => author.id === creator.id);
+  const entries = opinionsForPatch("7.3h").filter(({ author, championSlug }) => author.id === creator.id && championSlug === "fizz");
   assert.equal(entries.length, 1);
   const [entry] = entries;
   assert.equal(entry.championSlug, "fizz");
@@ -727,4 +727,21 @@ test("KDU's Rek’Sai opinion keeps the exact date-only metadata, attribution an
   assert.deepEqual(opinionPatchesByAuthor().get(creator.id), ["7.3h"]);
   assert.equal(opinionsForPatch(archivePatch).some(({ sourceUrl }) =>
     sourceUrl === entry.sourceUrl), false);
+});
+
+test("Emerok’s dated Braum support opinion remains independent of his Fizz entry and the archive", () => {
+  const creator = internationalCreators.find(({ id }) => id === "emerok");
+  assert.ok(creator);
+  const sourceUrl = "https://www.youtube.com/watch?v=vR5ZAFLR_A8&t=532s";
+  const entries = opinionsForPatch("7.3h").filter(({ sourceUrl: url }) => url === sourceUrl);
+  assert.equal(entries.length, 1);
+  const [entry] = entries;
+  assert.deepEqual([
+    entry.championSlug, entry.author.id, entry.author.channelUrl, entry.patchVersion,
+    entry.publishedDate, entry.publishedAt, entry.time,
+  ], ["braum", creator.id, creator.channelUrl, "7.3h", "2026-12-14", null, "8:52"]);
+  assert.match(entry.opinion, /рядом со стрелком.*автоатаки.*пассивке Браума/);
+  assert.match(entry.opinion, /начнёт бой.*Алистара/);
+  assert.equal(opinionsForChampion("braum")[0].sourceUrl, sourceUrl);
+  assert.equal(opinionsForPatch(archivePatch).some(({ sourceUrl: url }) => url === sourceUrl), false);
 });
