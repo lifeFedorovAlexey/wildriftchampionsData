@@ -651,7 +651,9 @@ test("newest checked China Diamond+ role blocks override the historical data wit
 
 test("dated evidence updates only its verified roles and keeps rune pages separate", async () => {
   const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
-  const data = JSON.parse(read("./ranked-core-evidence-2026-12-15.json"));
+  const updated = JSON.parse(read("./ranked-core-evidence-2026-12-15.json"));
+  const isOrianna = ({ champion, lane }) => champion === "orianna" && lane === "mid";
+  const data = { ...updated, rows: updated.rows.filter((entry) => !isOrianna(entry)) };
   const oldData = JSON.parse(read("./ranked-core-evidence-2026-12-13.json"));
   assert.equal(data.patch, "7.3h");
   assert.equal(data.region, "China");
@@ -730,6 +732,23 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
   assert.deepEqual(lissandraRunes.map(([share]) => share), ["32,1%", "16,06%", "9,05%"]);
   assert.deepEqual(lissandraRunes[2][1], ["Electrocute", "Cheap Shot", "Chain Assault", "Eyeball Collection", "Bone Plating"]);
   assert.deepEqual(all.getCurrentRankedRunePages("lissandra", "support"), []);
+
+  const refreshed = await load(updated);
+  assert.equal(refreshed.currentRankedCoreSnapshots.length, all.currentRankedCoreSnapshots.length);
+  assert.deepEqual(refreshed.currentRankedCoreSnapshots.filter((entry) => !isOrianna(entry)),
+    all.currentRankedCoreSnapshots.filter((entry) => !isOrianna(entry)));
+  const orianna = refreshed.currentRankedCoreSnapshots.filter(isOrianna);
+  assert.equal(orianna.length, 1);
+  assert.equal(orianna[0].date, "2026-12-15");
+  assert.equal(orianna[0].source, "https://wrchina.gg/?champ=10012");
+  assert.deepEqual(orianna[0].cores.map(([share, names]) => [share, names]), [
+    ["14,7%", "Luden's Echo + Stormsurge + Infinity Orb"],
+    ["13,02%", "Seraph's Embrace + Liandry's Torment + Rabadon's Deathcap"],
+    ["12,6%", "Seraph's Embrace + Blackfire Torch + Rabadon's Deathcap"],
+  ]);
+  assert.deepEqual(refreshed.getCurrentRankedRunePages("orianna", "mid").map(([share]) => share),
+    ["14,59%", "13,1%", "9,69%"]);
+  assert.deepEqual(refreshed.getCurrentRankedRunePages("orianna", "support"), []);
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
     ["akshan", "2026-12-13", ["19,49%", "13,46%", "4,57%"], ["35,68%", "22,92%", "3,8%"]],

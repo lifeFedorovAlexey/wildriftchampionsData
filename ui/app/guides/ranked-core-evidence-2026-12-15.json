@@ -336,6 +336,76 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "orianna",
+      "lane": "mid",
+      "statsUpdated": "2026-12-15",
+      "source": "https://wrchina.gg/?champ=10012",
+      "cores": [
+        [
+          14.7,
+          53,
+          [
+            "Luden's Echo",
+            "Stormsurge",
+            "Infinity Orb"
+          ]
+        ],
+        [
+          13.02,
+          53.2,
+          [
+            "Seraph's Embrace",
+            "Liandry's Torment",
+            "Rabadon's Deathcap"
+          ]
+        ],
+        [
+          12.6,
+          56.3,
+          [
+            "Seraph's Embrace",
+            "Blackfire Torch",
+            "Rabadon's Deathcap"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          14.59,
+          50.4,
+          [
+            "Phase Rush",
+            "Axiom Arcanist",
+            "Absolute Focus",
+            "Nimbus Cloak",
+            "Cut Down"
+          ]
+        ],
+        [
+          13.1,
+          52.5,
+          [
+            "Conqueror",
+            "Botanist",
+            "Transcendence",
+            "Nimbus Cloak",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          9.69,
+          52.4,
+          [
+            "Conqueror",
+            "Cheap Shot",
+            "Chain Assault",
+            "Eyeball Collection",
+            "Legend: Haste"
+          ]
+        ]
+      ]
     }
   ]
 }
