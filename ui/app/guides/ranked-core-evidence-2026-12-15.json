@@ -1,0 +1,82 @@
+{
+  "patch": "7.3h",
+  "region": "China",
+  "rank": "Diamond+",
+  "rankedMode": "Ranked",
+  "matchWindowVerified": false,
+  "fullBuildSharesVerified": false,
+  "checkedOn": "2026-12-15",
+  "sourceNote": "Dated champion ranked build section and role table. The separate top-player screenshot date is excluded. Cores and rune pages are independent aggregates, not jointly played builds.",
+  "rows": [
+    {
+      "champion": "leona",
+      "lane": "support",
+      "statsUpdated": "2026-12-15",
+      "source": "https://wrchina.gg/?champ=10044",
+      "cores": [
+        [
+          21.46,
+          55.1,
+          [
+            "Bulwark of the Mountain",
+            "Heartsteel",
+            "Radiant Virtue"
+          ]
+        ],
+        [
+          10.75,
+          53.5,
+          [
+            "Bulwark of the Mountain",
+            "Sunfire Aegis",
+            "Radiant Virtue"
+          ]
+        ],
+        [
+          5.04,
+          49.3,
+          [
+            "Bulwark of the Mountain",
+            "Dawnshroud",
+            "Gargoyle Stoneplate"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          24.96,
+          53.1,
+          [
+            "Grasp of the Undying",
+            "Unshakeable",
+            "Second Wind",
+            "Unflinching",
+            "Sudden Impact"
+          ]
+        ],
+        [
+          14.35,
+          51.1,
+          [
+            "Ice Overlord",
+            "Unshakeable",
+            "Second Wind",
+            "Overgrowth",
+            "Hexflash"
+          ]
+        ],
+        [
+          9.68,
+          47.9,
+          [
+            "Ice Overlord",
+            "Sudden Impact",
+            "Chain Assault",
+            "Relentless Hunter",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    }
+  ]
+}
