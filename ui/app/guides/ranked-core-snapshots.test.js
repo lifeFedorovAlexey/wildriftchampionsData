@@ -649,7 +649,7 @@ test("newest checked China Diamond+ role blocks override the historical data wit
   assert.match(client, /Страницы рун · отдельная статистика/);
 });
 
-test("15 December updates only the verified Leona Support and Talon Jungle builds and rune pages", async () => {
+test("dated evidence updates only its verified roles and keeps rune pages separate", async () => {
   const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
   const data = JSON.parse(read("./ranked-core-evidence-2026-12-15.json"));
   const oldData = JSON.parse(read("./ranked-core-evidence-2026-12-13.json"));
@@ -701,7 +701,9 @@ test("15 December updates only the verified Leona Support and Talon Jungle build
   assert.deepEqual(talon.cores.map(([share, , names]) => [share, names.length]), [[20.49, 3], [9.78, 3], [9.1, 3]]);
   assert.deepEqual(talon.runePages, [[24.04, 52.1,
     ["Electrocute", "Sudden Impact", "Chain Assault", "Eyeball Collection", "Absolute Focus"]]]);
-  const combined = await load(data);
+  const isNewMid = ({ champion, lane }) => lane === "mid" && ["mel", "akshan"].includes(champion);
+  const withoutNewMids = { ...data, rows: data.rows.filter((entry) => !isNewMid(entry)) };
+  const combined = await load(withoutNewMids);
   assert.equal(combined.currentRankedCoreSnapshots.length, slices.length);
   assert.deepEqual(combined.currentRankedCoreSnapshots.filter((entry) => !isTalon(entry)),
     slices.filter((entry) => !isTalon(entry)));
@@ -711,6 +713,25 @@ test("15 December updates only the verified Leona Support and Talon Jungle build
   assert.deepEqual(combined.getCurrentRankedRunePages("talon", "jungle"),
     [["24,04%", talon.runePages[0][2]]]);
   assert.deepEqual(combined.getCurrentRankedRunePages("talon", "mid"), []);
+
+  const all = await load(data);
+  assert.equal(all.currentRankedCoreSnapshots.length, combined.currentRankedCoreSnapshots.length + 2);
+  assert.deepEqual(all.currentRankedCoreSnapshots.filter((entry) => !isNewMid(entry)),
+    combined.currentRankedCoreSnapshots);
+  for (const [champion, date, coreShares, runeShares] of [
+    ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
+    ["akshan", "2026-12-13", ["19,49%", "13,46%", "4,57%"], ["35,68%", "22,92%", "3,8%"]],
+  ]) {
+    const active = all.currentRankedCoreSnapshots.filter((entry) => entry.champion === champion && entry.lane === "mid");
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, date);
+    assert.deepEqual(active[0].cores.map(([share]) => share), coreShares);
+    const runes = all.getCurrentRankedRunePages(champion, "mid");
+    assert.deepEqual(runes.map(([share]) => share), runeShares);
+    assert.ok(runes.every(([, names]) => names.length === 5 && new Set(names).size === 5));
+    assert.equal(new Set(runes.map(([, names]) => [...names].sort().join("|"))).size, 3);
+    assert.deepEqual(all.getCurrentRankedRunePages(champion, "jungle"), []);
+  }
 });
 
 test("ranked guide icons recover from sparse or aliased dictionaries without guessing an asset", async () => {
@@ -730,6 +751,8 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
   assert.match(resolve("runes", "Hexflash").imageUrl, /hextech-flashtraption-image/);
   assert.match(resolve("runes", "Unflinching").imageUrl, /perseverance-image/);
   assert.match(resolve("runes", "Summon Aery").imageUrl, /aery-image/);
+  assert.match(resolve("runes", "Press the Attack").imageUrl, /empowerment-image/);
+  assert.match(resolve("runes", "Dark Harvest").imageUrl, /dark-harvest-image/);
   assert.match(resolve("items", "Gargoyle Stoneplate").imageUrl, /gargoyle-stoneplate-image/);
   assert.deepEqual(resolve("runes", "Not a real rune"), { name: "Not a real rune", imageUrl: null });
   const guide = read("./[slug]/GuideClient.tsx");
