@@ -651,7 +651,9 @@ test("newest checked China Diamond+ role blocks override the historical data wit
 
 test("dated evidence updates only its verified roles and keeps rune pages separate", async () => {
   const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
-  const allEvidence = JSON.parse(read("./ranked-core-evidence-2026-12-15.json"));
+  const latestEvidence = JSON.parse(read("./ranked-core-evidence-2026-12-15.json"));
+  const isLatestMid = ({ champion, lane }) => lane === "mid" && ["vex", "ziggs"].includes(champion);
+  const allEvidence = { ...latestEvidence, rows: latestEvidence.rows.filter((entry) => !isLatestMid(entry)) };
   const isHwei = ({ champion }) => champion === "hwei";
   const updated = { ...allEvidence, rows: allEvidence.rows.filter((entry) => !isHwei(entry)) };
   const isOrianna = ({ champion, lane }) => champion === "orianna" && lane === "mid";
@@ -770,6 +772,25 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.ok(pages.every(([, names]) => new Set(names).size === 5));
   }
   assert.deepEqual(withHwei.getCurrentRankedRunePages("hwei", "top"), []);
+  const withLatestMids = await load(latestEvidence);
+  assert.equal(withLatestMids.currentRankedCoreSnapshots.length, withHwei.currentRankedCoreSnapshots.length);
+  assert.deepEqual(withLatestMids.currentRankedCoreSnapshots.filter((entry) => !isLatestMid(entry)),
+    withHwei.currentRankedCoreSnapshots.filter((entry) => !isLatestMid(entry)));
+  for (const [champion, coreShares, runeShares] of [
+    ["vex", ["28,85%", "17,93%", "7,34%"], ["27,77%", "24,23%", "5,79%"]],
+    ["ziggs", ["24,83%", "13,36%", "4,23%"], ["31,07%", "11,63%", "6,22%"]],
+  ]) {
+    const rows = withLatestMids.currentRankedCoreSnapshots.filter((entry) => entry.champion === champion && entry.lane === "mid");
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].date, "2026-12-15");
+    assert.deepEqual(rows[0].cores.map(([share]) => share), coreShares);
+    const pages = withLatestMids.getCurrentRankedRunePages(champion, "mid");
+    assert.deepEqual(pages.map(([share]) => share), runeShares);
+    assert.equal(new Set(pages.map(([, names]) => [...names].sort().join("|"))).size, 3);
+    assert.ok(pages.every(([, names]) => new Set(names).size === 5));
+    assert.deepEqual(withLatestMids.getCurrentRankedRunePages(champion, "support"), []);
+  }
+
 
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
@@ -814,6 +835,13 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
     ["runes", "Absolute Focus", "rune-absolute-focus"],
     ["runes", "Electrocute", "rune-electrocute"],
     ["runes", "Gathering Storm", "rune-gathering-storm"],
+    ["items", "Luden's Echo", "item-ludens-echo"],
+    ["items", "Malignance", "item-malignance"],
+    ["runes", "Cut Down", "rune-cut-down"],
+    ["runes", "First Strike", "rune-first-strike"],
+    ["runes", "Manaflow Band", "rune-manaflow-band"],
+    ["runes", "Scorch", "rune-scorch"],
+    ["runes", "Transcendence", "rune-transcendence"],
   ]) {
     assert.ok(resolve(kind, name).imageUrl?.endsWith(`/guide-${asset}-image.png`));
   }
