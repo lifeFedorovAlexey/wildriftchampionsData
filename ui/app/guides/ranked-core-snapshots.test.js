@@ -807,6 +807,16 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
   assert.match(resolve("runes", "Press the Attack").imageUrl, /empowerment-image/);
   assert.match(resolve("runes", "Dark Harvest").imageUrl, /dark-harvest-image/);
   assert.match(resolve("items", "Gargoyle Stoneplate").imageUrl, /gargoyle-stoneplate-image/);
+  for (const [kind, name, asset] of [
+    ["items", "Black Mist Scythe", "item-black-mist-scythe"],
+    ["items", "Horizon Focus", "item-horizon-focus"],
+    ["items", "Seraph's Embrace", "item-seraphs-embrace"],
+    ["runes", "Absolute Focus", "rune-absolute-focus"],
+    ["runes", "Electrocute", "rune-electrocute"],
+    ["runes", "Gathering Storm", "rune-gathering-storm"],
+  ]) {
+    assert.ok(resolve(kind, name).imageUrl?.endsWith(`/guide-${asset}-image.png`));
+  }
   assert.deepEqual(resolve("runes", "Not a real rune"), { name: "Not a real rune", imageUrl: null });
   const guide = read("./[slug]/GuideClient.tsx");
   assert.match(guide, /<GuideAssetImage\s+scope="GuideClient\.rankedCoreItem"\s+src=\{item\.imageUrl\}/);
