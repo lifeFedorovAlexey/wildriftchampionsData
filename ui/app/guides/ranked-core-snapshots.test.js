@@ -651,7 +651,9 @@ test("newest checked China Diamond+ role blocks override the historical data wit
 
 test("dated evidence updates only its verified roles and keeps rune pages separate", async () => {
   const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
-  const latestEvidence = JSON.parse(read("./ranked-core-evidence-2026-12-15.json"));
+  const withVeigarEvidence = JSON.parse(read("./ranked-core-evidence-2026-12-15.json"));
+  const isVeigar = ({ champion }) => champion === "veigar";
+  const latestEvidence = { ...withVeigarEvidence, rows: withVeigarEvidence.rows.filter((entry) => !isVeigar(entry)) };
   const isLatestMid = ({ champion, lane }) => lane === "mid" && ["vex", "ziggs"].includes(champion);
   const allEvidence = { ...latestEvidence, rows: latestEvidence.rows.filter((entry) => !isLatestMid(entry)) };
   const isHwei = ({ champion }) => champion === "hwei";
@@ -792,6 +794,28 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
   }
 
 
+  const withVeigar = await load(withVeigarEvidence);
+  assert.equal(withVeigar.currentRankedCoreSnapshots.length, withLatestMids.currentRankedCoreSnapshots.length + 2);
+  assert.deepEqual(withVeigar.currentRankedCoreSnapshots.filter((entry) => !isVeigar(entry)),
+    withLatestMids.currentRankedCoreSnapshots);
+  for (const [lane, coreShares, runeShares] of [
+    ["mid", ["29,92%", "8,3%", "6,54%"], ["41,06%", "13,55%", "13,07%"]],
+    ["support", ["36,82%", "5,53%", "4,54%"], ["53,26%", "8,5%", "6,09%"]],
+  ]) {
+    const row = withVeigar.currentRankedCoreSnapshots.find((entry) => isVeigar(entry) && entry.lane === lane);
+    assert.equal(row?.date, "2026-12-15");
+    assert.equal(row?.source, "https://wrchina.gg/c/veigar/");
+    assert.equal(withVeigar.currentRankedCoreSnapshotEvidence[`veigar|${lane}`], "confirmed");
+    assert.deepEqual(row.cores.map(([share]) => share), coreShares);
+    const pages = withVeigar.getCurrentRankedRunePages("veigar", lane);
+    assert.deepEqual(pages.map(([share]) => share), runeShares);
+    for (const [options, size] of [[row.cores.map(([, names]) => names.split(" + ")), 3], [pages.map(([, names]) => names), 5]]) {
+      assert.ok(options.every((names) => names.length === size && new Set(names).size === size));
+      assert.equal(new Set(options.map((names) => [...names].sort().join("|"))).size, 3);
+    }
+  }
+  assert.deepEqual(withVeigar.getCurrentRankedRunePages("veigar", "jungle"), []);
+
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
     ["akshan", "2026-12-13", ["19,49%", "13,46%", "4,57%"], ["35,68%", "22,92%", "3,8%"]],
@@ -836,6 +860,7 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
     ["runes", "Electrocute", "rune-electrocute"],
     ["runes", "Gathering Storm", "rune-gathering-storm"],
     ["items", "Luden's Echo", "item-ludens-echo"],
+    ["items", "Void Staff", "item-void-staff"],
     ["items", "Malignance", "item-malignance"],
     ["runes", "Cut Down", "rune-cut-down"],
     ["runes", "First Strike", "rune-first-strike"],
