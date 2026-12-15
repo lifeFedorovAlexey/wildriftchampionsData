@@ -648,3 +648,46 @@ test("newest checked China Diamond+ role blocks override the historical data wit
   assert.match(client, /Ядра сборок: три предмета/);
   assert.match(client, /Страницы рун · отдельная статистика/);
 });
+
+test("15 December Leona Support adds three cores and three separate rune pages only to that role", async () => {
+  const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
+  const data = JSON.parse(read("./ranked-core-evidence-2026-12-15.json"));
+  const oldData = JSON.parse(read("./ranked-core-evidence-2026-12-13.json"));
+  assert.equal(data.patch, "7.3h");
+  assert.equal(data.region, "China");
+  assert.equal(data.rank, "Diamond+");
+  assert.equal(data.rankedMode, "Ranked");
+  assert.equal(data.matchWindowVerified, false);
+  assert.equal(data.fullBuildSharesVerified, false);
+  assert.equal(data.rows.length, 1);
+  const [row] = data.rows;
+  assert.equal(row.champion, "leona");
+  assert.equal(row.lane, "support");
+  assert.equal(row.statsUpdated, "2026-12-15");
+  assert.equal(row.source, "https://wrchina.gg/?champ=10044");
+  for (const [options, size] of [[row.cores, 3], [row.runePages, 5]]) {
+    assert.equal(options.length, 3);
+    assert.equal(new Set(options.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+    assert.ok(options.every(([, , names]) => new Set(names).size === size && names.length === size));
+  }
+  const { stripTypeScriptTypes } = await import("node:module");
+  const src = read("./ranked-core-snapshots.ts");
+  const load = async (newData) => {
+    const js = stripTypeScriptTypes(src
+      .replace(/^import december13Evidence .*;$/m, () => "const december13Evidence = " + JSON.stringify(oldData) + ";")
+      .replace(/^import december15Evidence .*;$/m, () => "const december15Evidence = " + JSON.stringify(newData) + ";"));
+    return import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
+  };
+  const current = await load(data);
+  const old = await load({ rows: [] });
+  const key = (r) => r.champion === "leona" && r.lane === "support";
+  const slices = current.currentRankedCoreSnapshots;
+  assert.equal(slices.length, old.currentRankedCoreSnapshots.length);
+  assert.deepEqual(slices.filter((r) => !key(r)), old.currentRankedCoreSnapshots.filter((r) => !key(r)));
+  assert.equal(slices.filter(key).length, 1);
+  assert.equal(slices.find(key).date, row.statsUpdated);
+  assert.deepEqual(slices.find(key).cores.map(([share]) => share), ["21,46%", "10,75%", "5,04%"]);
+  assert.deepEqual(current.getCurrentRankedRunePages("leona", "support").map(([share]) => share), ["24,96%", "14,35%", "9,68%"]);
+  assert.deepEqual(current.getCurrentRankedRunePages("leona", "top"), []);
+  assert.equal(current.currentRankedCoreSnapshotEvidence["leona|support"], "confirmed");
+});
