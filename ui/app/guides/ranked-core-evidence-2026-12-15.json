@@ -266,6 +266,76 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "lissandra",
+      "lane": "mid",
+      "statsUpdated": "2026-12-15",
+      "source": "https://wrchina.gg/?champ=10109",
+      "cores": [
+        [
+          20.76,
+          55.5,
+          [
+            "Malignance",
+            "Stormsurge",
+            "Void Staff"
+          ]
+        ],
+        [
+          13.58,
+          52.9,
+          [
+            "Malignance",
+            "Imperial Mandate",
+            "Cryptbloom"
+          ]
+        ],
+        [
+          5.45,
+          55.6,
+          [
+            "Malignance",
+            "Cryptbloom",
+            "Rabadon's Deathcap"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          32.1,
+          53.8,
+          [
+            "Electrocute",
+            "Axiom Arcanist",
+            "Transcendence",
+            "Gathering Storm",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          16.06,
+          50.7,
+          [
+            "Electrocute",
+            "Axiom Arcanist",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          9.05,
+          52.1,
+          [
+            "Electrocute",
+            "Cheap Shot",
+            "Chain Assault",
+            "Eyeball Collection",
+            "Bone Plating"
+          ]
+        ]
+      ]
     }
   ]
 }

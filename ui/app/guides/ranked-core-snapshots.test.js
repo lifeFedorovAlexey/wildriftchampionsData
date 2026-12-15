@@ -702,7 +702,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
   assert.deepEqual(talon.runePages, [[24.04, 52.1,
     ["Electrocute", "Sudden Impact", "Chain Assault", "Eyeball Collection", "Absolute Focus"]]]);
   const isNewMid = ({ champion, lane }) => lane === "mid" && ["mel", "akshan"].includes(champion);
-  const withoutNewMids = { ...data, rows: data.rows.filter((entry) => !isNewMid(entry)) };
+  const isLissandra = ({ champion, lane }) => champion === "lissandra" && lane === "mid";
+  const withoutNewMids = { ...data, rows: data.rows.filter((entry) => !isNewMid(entry) && !isLissandra(entry)) };
   const combined = await load(withoutNewMids);
   assert.equal(combined.currentRankedCoreSnapshots.length, slices.length);
   assert.deepEqual(combined.currentRankedCoreSnapshots.filter((entry) => !isTalon(entry)),
@@ -716,8 +717,19 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
 
   const all = await load(data);
   assert.equal(all.currentRankedCoreSnapshots.length, combined.currentRankedCoreSnapshots.length + 2);
-  assert.deepEqual(all.currentRankedCoreSnapshots.filter((entry) => !isNewMid(entry)),
-    combined.currentRankedCoreSnapshots);
+  assert.deepEqual(all.currentRankedCoreSnapshots.filter((entry) => !isNewMid(entry) && !isLissandra(entry)),
+    combined.currentRankedCoreSnapshots.filter((entry) => !isLissandra(entry)));
+  const [olderLissandra] = oldData.rows.filter(isLissandra);
+  assert.equal(olderLissandra.statsUpdated, "2026-12-13");
+  assert.equal(olderLissandra.runePages.length, 2);
+  const lissandra = all.currentRankedCoreSnapshots.filter(isLissandra);
+  assert.equal(lissandra.length, 1);
+  assert.equal(lissandra[0].date, "2026-12-15");
+  assert.deepEqual(lissandra[0].cores.map(([share]) => share), ["20,76%", "13,58%", "5,45%"]);
+  const lissandraRunes = all.getCurrentRankedRunePages("lissandra", "mid");
+  assert.deepEqual(lissandraRunes.map(([share]) => share), ["32,1%", "16,06%", "9,05%"]);
+  assert.deepEqual(lissandraRunes[2][1], ["Electrocute", "Cheap Shot", "Chain Assault", "Eyeball Collection", "Bone Plating"]);
+  assert.deepEqual(all.getCurrentRankedRunePages("lissandra", "support"), []);
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
     ["akshan", "2026-12-13", ["19,49%", "13,46%", "4,57%"], ["35,68%", "22,92%", "3,8%"]],
