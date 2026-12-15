@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import ChampionAvatar from "@/components/ui/ChampionAvatar";
 import { ensureLocalAssetSrc } from "@/lib/asset-safety";
+import { resolveRankedGuideEntity } from "../ranked-guide-icons";
 import guideShared from "@/shared/guides-shared.js";
 
 import styles from "./page.module.css";
@@ -18,7 +19,6 @@ import {
   currentRankedCoreSnapshots as rankedCoreSnapshots,
   getCurrentRankedRunePages,
   rankedCoreSnapshotPatch,
-  rankedEvidenceSlug,
 } from "../ranked-core-snapshots";
 import { resolveGuideAbilityTooltip } from "../guide-ability-tooltip.js";
 import { rankedGearNotes } from "../ranked-patch-gear.js";
@@ -1081,33 +1081,31 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
           </p>
           <dl className={styles.rankedPatchGuide}>
             {rankedCoreSnapshot.cores.map(([pickRate, items, itemSlugs]) => {
-              const fallbackItemNames = items.split(" + ");
+              const names = items.split(" + ");
               return (
                 <div key={items}>
                   <dt>{pickRate} выбора</dt>
                   <dd>
-                    {itemSlugs?.length ? (
-                      <span className={styles.rankedCoreItems}>
-                        {itemSlugs.map((slug, index) => {
-                          const item = slug ? guide.dictionaries?.items?.[slug] || guide.riftgg?.dictionaries?.items?.[slug] : undefined;
-                          const iconSrc = item?.imageUrl ? ensureLocalAssetSrc(item.imageUrl) : null;
-                          return (
-                            <span key={slug || fallbackItemNames[index]} className={styles.rankedCoreItem}>
-                              {iconSrc ? (
-                                <Image
-                                  src={iconSrc}
-                                  alt=""
-                                  width={24}
-                                  height={24}
-                                  className={styles.rankedCoreItemIcon}
-                                />
-                              ) : null}
-                              <span>{item?.name || fallbackItemNames[index] || slug}</span>
-                            </span>
-                          );
-                        })}
-                      </span>
-                    ) : items}
+                    <span className={styles.rankedCoreItems}>
+                      {names.map((name, index) => {
+                        const item = resolveRankedGuideEntity(
+                          "items", name, itemDict, riftgg?.dictionaries?.items, itemSlugs?.[index],
+                        );
+                        return (
+                          <span key={name} className={styles.rankedCoreItem}>
+                            <GuideAssetImage
+                              scope="GuideClient.rankedCoreItem"
+                              src={item.imageUrl}
+                              alt=""
+                              width={24}
+                              height={24}
+                              className={styles.rankedCoreItemIcon}
+                            />
+                            <span>{item.name}</span>
+                          </span>
+                        );
+                      })}
+                    </span>
                   </dd>
                 </div>
               );
@@ -1122,13 +1120,18 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
                     <dt>Доля выбора: {pickRate}</dt>
                     <dd className={styles.rankedCoreItems}>
                       {names.map((name) => {
-                        const slug = rankedEvidenceSlug(name);
-                        const rune = runeDict?.[slug] || riftgg?.dictionaries?.runes?.[slug];
-                        const iconSrc = rune?.imageUrl ? ensureLocalAssetSrc(rune.imageUrl) : null;
+                        const rune = resolveRankedGuideEntity("runes", name, runeDict, riftgg?.dictionaries?.runes);
                         return (
-                          <span key={slug} className={styles.rankedCoreItem}>
-                            {iconSrc ? <Image src={iconSrc} alt="" width={24} height={24} className={styles.rankedCoreItemIcon} /> : null}
-                            <span>{rune?.name || name}</span>
+                          <span key={name} className={styles.rankedCoreItem}>
+                            <GuideAssetImage
+                              scope="GuideClient.rankedRune"
+                              src={rune.imageUrl}
+                              alt=""
+                              width={24}
+                              height={24}
+                              className={styles.rankedCoreItemIcon}
+                            />
+                            <span>{rune.name}</span>
                           </span>
                         );
                       })}
