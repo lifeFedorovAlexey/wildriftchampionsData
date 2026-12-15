@@ -546,6 +546,146 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "vex",
+      "lane": "mid",
+      "statsUpdated": "2026-12-15",
+      "source": "https://wrchina.gg/?champ=10141",
+      "cores": [
+        [
+          28.85,
+          51.7,
+          [
+            "Luden's Echo",
+            "Stormsurge",
+            "Infinity Orb"
+          ]
+        ],
+        [
+          17.93,
+          52.1,
+          [
+            "Stormsurge",
+            "Infinity Orb",
+            "Rabadon's Deathcap"
+          ]
+        ],
+        [
+          7.34,
+          49.1,
+          [
+            "Stormsurge",
+            "Infinity Orb",
+            "Zhonya's Hourglass"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          27.77,
+          48.6,
+          [
+            "Electrocute",
+            "Cheap Shot",
+            "Tyrant",
+            "Eyeball Collection",
+            "Axiom Arcanist"
+          ]
+        ],
+        [
+          24.23,
+          50.4,
+          [
+            "Electrocute",
+            "Cheap Shot",
+            "Chain Assault",
+            "Eyeball Collection",
+            "Bone Plating"
+          ]
+        ],
+        [
+          5.79,
+          47,
+          [
+            "Electrocute",
+            "Manaflow Band",
+            "Absolute Focus",
+            "Gathering Storm",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "ziggs",
+      "lane": "mid",
+      "statsUpdated": "2026-12-15",
+      "source": "https://wrchina.gg/?champ=10087",
+      "cores": [
+        [
+          24.83,
+          49.7,
+          [
+            "Blackfire Torch",
+            "Horizon Focus",
+            "Malignance"
+          ]
+        ],
+        [
+          13.36,
+          49.6,
+          [
+            "Blackfire Torch",
+            "Horizon Focus",
+            "Rabadon's Deathcap"
+          ]
+        ],
+        [
+          4.23,
+          50.3,
+          [
+            "Blackfire Torch",
+            "Liandry's Torment",
+            "Malignance"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          31.07,
+          49,
+          [
+            "Dark Harvest",
+            "Axiom Arcanist",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          11.63,
+          47.8,
+          [
+            "First Strike",
+            "Manaflow Band",
+            "Absolute Focus",
+            "Gathering Storm",
+            "Cut Down"
+          ]
+        ],
+        [
+          6.22,
+          48.6,
+          [
+            "Arcane Comet",
+            "Axiom Arcanist",
+            "Transcendence",
+            "Gathering Storm",
+            "Cut Down"
+          ]
+        ]
+      ]
     }
   ]
 }
