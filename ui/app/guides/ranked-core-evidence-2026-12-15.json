@@ -406,6 +406,146 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "hwei",
+      "lane": "mid",
+      "statsUpdated": "2026-12-15",
+      "source": "https://wrchina.gg/c/hwei/",
+      "cores": [
+        [
+          21.9,
+          55.2,
+          [
+            "Blackfire Torch",
+            "Infinity Orb",
+            "Liandry's Torment"
+          ]
+        ],
+        [
+          8.6,
+          54.6,
+          [
+            "Blackfire Torch",
+            "Infinity Orb",
+            "Cryptbloom"
+          ]
+        ],
+        [
+          8.41,
+          53.8,
+          [
+            "Blackfire Torch",
+            "Rabadon's Deathcap",
+            "Infinity Orb"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          21.34,
+          53.6,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          12.67,
+          54.2,
+          [
+            "Electrocute",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          9.9,
+          48.9,
+          [
+            "Arcane Comet",
+            "Hexflash",
+            "Absolute Focus",
+            "Gathering Storm",
+            "Legend: Haste"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "hwei",
+      "lane": "support",
+      "statsUpdated": "2026-12-15",
+      "source": "https://wrchina.gg/c/hwei/",
+      "cores": [
+        [
+          21.74,
+          51.7,
+          [
+            "Black Mist Scythe",
+            "Blackfire Torch",
+            "Horizon Focus"
+          ]
+        ],
+        [
+          18.22,
+          53.7,
+          [
+            "Black Mist Scythe",
+            "Blackfire Torch",
+            "Infinity Orb"
+          ]
+        ],
+        [
+          5.7,
+          54.4,
+          [
+            "Black Mist Scythe",
+            "Seraph's Embrace",
+            "Blackfire Torch"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          29.25,
+          50.8,
+          [
+            "Phase Rush",
+            "Axiom Arcanist",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          10.99,
+          51.5,
+          [
+            "Arcane Comet",
+            "Axiom Arcanist",
+            "Absolute Focus",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          9.33,
+          54.8,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ]
+      ]
     }
   ]
 }
