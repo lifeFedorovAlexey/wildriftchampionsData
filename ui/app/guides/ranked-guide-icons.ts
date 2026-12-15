@@ -11,7 +11,7 @@ export function resolveRankedGuideEntity(
   name: string,
   primary?: IconDictionary,
   secondary?: IconDictionary,
-  explicitSlug?: string,
+  explicitSlug?: string | null,
 ) {
   const nameSlug = rankedEvidenceSlug(name);
   const keys = explicitSlug && explicitSlug !== nameSlug ? [explicitSlug, nameSlug] : [nameSlug];
