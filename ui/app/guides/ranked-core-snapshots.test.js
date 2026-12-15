@@ -651,7 +651,9 @@ test("newest checked China Diamond+ role blocks override the historical data wit
 
 test("dated evidence updates only its verified roles and keeps rune pages separate", async () => {
   const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
-  const updated = JSON.parse(read("./ranked-core-evidence-2026-12-15.json"));
+  const allEvidence = JSON.parse(read("./ranked-core-evidence-2026-12-15.json"));
+  const isHwei = ({ champion }) => champion === "hwei";
+  const updated = { ...allEvidence, rows: allEvidence.rows.filter((entry) => !isHwei(entry)) };
   const isOrianna = ({ champion, lane }) => champion === "orianna" && lane === "mid";
   const data = { ...updated, rows: updated.rows.filter((entry) => !isOrianna(entry)) };
   const oldData = JSON.parse(read("./ranked-core-evidence-2026-12-13.json"));
@@ -749,6 +751,26 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
   assert.deepEqual(refreshed.getCurrentRankedRunePages("orianna", "mid").map(([share]) => share),
     ["14,59%", "13,1%", "9,69%"]);
   assert.deepEqual(refreshed.getCurrentRankedRunePages("orianna", "support"), []);
+  const withHwei = await load(allEvidence);
+  assert.equal(withHwei.currentRankedCoreSnapshots.length, refreshed.currentRankedCoreSnapshots.length);
+  assert.deepEqual(withHwei.currentRankedCoreSnapshots.filter((entry) => !isHwei(entry)),
+    refreshed.currentRankedCoreSnapshots.filter((entry) => !isHwei(entry)));
+  for (const [lane, coreShares, runeShares] of [
+    ["mid", ["21,9%", "8,6%", "8,41%"], ["21,34%", "12,67%", "9,9%"]],
+    ["support", ["21,74%", "18,22%", "5,7%"], ["29,25%", "10,99%", "9,33%"]],
+  ]) {
+    const active = withHwei.currentRankedCoreSnapshots.filter((entry) => isHwei(entry) && entry.lane === lane);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-15");
+    assert.equal(active[0].source, "https://wrchina.gg/c/hwei/");
+    assert.deepEqual(active[0].cores.map(([share]) => share), coreShares);
+    const pages = withHwei.getCurrentRankedRunePages("hwei", lane);
+    assert.deepEqual(pages.map(([share]) => share), runeShares);
+    assert.ok(active[0].cores.every(([, names]) => new Set(names.split(" + ")).size === 3));
+    assert.ok(pages.every(([, names]) => new Set(names).size === 5));
+  }
+  assert.deepEqual(withHwei.getCurrentRankedRunePages("hwei", "top"), []);
+
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
     ["akshan", "2026-12-13", ["19,49%", "13,46%", "4,57%"], ["35,68%", "22,92%", "3,8%"]],
