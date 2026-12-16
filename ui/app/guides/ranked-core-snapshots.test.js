@@ -822,7 +822,7 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     [december16.patch, december16.region, december16.rank, december16.matchWindowVerified, december16.fullBuildSharesVerified],
     ["7.3h", "China", "Diamond+", false, false],
   );
-  const expectedRoleKeys = ["hwei|mid", "hwei|support", "soraka|support", "renekton|top", "ornn|top", "ornn|support", "syndra|mid"];
+  const expectedRoleKeys = ["hwei|mid", "hwei|support", "soraka|support", "renekton|top", "ornn|top", "ornn|support", "syndra|mid", "vex|mid", "ziggs|mid"];
   const roleKey = ({ champion, lane }) => `${champion}|${lane}`;
   assert.deepEqual(december16.rows.map(roleKey), expectedRoleKeys);
   const inRefresh = (row) => expectedRoleKeys.includes(roleKey(row));
@@ -837,6 +837,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     [["21,16%", "8,63%", "2,32%"], ["35,22%", "16,72%", "5,66%"]],
     [["19,73%", "8,52%", "6,14%"], ["22,35%", "9,64%", "7,81%"]],
     [["24,58%", "20,05%", "14,49%"], ["29,94%", "12,23%", "11,35%"]],
+    [["28,89%", "17,7%", "6,79%"], ["27,25%", "24,53%", "5,72%"]],
+    [["25,01%", "12,8%", "4,39%"], ["30,45%", "12,71%", "6,63%"]],
   ].entries()) {
     const expected = december16.rows[i];
     const active = withDecember16.currentRankedCoreSnapshots.filter((row) => roleKey(row) === expectedRoleKeys[i]);
