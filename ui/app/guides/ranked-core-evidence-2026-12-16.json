@@ -427,6 +427,76 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "syndra",
+      "lane": "mid",
+      "statsUpdated": "2026-12-16",
+      "source": "https://wrchina.gg/?champ=10024",
+      "cores": [
+        [
+          24.58,
+          53.6,
+          [
+            "Stormsurge",
+            "Rabadon's Deathcap",
+            "Void Staff"
+          ]
+        ],
+        [
+          20.05,
+          56,
+          [
+            "Stormsurge",
+            "Infinity Orb",
+            "Rabadon's Deathcap"
+          ]
+        ],
+        [
+          14.49,
+          55.4,
+          [
+            "Stormsurge",
+            "Infinity Orb",
+            "Cryptbloom"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          29.94,
+          52,
+          [
+            "Electrocute",
+            "Hexflash",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          12.23,
+          51.8,
+          [
+            "Electrocute",
+            "Hexflash",
+            "Absolute Focus",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          11.35,
+          51.8,
+          [
+            "Electrocute",
+            "Hexflash",
+            "Absolute Focus",
+            "Nimbus Cloak",
+            "Legend: Haste"
+          ]
+        ]
+      ]
     }
   ]
 }
