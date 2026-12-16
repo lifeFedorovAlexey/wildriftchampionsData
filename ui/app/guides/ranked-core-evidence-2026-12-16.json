@@ -217,6 +217,216 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "renekton",
+      "lane": "top",
+      "statsUpdated": "2026-12-16",
+      "source": "https://wrchina.gg/?champ=10121",
+      "cores": [
+        [
+          14.97,
+          54,
+          [
+            "Blade of the Ruined King",
+            "Mortal Reminder",
+            "Hullbreaker"
+          ]
+        ],
+        [
+          12.19,
+          55.2,
+          [
+            "Hullbreaker",
+            "Radiant Virtue",
+            "Amaranth Twinguard"
+          ]
+        ],
+        [
+          3.65,
+          53.1,
+          [
+            "Blade of the Ruined King",
+            "Mortal Reminder",
+            "Sterak's Gage"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          20.49,
+          52.5,
+          [
+            "Grasp of the Undying",
+            "Demolish",
+            "Second Wind",
+            "Overgrowth",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          16.18,
+          48.2,
+          [
+            "Conqueror",
+            "Demolish",
+            "Second Wind",
+            "Unflinching",
+            "Scorch"
+          ]
+        ],
+        [
+          13.17,
+          49.4,
+          [
+            "Conqueror",
+            "Demolish",
+            "Second Wind",
+            "Unflinching",
+            "Legend: Haste"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "ornn",
+      "lane": "top",
+      "statsUpdated": "2026-12-16",
+      "source": "https://wrchina.gg/?champ=10136",
+      "cores": [
+        [
+          21.16,
+          58.1,
+          [
+            "Heartsteel",
+            "Sunfire Aegis",
+            "Thornmail"
+          ]
+        ],
+        [
+          8.63,
+          56.6,
+          [
+            "Sunfire Aegis",
+            "Radiant Virtue",
+            "Warmog's Armor"
+          ]
+        ],
+        [
+          2.32,
+          51,
+          [
+            "Heartsteel",
+            "Sunfire Aegis",
+            "Kaenic Rookern"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          35.22,
+          48.9,
+          [
+            "Grasp of the Undying",
+            "Courage of the Colossus",
+            "Second Wind",
+            "Overgrowth",
+            "Nimbus Cloak"
+          ]
+        ],
+        [
+          16.72,
+          52,
+          [
+            "Grasp of the Undying",
+            "Demolish",
+            "Bone Plating",
+            "Overgrowth",
+            "Transcendence"
+          ]
+        ],
+        [
+          5.66,
+          52.9,
+          [
+            "Grasp of the Undying",
+            "Demolish",
+            "Second Wind",
+            "Overgrowth",
+            "Ixtali Seedjar"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "ornn",
+      "lane": "support",
+      "statsUpdated": "2026-12-16",
+      "source": "https://wrchina.gg/?champ=10136",
+      "cores": [
+        [
+          19.73,
+          52,
+          [
+            "Bulwark of the Mountain",
+            "Warmog's Armor",
+            "Radiant Virtue"
+          ]
+        ],
+        [
+          8.52,
+          48.7,
+          [
+            "Bulwark of the Mountain",
+            "Heartsteel",
+            "Sunfire Aegis"
+          ]
+        ],
+        [
+          6.14,
+          50.4,
+          [
+            "Bulwark of the Mountain",
+            "Heartsteel",
+            "Hollow Radiance"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          22.35,
+          47.7,
+          [
+            "Ice Overlord",
+            "Unshakeable",
+            "Second Wind",
+            "Overgrowth",
+            "Relentless Hunter"
+          ]
+        ],
+        [
+          9.64,
+          45.8,
+          [
+            "Ice Overlord",
+            "Unshakeable",
+            "Second Wind",
+            "Overgrowth",
+            "Nimbus Cloak"
+          ]
+        ],
+        [
+          7.81,
+          48.1,
+          [
+            "Ice Overlord",
+            "Unshakeable",
+            "Second Wind",
+            "Overgrowth",
+            "Sudden Impact"
+          ]
+        ]
+      ]
     }
   ]
 }
