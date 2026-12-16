@@ -176,7 +176,7 @@ test("patch opinions match their guides and are never copied to later patches", 
   assert.equal(opinionsForChampion("ahri")[0].sourceUrl, "https://www.youtube.com/watch?v=9kbPa6H4x84&t=4903s");
   assert.equal(opinionsForChampion("braum").find(({ patchVersion }) => patchVersion === archivePatch).sourceUrl, "https://www.youtube.com/watch?v=COWPzm1vHLk&t=3226s");
   const next = opinionsForPatch("7.3h");
-  assert.equal(next.length, 32);
+  assert.equal(next.length, 33);
   assert.ok(next.every(({ patchVersion }) => patchVersion === "7.3h"));
   const inq = next.filter(({ author }) => author.id === "inq");
   const personazh = next.filter(({ author }) => author.id === "personazh");
@@ -358,7 +358,7 @@ test("patch statistics count a source video only once across its opinions", () =
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
     { version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
-    { version: "7.3h", authors: 6, videos: 8, champions: 14, opinions: 32 });
+    { version: "7.3h", authors: 6, videos: 9, champions: 15, opinions: 33 });
 });
 
 test("creator badges include only versions with verified entries, newest first and without duplicates", () => {
@@ -769,5 +769,24 @@ test("KDU’s December 15 replay adds four distinct role opinions under a single
     assert.match(entry.opinion, claim);
     assert.equal(opinionsForChampion(slug)[0].sourceUrl, entry.sourceUrl);
   }
+  assert.equal(opinionsForPatch(archivePatch).some(fromReplay), false);
+});
+
+test("Emerok’s December 15 Kindred jungle replay is attributed once, with the observed match context", () => {
+  const replay = "kkPxo6zF0UQ";
+  const fromReplay = ({ sourceUrl }) => new URL(sourceUrl).searchParams.get("v") === replay;
+  const creator = internationalCreators.find(({ id }) => id === "emerok");
+  const rows = opinionsForPatch("7.3h").filter(fromReplay);
+  assert.equal(rows.length, 1);
+  const [entry] = rows;
+  assert.deepEqual([
+    entry.championSlug, entry.author.id, entry.author.channelUrl, entry.patchVersion,
+    entry.publishedDate, entry.publishedAt, entry.time, entry.sourceUrl, entry.opinion,
+  ], [
+    "kindred", "emerok", creator.channelUrl, "7.3h", "2026-12-15", null, "2:42",
+    "https://www.youtube.com/watch?v=kkPxo6zF0UQ&t=162s",
+    "В этом матче идёт за верхней меткой Киндред, когда видит вражеского лесника внизу: рассчитывает добраться до метки первым.",
+  ]);
+  assert.equal(opinionsForChampion("kindred")[0].sourceUrl, entry.sourceUrl);
   assert.equal(opinionsForPatch(archivePatch).some(fromReplay), false);
 });
