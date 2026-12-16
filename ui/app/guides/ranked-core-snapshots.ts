@@ -1,5 +1,6 @@
 import december13Evidence from "./ranked-core-evidence-2026-12-13.json";
 import december15Evidence from "./ranked-core-evidence-2026-12-15.json";
+import december16Evidence from "./ranked-core-evidence-2026-12-16.json";
 
 export const rankedCoreSnapshotPatch = "7.3h";
 
@@ -1918,7 +1919,7 @@ export const rankedEvidenceSlug = (name: string) => name.toLowerCase().replace(/
 
 const rankedRoleKey = ({ champion, lane }: { champion: string; lane: string }) => `${champion}|${lane}`;
 const freshestRowsByRole = new Map(
-  [...december13Evidence.rows, ...december15Evidence.rows]
+  [...december13Evidence.rows, ...december15Evidence.rows, ...december16Evidence.rows]
     .sort((a, b) => a.statsUpdated.localeCompare(b.statsUpdated))
     .map((entry) => [rankedRoleKey(entry), entry] as const),
 );

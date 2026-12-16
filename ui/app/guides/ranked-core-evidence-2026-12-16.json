@@ -1,0 +1,222 @@
+{
+  "patch": "7.3h",
+  "region": "China",
+  "rank": "Diamond+",
+  "rankedMode": "Ranked",
+  "matchWindowVerified": false,
+  "fullBuildSharesVerified": false,
+  "checkedOn": "2026-12-16",
+  "sourceNote": "Dated champion ranked build section, explicit role and active rank. Top-player screenshots excluded. Cores and rune pages are independent aggregates.",
+  "rows": [
+    {
+      "champion": "hwei",
+      "lane": "mid",
+      "statsUpdated": "2026-12-16",
+      "source": "https://wrchina.gg/?champ=10147",
+      "cores": [
+        [
+          22.02,
+          55,
+          [
+            "Blackfire Torch",
+            "Infinity Orb",
+            "Liandry's Torment"
+          ]
+        ],
+        [
+          12.46,
+          54.8,
+          [
+            "Blackfire Torch",
+            "Rabadon's Deathcap",
+            "Infinity Orb"
+          ]
+        ],
+        [
+          7.05,
+          55.1,
+          [
+            "Luden's Echo",
+            "Cryptbloom",
+            "Rabadon's Deathcap"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          20.68,
+          53.4,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          17.42,
+          53.9,
+          [
+            "Electrocute",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          10,
+          50.3,
+          [
+            "Arcane Comet",
+            "Hexflash",
+            "Absolute Focus",
+            "Gathering Storm",
+            "Legend: Haste"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "hwei",
+      "lane": "support",
+      "statsUpdated": "2026-12-16",
+      "source": "https://wrchina.gg/?champ=10147",
+      "cores": [
+        [
+          17.69,
+          52.6,
+          [
+            "Black Mist Scythe",
+            "Blackfire Torch",
+            "Horizon Focus"
+          ]
+        ],
+        [
+          16.94,
+          52.8,
+          [
+            "Black Mist Scythe",
+            "Blackfire Torch",
+            "Infinity Orb"
+          ]
+        ],
+        [
+          7.53,
+          58,
+          [
+            "Black Mist Scythe",
+            "Seraph's Embrace",
+            "Blackfire Torch"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          31.65,
+          50,
+          [
+            "Phase Rush",
+            "Axiom Arcanist",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          10.43,
+          51.1,
+          [
+            "Arcane Comet",
+            "Axiom Arcanist",
+            "Absolute Focus",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          8.43,
+          51.2,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "soraka",
+      "lane": "support",
+      "statsUpdated": "2026-12-16",
+      "source": "https://wrchina.gg/?champ=10097",
+      "cores": [
+        [
+          14.61,
+          53.5,
+          [
+            "Black Mist Scythe",
+            "Diadem of Songs",
+            "Harmonic Echo"
+          ]
+        ],
+        [
+          13.4,
+          55.3,
+          [
+            "Black Mist Scythe",
+            "Diadem of Songs",
+            "Ardent Censer"
+          ]
+        ],
+        [
+          9.72,
+          48.2,
+          [
+            "Bulwark of the Mountain",
+            "Harmonic Echo",
+            "Ardent Censer"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          39.19,
+          51.1,
+          [
+            "Summon Aery",
+            "Font of Life",
+            "Bone Plating",
+            "Revitalize",
+            "Nimbus Cloak"
+          ]
+        ],
+        [
+          8.75,
+          50.6,
+          [
+            "Summon Aery",
+            "Font of Life",
+            "Second Wind",
+            "Revitalize",
+            "Triumph"
+          ]
+        ],
+        [
+          7.49,
+          51.3,
+          [
+            "Summon Aery",
+            "Font of Life",
+            "Bone Plating",
+            "Revitalize",
+            "Manaflow Band"
+          ]
+        ]
+      ]
+    }
+  ]
+}

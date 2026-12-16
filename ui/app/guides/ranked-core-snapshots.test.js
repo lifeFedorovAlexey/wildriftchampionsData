@@ -681,10 +681,11 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
   }
   const { stripTypeScriptTypes } = await import("node:module");
   const src = read("./ranked-core-snapshots.ts");
-  const load = async (newData) => {
+  const load = async (newData, nextData = { rows: [] }) => {
     const js = stripTypeScriptTypes(src
       .replace(/^import december13Evidence .*;$/m, () => "const december13Evidence = " + JSON.stringify(oldData) + ";")
-      .replace(/^import december15Evidence .*;$/m, () => "const december15Evidence = " + JSON.stringify(newData) + ";"));
+      .replace(/^import december15Evidence .*;$/m, () => "const december15Evidence = " + JSON.stringify(newData) + ";")
+      .replace(/^import december16Evidence .*;$/m, () => "const december16Evidence = " + JSON.stringify(nextData) + ";"));
     return import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
   };
   const current = await load({ rows: leonaRows });
@@ -815,6 +816,39 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     }
   }
   assert.deepEqual(withVeigar.getCurrentRankedRunePages("veigar", "jungle"), []);
+
+  const december16 = JSON.parse(read("./ranked-core-evidence-2026-12-16.json"));
+  assert.deepEqual(
+    [december16.patch, december16.region, december16.rank, december16.matchWindowVerified, december16.fullBuildSharesVerified],
+    ["7.3h", "China", "Diamond+", false, false],
+  );
+  const expectedRoleKeys = ["hwei|mid", "hwei|support", "soraka|support"];
+  const roleKey = ({ champion, lane }) => `${champion}|${lane}`;
+  assert.deepEqual(december16.rows.map(roleKey), expectedRoleKeys);
+  const inRefresh = (row) => expectedRoleKeys.includes(roleKey(row));
+  const withDecember16 = await load(withVeigarEvidence, december16);
+  assert.deepEqual(withDecember16.currentRankedCoreSnapshots.filter((row) => !inRefresh(row)),
+    withVeigar.currentRankedCoreSnapshots.filter((row) => !inRefresh(row)));
+  for (const [i, [coreShares, runeShares]] of [
+    [["22,02%", "12,46%", "7,05%"], ["20,68%", "17,42%", "10%"]],
+    [["17,69%", "16,94%", "7,53%"], ["31,65%", "10,43%", "8,43%"]],
+    [["14,61%", "13,4%", "9,72%"], ["39,19%", "8,75%", "7,49%"]],
+  ].entries()) {
+    const expected = december16.rows[i];
+    const active = withDecember16.currentRankedCoreSnapshots.filter((row) => roleKey(row) === expectedRoleKeys[i]);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-16");
+    assert.equal(active[0].source, expected.source);
+    assert.equal(withDecember16.currentRankedCoreSnapshotEvidence[expectedRoleKeys[i]], "confirmed");
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), expected.cores.map(([, , names], j) => [coreShares[j], names.join(" + ")]));
+    assert.deepEqual(withDecember16.getCurrentRankedRunePages(expected.champion, expected.lane),
+      expected.runePages.map(([, , names], j) => [runeShares[j], names]));
+    for (const [rows, slots] of [[expected.cores, 3], [expected.runePages, 5]]) {
+      assert.equal(rows.length, 3);
+      assert.equal(new Set(rows.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+      assert.ok(rows.every(([, , names]) => names.length === slots && new Set(names).size === slots));
+    }
+  }
 
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
