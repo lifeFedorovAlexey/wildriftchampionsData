@@ -885,6 +885,7 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
   assert.equal(resolve("items", "Amaranth Twinguard").imageUrl, icons["items:amaranth-twinguard"]);
   assert.match(resolve("runes", "Hexflash").imageUrl, /hextech-flashtraption-image/);
   assert.match(resolve("runes", "Ixtali Seedjar").imageUrl, /guide-rune-ixtali-seedjar-image\.png$/);
+  assert.match(resolve("runes", "Relentless Hunter").imageUrl, /guide-rune-relentless-hunter-image\.png$/);
   assert.equal(resolve("items", "Ixtali Seedjar").imageUrl, null);
   assert.match(resolve("runes", "Unflinching").imageUrl, /perseverance-image/);
   assert.match(resolve("runes", "Summon Aery").imageUrl, /aery-image/);
