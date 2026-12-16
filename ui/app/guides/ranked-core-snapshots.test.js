@@ -822,7 +822,7 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     [december16.patch, december16.region, december16.rank, december16.matchWindowVerified, december16.fullBuildSharesVerified],
     ["7.3h", "China", "Diamond+", false, false],
   );
-  const expectedRoleKeys = ["hwei|mid", "hwei|support", "soraka|support"];
+  const expectedRoleKeys = ["hwei|mid", "hwei|support", "soraka|support", "renekton|top", "ornn|top", "ornn|support"];
   const roleKey = ({ champion, lane }) => `${champion}|${lane}`;
   assert.deepEqual(december16.rows.map(roleKey), expectedRoleKeys);
   const inRefresh = (row) => expectedRoleKeys.includes(roleKey(row));
@@ -833,6 +833,9 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     [["22,02%", "12,46%", "7,05%"], ["20,68%", "17,42%", "10%"]],
     [["17,69%", "16,94%", "7,53%"], ["31,65%", "10,43%", "8,43%"]],
     [["14,61%", "13,4%", "9,72%"], ["39,19%", "8,75%", "7,49%"]],
+    [["14,97%", "12,19%", "3,65%"], ["20,49%", "16,18%", "13,17%"]],
+    [["21,16%", "8,63%", "2,32%"], ["35,22%", "16,72%", "5,66%"]],
+    [["19,73%", "8,52%", "6,14%"], ["22,35%", "9,64%", "7,81%"]],
   ].entries()) {
     const expected = december16.rows[i];
     const active = withDecember16.currentRankedCoreSnapshots.filter((row) => roleKey(row) === expectedRoleKeys[i]);
@@ -881,6 +884,8 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
   { name: "Сердце стали", imageUrl: "/wr-api/icons/items/heartsteel.png" });
   assert.equal(resolve("items", "Amaranth Twinguard").imageUrl, icons["items:amaranth-twinguard"]);
   assert.match(resolve("runes", "Hexflash").imageUrl, /hextech-flashtraption-image/);
+  assert.match(resolve("runes", "Ixtali Seedjar").imageUrl, /guide-rune-ixtali-seedjar-image\.png$/);
+  assert.equal(resolve("items", "Ixtali Seedjar").imageUrl, null);
   assert.match(resolve("runes", "Unflinching").imageUrl, /perseverance-image/);
   assert.match(resolve("runes", "Summon Aery").imageUrl, /aery-image/);
   assert.match(resolve("runes", "Press the Attack").imageUrl, /empowerment-image/);
