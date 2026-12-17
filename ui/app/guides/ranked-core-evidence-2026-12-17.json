@@ -1202,6 +1202,146 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "varus",
+      "lane": "adc",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/varus/",
+      "cores": [
+        [
+          42.96,
+          52.6,
+          [
+            "Blade of the Ruined King",
+            "Guinsoo's Rageblade",
+            "Terminus"
+          ]
+        ],
+        [
+          6.78,
+          50.4,
+          [
+            "Guinsoo's Rageblade",
+            "Infinity Orb",
+            "Terminus"
+          ]
+        ],
+        [
+          6.75,
+          53.7,
+          [
+            "Statikk Shiv",
+            "Guinsoo's Rageblade",
+            "Terminus"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          31.8,
+          50.3,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Bone Plating"
+          ]
+        ],
+        [
+          27.4,
+          51.1,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Bone Plating"
+          ]
+        ],
+        [
+          9.74,
+          50.2,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Coup de Grace",
+            "Legend: Alacrity",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "viktor",
+      "lane": "mid",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/viktor/",
+      "cores": [
+        [
+          12.62,
+          54.4,
+          [
+            "Blackfire Torch",
+            "Liandry's Torment",
+            "Void Staff"
+          ]
+        ],
+        [
+          11.95,
+          55.1,
+          [
+            "Luden's Echo",
+            "Infinity Orb",
+            "Rabadon's Deathcap"
+          ]
+        ],
+        [
+          6.56,
+          56.6,
+          [
+            "Stormsurge",
+            "Infinity Orb",
+            "Lich Bane"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          18.95,
+          51.9,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Absolute Focus",
+            "Scorch",
+            "Cut Down"
+          ]
+        ],
+        [
+          15.32,
+          51.6,
+          [
+            "Electrocute",
+            "Empowered Attack",
+            "Chain Assault",
+            "Zombie Ward",
+            "Bone Plating"
+          ]
+        ],
+        [
+          9.41,
+          52,
+          [
+            "Electrocute",
+            "Axiom Arcanist",
+            "Absolute Focus",
+            "Gathering Storm",
+            "Legend: Haste"
+          ]
+        ]
+      ]
     }
   ]
 }
