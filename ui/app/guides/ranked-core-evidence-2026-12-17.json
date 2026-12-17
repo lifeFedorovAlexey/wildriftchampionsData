@@ -712,6 +712,216 @@
         ]
       ],
       "coresNote": "Excluded the 13.63% permutation of the 18.73% trio; shares are not combined."
+    },
+    {
+      "champion": "yone",
+      "lane": "top",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/yone/",
+      "cores": [
+        [
+          27.06,
+          55.5,
+          [
+            "Blade of the Ruined King",
+            "Lord Dominik's Regards",
+            "Infinity Edge"
+          ]
+        ],
+        [
+          6.09,
+          56.3,
+          [
+            "Blade of the Ruined King",
+            "Mortal Reminder",
+            "Infinity Edge"
+          ]
+        ],
+        [
+          4.07,
+          49.9,
+          [
+            "Blade of the Ruined King",
+            "Yun Tal Wildarrows",
+            "Mortal Reminder"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          39.67,
+          50.6,
+          [
+            "Grasp of the Undying",
+            "Demolish",
+            "Second Wind",
+            "Overgrowth",
+            "Legend: Alacrity"
+          ]
+        ],
+        [
+          10.88,
+          47.5,
+          [
+            "Conqueror",
+            "Brutal",
+            "Last Stand",
+            "Legend: Alacrity",
+            "Second Wind"
+          ]
+        ],
+        [
+          7.79,
+          50.6,
+          [
+            "Grasp of the Undying",
+            "Courage of the Colossus",
+            "Second Wind",
+            "Unflinching",
+            "Legend: Alacrity"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "yone",
+      "lane": "mid",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/yone/",
+      "cores": [
+        [
+          16.19,
+          51.4,
+          [
+            "Blade of the Ruined King",
+            "Navori Quickblades",
+            "Lord Dominik's Regards"
+          ]
+        ],
+        [
+          12.5,
+          52.2,
+          [
+            "Blade of the Ruined King",
+            "Essence Reaver",
+            "Navori Quickblades"
+          ]
+        ],
+        [
+          5.45,
+          53.4,
+          [
+            "Blade of the Ruined King",
+            "Essence Reaver",
+            "Mortal Reminder"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          41.35,
+          49,
+          [
+            "Grasp of the Undying",
+            "Demolish",
+            "Second Wind",
+            "Overgrowth",
+            "Legend: Alacrity"
+          ]
+        ],
+        [
+          7.04,
+          47.6,
+          [
+            "Grasp of the Undying",
+            "Brutal",
+            "Last Stand",
+            "Legend: Alacrity",
+            "Second Wind"
+          ]
+        ],
+        [
+          5.17,
+          47.8,
+          [
+            "Conqueror",
+            "Brutal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "yone",
+      "lane": "jungle",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/yone/",
+      "cores": [
+        [
+          19.44,
+          50.9,
+          [
+            "Blade of the Ruined King",
+            "Immortal Shieldbow",
+            "Mortal Reminder"
+          ]
+        ],
+        [
+          13,
+          53.9,
+          [
+            "Blade of the Ruined King",
+            "Immortal Shieldbow",
+            "Lord Dominik's Regards"
+          ]
+        ],
+        [
+          10.78,
+          51.7,
+          [
+            "Blade of the Ruined King",
+            "Essence Reaver",
+            "Navori Quickblades"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          37.96,
+          47.3,
+          [
+            "Conqueror",
+            "Brutal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Absolute Focus"
+          ]
+        ],
+        [
+          19.94,
+          47.7,
+          [
+            "Conqueror",
+            "Unshakeable",
+            "Bone Plating",
+            "Overgrowth",
+            "Legend: Alacrity"
+          ]
+        ],
+        [
+          11.56,
+          46.1,
+          [
+            "Conqueror",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Unflinching"
+          ]
+        ]
+      ]
     }
   ]
 }
