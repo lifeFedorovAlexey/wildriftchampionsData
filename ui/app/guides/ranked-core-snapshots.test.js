@@ -6,9 +6,9 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
   const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
   const currentSnapshots = snapshots.split("export const quarantinedRankedCoreSnapshots = [")[0];
   const dates = [...currentSnapshots.matchAll(/^    date: "(\d{4}-\d{2}-\d{2})",$/gm)].map(([, date]) => date);
-  assert.equal(dates.length, 133);
-  assert.equal(dates.filter((date) => date === "2026-12-09").length, 110);
-  assert.equal(dates.filter((date) => date === "2026-12-10").length, 23);
+  assert.equal(dates.length, 134);
+  assert.equal(dates.filter((date) => date === "2026-12-09").length, 109);
+  assert.equal(dates.filter((date) => date === "2026-12-10").length, 25);
   assert.ok(dates.every((date) => ["2026-12-09", "2026-12-10"].includes(date)));
 
   for (const [champion, lane] of [
@@ -77,6 +77,7 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     ["jayce", "top"],
     ["jayce", "mid"],
     ["rakan", "support"],
+    ["rammus", "jungle"],
     ["senna", "support"],
     ["sion", "top"],
     ["syndra", "mid"],
@@ -152,7 +153,7 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "19,13%", "19,14%", "19,32%", "19,5%", "19,53%", "19,55%", "19,7%", "19,83%",
     "19,84%", "19,93%", "19,94%", "2,34%", "2,44%", "2,45%", "2,75%", "2,85%",
     "2,87%", "2,93%", "2,97%", "2,99%", "20,03%", "20,04%", "20,17%", "20,35%",
-    "20,37%", "20,43%", "20,45%", "20,53%", "20,62%", "20,71%", "20,84%", "20,86%",
+    "20,37%", "20,43%", "20,45%", "20,53%", "20,71%", "20,84%", "20,86%",
     "20,93%", "21,07%", "21,13%", "21,23%", "21,64%", "21,67%", "21,75%", "21,76%",
     "21,77%", "21,8%", "21,89%", "22%", "22,04%", "22,18%", "22,4%", "22,5%",
     "22,61%", "22,62%", "22,79%", "22,95%", "23,25%", "23,35%", "23,51%", "23,74%", "23,83%",
@@ -177,7 +178,7 @@ test("ranked core snapshots keep source dates and verified role trios", () => {
     "7,42%", "7,43%", "7,44%", "7,48%", "7,51%", "7,52%", "7,54%", "7,57%",
     "7,59%", "7,62%", "7,68%", "7,69%", "7,73%", "7,79%", "7,8%", "7,83%",
     "7,84%", "7,87%", "7,91%", "7,95%", "8%", "8,04%", "8,05%", "8,12%",
-    "8,21%", "8,26%", "8,28%", "8,32%", "8,34%", "8,35%", "8,43%", "8,48%",
+    "8,21%", "8,26%", "8,28%", "8,32%", "8,34%", "8,35%", "8,43%",
     "8,64%", "8,66%", "8,76%", "8,82%", "8,85%", "8,89%", "8,9%", "9,04%",
     "9,1%", "9,13%", "9,18%", "9,26%", "9,36%", "9,41%", "9,43%", "9,46%",
     "9,5%", "9,51%", "9,6%", "9,65%", "9,77%", "9,79%"
@@ -192,7 +193,7 @@ test("2026-12-10 China Diamond+ rows match the verified role blocks", () => {
   const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
   const currentSnapshots = snapshots.split("export const quarantinedRankedCoreSnapshots = [")[0];
   const freshDates = [...currentSnapshots.matchAll(/^    date: "2026-12-10",$/gm)];
-  assert.equal(freshDates.length, 23);
+  assert.equal(freshDates.length, 25);
   for (const expected of [
     "    date: \"2026-12-10\",\n    champion: \"garen\", lane: \"top\", source: \"https://wrchina.gg/c/garen/\",\n    cores: [\n      [\"16,35%\", \"Black Cleaver + Hullbreaker + Dead Man's Plate\"],\n      [\"2,85%\", \"Black Cleaver + Hullbreaker + Thornmail\"],\n      [\"2,34%\", \"Black Cleaver + Hullbreaker + Force of Nature\"],\n    ],\n  },",
     "    date: \"2026-12-10\",\n    champion: \"ahri\", lane: \"mid\", source: \"https://wrchina.gg/c/ahri/\",\n    cores: [\n      [\"45,45%\", \"Luden's Echo + Lich Bane + Rabadon's Deathcap\"],\n      [\"11,85%\", \"Malignance + Infinity Orb + Rabadon's Deathcap\"],\n      [\"3,37%\", \"Luden's Echo + Malignance + Rabadon's Deathcap\"],\n    ],\n  },",
@@ -234,7 +235,7 @@ test("stale 7.3h role rows are quarantined with source provenance", () => {
     roleKeys.add(key);
     const activeRole = new RegExp('date: "([^"]+)",\n    champion: "' + champion + '", lane: "' + lane + '"').exec(active);
     if (activeRole) {
-      assert.ok(["shyvana|jungle", "talon|jungle"].includes(key), `unexpected active role with stale history: ${key}`);
+      assert.ok(["rammus|jungle", "shyvana|jungle", "talon|jungle"].includes(key), `unexpected active role with stale history: ${key}`);
       assert.ok(activeRole[1] > sourceDate, `active evidence must be newer than quarantined history: ${key}`);
     }
   }
@@ -277,9 +278,9 @@ test("ranked core snapshots do not repeat unordered item trios per role and date
     totalRowCount += rowCount;
   }
 
-  assert.equal(blockCount, 133);
-  assert.equal(new Set([...snapshots.matchAll(blockPattern)].map(([, , champion]) => champion)).size, 109);
-  assert.equal(totalRowCount, 396);
+  assert.equal(blockCount, 134);
+  assert.equal(new Set([...snapshots.matchAll(blockPattern)].map(([, , champion]) => champion)).size, 110);
+  assert.equal(totalRowCount, 399);
 });
 
 test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", () => {
@@ -295,8 +296,8 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
     championPagesQueried: 140,
     previouslyPublishedChampionsSkipped: 4,
     laneSlots: 720,
-    currentLaneSlotsConfirmed: 42,
-    staleLaneObservations: 99,
+    currentLaneSlotsConfirmed: 43,
+    staleLaneObservations: 98,
     previouslyPublishedLaneSlotsSkipped: 17,
     otherLaneSlotsUnconfirmed: 562,
     acceptedFullSixItemFiveRuneSpellLoadouts: 0,
@@ -305,8 +306,18 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   const confirmed = current.entries.flatMap(({ slug, laneChecks }) => laneChecks
     .filter(({ status }) => status === "confirmed_current_7_3h_core_triples")
     .map(({ lane, statsUpdated, rank, region, rows }) => ({ slug, lane, statsUpdated, rank, region, rows })));
-  assert.equal(confirmed.length, 42);
+  assert.equal(confirmed.length, 43);
   const expectedFreshAdditions = [
+    ["janna", "Support", "support", "https://wrchina.gg/c/janna/", [
+      [19.45, "19,45%", ["Black Mist Scythe", "Ardent Censer", "Harmonic Echo"]],
+      [9.59, "9,59%", ["Bulwark of the Mountain", "Diadem of Songs", "Warmog's Armor"]],
+      [7.86, "7,86%", ["Bulwark of the Mountain", "Ardent Censer", "Harmonic Echo"]],
+    ]],
+    ["rammus", "Jungle", "jungle", "https://wrchina.gg/c/rammus/", [
+      [19.61, "19,61%", ["Thornmail", "Iceborn Gauntlet", "Amaranth Twinguard"]],
+      [17.29, "17,29%", ["Thornmail", "Dawnshroud", "Iceborn Gauntlet"]],
+      [5.55, "5,55%", ["Thornmail", "Frozen Heart", "Amaranth Twinguard"]],
+    ]],
     ["senna", "Support", "support", "https://wrchina.gg/c/senna/", [
       [9.78, "9,78%", ["Black Mist Scythe", "Statikk Shiv", "Rapid Firecannon"]],
       [8.98, "8,98%", ["Black Mist Scythe", "Stormrazor", "Hexoptics C44"]],
@@ -506,8 +517,8 @@ test("Dec 10 WR China coverage matrix preserves exact 144-by-5 reconciliation", 
   const renektonBaron = confirmed.find(({ slug, lane }) => slug === "renekton" && lane === "Baron");
   assert.deepEqual(renektonBaron.rows.map(({ usageSharePercent }) => usageSharePercent), [13.6, 12.76]);
   assert.match(renektonBaron.rows[1].note, /6.94%.*omit.*do not sum/);
-  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-10").length, 23);
-  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 19);
+  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-10").length, 25);
+  assert.equal(confirmed.filter(({ statsUpdated }) => statsUpdated === "2026-12-09").length, 18);
   assert.ok(confirmed.every(({ rank, region, rows }) =>
     rank === "Diamond+" && region === "China" && rows.length >= 2 && rows.every(({ itemsInSourceDisplayOrder, usageSharePercent }) =>
       itemsInSourceDisplayOrder.length === 3 && Number.isFinite(usageSharePercent))));
@@ -548,7 +559,7 @@ test("active ranked cores retain baseline keys and agree with role-level evidenc
     assert.ok(rows.length >= 2 && rows.length <= 3);
     blocks.set(key, { date, url, rows });
   }
-  const baseline = ["ahri|mid","alistar|support","amumu|jungle","annie|mid","aurelion-sol|mid","aurora|mid","blitzcrank|support","braum|support","camille|top","chogath|jungle","chogath|top","corki|adc","darius|jungle","darius|top","dr-mundo|jungle","dr-mundo|top","draven|adc","ekko|jungle","ekko|mid","evelynn|jungle","ezreal|adc","fiddlesticks|jungle","fiora|top","fizz|jungle","fizz|mid","garen|top","gnar|top","graves|jungle","gwen|jungle","gwen|top","hecarim|jungle","heimerdinger|mid","hwei|mid","hwei|support","irelia|top","janna|support","jarvan-iv|jungle","jayce|mid","jayce|top","jhin|adc","jinx|adc","kaisa|adc","karma|support","kassadin|mid","katarina|mid","kayle|top","kayn|jungle","kennen|mid","kennen|top","khazix|jungle","kindred|jungle","kogmaw|adc","ksante|top","lee-sin|jungle","leona|support","lillia|jungle","lissandra|mid","lulu|support","malphite|support","malphite|top","master-yi|jungle","milio|support","miss-fortune|adc","mordekaiser|top","nami|support","nasus|top","nautilus|support","nautilus|top","nidalee|jungle","nocturne|jungle","norra|mid","nunu-and-willump|jungle","olaf|jungle","olaf|top","orianna|mid","ornn|support","ornn|top","pantheon|jungle","poppy|top","pyke|support","rakan|support","reksai|jungle","rell|support","renekton|top","rengar|jungle","rumble|top","ryze|mid","samira|adc","senna|support","seraphine|support","shyvana|jungle","sion|top","skarner|jungle","smolder|adc","smolder|top","sona|support","soraka|support","sylas|jungle","sylas|mid","sylas|top","syndra|mid","taliyah|mid","talon|jungle","thresh|support","tristana|adc","tryndamere|jungle","tryndamere|top","twisted-fate|mid","urgot|top","varus|adc","vayne|adc","vayne|top","velkoz|mid","velkoz|support","vex|mid","viego|jungle","vi|jungle","vladimir|mid","vladimir|top","warwick|jungle","xayah|adc","xin-zhao|jungle","yone|jungle","yone|mid","yone|top","yunara|adc","yuumi|support","zed|jungle","zed|mid","ziggs|mid","zilean|support","zyra|mid","zyra|support"];
+  const baseline = ["ahri|mid","alistar|support","amumu|jungle","annie|mid","aurelion-sol|mid","aurora|mid","blitzcrank|support","braum|support","camille|top","chogath|jungle","chogath|top","corki|adc","darius|jungle","darius|top","dr-mundo|jungle","dr-mundo|top","draven|adc","ekko|jungle","ekko|mid","evelynn|jungle","ezreal|adc","fiddlesticks|jungle","fiora|top","fizz|jungle","fizz|mid","garen|top","gnar|top","graves|jungle","gwen|jungle","gwen|top","hecarim|jungle","heimerdinger|mid","hwei|mid","hwei|support","irelia|top","janna|support","jarvan-iv|jungle","jayce|mid","jayce|top","jhin|adc","jinx|adc","kaisa|adc","karma|support","kassadin|mid","katarina|mid","kayle|top","kayn|jungle","kennen|mid","kennen|top","khazix|jungle","kindred|jungle","kogmaw|adc","ksante|top","lee-sin|jungle","leona|support","lillia|jungle","lissandra|mid","lulu|support","malphite|support","malphite|top","master-yi|jungle","milio|support","miss-fortune|adc","mordekaiser|top","nami|support","nasus|top","nautilus|support","nautilus|top","nidalee|jungle","nocturne|jungle","norra|mid","nunu-and-willump|jungle","olaf|jungle","olaf|top","orianna|mid","ornn|support","ornn|top","pantheon|jungle","poppy|top","pyke|support","rakan|support","rammus|jungle","reksai|jungle","rell|support","renekton|top","rengar|jungle","rumble|top","ryze|mid","samira|adc","senna|support","seraphine|support","shyvana|jungle","sion|top","skarner|jungle","smolder|adc","smolder|top","sona|support","soraka|support","sylas|jungle","sylas|mid","sylas|top","syndra|mid","taliyah|mid","talon|jungle","thresh|support","tristana|adc","tryndamere|jungle","tryndamere|top","twisted-fate|mid","urgot|top","varus|adc","vayne|adc","vayne|top","velkoz|mid","velkoz|support","vex|mid","viego|jungle","vi|jungle","vladimir|mid","vladimir|top","warwick|jungle","xayah|adc","xin-zhao|jungle","yone|jungle","yone|mid","yone|top","yunara|adc","yuumi|support","zed|jungle","zed|mid","ziggs|mid","zilean|support","zyra|mid","zyra|support"];
   for (const key of baseline) assert.ok(blocks.has(key), "baseline role removed without explicit review: " + key);
   const evidenceText = text.split("export const rankedCoreSnapshotEvidence:")[1];
   assert.ok(evidenceText);
