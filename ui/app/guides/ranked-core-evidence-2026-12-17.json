@@ -922,6 +922,146 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "tryndamere",
+      "lane": "top",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/tryndamere/",
+      "cores": [
+        [
+          21.21,
+          50.1,
+          [
+            "Blade of the Ruined King",
+            "Mortal Reminder",
+            "Stormrazor"
+          ]
+        ],
+        [
+          8.08,
+          52.9,
+          [
+            "Blade of the Ruined King",
+            "Phantom Dancer",
+            "Infinity Edge"
+          ]
+        ],
+        [
+          5.4,
+          53.3,
+          [
+            "Blade of the Ruined King",
+            "Stormrazor",
+            "Infinity Edge"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          25.25,
+          48,
+          [
+            "Grasp of the Undying",
+            "Brutal",
+            "Last Stand",
+            "Legend: Alacrity",
+            "Second Wind"
+          ]
+        ],
+        [
+          17.32,
+          47.1,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Last Stand",
+            "Legend: Alacrity",
+            "Nimbus Cloak"
+          ]
+        ],
+        [
+          13.36,
+          45.2,
+          [
+            "Lethal Tempo",
+            "Demolish",
+            "Nullifying Orb",
+            "Unflinching",
+            "Brutal"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "tryndamere",
+      "lane": "jungle",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/tryndamere/",
+      "cores": [
+        [
+          22.99,
+          54.4,
+          [
+            "Blade of the Ruined King",
+            "Stormrazor",
+            "Infinity Edge"
+          ]
+        ],
+        [
+          14.96,
+          52.1,
+          [
+            "Yun Tal Wildarrows",
+            "Fiendhunter Bolts",
+            "Blade of the Ruined King"
+          ]
+        ],
+        [
+          4.28,
+          50.4,
+          [
+            "Blade of the Ruined King",
+            "Stormrazor",
+            "Mortal Reminder"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          55.31,
+          49.3,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Last Stand",
+            "Legend: Alacrity",
+            "Nimbus Cloak"
+          ]
+        ],
+        [
+          17.15,
+          49.2,
+          [
+            "Lethal Tempo",
+            "Triumph",
+            "Last Stand",
+            "Legend: Alacrity",
+            "Unflinching"
+          ]
+        ],
+        [
+          9.98,
+          47.2,
+          [
+            "Lethal Tempo",
+            "Battle Zeal",
+            "Last Stand",
+            "Legend: Alacrity",
+            "Sudden Impact"
+          ]
+        ]
+      ]
     }
   ]
 }

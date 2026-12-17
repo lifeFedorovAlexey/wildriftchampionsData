@@ -857,7 +857,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     }
   }
 
-  const yoneDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const tryndamereDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const yoneDecember17 = { ...tryndamereDecember17, rows: tryndamereDecember17.rows.slice(0, 13) };
   const ornnDecember17 = { ...yoneDecember17, rows: yoneDecember17.rows.slice(0, 10) };
   const shenDecember17 = { ...ornnDecember17, rows: ornnDecember17.rows.slice(0, 8) };
   const allDecember17 = { ...shenDecember17, rows: shenDecember17.rows.slice(0, 6) };
@@ -1050,6 +1051,32 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.deepEqual(withYone.getCurrentRankedRunePages("yone", lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
+  const tryndamereKeys = ["tryndamere|top", "tryndamere|jungle"];
+  assert.deepEqual(tryndamereDecember17.rows.slice(13).map(roleKey), tryndamereKeys);
+  const withTryndamere = await load(withVeigarEvidence, december16, tryndamereDecember17);
+  const outsideTryndamere = (row) => !tryndamereKeys.includes(roleKey(row));
+  assert.deepEqual(withTryndamere.currentRankedCoreSnapshots.filter(outsideTryndamere),
+    withYone.currentRankedCoreSnapshots.filter(outsideTryndamere));
+  for (const [i, [lane, cores, runePages]] of [
+    ["top",[[21.21,50.1,["Blade of the Ruined King","Mortal Reminder","Stormrazor"]],[8.08,52.9,["Blade of the Ruined King","Phantom Dancer","Infinity Edge"]],[5.4,53.3,["Blade of the Ruined King","Stormrazor","Infinity Edge"]]],[[25.25,48,["Grasp of the Undying","Brutal","Last Stand","Legend: Alacrity","Second Wind"]],[17.32,47.1,["Lethal Tempo","Brutal","Last Stand","Legend: Alacrity","Nimbus Cloak"]],[13.36,45.2,["Lethal Tempo","Demolish","Nullifying Orb","Unflinching","Brutal"]]]],
+    ["jungle",[[22.99,54.4,["Blade of the Ruined King","Stormrazor","Infinity Edge"]],[14.96,52.1,["Yun Tal Wildarrows","Fiendhunter Bolts","Blade of the Ruined King"]],[4.28,50.4,["Blade of the Ruined King","Stormrazor","Mortal Reminder"]]],[[55.31,49.3,["Lethal Tempo","Brutal","Last Stand","Legend: Alacrity","Nimbus Cloak"]],[17.15,49.2,["Lethal Tempo","Triumph","Last Stand","Legend: Alacrity","Unflinching"]],[9.98,47.2,["Lethal Tempo","Battle Zeal","Last Stand","Legend: Alacrity","Sudden Impact"]]]],
+  ].entries()) {
+    const row = tryndamereDecember17.rows[i + 13];
+    assert.equal(row.statsUpdated, "2026-12-17");
+    assert.equal(row.source, "https://wrchina.gg/c/tryndamere/");
+    assert.deepEqual(row.cores, cores);
+    assert.deepEqual(row.runePages, runePages);
+    for (const sets of [cores, runePages]) {
+      assert.equal(new Set(sets.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+    }
+    const active = withTryndamere.currentRankedCoreSnapshots.filter((entry) => roleKey(entry) === tryndamereKeys[i]);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-17");
+    assert.equal(withTryndamere.currentRankedCoreSnapshotEvidence[tryndamereKeys[i]], "confirmed");
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+    assert.deepEqual(withTryndamere.getCurrentRankedRunePages("tryndamere", lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
+  }
+
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
     ["akshan", "2026-12-13", ["19,49%", "13,46%", "4,57%"], ["35,68%", "22,92%", "3,8%"]],
@@ -1104,6 +1131,8 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
     ["items", "Navori Quickblades", "item-navori-quickblades"],
     ["items", "Immortal Shieldbow", "item-immortal-shieldbow"],
     ["items", "Yun Tal Wildarrows", "item-yun-tal-wildarrows"],
+    ["items", "Fiendhunter Bolts", "item-fiendhunter-bolts"],
+    ["items", "Phantom Dancer", "item-phantom-dancer"],
     ["items", "Statikk Shiv", "item-statikk-shiv"],
     ["runes", "Triumph", "rune-triumph"],
     ["items", "Malignance", "item-malignance"],
