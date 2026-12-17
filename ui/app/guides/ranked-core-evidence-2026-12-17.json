@@ -430,6 +430,146 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "shen",
+      "lane": "top",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/shen/",
+      "cores": [
+        [
+          14.09,
+          62.4,
+          [
+            "Heartsteel",
+            "Sunfire Aegis",
+            "Mantle of the Twelfth Hour"
+          ]
+        ],
+        [
+          10.72,
+          58.6,
+          [
+            "Heartsteel",
+            "Sunfire Aegis",
+            "Thornmail"
+          ]
+        ],
+        [
+          10.4,
+          59,
+          [
+            "Heartsteel",
+            "Hollow Radiance",
+            "Divine Sunderer"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          41.97,
+          55.7,
+          [
+            "Grasp of the Undying",
+            "Courage of the Colossus",
+            "Second Wind",
+            "Overgrowth",
+            "Sudden Impact"
+          ]
+        ],
+        [
+          18.27,
+          50.5,
+          [
+            "Grasp of the Undying",
+            "Demolish",
+            "Bone Plating",
+            "Overgrowth",
+            "Brutal"
+          ]
+        ],
+        [
+          7.3,
+          52.1,
+          [
+            "Grasp of the Undying",
+            "Unshakeable",
+            "Second Wind",
+            "Overgrowth",
+            "Brutal"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "shen",
+      "lane": "jungle",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/shen/",
+      "cores": [
+        [
+          14.39,
+          65.4,
+          [
+            "Heartsteel",
+            "Sunfire Aegis",
+            "Thornmail"
+          ]
+        ],
+        [
+          7.01,
+          63.5,
+          [
+            "Heartsteel",
+            "Divine Sunderer",
+            "Amaranth Twinguard"
+          ]
+        ],
+        [
+          6.93,
+          59,
+          [
+            "Hollow Radiance",
+            "Heartsteel",
+            "Unending Despair"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          37.6,
+          56.7,
+          [
+            "Grasp of the Undying",
+            "Courage of the Colossus",
+            "Second Wind",
+            "Overgrowth",
+            "Triumph"
+          ]
+        ],
+        [
+          11.16,
+          56.2,
+          [
+            "Phase Rush",
+            "Axiom Arcanist",
+            "Transcendence",
+            "Nimbus Cloak",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          9.68,
+          54.4,
+          [
+            "Fleet Footwork",
+            "Unshakeable",
+            "Second Wind",
+            "Overgrowth",
+            "Transcendence"
+          ]
+        ]
+      ]
     }
   ]
 }
