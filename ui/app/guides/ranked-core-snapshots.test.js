@@ -857,7 +857,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     }
   }
 
-  const december17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const allDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const december17 = { ...allDecember17, rows: allDecember17.rows.slice(0, 2) };
   assert.deepEqual(
     [december17.patch, december17.region, december17.rank, december17.rankedMode, december17.matchWindowVerified, december17.fullBuildSharesVerified],
     ["7.3h", "China", "Diamond+", "Ranked", false, false],
@@ -892,6 +893,37 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
   assert.deepEqual(december17.rows[0].runePages[2][2], ["Electrocute", "Manaflow Band", "Transcendence", "Scorch", "Bone Plating"]);
   assert.deepEqual(december17.rows[1].runePages.map(([, , names]) => names[2]), ["Tyrant", "Tyrant", "Cut Down"]);
   assert.deepEqual(withBrand.getCurrentRankedRunePages("brand", "jungle"), []);
+
+  const nextKeys = ["wukong|top","wukong|jungle","volibear|top","volibear|jungle"];
+  assert.deepEqual(allDecember17.rows.slice(2).map(roleKey), nextKeys);
+  const withDecember17 = await load(withVeigarEvidence, december16, allDecember17);
+  const outsideNext = (row) => !nextKeys.includes(roleKey(row));
+  assert.deepEqual(withDecember17.currentRankedCoreSnapshots.filter(outsideNext),
+    withBrand.currentRankedCoreSnapshots.filter(outsideNext));
+  for (const [i, [coreRates, coreWins, runeRates, runeWins]] of [
+    [[7.05,5.1,1.75],[52.7,54.7,54.2],[31.47,15.07,10.11],[52.6,48.3,53.1]],
+    [[20.26,9.75,5.82],[57.7,49.5,55.7],[23.32,12.83,8.62],[52,46.1,49.3]],
+    [[13.9,10.28,2.64],[54.8,56.1,53.5],[21.18,16.15,15.6],[49.5,49.4,50.5]],
+    [[15.3,4.58,4.25],[51.7,53.4,49.6],[24.42,8.99,8.35],[48,48.2,52.9]],
+  ].entries()) {
+    const expected = allDecember17.rows[i + 2];
+    const active = withDecember17.currentRankedCoreSnapshots.filter((row) => roleKey(row) === nextKeys[i]);
+    const shareLabel = (share) => String(share).replace(".", ",") + "%";
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-17");
+    assert.equal(active[0].source, `https://wrchina.gg/c/${expected.champion}/`);
+    assert.equal(withDecember17.currentRankedCoreSnapshotEvidence[nextKeys[i]], "confirmed");
+    assert.deepEqual(expected.cores.map(([share, win]) => [share, win]), coreRates.map((share, j) => [share, coreWins[j]]));
+    assert.deepEqual(expected.runePages.map(([share, win]) => [share, win]), runeRates.map((share, j) => [share, runeWins[j]]));
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), expected.cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+    assert.deepEqual(withDecember17.getCurrentRankedRunePages(expected.champion, expected.lane),
+      expected.runePages.map(([share, , names]) => [shareLabel(share), names]));
+    for (const [rows, slots] of [[expected.cores, 3], [expected.runePages, 5]]) {
+      assert.ok(rows.every(([, , names]) => names.length === slots && new Set(names).size === slots));
+      assert.equal(new Set(rows.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+    }
+  }
+  assert.equal(allDecember17.rows[2].runePages[1][2][4], "Ixtali Seedjar");
 
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
@@ -941,6 +973,11 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
     ["runes", "Gathering Storm", "rune-gathering-storm"],
     ["items", "Luden's Echo", "item-ludens-echo"],
     ["items", "Void Staff", "item-void-staff"],
+    ["items", "Death's Dance", "item-deaths-dance"],
+    ["items", "Divine Sunderer", "item-divine-sunderer"],
+    ["items", "Navori Quickblades", "item-navori-quickblades"],
+    ["items", "Statikk Shiv", "item-statikk-shiv"],
+    ["runes", "Triumph", "rune-triumph"],
     ["items", "Malignance", "item-malignance"],
     ["runes", "Cut Down", "rune-cut-down"],
     ["runes", "First Strike", "rune-first-strike"],

@@ -4,7 +4,9 @@
   "items:black-mist-scythe": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-black-mist-scythe-image.png",
   "items:blackfire-torch": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-blackfire-torch-image.png",
   "items:cryptbloom": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-cryptbloom-image.png",
+  "items:deaths-dance": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-deaths-dance-image.png",
   "items:diadem-of-songs": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-diadem-of-songs-image.png",
+  "items:divine-sunderer": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-divine-sunderer-image.png",
   "items:duskblade-of-draktharr": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-duskblade-of-draktharr-image.png",
   "items:essence-reaver": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-essence-reaver-image.png",
   "items:gargoyle-stoneplate": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-gargoyle-stoneplate-image.png",
@@ -17,8 +19,10 @@
   "items:malignance": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-malignance-image.png",
   "items:mantle-of-the-twelfth-hour": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-mantle-of-the-twelfth-hour-image.png",
   "items:mortal-reminder": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-mortal-reminder-image.png",
+  "items:navori-quickblades": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-navori-quickblades-image.png",
   "items:radiant-virtue": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-radiant-virtue-image.png",
   "items:seraphs-embrace": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-seraphs-embrace-image.png",
+  "items:statikk-shiv": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-statikk-shiv-image.png",
   "items:stormsurge": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-stormsurge-image.png",
   "items:stridebreaker": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-stridebreaker-image.png",
   "items:the-collector": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-the-collector-image.png",
@@ -49,6 +53,7 @@
   "runes:scorch": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-rune-scorch-image.png",
   "runes:summon-aery": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-rune-aery-image.png",
   "runes:transcendence": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-rune-transcendence-image.png",
+  "runes:triumph": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-rune-triumph-image.png",
   "runes:tyrant": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-rune-tyrant-image.png",
   "runes:unflinching": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-rune-perseverance-image.png"
 }
