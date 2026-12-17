@@ -857,7 +857,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     }
   }
 
-  const ornnDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const yoneDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const ornnDecember17 = { ...yoneDecember17, rows: yoneDecember17.rows.slice(0, 10) };
   const shenDecember17 = { ...ornnDecember17, rows: ornnDecember17.rows.slice(0, 8) };
   const allDecember17 = { ...shenDecember17, rows: shenDecember17.rows.slice(0, 6) };
   const december17 = { ...allDecember17, rows: allDecember17.rows.slice(0, 2) };
@@ -1021,6 +1022,34 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.deepEqual(withOrnn.getCurrentRankedRunePages("ornn", row.lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
+  const yoneKeys = ["yone|top", "yone|mid", "yone|jungle"];
+  assert.deepEqual(yoneDecember17.rows.slice(10).map(roleKey), yoneKeys);
+  const withYone = await load(withVeigarEvidence, december16, yoneDecember17);
+  const outsideYone = (row) => !yoneKeys.includes(roleKey(row));
+  assert.deepEqual(withYone.currentRankedCoreSnapshots.filter(outsideYone),
+    withOrnn.currentRankedCoreSnapshots.filter(outsideYone));
+  const shareLabel = (share) => String(share).replace(".", ",") + "%";
+  for (const [i, [lane, cores, runePages]] of [
+    ["top",[[27.06,55.5,["Blade of the Ruined King","Lord Dominik's Regards","Infinity Edge"]],[6.09,56.3,["Blade of the Ruined King","Mortal Reminder","Infinity Edge"]],[4.07,49.9,["Blade of the Ruined King","Yun Tal Wildarrows","Mortal Reminder"]]],[[39.67,50.6,["Grasp of the Undying","Demolish","Second Wind","Overgrowth","Legend: Alacrity"]],[10.88,47.5,["Conqueror","Brutal","Last Stand","Legend: Alacrity","Second Wind"]],[7.79,50.6,["Grasp of the Undying","Courage of the Colossus","Second Wind","Unflinching","Legend: Alacrity"]]]],
+    ["mid",[[16.19,51.4,["Blade of the Ruined King","Navori Quickblades","Lord Dominik's Regards"]],[12.5,52.2,["Blade of the Ruined King","Essence Reaver","Navori Quickblades"]],[5.45,53.4,["Blade of the Ruined King","Essence Reaver","Mortal Reminder"]]],[[41.35,49,["Grasp of the Undying","Demolish","Second Wind","Overgrowth","Legend: Alacrity"]],[7.04,47.6,["Grasp of the Undying","Brutal","Last Stand","Legend: Alacrity","Second Wind"]],[5.17,47.8,["Conqueror","Brutal","Cut Down","Legend: Alacrity","Bone Plating"]]]],
+    ["jungle",[[19.44,50.9,["Blade of the Ruined King","Immortal Shieldbow","Mortal Reminder"]],[13,53.9,["Blade of the Ruined King","Immortal Shieldbow","Lord Dominik's Regards"]],[10.78,51.7,["Blade of the Ruined King","Essence Reaver","Navori Quickblades"]]],[[37.96,47.3,["Conqueror","Brutal","Cut Down","Legend: Alacrity","Absolute Focus"]],[19.94,47.7,["Conqueror","Unshakeable","Bone Plating","Overgrowth","Legend: Alacrity"]],[11.56,46.1,["Conqueror","Battle Zeal","Cut Down","Legend: Alacrity","Unflinching"]]]],
+  ].entries()) {
+    const row = yoneDecember17.rows[i + 10];
+    assert.equal(row.statsUpdated, "2026-12-17");
+    assert.equal(row.source, "https://wrchina.gg/c/yone/");
+    assert.deepEqual(row.cores, cores);
+    assert.deepEqual(row.runePages, runePages);
+    for (const sets of [cores, runePages]) {
+      assert.equal(new Set(sets.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+    }
+    const active = withYone.currentRankedCoreSnapshots.filter((entry) => roleKey(entry) === yoneKeys[i]);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-17");
+    assert.equal(withYone.currentRankedCoreSnapshotEvidence[yoneKeys[i]], "confirmed");
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+    assert.deepEqual(withYone.getCurrentRankedRunePages("yone", lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
+  }
+
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
     ["akshan", "2026-12-13", ["19,49%", "13,46%", "4,57%"], ["35,68%", "22,92%", "3,8%"]],
@@ -1051,6 +1080,7 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
     { heartsteel: { imageUrl: "/wr-api/icons/items/heartsteel.png" } }),
   { name: "Сердце стали", imageUrl: "/wr-api/icons/items/heartsteel.png" });
   assert.equal(resolve("items", "Amaranth Twinguard").imageUrl, icons["items:amaranth-twinguard"]);
+  assert.match(resolve("items", "Lord Dominik's Regards").imageUrl, /lord-dominiks-regards-image\.webp$/);
   assert.match(resolve("runes", "Hexflash").imageUrl, /hextech-flashtraption-image/);
   assert.match(resolve("runes", "Ixtali Seedjar").imageUrl, /guide-rune-ixtali-seedjar-image\.png$/);
   assert.match(resolve("runes", "Relentless Hunter").imageUrl, /guide-rune-relentless-hunter-image\.png$/);
@@ -1072,6 +1102,8 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
     ["items", "Death's Dance", "item-deaths-dance"],
     ["items", "Divine Sunderer", "item-divine-sunderer"],
     ["items", "Navori Quickblades", "item-navori-quickblades"],
+    ["items", "Immortal Shieldbow", "item-immortal-shieldbow"],
+    ["items", "Yun Tal Wildarrows", "item-yun-tal-wildarrows"],
     ["items", "Statikk Shiv", "item-statikk-shiv"],
     ["runes", "Triumph", "rune-triumph"],
     ["items", "Malignance", "item-malignance"],
