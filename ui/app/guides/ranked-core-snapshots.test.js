@@ -857,7 +857,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     }
   }
 
-  const allDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const shenDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const allDecember17 = { ...shenDecember17, rows: shenDecember17.rows.slice(0, 6) };
   const december17 = { ...allDecember17, rows: allDecember17.rows.slice(0, 2) };
   assert.deepEqual(
     [december17.patch, december17.region, december17.rank, december17.rankedMode, december17.matchWindowVerified, december17.fullBuildSharesVerified],
@@ -924,6 +925,53 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     }
   }
   assert.equal(allDecember17.rows[2].runePages[1][2][4], "Ixtali Seedjar");
+
+  const shenKeys = ["shen|top", "shen|jungle"];
+  assert.deepEqual(shenDecember17.rows.slice(6).map(roleKey), shenKeys);
+  const withShen = await load(withVeigarEvidence, december16, shenDecember17);
+  const outsideShen = (row) => !shenKeys.includes(roleKey(row));
+  assert.deepEqual(withShen.currentRankedCoreSnapshots.filter(outsideShen),
+    withDecember17.currentRankedCoreSnapshots.filter(outsideShen));
+  for (const [i, expected] of [
+    [
+      [
+        [14.09,62.4,["Heartsteel","Sunfire Aegis","Mantle of the Twelfth Hour"]],
+        [10.72,58.6,["Heartsteel","Sunfire Aegis","Thornmail"]],
+        [10.4,59,["Heartsteel","Hollow Radiance","Divine Sunderer"]],
+      ],
+      [
+        [41.97,55.7,["Grasp of the Undying","Courage of the Colossus","Second Wind","Overgrowth","Sudden Impact"]],
+        [18.27,50.5,["Grasp of the Undying","Demolish","Bone Plating","Overgrowth","Brutal"]],
+        [7.3,52.1,["Grasp of the Undying","Unshakeable","Second Wind","Overgrowth","Brutal"]],
+      ],
+    ],
+    [
+      [
+        [14.39,65.4,["Heartsteel","Sunfire Aegis","Thornmail"]],
+        [7.01,63.5,["Heartsteel","Divine Sunderer","Amaranth Twinguard"]],
+        [6.93,59,["Hollow Radiance","Heartsteel","Unending Despair"]],
+      ],
+      [
+        [37.6,56.7,["Grasp of the Undying","Courage of the Colossus","Second Wind","Overgrowth","Triumph"]],
+        [11.16,56.2,["Phase Rush","Axiom Arcanist","Transcendence","Nimbus Cloak","Legend: Haste"]],
+        [9.68,54.4,["Fleet Footwork","Unshakeable","Second Wind","Overgrowth","Transcendence"]],
+      ],
+    ],
+  ].entries()) {
+    const [cores, runePages] = expected;
+    const row = shenDecember17.rows[i + 6];
+    assert.equal(row.statsUpdated, "2026-12-17");
+    assert.equal(row.source, "https://wrchina.gg/c/shen/");
+    assert.deepEqual(row.cores, cores);
+    assert.deepEqual(row.runePages, runePages);
+    const active = withShen.currentRankedCoreSnapshots.filter((entry) => roleKey(entry) === shenKeys[i]);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-17");
+    assert.equal(withShen.currentRankedCoreSnapshotEvidence[shenKeys[i]], "confirmed");
+    const shareLabel = (share) => String(share).replace(".", ",") + "%";
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+    assert.deepEqual(withShen.getCurrentRankedRunePages("shen", row.lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
+  }
 
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
