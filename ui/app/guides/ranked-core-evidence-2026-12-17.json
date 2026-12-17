@@ -570,6 +570,148 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "ornn",
+      "lane": "top",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/ornn/",
+      "cores": [
+        [
+          20.65,
+          55.9,
+          [
+            "Heartsteel",
+            "Sunfire Aegis",
+            "Thornmail"
+          ]
+        ],
+        [
+          8.52,
+          57.4,
+          [
+            "Sunfire Aegis",
+            "Radiant Virtue",
+            "Warmog's Armor"
+          ]
+        ],
+        [
+          2.72,
+          51.1,
+          [
+            "Heartsteel",
+            "Sunfire Aegis",
+            "Kaenic Rookern"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          35.43,
+          50,
+          [
+            "Grasp of the Undying",
+            "Courage of the Colossus",
+            "Second Wind",
+            "Overgrowth",
+            "Nimbus Cloak"
+          ]
+        ],
+        [
+          17.45,
+          50.8,
+          [
+            "Grasp of the Undying",
+            "Demolish",
+            "Bone Plating",
+            "Overgrowth",
+            "Transcendence"
+          ]
+        ],
+        [
+          5.96,
+          49.6,
+          [
+            "Grasp of the Undying",
+            "Demolish",
+            "Second Wind",
+            "Overgrowth",
+            "Ixtali Seedjar"
+          ]
+        ]
+      ],
+      "coresNote": "Excluded the 3.25% permutation of the 20.65% trio; shares are not combined."
+    },
+    {
+      "champion": "ornn",
+      "lane": "support",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/ornn/",
+      "cores": [
+        [
+          18.73,
+          53.5,
+          [
+            "Bulwark of the Mountain",
+            "Warmog's Armor",
+            "Radiant Virtue"
+          ]
+        ],
+        [
+          8.26,
+          49.2,
+          [
+            "Bulwark of the Mountain",
+            "Heartsteel",
+            "Sunfire Aegis"
+          ]
+        ],
+        [
+          5.89,
+          49.2,
+          [
+            "Bulwark of the Mountain",
+            "Heartsteel",
+            "Hollow Radiance"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          21.5,
+          48.7,
+          [
+            "Ice Overlord",
+            "Unshakeable",
+            "Second Wind",
+            "Overgrowth",
+            "Relentless Hunter"
+          ]
+        ],
+        [
+          9.52,
+          44.3,
+          [
+            "Ice Overlord",
+            "Unshakeable",
+            "Second Wind",
+            "Overgrowth",
+            "Nimbus Cloak"
+          ]
+        ],
+        [
+          9.4,
+          54.1,
+          [
+            "Ice Overlord",
+            "Font of Life",
+            "Second Wind",
+            "Unflinching",
+            "Transcendence"
+          ]
+        ]
+      ],
+      "coresNote": "Excluded the 13.63% permutation of the 18.73% trio; shares are not combined."
     }
   ]
 }
