@@ -1,0 +1,154 @@
+{
+  "patch": "7.3h",
+  "region": "China",
+  "rank": "Diamond+",
+  "rankedMode": "Ranked",
+  "matchWindowVerified": false,
+  "fullBuildSharesVerified": false,
+  "checkedOn": "2026-12-17",
+  "sourceNote": "Dated champion ranked build section, explicit role and active rank. Top-player screenshots excluded. Cores and rune pages are independent aggregates.",
+  "rows": [
+    {
+      "champion": "brand",
+      "lane": "mid",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/brand/",
+      "cores": [
+        [
+          20.08,
+          54.1,
+          [
+            "Blackfire Torch",
+            "Liandry's Torment",
+            "Void Staff"
+          ]
+        ],
+        [
+          17.11,
+          53.7,
+          [
+            "Liandry's Torment",
+            "Infinity Orb",
+            "Rabadon's Deathcap"
+          ]
+        ],
+        [
+          5.19,
+          51.9,
+          [
+            "Blackfire Torch",
+            "Liandry's Torment",
+            "Morellonomicon"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          31.33,
+          51.7,
+          [
+            "Electrocute",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Bone Plating"
+          ]
+        ],
+        [
+          22.79,
+          52.3,
+          [
+            "Summon Aery",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Bone Plating"
+          ]
+        ],
+        [
+          8.46,
+          52.3,
+          [
+            "Electrocute",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "brand",
+      "lane": "support",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/brand/",
+      "cores": [
+        [
+          39.7,
+          54.8,
+          [
+            "Black Mist Scythe",
+            "Liandry's Torment",
+            "Rylai's Crystal Scepter"
+          ]
+        ],
+        [
+          9.34,
+          51.4,
+          [
+            "Black Mist Scythe",
+            "Blackfire Torch",
+            "Liandry's Torment"
+          ]
+        ],
+        [
+          6.56,
+          50.2,
+          [
+            "Black Mist Scythe",
+            "Liandry's Torment",
+            "Infinity Orb"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          45.01,
+          52.8,
+          [
+            "Arcane Comet",
+            "Cheap Shot",
+            "Tyrant",
+            "Eyeball Collection",
+            "Bone Plating"
+          ]
+        ],
+        [
+          12.71,
+          52.2,
+          [
+            "Electrocute",
+            "Cheap Shot",
+            "Tyrant",
+            "Zombie Ward",
+            "Bone Plating"
+          ]
+        ],
+        [
+          6.78,
+          49.4,
+          [
+            "Electrocute",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Bone Plating"
+          ]
+        ]
+      ],
+      "coresNote": "Excluded the 6.25% row that repeats the 39.7% item trio in another order; shares are not combined.",
+      "runePagesNote": "The source label 凌弱 (Domination_lr.png) corresponds to Tyrant, not Mark of the Weak."
+    }
+  ]
+}
