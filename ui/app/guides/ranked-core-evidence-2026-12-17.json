@@ -1062,6 +1062,146 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "riven",
+      "lane": "top",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/riven/",
+      "cores": [
+        [
+          26.04,
+          54.3,
+          [
+            "Eclipse",
+            "Death's Dance",
+            "Serylda's Grudge"
+          ]
+        ],
+        [
+          8.44,
+          54.7,
+          [
+            "Eclipse",
+            "Death's Dance",
+            "Mortal Reminder"
+          ]
+        ],
+        [
+          7.96,
+          57.6,
+          [
+            "Eclipse",
+            "Sundered Sky",
+            "Death's Dance"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          44.49,
+          49.8,
+          [
+            "Conqueror",
+            "Battle Zeal",
+            "Last Stand",
+            "Legend: Haste",
+            "Second Wind"
+          ]
+        ],
+        [
+          12.37,
+          50.6,
+          [
+            "Conqueror",
+            "Battle Zeal",
+            "Last Stand",
+            "Legend: Haste",
+            "Sudden Impact"
+          ]
+        ],
+        [
+          11.47,
+          51.4,
+          [
+            "Conqueror",
+            "Battle Zeal",
+            "Last Stand",
+            "Legend: Haste",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "riven",
+      "lane": "jungle",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/riven/",
+      "cores": [
+        [
+          27.45,
+          54.4,
+          [
+            "Eclipse",
+            "Trinity Force",
+            "Death's Dance"
+          ]
+        ],
+        [
+          13.1,
+          50.1,
+          [
+            "Eclipse",
+            "Death's Dance",
+            "Mortal Reminder"
+          ]
+        ],
+        [
+          12.87,
+          49.5,
+          [
+            "The Collector",
+            "Essence Reaver",
+            "Lord Dominik's Regards"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          49.02,
+          47.8,
+          [
+            "Conqueror",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Absolute Focus"
+          ]
+        ],
+        [
+          15.73,
+          44.6,
+          [
+            "Conqueror",
+            "Brutal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Absolute Focus"
+          ]
+        ],
+        [
+          13.68,
+          49.5,
+          [
+            "Conqueror",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Transcendence"
+          ]
+        ]
+      ]
     }
   ]
 }

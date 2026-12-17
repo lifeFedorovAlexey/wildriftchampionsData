@@ -857,7 +857,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     }
   }
 
-  const tryndamereDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const rivenDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const tryndamereDecember17 = { ...rivenDecember17, rows: rivenDecember17.rows.slice(0, 15) };
   const yoneDecember17 = { ...tryndamereDecember17, rows: tryndamereDecember17.rows.slice(0, 13) };
   const ornnDecember17 = { ...yoneDecember17, rows: yoneDecember17.rows.slice(0, 10) };
   const shenDecember17 = { ...ornnDecember17, rows: ornnDecember17.rows.slice(0, 8) };
@@ -1075,6 +1076,33 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.equal(withTryndamere.currentRankedCoreSnapshotEvidence[tryndamereKeys[i]], "confirmed");
     assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
     assert.deepEqual(withTryndamere.getCurrentRankedRunePages("tryndamere", lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
+  }
+
+  const rivenKeys = ["riven|top", "riven|jungle"];
+  assert.deepEqual(rivenDecember17.rows.slice(15).map(roleKey), rivenKeys);
+  assert.equal(withTryndamere.currentRankedCoreSnapshots.filter((row) => row.champion === "riven").length, 0);
+  const withRiven = await load(withVeigarEvidence, december16, rivenDecember17);
+  const outsideRiven = (row) => !rivenKeys.includes(roleKey(row));
+  assert.deepEqual(withRiven.currentRankedCoreSnapshots.filter(outsideRiven),
+    withTryndamere.currentRankedCoreSnapshots.filter(outsideRiven));
+  for (const [i, [lane, cores, runePages]] of [
+    ["top",[[26.04,54.3,["Eclipse","Death's Dance","Serylda's Grudge"]],[8.44,54.7,["Eclipse","Death's Dance","Mortal Reminder"]],[7.96,57.6,["Eclipse","Sundered Sky","Death's Dance"]]],[[44.49,49.8,["Conqueror","Battle Zeal","Last Stand","Legend: Haste","Second Wind"]],[12.37,50.6,["Conqueror","Battle Zeal","Last Stand","Legend: Haste","Sudden Impact"]],[11.47,51.4,["Conqueror","Battle Zeal","Last Stand","Legend: Haste","Bone Plating"]]]],
+    ["jungle",[[27.45,54.4,["Eclipse","Trinity Force","Death's Dance"]],[13.1,50.1,["Eclipse","Death's Dance","Mortal Reminder"]],[12.87,49.5,["The Collector","Essence Reaver","Lord Dominik's Regards"]]],[[49.02,47.8,["Conqueror","Battle Zeal","Cut Down","Legend: Alacrity","Absolute Focus"]],[15.73,44.6,["Conqueror","Brutal","Cut Down","Legend: Alacrity","Absolute Focus"]],[13.68,49.5,["Conqueror","Battle Zeal","Cut Down","Legend: Alacrity","Transcendence"]]]],
+  ].entries()) {
+    const row = rivenDecember17.rows[i + 15];
+    assert.equal(row.statsUpdated, "2026-12-17");
+    assert.equal(row.source, "https://wrchina.gg/c/riven/");
+    assert.deepEqual(row.cores, cores);
+    assert.deepEqual(row.runePages, runePages);
+    for (const sets of [cores, runePages]) {
+      assert.equal(new Set(sets.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+    }
+    const active = withRiven.currentRankedCoreSnapshots.filter((entry) => roleKey(entry) === rivenKeys[i]);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-17");
+    assert.equal(withRiven.currentRankedCoreSnapshotEvidence[rivenKeys[i]], "confirmed");
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+    assert.deepEqual(withRiven.getCurrentRankedRunePages("riven", lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
   for (const [champion, date, coreShares, runeShares] of [
