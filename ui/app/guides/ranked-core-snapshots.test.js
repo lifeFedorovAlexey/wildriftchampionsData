@@ -681,11 +681,12 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
   }
   const { stripTypeScriptTypes } = await import("node:module");
   const src = read("./ranked-core-snapshots.ts");
-  const load = async (newData, nextData = { rows: [] }) => {
+  const load = async (newData, nextData = { rows: [] }, laterData = { rows: [] }) => {
     const js = stripTypeScriptTypes(src
       .replace(/^import december13Evidence .*;$/m, () => "const december13Evidence = " + JSON.stringify(oldData) + ";")
       .replace(/^import december15Evidence .*;$/m, () => "const december15Evidence = " + JSON.stringify(newData) + ";")
-      .replace(/^import december16Evidence .*;$/m, () => "const december16Evidence = " + JSON.stringify(nextData) + ";"));
+      .replace(/^import december16Evidence .*;$/m, () => "const december16Evidence = " + JSON.stringify(nextData) + ";")
+      .replace(/^import december17Evidence .*;$/m, () => "const december17Evidence = " + JSON.stringify(laterData) + ";"));
     return import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
   };
   const current = await load({ rows: leonaRows });
@@ -856,6 +857,42 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     }
   }
 
+  const december17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  assert.deepEqual(
+    [december17.patch, december17.region, december17.rank, december17.rankedMode, december17.matchWindowVerified, december17.fullBuildSharesVerified],
+    ["7.3h", "China", "Diamond+", "Ranked", false, false],
+  );
+  const brandKeys = ["brand|mid", "brand|support"];
+  assert.deepEqual(december17.rows.map(roleKey), brandKeys);
+  const withBrand = await load(withVeigarEvidence, december16, december17);
+  const outsideBrand = (row) => !brandKeys.includes(roleKey(row));
+  assert.deepEqual(withBrand.currentRankedCoreSnapshots.filter(outsideBrand),
+    withDecember16.currentRankedCoreSnapshots.filter(outsideBrand));
+  for (const [i, [coreRates, coreWins, runeRates, runeWins]] of [
+    [[20.08, 17.11, 5.19], [54.1, 53.7, 51.9], [31.33, 22.79, 8.46], [51.7, 52.3, 52.3]],
+    [[39.7, 9.34, 6.56], [54.8, 51.4, 50.2], [45.01, 12.71, 6.78], [52.8, 52.2, 49.4]],
+  ].entries()) {
+    const expected = december17.rows[i];
+    const active = withBrand.currentRankedCoreSnapshots.filter((row) => roleKey(row) === brandKeys[i]);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-17");
+    assert.equal(active[0].source, "https://wrchina.gg/c/brand/");
+    assert.equal(withBrand.currentRankedCoreSnapshotEvidence[brandKeys[i]], "confirmed");
+    const formatShare = (share) => String(share).replace(".", ",") + "%";
+    assert.deepEqual(expected.cores.map(([share, win]) => [share, win]), coreRates.map((share, j) => [share, coreWins[j]]));
+    assert.deepEqual(expected.runePages.map(([share, win]) => [share, win]), runeRates.map((share, j) => [share, runeWins[j]]));
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), expected.cores.map(([share, , names]) => [formatShare(share), names.join(" + ")]));
+    assert.deepEqual(withBrand.getCurrentRankedRunePages("brand", expected.lane),
+      expected.runePages.map(([share, , names]) => [formatShare(share), names]));
+    for (const [rows, slots] of [[expected.cores, 3], [expected.runePages, 5]]) {
+      assert.ok(rows.every(([, , names]) => names.length === slots && new Set(names).size === slots));
+      assert.equal(new Set(rows.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+    }
+  }
+  assert.deepEqual(december17.rows[0].runePages[2][2], ["Electrocute", "Manaflow Band", "Transcendence", "Scorch", "Bone Plating"]);
+  assert.deepEqual(december17.rows[1].runePages.map(([, , names]) => names[2]), ["Tyrant", "Tyrant", "Cut Down"]);
+  assert.deepEqual(withBrand.getCurrentRankedRunePages("brand", "jungle"), []);
+
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
     ["akshan", "2026-12-13", ["19,49%", "13,46%", "4,57%"], ["35,68%", "22,92%", "3,8%"]],
@@ -914,6 +951,7 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
     assert.ok(resolve(kind, name).imageUrl?.endsWith(`/guide-${asset}-image.png`));
   }
   assert.deepEqual(resolve("runes", "Not a real rune"), { name: "Not a real rune", imageUrl: null });
+  assert.equal(resolve("runes", "Tyrant").imageUrl, icons["runes:tyrant"]);
   const guide = read("./[slug]/GuideClient.tsx");
   assert.match(guide, /<GuideAssetImage\s+scope="GuideClient\.rankedCoreItem"\s+src=\{item\.imageUrl\}/);
   assert.match(guide, /<GuideAssetImage\s+scope="GuideClient\.rankedRune"\s+src=\{rune\.imageUrl\}/);
