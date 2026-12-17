@@ -857,7 +857,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     }
   }
 
-  const rivenDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const varusViktorDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const rivenDecember17 = { ...varusViktorDecember17, rows: varusViktorDecember17.rows.slice(0, 17) };
   const tryndamereDecember17 = { ...rivenDecember17, rows: rivenDecember17.rows.slice(0, 15) };
   const yoneDecember17 = { ...tryndamereDecember17, rows: tryndamereDecember17.rows.slice(0, 13) };
   const ornnDecember17 = { ...yoneDecember17, rows: yoneDecember17.rows.slice(0, 10) };
@@ -1103,6 +1104,32 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.equal(withRiven.currentRankedCoreSnapshotEvidence[rivenKeys[i]], "confirmed");
     assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
     assert.deepEqual(withRiven.getCurrentRankedRunePages("riven", lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
+  }
+
+  const varusViktorKeys = ["varus|adc", "viktor|mid"];
+  assert.deepEqual(varusViktorDecember17.rows.slice(17).map(roleKey), varusViktorKeys);
+  const withVarusViktor = await load(withVeigarEvidence, december16, varusViktorDecember17);
+  const outsideVarusViktor = (row) => !varusViktorKeys.includes(roleKey(row));
+  assert.deepEqual(withVarusViktor.currentRankedCoreSnapshots.filter(outsideVarusViktor),
+    withRiven.currentRankedCoreSnapshots.filter(outsideVarusViktor));
+  for (const [i, [champion, lane, cores, runePages]] of [
+    ["varus","adc",[[42.96,52.6,["Blade of the Ruined King","Guinsoo's Rageblade","Terminus"]],[6.78,50.4,["Guinsoo's Rageblade","Infinity Orb","Terminus"]],[6.75,53.7,["Statikk Shiv","Guinsoo's Rageblade","Terminus"]]],[[31.8,50.3,["Lethal Tempo","Brutal","Cut Down","Legend: Alacrity","Bone Plating"]],[27.4,51.1,["Lethal Tempo","Brutal","Cut Down","Legend: Bloodline","Bone Plating"]],[9.74,50.2,["Lethal Tempo","Brutal","Coup de Grace","Legend: Alacrity","Bone Plating"]]]],
+    ["viktor","mid",[[12.62,54.4,["Blackfire Torch","Liandry's Torment","Void Staff"]],[11.95,55.1,["Luden's Echo","Infinity Orb","Rabadon's Deathcap"]],[6.56,56.6,["Stormsurge","Infinity Orb","Lich Bane"]]],[[18.95,51.9,["Arcane Comet","Manaflow Band","Absolute Focus","Scorch","Cut Down"]],[15.32,51.6,["Electrocute","Empowered Attack","Chain Assault","Zombie Ward","Bone Plating"]],[9.41,52,["Electrocute","Axiom Arcanist","Absolute Focus","Gathering Storm","Legend: Haste"]]]],
+  ].entries()) {
+    const row = varusViktorDecember17.rows[i + 17];
+    assert.equal(row.statsUpdated, "2026-12-17");
+    assert.equal(row.source, `https://wrchina.gg/c/${champion}/`);
+    assert.deepEqual(row.cores, cores);
+    assert.deepEqual(row.runePages, runePages);
+    for (const sets of [cores, runePages]) {
+      assert.equal(new Set(sets.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+    }
+    const active = withVarusViktor.currentRankedCoreSnapshots.filter((entry) => roleKey(entry) === varusViktorKeys[i]);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-17");
+    assert.equal(withVarusViktor.currentRankedCoreSnapshotEvidence[varusViktorKeys[i]], "confirmed");
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+    assert.deepEqual(withVarusViktor.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
   for (const [champion, date, coreShares, runeShares] of [
