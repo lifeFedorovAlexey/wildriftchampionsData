@@ -1342,6 +1342,76 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "blitzcrank",
+      "lane": "support",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/?champ=10033",
+      "cores": [
+        [
+          23.39,
+          50.7,
+          [
+            "Bulwark of the Mountain",
+            "Radiant Virtue",
+            "Amaranth Twinguard"
+          ]
+        ],
+        [
+          8.76,
+          49.2,
+          [
+            "Bulwark of the Mountain",
+            "Yordle Trap",
+            "Warmog's Armor"
+          ]
+        ],
+        [
+          7.53,
+          47.7,
+          [
+            "Bulwark of the Mountain",
+            "Yordle Trap",
+            "Dead Man's Plate"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          44.15,
+          49.9,
+          [
+            "Ice Overlord",
+            "Courage of the Colossus",
+            "Second Wind",
+            "Unflinching",
+            "Hexflash"
+          ]
+        ],
+        [
+          9.68,
+          46.4,
+          [
+            "Ice Overlord",
+            "Hexflash",
+            "Celerity",
+            "Nimbus Cloak",
+            "Relentless Hunter"
+          ]
+        ],
+        [
+          8.14,
+          52.8,
+          [
+            "Ice Overlord",
+            "Courage of the Colossus",
+            "Second Wind",
+            "Unflinching",
+            "Transcendence"
+          ]
+        ]
+      ]
     }
   ]
 }

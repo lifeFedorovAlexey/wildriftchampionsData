@@ -857,7 +857,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     }
   }
 
-  const varusViktorDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const blitzDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const varusViktorDecember17 = { ...blitzDecember17, rows: blitzDecember17.rows.slice(0, 19) };
   const rivenDecember17 = { ...varusViktorDecember17, rows: varusViktorDecember17.rows.slice(0, 17) };
   const tryndamereDecember17 = { ...rivenDecember17, rows: rivenDecember17.rows.slice(0, 15) };
   const yoneDecember17 = { ...tryndamereDecember17, rows: tryndamereDecember17.rows.slice(0, 13) };
@@ -1130,6 +1131,31 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.equal(withVarusViktor.currentRankedCoreSnapshotEvidence[varusViktorKeys[i]], "confirmed");
     assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
     assert.deepEqual(withVarusViktor.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
+  }
+
+  const blitzKeys = ["blitzcrank|support"];
+  assert.deepEqual(blitzDecember17.rows.slice(19).map(roleKey), blitzKeys);
+  const withBlitz = await load(withVeigarEvidence, december16, blitzDecember17);
+  const outsideBlitz = (row) => !blitzKeys.includes(roleKey(row));
+  assert.deepEqual(withBlitz.currentRankedCoreSnapshots.filter(outsideBlitz),
+    withVarusViktor.currentRankedCoreSnapshots.filter(outsideBlitz));
+  for (const [i, [champion, lane, cores, runePages]] of [
+    ["blitzcrank","support",[[23.39,50.7,["Bulwark of the Mountain","Radiant Virtue","Amaranth Twinguard"]],[8.76,49.2,["Bulwark of the Mountain","Yordle Trap","Warmog's Armor"]],[7.53,47.7,["Bulwark of the Mountain","Yordle Trap","Dead Man's Plate"]]],[[44.15,49.9,["Ice Overlord","Courage of the Colossus","Second Wind","Unflinching","Hexflash"]],[9.68,46.4,["Ice Overlord","Hexflash","Celerity","Nimbus Cloak","Relentless Hunter"]],[8.14,52.8,["Ice Overlord","Courage of the Colossus","Second Wind","Unflinching","Transcendence"]]]],
+  ].entries()) {
+    const row = blitzDecember17.rows[i + 19];
+    assert.equal(row.statsUpdated, "2026-12-17");
+    assert.equal(row.source, "https://wrchina.gg/?champ=10033");
+    assert.deepEqual(row.cores, cores);
+    assert.deepEqual(row.runePages, runePages);
+    for (const sets of [cores, runePages]) {
+      assert.equal(new Set(sets.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+    }
+    const active = withBlitz.currentRankedCoreSnapshots.filter((entry) => roleKey(entry) === blitzKeys[i]);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-17");
+    assert.equal(withBlitz.currentRankedCoreSnapshotEvidence[blitzKeys[i]], "confirmed");
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+    assert.deepEqual(withBlitz.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
   for (const [champion, date, coreShares, runeShares] of [
