@@ -149,6 +149,287 @@
       ],
       "coresNote": "Excluded the 6.25% row that repeats the 39.7% item trio in another order; shares are not combined.",
       "runePagesNote": "The source label 凌弱 (Domination_lr.png) corresponds to Tyrant, not Mark of the Weak."
+    },
+    {
+      "champion": "wukong",
+      "lane": "top",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/wukong/",
+      "cores": [
+        [
+          7.05,
+          52.7,
+          [
+            "Sunfire Aegis",
+            "Divine Sunderer",
+            "Thornmail"
+          ]
+        ],
+        [
+          5.1,
+          54.7,
+          [
+            "Hollow Radiance",
+            "Divine Sunderer",
+            "Thornmail"
+          ]
+        ],
+        [
+          1.75,
+          54.2,
+          [
+            "Sunfire Aegis",
+            "Divine Sunderer",
+            "Unending Despair"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          31.47,
+          52.6,
+          [
+            "Grasp of the Undying",
+            "Unshakeable",
+            "Second Wind",
+            "Overgrowth",
+            "Sudden Impact"
+          ]
+        ],
+        [
+          15.07,
+          48.3,
+          [
+            "Grasp of the Undying",
+            "Demolish",
+            "Second Wind",
+            "Unflinching",
+            "Ixtali Seedjar"
+          ]
+        ],
+        [
+          10.11,
+          53.1,
+          [
+            "Grasp of the Undying",
+            "Demolish",
+            "Second Wind",
+            "Overgrowth",
+            "Sudden Impact"
+          ]
+        ]
+      ],
+      "coresNote": "Excluded the 5.75% and 2.44% permutations of the 7.05% trio; shares are not combined."
+    },
+    {
+      "champion": "wukong",
+      "lane": "jungle",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/wukong/",
+      "cores": [
+        [
+          20.26,
+          57.7,
+          [
+            "Trinity Force",
+            "Sundered Sky",
+            "Black Cleaver"
+          ]
+        ],
+        [
+          9.75,
+          49.5,
+          [
+            "Eclipse",
+            "Sundered Sky",
+            "Mortal Reminder"
+          ]
+        ],
+        [
+          5.82,
+          55.7,
+          [
+            "Sundered Sky",
+            "Divine Sunderer",
+            "Black Cleaver"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          23.32,
+          52,
+          [
+            "Phase Rush",
+            "Triumph",
+            "Last Stand",
+            "Legend: Haste",
+            "Transcendence"
+          ]
+        ],
+        [
+          12.83,
+          46.1,
+          [
+            "Conqueror",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Unflinching"
+          ]
+        ],
+        [
+          8.62,
+          49.3,
+          [
+            "Conqueror",
+            "Unshakeable",
+            "Second Wind",
+            "Unflinching",
+            "Sudden Impact"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "volibear",
+      "lane": "top",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/volibear/",
+      "cores": [
+        [
+          13.9,
+          54.8,
+          [
+            "Heartsteel",
+            "Statikk Shiv",
+            "Dusk and Dawn"
+          ]
+        ],
+        [
+          10.28,
+          56.1,
+          [
+            "Heartsteel",
+            "Hullbreaker",
+            "Unending Despair"
+          ]
+        ],
+        [
+          2.64,
+          53.5,
+          [
+            "Heartsteel",
+            "Thornmail",
+            "Divine Sunderer"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          21.18,
+          49.5,
+          [
+            "Grasp of the Undying",
+            "Demolish",
+            "Second Wind",
+            "Overgrowth",
+            "Last Stand"
+          ]
+        ],
+        [
+          16.15,
+          49.4,
+          [
+            "Grasp of the Undying",
+            "Battle Zeal",
+            "Last Stand",
+            "Legend: Alacrity",
+            "Second Wind"
+          ]
+        ],
+        [
+          15.6,
+          50.5,
+          [
+            "Grasp of the Undying",
+            "Demolish",
+            "Second Wind",
+            "Unflinching",
+            "Last Stand"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "volibear",
+      "lane": "jungle",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/volibear/",
+      "cores": [
+        [
+          15.3,
+          51.7,
+          [
+            "Dusk and Dawn",
+            "Guinsoo's Rageblade",
+            "Death's Dance"
+          ]
+        ],
+        [
+          4.58,
+          53.4,
+          [
+            "Statikk Shiv",
+            "Dusk and Dawn",
+            "Riftmaker"
+          ]
+        ],
+        [
+          4.25,
+          49.6,
+          [
+            "Dusk and Dawn",
+            "Navori Quickblades",
+            "Hullbreaker"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          24.42,
+          48,
+          [
+            "Grasp of the Undying",
+            "Triumph",
+            "Last Stand",
+            "Legend: Haste",
+            "Overgrowth"
+          ]
+        ],
+        [
+          8.99,
+          48.2,
+          [
+            "Lethal Tempo",
+            "Courage of the Colossus",
+            "Second Wind",
+            "Unflinching",
+            "Last Stand"
+          ]
+        ],
+        [
+          8.35,
+          52.9,
+          [
+            "Grasp of the Undying",
+            "Unshakeable",
+            "Second Wind",
+            "Unflinching",
+            "Celerity"
+          ]
+        ]
+      ]
     }
   ]
 }
