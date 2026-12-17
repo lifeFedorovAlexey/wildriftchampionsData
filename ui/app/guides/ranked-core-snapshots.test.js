@@ -857,7 +857,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     }
   }
 
-  const shenDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const ornnDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const shenDecember17 = { ...ornnDecember17, rows: ornnDecember17.rows.slice(0, 8) };
   const allDecember17 = { ...shenDecember17, rows: shenDecember17.rows.slice(0, 6) };
   const december17 = { ...allDecember17, rows: allDecember17.rows.slice(0, 2) };
   assert.deepEqual(
@@ -971,6 +972,53 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     const shareLabel = (share) => String(share).replace(".", ",") + "%";
     assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
     assert.deepEqual(withShen.getCurrentRankedRunePages("shen", row.lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
+  }
+
+  const ornnKeys = ["ornn|top", "ornn|support"];
+  assert.deepEqual(ornnDecember17.rows.slice(8).map(roleKey), ornnKeys);
+  const withOrnn = await load(withVeigarEvidence, december16, ornnDecember17);
+  const outsideOrnn = (row) => !ornnKeys.includes(roleKey(row));
+  assert.deepEqual(withOrnn.currentRankedCoreSnapshots.filter(outsideOrnn),
+    withShen.currentRankedCoreSnapshots.filter(outsideOrnn));
+  for (const [i, expected] of [
+    [
+      [
+        [20.65,55.9,["Heartsteel","Sunfire Aegis","Thornmail"]],
+        [8.52,57.4,["Sunfire Aegis","Radiant Virtue","Warmog's Armor"]],
+        [2.72,51.1,["Heartsteel","Sunfire Aegis","Kaenic Rookern"]],
+      ],
+      [
+        [35.43,50,["Grasp of the Undying","Courage of the Colossus","Second Wind","Overgrowth","Nimbus Cloak"]],
+        [17.45,50.8,["Grasp of the Undying","Demolish","Bone Plating","Overgrowth","Transcendence"]],
+        [5.96,49.6,["Grasp of the Undying","Demolish","Second Wind","Overgrowth","Ixtali Seedjar"]],
+      ],
+    ],
+    [
+      [
+        [18.73,53.5,["Bulwark of the Mountain","Warmog's Armor","Radiant Virtue"]],
+        [8.26,49.2,["Bulwark of the Mountain","Heartsteel","Sunfire Aegis"]],
+        [5.89,49.2,["Bulwark of the Mountain","Heartsteel","Hollow Radiance"]],
+      ],
+      [
+        [21.5,48.7,["Ice Overlord","Unshakeable","Second Wind","Overgrowth","Relentless Hunter"]],
+        [9.52,44.3,["Ice Overlord","Unshakeable","Second Wind","Overgrowth","Nimbus Cloak"]],
+        [9.4,54.1,["Ice Overlord","Font of Life","Second Wind","Unflinching","Transcendence"]],
+      ],
+    ],
+  ].entries()) {
+    const [cores, runePages] = expected;
+    const row = ornnDecember17.rows[i + 8];
+    assert.equal(row.statsUpdated, "2026-12-17");
+    assert.equal(row.source, "https://wrchina.gg/c/ornn/");
+    assert.deepEqual(row.cores, cores);
+    assert.deepEqual(row.runePages, runePages);
+    const active = withOrnn.currentRankedCoreSnapshots.filter((entry) => roleKey(entry) === ornnKeys[i]);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-17");
+    assert.equal(withOrnn.currentRankedCoreSnapshotEvidence[ornnKeys[i]], "confirmed");
+    const shareLabel = (share) => String(share).replace(".", ",") + "%";
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+    assert.deepEqual(withOrnn.getCurrentRankedRunePages("ornn", row.lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
   for (const [champion, date, coreShares, runeShares] of [
