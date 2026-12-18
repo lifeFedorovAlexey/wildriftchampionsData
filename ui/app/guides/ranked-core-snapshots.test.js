@@ -1186,7 +1186,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.deepEqual(withKalista.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
-  const threshCaitlynDecember18 = JSON.parse(read("./ranked-core-evidence-2026-12-18.json"));
+  const jinxAsheDecember18 = JSON.parse(read("./ranked-core-evidence-2026-12-18.json"));
+  const threshCaitlynDecember18 = { ...jinxAsheDecember18, rows: jinxAsheDecember18.rows.slice(0, 9) };
   const zedMorganaDecember18 = { ...threshCaitlynDecember18, rows: threshCaitlynDecember18.rows.slice(0, 7) };
   const jannaRammusDecember18 = { ...zedMorganaDecember18, rows: zedMorganaDecember18.rows.slice(0, 3) };
   const december18 = { ...jannaRammusDecember18, rows: jannaRammusDecember18.rows.slice(0, 1) };
@@ -1296,6 +1297,32 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.equal(withThreshCaitlyn.currentRankedCoreSnapshotEvidence[threshCaitlynKeys[i]], "confirmed");
     assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
     assert.deepEqual(withThreshCaitlyn.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
+  }
+
+  const jinxAsheKeys = ["jinx|adc", "ashe|adc"];
+  assert.deepEqual(jinxAsheDecember18.rows.slice(9).map(roleKey), jinxAsheKeys);
+  const withJinxAshe = await load(withVeigarEvidence, december16, kalistaDecember17, jinxAsheDecember18);
+  const outsideJinxAshe = (row) => !jinxAsheKeys.includes(roleKey(row));
+  assert.deepEqual(withJinxAshe.currentRankedCoreSnapshots.filter(outsideJinxAshe),
+    withThreshCaitlyn.currentRankedCoreSnapshots.filter(outsideJinxAshe));
+  for (const [i, [champion, lane, cores, runePages]] of [
+    ["jinx","adc",[[9.86,52.8,["Yun Tal Wildarrows","Infinity Edge","Runaan's Hurricane"]],[8.84,52.5,["The Collector","Yun Tal Wildarrows","Lord Dominik's Regards"]],[7.93,53.4,["The Collector","Stormrazor","Infinity Edge"]]],[[44.88,48,["Lethal Tempo","Brutal","Cut Down","Legend: Bloodline","Bone Plating"]],[24.96,48.6,["Lethal Tempo","Brutal","Coup de Grace","Legend: Alacrity","Nimbus Cloak"]],[9.06,49.4,["Lethal Tempo","Brutal","Cut Down","Legend: Alacrity","Bone Plating"]]]],
+    ["ashe","adc",[[16.11,55.2,["Stormrazor","Yun Tal Wildarrows","Infinity Edge"]],[8.07,53.3,["Kraken Slayer","Blade of the Ruined King","Guinsoo's Rageblade"]],[7.77,55.1,["Kraken Slayer","Stormrazor","Lord Dominik's Regards"]]],[[57.61,50.8,["Lethal Tempo","Brutal","Cut Down","Legend: Bloodline","Bone Plating"]],[29.39,50.4,["Lethal Tempo","Brutal","Cut Down","Legend: Alacrity","Bone Plating"]],[1.41,49.4,["Lethal Tempo","Brutal","Cut Down","Legend: Alacrity","Zombie Ward"]]]],
+  ].entries()) {
+    const row = jinxAsheDecember18.rows[i + 9];
+    assert.equal(row.statsUpdated, "2026-12-18");
+    assert.equal(row.source, `https://wrchina.gg/c/${champion}/`);
+    assert.deepEqual(row.cores, cores);
+    assert.deepEqual(row.runePages, runePages);
+    for (const sets of [cores, runePages]) {
+      assert.equal(new Set(sets.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+    }
+    const active = withJinxAshe.currentRankedCoreSnapshots.filter((entry) => roleKey(entry) === jinxAsheKeys[i]);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-18");
+    assert.equal(withJinxAshe.currentRankedCoreSnapshotEvidence[jinxAsheKeys[i]], "confirmed");
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+    assert.deepEqual(withJinxAshe.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
   for (const [champion, date, coreShares, runeShares] of [
