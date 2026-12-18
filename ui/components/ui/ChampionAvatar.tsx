@@ -1,10 +1,11 @@
 "use client";
 
 import type { KeyboardEventHandler } from "react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 
 import { ensureLocalAssetSrc } from "@/lib/asset-safety";
+import { trimChampionAvatarSrcSet } from "@/lib/champion-avatar-srcset.js";
 import styles from "./ChampionAvatar.module.css";
 
 type ChampionAvatarProps = {
@@ -81,7 +82,7 @@ export default function ChampionAvatar({
     className,
   );
 
-  const sizes = `(max-width: 768px) ${mobileSize}px, ${desktopSize}px`;
+  const sizes = `(min-width: 768px) ${desktopSize}px, ${mobileSize}px`;
   const requestedSize = Math.max(mobileSize, desktopSize);
   const safeSrc = withRequestedIconSize(
     ensureLocalAssetSrc("ChampionAvatar", src),
@@ -89,21 +90,27 @@ export default function ChampionAvatar({
   );
   const isWrApiAsset = Boolean(safeSrc && safeSrc.startsWith("/wr-api/"));
 
-  const content = safeSrc ? (
-    <Image
-      src={safeSrc}
-      alt={alt || name}
-      title={title}
-      width={requestedSize}
-      height={requestedSize}
-      sizes={sizes}
-      loading={loading}
-      fetchPriority={fetchPriority}
-      decoding={decoding}
-      unoptimized={isWrApiAsset}
-      className={cx(styles.image, imageClassName)}
-    />
-  ) : (
+  const image = safeSrc ? getImageProps({
+    src: safeSrc,
+    alt: alt || name,
+    title,
+    width: requestedSize,
+    height: requestedSize,
+    sizes,
+    loading,
+    fetchPriority,
+    decoding,
+    unoptimized: isWrApiAsset,
+    className: cx(styles.image, imageClassName),
+  }).props : null;
+  const renderImage = ({ src, srcSet, alt, ...props }: NonNullable<typeof image>) => {
+    const trimmed = trimChampionAvatarSrcSet(src, srcSet, mobileSize, desktopSize);
+    // Next still generates all the optimized URLs; only the size candidates are scoped.
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img {...props} alt={alt} srcSet={trimmed.srcSet} src={trimmed.src} />;
+  };
+
+  const content = image ? renderImage(image) : (
     <span className={cx(styles.fallback, fallbackClassName)} aria-hidden="true" title={title}>
       {name.slice(0, 1)}
     </span>
