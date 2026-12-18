@@ -82,8 +82,19 @@ const nextConfig: NextConfig = {
       : storageRemotePatterns,
   },
 
+  async redirects() {
+    // Match only legacy aliases; the destinations are in the public sitemap.
+    return [
+      { source: "/guides/nunu", destination: "/guides/nunu-and-willump", permanent: true },
+      { source: "/guides/leesin", destination: "/guides/lee-sin", permanent: true },
+      { source: "/guides/masteryi", destination: "/guides/master-yi", permanent: true },
+      { source: "/guides/twistedfate", destination: "/guides/twisted-fate", permanent: true },
+    ];
+  },
+
   async rewrites() {
     return [
+      { source: "/icon.svg", destination: "/favicon.svg" },
       {
         source: "/wr-api/:path*",
         destination: `${apiProxyTarget}/:path*`,
