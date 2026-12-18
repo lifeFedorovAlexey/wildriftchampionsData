@@ -637,6 +637,146 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "jinx",
+      "lane": "adc",
+      "statsUpdated": "2026-12-18",
+      "source": "https://wrchina.gg/c/jinx/",
+      "cores": [
+        [
+          9.86,
+          52.8,
+          [
+            "Yun Tal Wildarrows",
+            "Infinity Edge",
+            "Runaan's Hurricane"
+          ]
+        ],
+        [
+          8.84,
+          52.5,
+          [
+            "The Collector",
+            "Yun Tal Wildarrows",
+            "Lord Dominik's Regards"
+          ]
+        ],
+        [
+          7.93,
+          53.4,
+          [
+            "The Collector",
+            "Stormrazor",
+            "Infinity Edge"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          44.88,
+          48,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Bone Plating"
+          ]
+        ],
+        [
+          24.96,
+          48.6,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Coup de Grace",
+            "Legend: Alacrity",
+            "Nimbus Cloak"
+          ]
+        ],
+        [
+          9.06,
+          49.4,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "ashe",
+      "lane": "adc",
+      "statsUpdated": "2026-12-18",
+      "source": "https://wrchina.gg/c/ashe/",
+      "cores": [
+        [
+          16.11,
+          55.2,
+          [
+            "Stormrazor",
+            "Yun Tal Wildarrows",
+            "Infinity Edge"
+          ]
+        ],
+        [
+          8.07,
+          53.3,
+          [
+            "Kraken Slayer",
+            "Blade of the Ruined King",
+            "Guinsoo's Rageblade"
+          ]
+        ],
+        [
+          7.77,
+          55.1,
+          [
+            "Kraken Slayer",
+            "Stormrazor",
+            "Lord Dominik's Regards"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          57.61,
+          50.8,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Bone Plating"
+          ]
+        ],
+        [
+          29.39,
+          50.4,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Bone Plating"
+          ]
+        ],
+        [
+          1.41,
+          49.4,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Zombie Ward"
+          ]
+        ]
+      ]
     }
   ]
 }
