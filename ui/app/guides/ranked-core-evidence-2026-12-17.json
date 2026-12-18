@@ -1412,6 +1412,146 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "kalista",
+      "lane": "top",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/kalista/",
+      "cores": [
+        [
+          37.95,
+          56.3,
+          [
+            "Blade of the Ruined King",
+            "Guinsoo's Rageblade",
+            "Runaan's Hurricane"
+          ]
+        ],
+        [
+          11.11,
+          55.4,
+          [
+            "Blade of the Ruined King",
+            "Guinsoo's Rageblade",
+            "Terminus"
+          ]
+        ],
+        [
+          2.55,
+          55.6,
+          [
+            "Blade of the Ruined King",
+            "Runaan's Hurricane",
+            "Terminus"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          33.79,
+          50.6,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Bone Plating"
+          ]
+        ],
+        [
+          30.74,
+          52.1,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Bone Plating"
+          ]
+        ],
+        [
+          10.17,
+          51.2,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Last Stand",
+            "Legend: Alacrity",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "kalista",
+      "lane": "adc",
+      "statsUpdated": "2026-12-17",
+      "source": "https://wrchina.gg/c/kalista/",
+      "cores": [
+        [
+          38.04,
+          52.8,
+          [
+            "Blade of the Ruined King",
+            "Guinsoo's Rageblade",
+            "Runaan's Hurricane"
+          ]
+        ],
+        [
+          19.95,
+          51.9,
+          [
+            "Blade of the Ruined King",
+            "Guinsoo's Rageblade",
+            "Terminus"
+          ]
+        ],
+        [
+          2.75,
+          51.5,
+          [
+            "Blade of the Ruined King",
+            "Runaan's Hurricane",
+            "Terminus"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          44.12,
+          47.7,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Bone Plating"
+          ]
+        ],
+        [
+          37.36,
+          48.8,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Bone Plating"
+          ]
+        ],
+        [
+          6.32,
+          50,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Coup de Grace",
+            "Legend: Alacrity",
+            "Bone Plating"
+          ]
+        ]
+      ]
     }
   ]
 }

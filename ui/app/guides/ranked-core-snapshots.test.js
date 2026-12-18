@@ -857,7 +857,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     }
   }
 
-  const blitzDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const kalistaDecember17 = JSON.parse(read("./ranked-core-evidence-2026-12-17.json"));
+  const blitzDecember17 = { ...kalistaDecember17, rows: kalistaDecember17.rows.slice(0, 20) };
   const varusViktorDecember17 = { ...blitzDecember17, rows: blitzDecember17.rows.slice(0, 19) };
   const rivenDecember17 = { ...varusViktorDecember17, rows: varusViktorDecember17.rows.slice(0, 17) };
   const tryndamereDecember17 = { ...rivenDecember17, rows: rivenDecember17.rows.slice(0, 15) };
@@ -1156,6 +1157,32 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.equal(withBlitz.currentRankedCoreSnapshotEvidence[blitzKeys[i]], "confirmed");
     assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
     assert.deepEqual(withBlitz.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
+  }
+
+  const kalistaKeys = ["kalista|top", "kalista|adc"];
+  assert.deepEqual(kalistaDecember17.rows.slice(20).map(roleKey), kalistaKeys);
+  const withKalista = await load(withVeigarEvidence, december16, kalistaDecember17);
+  const outsideKalista = (row) => !kalistaKeys.includes(roleKey(row));
+  assert.deepEqual(withKalista.currentRankedCoreSnapshots.filter(outsideKalista),
+    withBlitz.currentRankedCoreSnapshots.filter(outsideKalista));
+  for (const [i, [champion, lane, cores, runePages]] of [
+    ["kalista","top",[[37.95,56.3,["Blade of the Ruined King","Guinsoo's Rageblade","Runaan's Hurricane"]],[11.11,55.4,["Blade of the Ruined King","Guinsoo's Rageblade","Terminus"]],[2.55,55.6,["Blade of the Ruined King","Runaan's Hurricane","Terminus"]]],[[33.79,50.6,["Lethal Tempo","Brutal","Cut Down","Legend: Alacrity","Bone Plating"]],[30.74,52.1,["Lethal Tempo","Brutal","Cut Down","Legend: Bloodline","Bone Plating"]],[10.17,51.2,["Lethal Tempo","Brutal","Last Stand","Legend: Alacrity","Bone Plating"]]]],
+    ["kalista","adc",[[38.04,52.8,["Blade of the Ruined King","Guinsoo's Rageblade","Runaan's Hurricane"]],[19.95,51.9,["Blade of the Ruined King","Guinsoo's Rageblade","Terminus"]],[2.75,51.5,["Blade of the Ruined King","Runaan's Hurricane","Terminus"]]],[[44.12,47.7,["Lethal Tempo","Brutal","Cut Down","Legend: Bloodline","Bone Plating"]],[37.36,48.8,["Lethal Tempo","Brutal","Cut Down","Legend: Alacrity","Bone Plating"]],[6.32,50,["Lethal Tempo","Brutal","Coup de Grace","Legend: Alacrity","Bone Plating"]]]],
+  ].entries()) {
+    const row = kalistaDecember17.rows[i + 20];
+    assert.equal(row.statsUpdated, "2026-12-17");
+    assert.equal(row.source, "https://wrchina.gg/c/kalista/");
+    assert.deepEqual(row.cores, cores);
+    assert.deepEqual(row.runePages, runePages);
+    for (const sets of [cores, runePages]) {
+      assert.equal(new Set(sets.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+    }
+    const active = withKalista.currentRankedCoreSnapshots.filter((entry) => roleKey(entry) === kalistaKeys[i]);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-17");
+    assert.equal(withKalista.currentRankedCoreSnapshotEvidence[kalistaKeys[i]], "confirmed");
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+    assert.deepEqual(withKalista.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
   for (const [champion, date, coreShares, runeShares] of [
