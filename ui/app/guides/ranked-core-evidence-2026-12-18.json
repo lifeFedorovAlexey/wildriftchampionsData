@@ -77,6 +77,146 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "janna",
+      "lane": "support",
+      "statsUpdated": "2026-12-18",
+      "source": "https://wrchina.gg/c/janna/",
+      "cores": [
+        [
+          13.89,
+          53.9,
+          [
+            "Black Mist Scythe",
+            "Ardent Censer",
+            "Harmonic Echo"
+          ]
+        ],
+        [
+          12.39,
+          53.4,
+          [
+            "Black Mist Scythe",
+            "Diadem of Songs",
+            "Ardent Censer"
+          ]
+        ],
+        [
+          11.31,
+          50.6,
+          [
+            "Bulwark of the Mountain",
+            "Ardent Censer",
+            "Harmonic Echo"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          29.92,
+          51.9,
+          [
+            "Summon Aery",
+            "Font of Life",
+            "Bone Plating",
+            "Revitalize",
+            "Transcendence"
+          ]
+        ],
+        [
+          12.21,
+          49.3,
+          [
+            "Ice Overlord",
+            "Font of Life",
+            "Bone Plating",
+            "Revitalize",
+            "Transcendence"
+          ]
+        ],
+        [
+          11.92,
+          50,
+          [
+            "Summon Aery",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Bone Plating"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "rammus",
+      "lane": "jungle",
+      "statsUpdated": "2026-12-18",
+      "source": "https://wrchina.gg/c/rammus/",
+      "cores": [
+        [
+          18.34,
+          60.6,
+          [
+            "Thornmail",
+            "Dawnshroud",
+            "Iceborn Gauntlet"
+          ]
+        ],
+        [
+          17.41,
+          60.9,
+          [
+            "Thornmail",
+            "Iceborn Gauntlet",
+            "Amaranth Twinguard"
+          ]
+        ],
+        [
+          7.37,
+          62.5,
+          [
+            "Thornmail",
+            "Frozen Heart",
+            "Amaranth Twinguard"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          45.11,
+          56,
+          [
+            "Ice Overlord",
+            "Unshakeable",
+            "Second Wind",
+            "Unflinching",
+            "Celerity"
+          ]
+        ],
+        [
+          29.89,
+          55.7,
+          [
+            "Ice Overlord",
+            "Unshakeable",
+            "Second Wind",
+            "Overgrowth",
+            "Celerity"
+          ]
+        ],
+        [
+          5.14,
+          51.3,
+          [
+            "Ice Overlord",
+            "Unshakeable",
+            "Bone Plating",
+            "Overgrowth",
+            "Triumph"
+          ]
+        ]
+      ]
     }
   ]
 }
