@@ -1186,7 +1186,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.deepEqual(withKalista.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
-  const december18 = JSON.parse(read("./ranked-core-evidence-2026-12-18.json"));
+  const jannaRammusDecember18 = JSON.parse(read("./ranked-core-evidence-2026-12-18.json"));
+  const december18 = { ...jannaRammusDecember18, rows: jannaRammusDecember18.rows.slice(0, 1) };
   assert.equal(december18.checkedOn, "2026-12-18");
   assert.deepEqual(december18.rows.map(roleKey), ["reksai|jungle"]);
   const [rek] = december18.rows;
@@ -1213,6 +1214,33 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
   assert.deepEqual(withRek.getCurrentRankedRunePages("reksai", "jungle"),
     expectedRekRunes.map(([share, , names]) => [shareLabel(share), names]));
   assert.deepEqual(withRek.getCurrentRankedRunePages("reksai", "top"), []);
+
+  const updatedKeys = ["janna|support", "rammus|jungle"];
+  assert.deepEqual(jannaRammusDecember18.rows.slice(1).map(roleKey), updatedKeys);
+  const withJannaRammus = await load(withVeigarEvidence, december16, kalistaDecember17, jannaRammusDecember18);
+  const untouched = (row) => !updatedKeys.includes(roleKey(row));
+  assert.deepEqual(withJannaRammus.currentRankedCoreSnapshots.filter(untouched),
+    withRek.currentRankedCoreSnapshots.filter(untouched));
+  for (const [i, [champion, lane, cores, runePages]] of [
+    ["janna","support",[[13.89,53.9,["Black Mist Scythe","Ardent Censer","Harmonic Echo"]],[12.39,53.4,["Black Mist Scythe","Diadem of Songs","Ardent Censer"]],[11.31,50.6,["Bulwark of the Mountain","Ardent Censer","Harmonic Echo"]]],[[29.92,51.9,["Summon Aery","Font of Life","Bone Plating","Revitalize","Transcendence"]],[12.21,49.3,["Ice Overlord","Font of Life","Bone Plating","Revitalize","Transcendence"]],[11.92,50,["Summon Aery","Manaflow Band","Transcendence","Scorch","Bone Plating"]]]],
+    ["rammus","jungle",[[18.34,60.6,["Thornmail","Dawnshroud","Iceborn Gauntlet"]],[17.41,60.9,["Thornmail","Iceborn Gauntlet","Amaranth Twinguard"]],[7.37,62.5,["Thornmail","Frozen Heart","Amaranth Twinguard"]]],[[45.11,56,["Ice Overlord","Unshakeable","Second Wind","Unflinching","Celerity"]],[29.89,55.7,["Ice Overlord","Unshakeable","Second Wind","Overgrowth","Celerity"]],[5.14,51.3,["Ice Overlord","Unshakeable","Bone Plating","Overgrowth","Triumph"]]]],
+  ].entries()) {
+    const row = jannaRammusDecember18.rows[i + 1];
+    assert.equal(row.statsUpdated, "2026-12-18");
+    assert.equal(row.source, `https://wrchina.gg/c/${champion}/`);
+    assert.deepEqual(row.cores, cores);
+    assert.deepEqual(row.runePages, runePages);
+    for (const sets of [cores, runePages]) {
+      assert.equal(new Set(sets.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+    }
+    const active = withJannaRammus.currentRankedCoreSnapshots.filter((entry) => roleKey(entry) === updatedKeys[i]);
+    assert.equal(withRek.currentRankedCoreSnapshots.find((entry) => roleKey(entry) === updatedKeys[i])?.date, "2026-12-13");
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-18");
+    assert.equal(withJannaRammus.currentRankedCoreSnapshotEvidence[updatedKeys[i]], "confirmed");
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+    assert.deepEqual(withJannaRammus.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
+  }
 
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
