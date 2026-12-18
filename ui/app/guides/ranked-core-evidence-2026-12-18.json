@@ -1,0 +1,82 @@
+{
+  "patch": "7.3h",
+  "region": "China",
+  "rank": "Diamond+",
+  "rankedMode": "Ranked",
+  "matchWindowVerified": false,
+  "fullBuildSharesVerified": false,
+  "checkedOn": "2026-12-18",
+  "sourceNote": "Dated champion ranked build section, explicit role and active rank. Top-player screenshots excluded. Cores and rune pages are independent aggregates.",
+  "rows": [
+    {
+      "champion": "reksai",
+      "lane": "jungle",
+      "statsUpdated": "2026-12-18",
+      "source": "https://wrchina.gg/c/reksai/",
+      "cores": [
+        [
+          13.04,
+          54.3,
+          [
+            "The Collector",
+            "Lord Dominik's Regards",
+            "Infinity Edge"
+          ]
+        ],
+        [
+          9.8,
+          52.7,
+          [
+            "Trinity Force",
+            "Stridebreaker",
+            "Black Cleaver"
+          ]
+        ],
+        [
+          9.48,
+          55.5,
+          [
+            "The Collector",
+            "Mortal Reminder",
+            "Infinity Edge"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          28.31,
+          51.4,
+          [
+            "Conqueror",
+            "Sudden Impact",
+            "Chain Assault",
+            "Eyeball Collection",
+            "Legend: Alacrity"
+          ]
+        ],
+        [
+          15.83,
+          49,
+          [
+            "Conqueror",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Alacrity",
+            "Eyeball Collection"
+          ]
+        ],
+        [
+          11.73,
+          49,
+          [
+            "Conqueror",
+            "Sudden Impact",
+            "Chain Assault",
+            "Eyeball Collection",
+            "Absolute Focus"
+          ]
+        ]
+      ]
+    }
+  ]
+}

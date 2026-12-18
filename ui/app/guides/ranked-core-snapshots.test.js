@@ -681,12 +681,13 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
   }
   const { stripTypeScriptTypes } = await import("node:module");
   const src = read("./ranked-core-snapshots.ts");
-  const load = async (newData, nextData = { rows: [] }, laterData = { rows: [] }) => {
+  const load = async (newData, nextData = { rows: [] }, laterData = { rows: [] }, latestData = { rows: [] }) => {
     const js = stripTypeScriptTypes(src
       .replace(/^import december13Evidence .*;$/m, () => "const december13Evidence = " + JSON.stringify(oldData) + ";")
       .replace(/^import december15Evidence .*;$/m, () => "const december15Evidence = " + JSON.stringify(newData) + ";")
       .replace(/^import december16Evidence .*;$/m, () => "const december16Evidence = " + JSON.stringify(nextData) + ";")
-      .replace(/^import december17Evidence .*;$/m, () => "const december17Evidence = " + JSON.stringify(laterData) + ";"));
+      .replace(/^import december17Evidence .*;$/m, () => "const december17Evidence = " + JSON.stringify(laterData) + ";")
+      .replace(/^import december18Evidence .*;$/m, () => "const december18Evidence = " + JSON.stringify(latestData) + ";"));
     return import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
   };
   const current = await load({ rows: leonaRows });
@@ -1185,6 +1186,34 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.deepEqual(withKalista.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
+  const december18 = JSON.parse(read("./ranked-core-evidence-2026-12-18.json"));
+  assert.equal(december18.checkedOn, "2026-12-18");
+  assert.deepEqual(december18.rows.map(roleKey), ["reksai|jungle"]);
+  const [rek] = december18.rows;
+  assert.equal(rek.statsUpdated, "2026-12-18");
+  assert.equal(rek.source, "https://wrchina.gg/c/reksai/");
+  const [expectedRekCores, expectedRekRunes] = [[[13.04,54.3,["The Collector","Lord Dominik's Regards","Infinity Edge"]],[9.8,52.7,["Trinity Force","Stridebreaker","Black Cleaver"]],[9.48,55.5,["The Collector","Mortal Reminder","Infinity Edge"]]],[[28.31,51.4,["Conqueror","Sudden Impact","Chain Assault","Eyeball Collection","Legend: Alacrity"]],[15.83,49,["Conqueror","Battle Zeal","Cut Down","Legend: Alacrity","Eyeball Collection"]],[11.73,49,["Conqueror","Sudden Impact","Chain Assault","Eyeball Collection","Absolute Focus"]]]];
+  assert.deepEqual(rek.cores, expectedRekCores);
+  assert.deepEqual(rek.runePages, expectedRekRunes);
+  for (const sets of [expectedRekCores, expectedRekRunes]) {
+    assert.equal(new Set(sets.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+  }
+  const isRek = (row) => roleKey(row) === "reksai|jungle";
+  const withRek = await load(withVeigarEvidence, december16, kalistaDecember17, december18);
+  assert.deepEqual(withRek.currentRankedCoreSnapshots.filter((row) => !isRek(row)),
+    withKalista.currentRankedCoreSnapshots.filter((row) => !isRek(row)));
+  assert.equal(withKalista.currentRankedCoreSnapshots.find(isRek)?.date, "2026-12-13");
+  assert.deepEqual(withKalista.getCurrentRankedRunePages("reksai", "jungle").map(([share]) => share), ["16,1%", "16%"]);
+  const activeRek = withRek.currentRankedCoreSnapshots.filter(isRek);
+  assert.equal(activeRek.length, 1);
+  assert.equal(activeRek[0].date, "2026-12-18");
+  assert.equal(withRek.currentRankedCoreSnapshotEvidence["reksai|jungle"], "confirmed");
+  assert.deepEqual(activeRek[0].cores.map(([share, names]) => [share, names]),
+    expectedRekCores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+  assert.deepEqual(withRek.getCurrentRankedRunePages("reksai", "jungle"),
+    expectedRekRunes.map(([share, , names]) => [shareLabel(share), names]));
+  assert.deepEqual(withRek.getCurrentRankedRunePages("reksai", "top"), []);
+
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
     ["akshan", "2026-12-13", ["19,49%", "13,46%", "4,57%"], ["35,68%", "22,92%", "3,8%"]],
@@ -1245,6 +1274,7 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
     ["runes", "Triumph", "rune-triumph"],
     ["items", "Malignance", "item-malignance"],
     ["runes", "Cut Down", "rune-cut-down"],
+    ["runes", "Battle Zeal", "rune-battle-zeal"],
     ["runes", "First Strike", "rune-first-strike"],
     ["runes", "Manaflow Band", "rune-manaflow-band"],
     ["runes", "Scorch", "rune-scorch"],
