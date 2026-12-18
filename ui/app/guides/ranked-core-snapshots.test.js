@@ -1186,7 +1186,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.deepEqual(withKalista.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
-  const zedMorganaDecember18 = JSON.parse(read("./ranked-core-evidence-2026-12-18.json"));
+  const threshCaitlynDecember18 = JSON.parse(read("./ranked-core-evidence-2026-12-18.json"));
+  const zedMorganaDecember18 = { ...threshCaitlynDecember18, rows: threshCaitlynDecember18.rows.slice(0, 7) };
   const jannaRammusDecember18 = { ...zedMorganaDecember18, rows: zedMorganaDecember18.rows.slice(0, 3) };
   const december18 = { ...jannaRammusDecember18, rows: jannaRammusDecember18.rows.slice(0, 1) };
   assert.equal(december18.checkedOn, "2026-12-18");
@@ -1271,6 +1272,32 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.deepEqual(withZedMorgana.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
+  const threshCaitlynKeys = ["thresh|support", "caitlyn|adc"];
+  assert.deepEqual(threshCaitlynDecember18.rows.slice(7).map(roleKey), threshCaitlynKeys);
+  const withThreshCaitlyn = await load(withVeigarEvidence, december16, kalistaDecember17, threshCaitlynDecember18);
+  const outsideThreshCaitlyn = (row) => !threshCaitlynKeys.includes(roleKey(row));
+  assert.deepEqual(withThreshCaitlyn.currentRankedCoreSnapshots.filter(outsideThreshCaitlyn),
+    withZedMorgana.currentRankedCoreSnapshots.filter(outsideThreshCaitlyn));
+  for (const [i, [champion, lane, cores, runePages]] of [
+    ["thresh","support",[[21.21,46.8,["Bulwark of the Mountain","Zeke's Convergence","Amaranth Twinguard"]],[5.23,47.4,["Bulwark of the Mountain","Zeke's Convergence","Frozen Heart"]],[4.96,50,["Bulwark of the Mountain","Zeke's Convergence","Thornmail"]]],[[37.85,51.2,["Ice Overlord","Courage of the Colossus","Bone Plating","Unflinching","Transcendence"]],[18.43,51.3,["Ice Overlord","Unshakeable","Bone Plating","Unflinching","Transcendence"]],[7.02,50.6,["Ice Overlord","Unshakeable","Bone Plating","Unflinching","Hexflash"]]]],
+    ["caitlyn","adc",[[16.18,53.5,["The Collector","Hexoptics C44","Infinity Edge"]],[6.96,54,["Yun Tal Wildarrows","Hexoptics C44","Infinity Edge"]],[6.86,50.5,["The Collector","Stormrazor","Mortal Reminder"]]],[[20.07,49.7,["Fleet Footwork","Brutal","Cut Down","Legend: Bloodline","Nimbus Cloak"]],[16.12,49,["Lethal Tempo","Brutal","Cut Down","Legend: Bloodline","Absolute Focus"]],[13.59,48.2,["Lethal Tempo","Brutal","Cut Down","Legend: Bloodline","Bone Plating"]]]],
+  ].entries()) {
+    const row = threshCaitlynDecember18.rows[i + 7];
+    assert.equal(row.statsUpdated, "2026-12-18");
+    assert.equal(row.source, `https://wrchina.gg/c/${champion}/`);
+    assert.deepEqual(row.cores, cores);
+    assert.deepEqual(row.runePages, runePages);
+    for (const sets of [cores, runePages]) {
+      assert.equal(new Set(sets.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+    }
+    const active = withThreshCaitlyn.currentRankedCoreSnapshots.filter((entry) => roleKey(entry) === threshCaitlynKeys[i]);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-18");
+    assert.equal(withThreshCaitlyn.currentRankedCoreSnapshotEvidence[threshCaitlynKeys[i]], "confirmed");
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+    assert.deepEqual(withThreshCaitlyn.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
+  }
+
   for (const [champion, date, coreShares, runeShares] of [
     ["mel", "2026-12-15", ["14,48%", "13,91%", "7,75%"], ["20,39%", "17,96%", "17,45%"]],
     ["akshan", "2026-12-13", ["19,49%", "13,46%", "4,57%"], ["35,68%", "22,92%", "3,8%"]],
@@ -1328,6 +1355,9 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
     ["items", "Fiendhunter Bolts", "item-fiendhunter-bolts"],
     ["items", "Phantom Dancer", "item-phantom-dancer"],
     ["items", "Echoes of Helia", "item-echoes-of-helia"],
+    ["items", "Zeke's Convergence", "item-zekes-convergence"],
+    ["items", "Stormrazor", "item-stormrazor"],
+    ["runes", "Nimbus Cloak", "rune-nimbus-cloak"],
     ["items", "Statikk Shiv", "item-statikk-shiv"],
     ["runes", "Triumph", "rune-triumph"],
     ["items", "Malignance", "item-malignance"],

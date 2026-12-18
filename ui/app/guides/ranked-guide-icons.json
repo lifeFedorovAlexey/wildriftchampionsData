@@ -1,4 +1,7 @@
 {
+  "runes:nimbus-cloak": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-rune-nimbus-cloak-image.png",
+  "items:stormrazor": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-stormrazor-image.png",
+  "items:zekes-convergence": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-zekes-convergence-image.png",
   "items:echoes-of-helia": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-echoes-of-helia-image.png",
   "runes:battle-zeal": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-rune-battle-zeal-image.png",
   "items:phantom-dancer": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/assets/guide-item-phantom-dancer-image.png",

@@ -497,6 +497,146 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "thresh",
+      "lane": "support",
+      "statsUpdated": "2026-12-18",
+      "source": "https://wrchina.gg/c/thresh/",
+      "cores": [
+        [
+          21.21,
+          46.8,
+          [
+            "Bulwark of the Mountain",
+            "Zeke's Convergence",
+            "Amaranth Twinguard"
+          ]
+        ],
+        [
+          5.23,
+          47.4,
+          [
+            "Bulwark of the Mountain",
+            "Zeke's Convergence",
+            "Frozen Heart"
+          ]
+        ],
+        [
+          4.96,
+          50,
+          [
+            "Bulwark of the Mountain",
+            "Zeke's Convergence",
+            "Thornmail"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          37.85,
+          51.2,
+          [
+            "Ice Overlord",
+            "Courage of the Colossus",
+            "Bone Plating",
+            "Unflinching",
+            "Transcendence"
+          ]
+        ],
+        [
+          18.43,
+          51.3,
+          [
+            "Ice Overlord",
+            "Unshakeable",
+            "Bone Plating",
+            "Unflinching",
+            "Transcendence"
+          ]
+        ],
+        [
+          7.02,
+          50.6,
+          [
+            "Ice Overlord",
+            "Unshakeable",
+            "Bone Plating",
+            "Unflinching",
+            "Hexflash"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "caitlyn",
+      "lane": "adc",
+      "statsUpdated": "2026-12-18",
+      "source": "https://wrchina.gg/c/caitlyn/",
+      "cores": [
+        [
+          16.18,
+          53.5,
+          [
+            "The Collector",
+            "Hexoptics C44",
+            "Infinity Edge"
+          ]
+        ],
+        [
+          6.96,
+          54,
+          [
+            "Yun Tal Wildarrows",
+            "Hexoptics C44",
+            "Infinity Edge"
+          ]
+        ],
+        [
+          6.86,
+          50.5,
+          [
+            "The Collector",
+            "Stormrazor",
+            "Mortal Reminder"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          20.07,
+          49.7,
+          [
+            "Fleet Footwork",
+            "Brutal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Nimbus Cloak"
+          ]
+        ],
+        [
+          16.12,
+          49,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Absolute Focus"
+          ]
+        ],
+        [
+          13.59,
+          48.2,
+          [
+            "Lethal Tempo",
+            "Brutal",
+            "Cut Down",
+            "Legend: Bloodline",
+            "Bone Plating"
+          ]
+        ]
+      ]
     }
   ]
 }
