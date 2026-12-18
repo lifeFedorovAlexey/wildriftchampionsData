@@ -94,11 +94,11 @@ const nextConfig: NextConfig = {
 
   async rewrites() {
     return [
-      { source: "/icon.svg", destination: "/favicon.svg" },
       {
         source: "/wr-api/:path*",
         destination: `${apiProxyTarget}/:path*`,
       },
+      { source: "/icon.svg", destination: "/favicon.svg" },
     ];
   },
 };
