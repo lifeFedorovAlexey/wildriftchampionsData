@@ -1186,7 +1186,8 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.deepEqual(withKalista.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
-  const jannaRammusDecember18 = JSON.parse(read("./ranked-core-evidence-2026-12-18.json"));
+  const zedMorganaDecember18 = JSON.parse(read("./ranked-core-evidence-2026-12-18.json"));
+  const jannaRammusDecember18 = { ...zedMorganaDecember18, rows: zedMorganaDecember18.rows.slice(0, 3) };
   const december18 = { ...jannaRammusDecember18, rows: jannaRammusDecember18.rows.slice(0, 1) };
   assert.equal(december18.checkedOn, "2026-12-18");
   assert.deepEqual(december18.rows.map(roleKey), ["reksai|jungle"]);
@@ -1240,6 +1241,34 @@ test("dated evidence updates only its verified roles and keeps rune pages separa
     assert.equal(withJannaRammus.currentRankedCoreSnapshotEvidence[updatedKeys[i]], "confirmed");
     assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
     assert.deepEqual(withJannaRammus.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
+  }
+
+  const zedMorganaKeys = ["zed|mid", "zed|jungle", "morgana|mid", "morgana|support"];
+  assert.deepEqual(zedMorganaDecember18.rows.slice(3).map(roleKey), zedMorganaKeys);
+  const withZedMorgana = await load(withVeigarEvidence, december16, kalistaDecember17, zedMorganaDecember18);
+  const outsideZedMorgana = (row) => !zedMorganaKeys.includes(roleKey(row));
+  assert.deepEqual(withZedMorgana.currentRankedCoreSnapshots.filter(outsideZedMorgana),
+    withJannaRammus.currentRankedCoreSnapshots.filter(outsideZedMorgana));
+  for (const [i, [champion, lane, cores, runePages]] of [
+    ["zed","mid",[[18.39,52.7,["Eclipse","Serpent's Fang","Serylda's Grudge"]],[13.46,53.7,["Eclipse","Trinity Force","Serylda's Grudge"]],[11.7,54.7,["Eclipse","Youmuu's Ghostblade","Serylda's Grudge"]]],[[30.04,50.4,["Conqueror","Battle Zeal","Cut Down","Legend: Haste","Transcendence"]],[19.57,49.7,["Conqueror","Battle Zeal","Cut Down","Legend: Haste","Second Wind"]],[6.81,52.1,["Electrocute","Battle Zeal","Cut Down","Legend: Haste","Transcendence"]]]],
+    ["zed","jungle",[[43.81,54.3,["Youmuu's Ghostblade","Eclipse","Serylda's Grudge"]],[7.67,55,["Eclipse","Serpent's Fang","Serylda's Grudge"]],[4.38,49.4,["Youmuu's Ghostblade","Eclipse","Mortal Reminder"]]],[[50.85,51.8,["Electrocute","Sudden Impact","Chain Assault","Eyeball Collection","Transcendence"]],[17.31,52,["Electrocute","Battle Zeal","Cut Down","Legend: Haste","Transcendence"]],[9.58,49.6,["Conqueror","Battle Zeal","Cut Down","Legend: Haste","Transcendence"]]]],
+    ["morgana","mid",[[48.27,53.6,["Blackfire Torch","Liandry's Torment","Rylai's Crystal Scepter"]],[5.33,47.3,["Liandry's Torment","Rylai's Crystal Scepter","Infinity Orb"]],[4.53,51.4,["Blackfire Torch","Liandry's Torment","Morellonomicon"]]],[[66.75,52.3,["Arcane Comet","Manaflow Band","Transcendence","Scorch","Bone Plating"]],[7.05,49.5,["Arcane Comet","Manaflow Band","Transcendence","Scorch","Triumph"]],[5.92,53.9,["Arcane Comet","Manaflow Band","Transcendence","Scorch","Legend: Haste"]]]],
+    ["morgana","support",[[24.52,51.9,["Black Mist Scythe","Blackfire Torch","Liandry's Torment"]],[21.1,51.2,["Black Mist Scythe","Blackfire Torch","Rylai's Crystal Scepter"]],[5.76,53.7,["Black Mist Scythe","Diadem of Songs","Echoes of Helia"]]],[[24.31,50.6,["Phase Rush","Manaflow Band","Transcendence","Scorch","Legend: Haste"]],[13.85,49.8,["Arcane Comet","Manaflow Band","Transcendence","Scorch","Bone Plating"]],[10.71,52.2,["Arcane Comet","Manaflow Band","Transcendence","Scorch","Zombie Ward"]]]],
+  ].entries()) {
+    const row = zedMorganaDecember18.rows[i + 3];
+    assert.equal(row.statsUpdated, "2026-12-18");
+    assert.equal(row.source, `https://wrchina.gg/c/${champion}/`);
+    assert.deepEqual(row.cores, cores);
+    assert.deepEqual(row.runePages, runePages);
+    for (const sets of [cores, runePages]) {
+      assert.equal(new Set(sets.map(([, , names]) => [...names].sort().join("|"))).size, 3);
+    }
+    const active = withZedMorgana.currentRankedCoreSnapshots.filter((entry) => roleKey(entry) === zedMorganaKeys[i]);
+    assert.equal(active.length, 1);
+    assert.equal(active[0].date, "2026-12-18");
+    assert.equal(withZedMorgana.currentRankedCoreSnapshotEvidence[zedMorganaKeys[i]], "confirmed");
+    assert.deepEqual(active[0].cores.map(([share, names]) => [share, names]), cores.map(([share, , names]) => [shareLabel(share), names.join(" + ")]));
+    assert.deepEqual(withZedMorgana.getCurrentRankedRunePages(champion, lane), runePages.map(([share, , names]) => [shareLabel(share), names]));
   }
 
   for (const [champion, date, coreShares, runeShares] of [
@@ -1298,6 +1327,7 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
     ["items", "Yun Tal Wildarrows", "item-yun-tal-wildarrows"],
     ["items", "Fiendhunter Bolts", "item-fiendhunter-bolts"],
     ["items", "Phantom Dancer", "item-phantom-dancer"],
+    ["items", "Echoes of Helia", "item-echoes-of-helia"],
     ["items", "Statikk Shiv", "item-statikk-shiv"],
     ["runes", "Triumph", "rune-triumph"],
     ["items", "Malignance", "item-malignance"],

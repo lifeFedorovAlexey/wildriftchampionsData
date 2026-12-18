@@ -217,6 +217,286 @@
           ]
         ]
       ]
+    },
+    {
+      "champion": "zed",
+      "lane": "mid",
+      "statsUpdated": "2026-12-18",
+      "source": "https://wrchina.gg/c/zed/",
+      "cores": [
+        [
+          18.39,
+          52.7,
+          [
+            "Eclipse",
+            "Serpent's Fang",
+            "Serylda's Grudge"
+          ]
+        ],
+        [
+          13.46,
+          53.7,
+          [
+            "Eclipse",
+            "Trinity Force",
+            "Serylda's Grudge"
+          ]
+        ],
+        [
+          11.7,
+          54.7,
+          [
+            "Eclipse",
+            "Youmuu's Ghostblade",
+            "Serylda's Grudge"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          30.04,
+          50.4,
+          [
+            "Conqueror",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Haste",
+            "Transcendence"
+          ]
+        ],
+        [
+          19.57,
+          49.7,
+          [
+            "Conqueror",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Haste",
+            "Second Wind"
+          ]
+        ],
+        [
+          6.81,
+          52.1,
+          [
+            "Electrocute",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Haste",
+            "Transcendence"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "zed",
+      "lane": "jungle",
+      "statsUpdated": "2026-12-18",
+      "source": "https://wrchina.gg/c/zed/",
+      "cores": [
+        [
+          43.81,
+          54.3,
+          [
+            "Youmuu's Ghostblade",
+            "Eclipse",
+            "Serylda's Grudge"
+          ]
+        ],
+        [
+          7.67,
+          55,
+          [
+            "Eclipse",
+            "Serpent's Fang",
+            "Serylda's Grudge"
+          ]
+        ],
+        [
+          4.38,
+          49.4,
+          [
+            "Youmuu's Ghostblade",
+            "Eclipse",
+            "Mortal Reminder"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          50.85,
+          51.8,
+          [
+            "Electrocute",
+            "Sudden Impact",
+            "Chain Assault",
+            "Eyeball Collection",
+            "Transcendence"
+          ]
+        ],
+        [
+          17.31,
+          52,
+          [
+            "Electrocute",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Haste",
+            "Transcendence"
+          ]
+        ],
+        [
+          9.58,
+          49.6,
+          [
+            "Conqueror",
+            "Battle Zeal",
+            "Cut Down",
+            "Legend: Haste",
+            "Transcendence"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "morgana",
+      "lane": "mid",
+      "statsUpdated": "2026-12-18",
+      "source": "https://wrchina.gg/c/morgana/",
+      "cores": [
+        [
+          48.27,
+          53.6,
+          [
+            "Blackfire Torch",
+            "Liandry's Torment",
+            "Rylai's Crystal Scepter"
+          ]
+        ],
+        [
+          5.33,
+          47.3,
+          [
+            "Liandry's Torment",
+            "Rylai's Crystal Scepter",
+            "Infinity Orb"
+          ]
+        ],
+        [
+          4.53,
+          51.4,
+          [
+            "Blackfire Torch",
+            "Liandry's Torment",
+            "Morellonomicon"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          66.75,
+          52.3,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Bone Plating"
+          ]
+        ],
+        [
+          7.05,
+          49.5,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Triumph"
+          ]
+        ],
+        [
+          5.92,
+          53.9,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ]
+      ]
+    },
+    {
+      "champion": "morgana",
+      "lane": "support",
+      "statsUpdated": "2026-12-18",
+      "source": "https://wrchina.gg/c/morgana/",
+      "cores": [
+        [
+          24.52,
+          51.9,
+          [
+            "Black Mist Scythe",
+            "Blackfire Torch",
+            "Liandry's Torment"
+          ]
+        ],
+        [
+          21.1,
+          51.2,
+          [
+            "Black Mist Scythe",
+            "Blackfire Torch",
+            "Rylai's Crystal Scepter"
+          ]
+        ],
+        [
+          5.76,
+          53.7,
+          [
+            "Black Mist Scythe",
+            "Diadem of Songs",
+            "Echoes of Helia"
+          ]
+        ]
+      ],
+      "runePages": [
+        [
+          24.31,
+          50.6,
+          [
+            "Phase Rush",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Legend: Haste"
+          ]
+        ],
+        [
+          13.85,
+          49.8,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Bone Plating"
+          ]
+        ],
+        [
+          10.71,
+          52.2,
+          [
+            "Arcane Comet",
+            "Manaflow Band",
+            "Transcendence",
+            "Scorch",
+            "Zombie Ward"
+          ]
+        ]
+      ]
     }
   ]
 }
