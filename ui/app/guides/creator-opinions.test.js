@@ -176,7 +176,7 @@ test("patch opinions match their guides and are never copied to later patches", 
   assert.equal(opinionsForChampion("ahri")[0].sourceUrl, "https://www.youtube.com/watch?v=9kbPa6H4x84&t=4903s");
   assert.equal(opinionsForChampion("braum").find(({ patchVersion }) => patchVersion === archivePatch).sourceUrl, "https://www.youtube.com/watch?v=COWPzm1vHLk&t=3226s");
   const next = opinionsForPatch("7.3h");
-  assert.equal(next.length, 33);
+  assert.equal(next.length, 39);
   assert.ok(next.every(({ patchVersion }) => patchVersion === "7.3h"));
   const inq = next.filter(({ author }) => author.id === "inq");
   const personazh = next.filter(({ author }) => author.id === "personazh");
@@ -197,7 +197,7 @@ test("patch opinions match their guides and are never copied to later patches", 
     ["kazur", "kcDbdtg3nkM", [["tryndamere", 60], ["fizz", 89], ["lulu", 147], ["hwei", 253], ["nocturne", 281], ["reksai", 371]]],
     ["rebengga", "pSn-xlh0m5Q", [["tryndamere", 19], ["fizz", 60], ["lulu", 146], ["nasus", 193], ["nocturne", 284], ["reksai", 381]]],
   ]) {
-    assert.deepEqual(next.filter(({ author }) => author.id === authorId)
+    assert.deepEqual(next.filter(({ author, sourceUrl }) => author.id === authorId && new URL(sourceUrl).searchParams.get("v") === videoId)
       .map(({ championSlug, sourceUrl }) => [championSlug, sourceUrl]), expected
       .map(([slug, seconds]) => [slug, `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`]));
   }
@@ -358,7 +358,7 @@ test("patch statistics count a source video only once across its opinions", () =
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
     { version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
-    { version: "7.3h", authors: 6, videos: 9, champions: 15, opinions: 33 });
+    { version: "7.3h", authors: 6, videos: 12, champions: 21, opinions: 39 });
 });
 
 test("creator badges include only versions with verified entries, newest first and without duplicates", () => {
@@ -789,4 +789,44 @@ test("Emerok’s December 15 Kindred jungle replay is attributed once, with the 
   ]);
   assert.equal(opinionsForChampion("kindred")[0].sourceUrl, entry.sourceUrl);
   assert.equal(opinionsForPatch(archivePatch).some(fromReplay), false);
+});
+
+test("KDU’s December 17 replay contributes two distinct champion opinions", () => {
+  const id = "N8nZ3zj7L9I";
+  const fromReplay = ({ sourceUrl }) => new URL(sourceUrl).searchParams.get("v") === id;
+  const entries = opinionsForPatch("7.3h").filter(fromReplay);
+  assert.equal(entries.length, 2);
+  for (const [slug, seconds, time, claim] of [
+    ["malphite", 25836, "7:10:36", /танкового Малфита на Барон-линии.*допускает.*первому тиру/],
+    ["leona", 26218, "7:16:58", /Леону на саппорте.*Наутилуса.*ульта быстро откатывается.*открывать бой/],
+  ]) {
+    const [entry] = entries.filter(({ championSlug }) => championSlug === slug);
+    assert.ok(entry);
+    assert.deepEqual([entry.author.id, entry.publishedDate, entry.publishedAt, entry.time],
+      ["kdu", "2026-12-17", null, time]);
+    assert.equal(entry.sourceUrl, `https://www.youtube.com/watch?v=${id}&t=${seconds}s`);
+    assert.match(entry.opinion, claim);
+    assert.equal(opinionsForChampion(slug)[0].sourceUrl, entry.sourceUrl);
+  }
+  assert.equal(opinionsForPatch(archivePatch).some(fromReplay), false);
+});
+
+test("December 18 KDU and Rebengga originals stay separate and keep exact chapter links", () => {
+  const targets = [
+    ["skarner", "kdu", "TKBoCA3QFAA", 4702, "1:18:22", /Барон-линия.*обычной игре.*проще и сильнее Гарена/],
+    ["taliyah", "kdu", "TKBoCA3QFAA", 10620, "2:57:00", /Ясуо на миде.*каменное поле.*рывком/],
+    ["kassadin", "rebengga", "r_yoJNZEYCk", 4075, "1:07:55", /Кассадине.*волну у своей башни.*13-му уровню/],
+    ["warwick", "rebengga", "r_yoJNZEYCk", 6265, "1:44:25", /Варвика.*танков с контролем.*Браум.*оглушением/],
+  ];
+  for (const [slug, author, id, seconds, time, claim] of targets) {
+    const url = `https://www.youtube.com/watch?v=${id}&t=${seconds}s`;
+    const rows = opinionsForPatch("7.3h").filter(row => row.sourceUrl === url);
+    assert.equal(rows.length, 1);
+    const [row] = rows;
+    assert.deepEqual([row.championSlug, row.author.id, row.publishedDate, row.publishedAt, row.time],
+      [slug, author, "2026-12-18", null, time]);
+    assert.match(row.opinion, claim);
+    assert.equal(opinionsForChampion(slug)[0].sourceUrl, url);
+    assert.ok(!opinionsForPatch(archivePatch).some(item => item.sourceUrl === url));
+  }
 });
