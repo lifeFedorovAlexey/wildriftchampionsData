@@ -176,7 +176,7 @@ test("patch opinions match their guides and are never copied to later patches", 
   assert.equal(opinionsForChampion("ahri")[0].sourceUrl, "https://www.youtube.com/watch?v=9kbPa6H4x84&t=4903s");
   assert.equal(opinionsForChampion("braum").find(({ patchVersion }) => patchVersion === archivePatch).sourceUrl, "https://www.youtube.com/watch?v=COWPzm1vHLk&t=3226s");
   const next = opinionsForPatch("7.3h");
-  assert.equal(next.length, 39);
+  assert.equal(next.length, 40);
   assert.ok(next.every(({ patchVersion }) => patchVersion === "7.3h"));
   const inq = next.filter(({ author }) => author.id === "inq");
   const personazh = next.filter(({ author }) => author.id === "personazh");
@@ -358,7 +358,7 @@ test("patch statistics count a source video only once across its opinions", () =
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3g"),
     { version: "7.3g", authors: 10, videos: 29, champions: 67, opinions: 147 });
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3h"),
-    { version: "7.3h", authors: 6, videos: 12, champions: 21, opinions: 39 });
+    { version: "7.3h", authors: 6, videos: 13, champions: 22, opinions: 40 });
 });
 
 test("creator badges include only versions with verified entries, newest first and without duplicates", () => {
@@ -829,4 +829,13 @@ test("December 18 KDU and Rebengga originals stay separate and keep exact chapte
     assert.equal(opinionsForChampion(slug)[0].sourceUrl, url);
     assert.ok(!opinionsForPatch(archivePatch).some(item => item.sourceUrl === url));
   }
+});
+
+test("Smolder has one situational 7.3h opinion with the verified source", () => {
+  const rows = opinionsForChampion("smolder").filter(({ patchVersion }) => patchVersion === "7.3h");
+  assert.deepEqual(rows.map(({ author, patchVersion, publishedDate, time, sourceUrl }) =>
+    [author.id, patchVersion, publishedDate, time, sourceUrl]), [
+    ["emerok", "7.3h", "2026-12-20", "12:52", "https://www.youtube.com/watch?v=Z_7VwZmLe9Q&t=772s"],
+  ]);
+  assert.match(rows[0].opinion, /ману.*спокойно разогнаться.*если бы нужно было раньше.*крит/iu);
 });
