@@ -15,7 +15,7 @@
 
 # next.js
 /.next/
-/.next-local/
+/.next-*/
 /.tsconfig.local.json
 /out/
 
