@@ -8,6 +8,7 @@ import PageWrapper from "@/components/PageWrapper";
 import PatchNoteEntityHeading from "../PatchNoteEntityHeading";
 import PatchNoteSkinGallery from "../PatchNoteSkinGallery";
 import { fetchPatchNote, formatPatchDate, patchChangeAnchor, type PatchNote } from "../patch-notes-lib";
+import { hasPatchValues, isRedundantPatchStatus, summarizePatchChanges } from "../patch-notes-shared";
 import { getPatchReview } from "../patch-reviews";
 import styles from "../patch-notes.module.css";
 import PatchCreatorOpinions from "./PatchCreatorOpinions";
@@ -96,10 +97,7 @@ export default async function PatchNotePage({ params }: Props) {
     })),
     ...collectModeSections(patch.changes),
   ];
-  const entitiesChanged = patch.changes.length;
-  const statsChanged = patch.changes.reduce((total, change) => (
-    total + change.details.filter((detail) => !isRedundantPatchStatus(change, detail)).length
-  ), 0);
+  const { entitiesChanged, statsChanged } = summarizePatchChanges(patch.changes);
 
   return (
     <PageWrapper
@@ -224,17 +222,10 @@ export default async function PatchNotePage({ params }: Props) {
 type ChangeDetail = PatchNote["changes"][number]["details"][number];
 type DetailGroup = { component: string | null; details: ChangeDetail[] };
 
-function isRedundantPatchStatus(change: PatchNote["changes"][number], detail: ChangeDetail) {
-  const text = detail.text.trim().replace(/[.!…]+$/u, "").toLowerCase();
-  if (change.changeType === "removed" && /^(?:удал[её]н[аоы]? из игры|removed from (?:the )?game)$/.test(text)) return true;
-  if (change.changeType === "new" && /^(?:новый (?:объект|предмет)|new (?:item|object))$/.test(text)) return true;
-  return change.entityKind === "skin" && /^(?:облик указан в списке обликов патча|облик доступен в патче|skin listed in the patch skins list|skin available in this patch)$/i.test(text);
-}
-
 function renderDetailLine(detail: ChangeDetail, index: number, group: DetailGroup) {
   return (
     <li key={`${detail.label || detail.text}-${index}`}>
-      {detail.before && detail.after ? (
+      {hasPatchValues(detail) ? (
         <span className={styles.changeValues}>
           {detail.label && !(group.component && group.details.length === 1) ? (
             <span className={styles.changeLabel}>{detail.label}</span>
