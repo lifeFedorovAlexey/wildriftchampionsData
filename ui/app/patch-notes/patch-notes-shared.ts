@@ -2,6 +2,18 @@ import type { PatchNote } from "./patch-notes-lib";
 
 export const PATCH_PAGE_SIZE = 4;
 
+// React preloads eager images. Keep remote covers out of the document head.
+export function patchArtworkProps(src: string, index: number) {
+  const local = /^\/(?![\\/])/.test(src) && !/[\t\r\n]/.test(src);
+  return {
+    src,
+    fill: true,
+    sizes: "(max-width: 760px) 100vw, 650px",
+    loading: index === 0 && local ? "eager" : "lazy",
+    unoptimized: true,
+  } as const;
+}
+
 export function patchChangeAnchor(
   entity: Pick<PatchNote["changes"][number], "entityKind" | "entitySlug" | "entityName">,
   tone: PatchNote["changes"][number]["changeType"],

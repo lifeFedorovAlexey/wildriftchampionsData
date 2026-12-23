@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { hasPatchValues, summarizePatchChanges } from "./patch-notes-shared.ts";
+import { getImageProps } from "next/image.js";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { hasPatchValues, patchArtworkProps, summarizePatchChanges } from "./patch-notes-shared.ts";
 import { getPatchReview } from "./patch-reviews.ts";
 
 const page = readFileSync(new URL("./[version]/page.tsx", import.meta.url), "utf8");
@@ -62,4 +65,25 @@ test("Rebengga has a separate 7.3i review and no entry on 7.3h", () => {
     { author: "Rebengga", url: "https://www.youtube.com/watch?v=duNoFkjz7nI" },
   ]);
   assert.deepEqual(getPatchReview("7.3h").extraReviews, []);
+});
+
+function renderCover(src, index) {
+  const { props } = getImageProps({ ...patchArtworkProps(src, index), alt: "" });
+  return renderToStaticMarkup(createElement("img", props));
+}
+
+test("the external patch cover from ZAP 90003 remains visible without a preload", () => {
+  const cover = "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/1c89669cf903704d151da942a717b3a21008ca0a-1920x1080.jpg?accountingTag=WR";
+  for (const src of [cover, "//cmsassets.rgpub.io/cover.jpg", "/\\cmsassets.rgpub.io/cover.jpg"]) {
+    const html = renderCover(src, 0);
+    assert.ok(html.includes(`src="${src}"`));
+    assert.match(html, /loading="lazy"/);
+    assert.doesNotMatch(html, /<link\b/);
+  }
+});
+
+test("only the first local patch cover is eager", () => {
+  const src = "/patch-art/nocturne.jpg";
+  assert.match(renderCover(src, 0), /loading="eager"/);
+  assert.match(renderCover(src, 1), /loading="lazy"/);
 });
