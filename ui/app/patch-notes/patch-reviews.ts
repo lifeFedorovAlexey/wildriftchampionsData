@@ -55,6 +55,10 @@ const PATCH_REVIEW_RUTUBE_THUMBNAILS: Record<string, string> = {
   "7.0d": "https://pic.rtbcdn.ru/video/2026-03-04/67/d3/67d36db11a9edb2962783187de29d1b1.jpg",
 };
 
+const EXTRA_REVIEWS: Record<string, readonly { author: string; url: string }[]> = {
+  "7.3i": [{ author: "Rebengga", url: "https://www.youtube.com/watch?v=duNoFkjz7nI" }],
+};
+
 export function getPatchReview(version: string) {
   const patchVersion = version.toLowerCase();
   const videoId = PATCH_REVIEW_VIDEO_IDS[patchVersion];
@@ -69,6 +73,7 @@ export function getPatchReview(version: string) {
       : `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
     alternateUrl: hasRutubePreview && videoId ? `https://youtu.be/${videoId}` : null,
     alternateProvider: "YouTube",
+    extraReviews: EXTRA_REVIEWS[patchVersion] ?? [],
     title: `Обзор обновления ${version} от INQGames`,
   } : null;
 }

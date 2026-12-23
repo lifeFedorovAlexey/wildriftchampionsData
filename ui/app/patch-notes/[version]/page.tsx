@@ -128,14 +128,19 @@ export default async function PatchNotePage({ params }: Props) {
               <span className={styles.videoPlay} aria-hidden="true">▶︎</span>
             </a>
             <div>
-              <h2 id="patch-review-heading">Видеообзор патча от INQGames</h2>
-              <p>Разбор обновления {patch.version} от автора, отдельно от официальных изменений Riot.</p>
+              <h2 id="patch-review-heading">{review.extraReviews.length ? "Видеообзоры патча" : "Видеообзор патча от INQGames"}</h2>
+              <p>Разбор обновления {patch.version} от {review.extraReviews.length ? "INQGames" : "автора"}, отдельно от официальных изменений Riot.</p>
               <div className={styles.videoLinks}>
                 <a href={review.url} target="_blank" rel="noopener noreferrer">Смотреть на {review.provider} ↗</a>
                 {review.alternateUrl ? (
                   <a href={review.alternateUrl} target="_blank" rel="noopener noreferrer">{review.alternateProvider} ↗</a>
                 ) : null}
               </div>
+              {review.extraReviews.map(({ author, url }) => (
+                <div key={url} className={styles.videoLinks}>
+                  <a href={url} target="_blank" rel="noopener noreferrer">Обзор патча от {author} на YouTube ↗</a>
+                </div>
+              ))}
             </div>
           </section>
         ) : null}
