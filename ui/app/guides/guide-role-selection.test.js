@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { getRankedCoreSnapshotAvailability } from "./guide-available-content.js";
+import { guideLaneOptions, getRankedCoreSnapshotAvailability } from "./guide-available-content.js";
 import { GUIDE_LANES, guideEditionStatus, latestOfficialGuidePatch, selectAvailableGuideOption, selectGuideRole, validGuideLevels } from "./guide-role-selection.js";
 
 test("the role model supports five roles without borrowing builds for empty roles", () => {
@@ -189,4 +189,13 @@ test("a page missing a build, a distinct rune page or a matchup fails the releas
   assert.equal(hasGuideReleaseMinimum({...guide, items: guide.items.slice(0, 2)}), false);
   assert.equal(hasGuideReleaseMinimum({...guide, runePages: [guide.runePages[0], guide.runePages[1], guide.runePages[1]]}), false);
   assert.equal(hasGuideReleaseMinimum({...guide, groups: [guide.groups[0], {...guide.groups[1], cards: guide.groups[1].cards.slice(1)}]}), false);
+});
+
+test("guides without a build never assign mid by default", () => {
+  const tabs = GUIDE_LANES.map(lane => ({ lane, available: false }));
+  assert.deepEqual(guideLaneOptions(tabs, {}), []);
+  const ranked = { support: { pickRate: 8 }, top: { pickRate: 1 } };
+  assert.deepEqual(guideLaneOptions(tabs, ranked), ["support", "top"]);
+  tabs[1].available = true;
+  assert.deepEqual(guideLaneOptions(tabs, ranked), ["jungle", "support", "top"]);
 });

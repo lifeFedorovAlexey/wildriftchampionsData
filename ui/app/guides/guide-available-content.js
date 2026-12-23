@@ -48,3 +48,12 @@ export const mordekaiserBaronPlan = [
   ["Размен", "После попадания E свяжи Q и автоатаку, чтобы включить ауру. Не превращай W в лечение во время ответного урона: сначала используй щит."],
   ["Драка", "Ультуй во врага, с которым можешь драться один на один, или убери из общей драки того, кто мешает твоей команде. Не уводи танка просто потому, что он ближе."],
 ];
+
+// Preserve editorial priority and use only exact, dated records for additional roles.
+export function guideLaneOptions(tabs, rankedContext) {
+  const authored = tabs.filter((tab) => tab.available).map((tab) => tab.lane);
+  const ranked = tabs.filter((tab) => !tab.available && rankedContext[tab.lane])
+    .map((tab) => tab.lane)
+    .sort((a, b) => rankedContext[b].pickRate - rankedContext[a].pickRate);
+  return [...authored, ...ranked];
+}
