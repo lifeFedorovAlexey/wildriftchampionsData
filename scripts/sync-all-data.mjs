@@ -37,10 +37,6 @@ const [
 
 const { db, client } = dbModule;
 
-const parseGuideModule = await import(
-  pathToFileURL(path.join(rootDir, "ui", "scripts", "parse-wildriftfire-guide.cjs")).href,
-);
-
 const { champions } = schemaModule;
 const { filterChampionsForPublicPool, summarizeChampionPublicPool } = publicPoolModule;
 const { createChampionIconStore, buildIconStorageKey } = championIconsModule;
@@ -48,7 +44,6 @@ const { createObjectStorageClient, shouldUseS3PublicUrls } = objectStorageModule
 const { runCnHistoryImport } = cnHistoryImportModule;
 const { runRiftGgCnStatsImport } = riftGgImportModule;
 const { importGuidePayload } = guideImportModule;
-const { runGuideScrapePipeline } = parseGuideModule;
 
 function parseCliArgs(argv) {
   const options = {
@@ -197,6 +192,9 @@ async function runChampionIconSync({ championRows, requestedSlugs = [] }) {
 }
 
 async function runGuideSync({ slugs, concurrency }) {
+  const { runGuideScrapePipeline } = await import(
+    pathToFileURL(path.join(rootDir, "ui", "scripts", "parse-wildriftfire-guide.cjs")).href
+  );
   console.log(`[guide-sync] start: champions=${slugs.length} concurrency=${concurrency}`);
 
   const synced = [];
