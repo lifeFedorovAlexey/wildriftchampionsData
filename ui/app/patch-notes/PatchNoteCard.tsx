@@ -65,6 +65,11 @@ export default function PatchNoteCard({ patch, patchIndex }: { patch: PatchNoteS
                   <a href={review.url} target="_blank" rel="noopener noreferrer">Смотреть на {review.provider}</a>
                   {review.alternateUrl && <a href={review.alternateUrl} target="_blank" rel="noopener noreferrer">{review.alternateProvider}</a>}
                 </span>
+                {review.extraReviews.map(({ author, url }) => (
+                  <span key={url} className={styles.videoLinks}>
+                    <a href={url} target="_blank" rel="noopener noreferrer">Обзор {author} на YouTube ↗</a>
+                  </span>
+                ))}
               </span>
             </div>
           ) : (

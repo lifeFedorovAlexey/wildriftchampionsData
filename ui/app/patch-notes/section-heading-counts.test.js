@@ -56,3 +56,10 @@ test("incomplete value pairs render as prose", () => {
   assert.equal(hasPatchValues({ before: null, after: "2%" }), false);
   assert.equal(hasPatchValues({ before: "0", after: "2%" }), true);
 });
+
+test("Rebengga has a separate 7.3i review and no entry on 7.3h", () => {
+  assert.deepEqual(getPatchReview("7.3I").extraReviews, [
+    { author: "Rebengga", url: "https://www.youtube.com/watch?v=duNoFkjz7nI" },
+  ]);
+  assert.deepEqual(getPatchReview("7.3h").extraReviews, []);
+});
