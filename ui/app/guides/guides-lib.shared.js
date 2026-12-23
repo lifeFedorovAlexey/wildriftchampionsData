@@ -46,14 +46,15 @@ function normalizeGuidePayloadSlug(guide, requestedSlug) {
     String(guide?.champion?.slug || requestedSlug || "").trim(),
   );
 
+  const detail = publicGuideDetail(guide);
   return {
-    ...publicGuideDetail(guide),
-    champion: guide.champion
+    ...detail,
+    champion: detail.champion
       ? {
-          ...guide.champion,
+          ...detail.champion,
           slug: normalizedSlug || guide.champion.slug,
         }
-      : guide.champion,
+      : detail.champion,
   };
 }
 

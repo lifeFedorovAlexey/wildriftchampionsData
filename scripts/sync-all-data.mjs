@@ -20,7 +20,6 @@ const [
   championIconsModule,
   objectStorageModule,
   cnHistoryImportModule,
-  guideImportModule,
 ] =
   await Promise.all([
     import(pathToFileURL(path.join(rootDir, "wr-api", "lib", "updateChampions.mjs")).href),
@@ -30,7 +29,6 @@ const [
     import(pathToFileURL(path.join(rootDir, "wr-api", "lib", "championIcons.mjs")).href),
     import(pathToFileURL(path.join(rootDir, "wr-api", "lib", "objectStorage.mjs")).href),
     import(pathToFileURL(path.join(rootDir, "wr-api", "scripts", "import-cn-history.mjs")).href),
-    import(pathToFileURL(path.join(rootDir, "wr-api", "lib", "guideImport.mjs")).href),
   ]);
 
 const { db, client } = dbModule;
@@ -40,32 +38,16 @@ const { filterChampionsForPublicPool, summarizeChampionPublicPool } = publicPool
 const { createChampionIconStore, buildIconStorageKey } = championIconsModule;
 const { createObjectStorageClient, shouldUseS3PublicUrls } = objectStorageModule;
 const { runCnHistoryImport } = cnHistoryImportModule;
-const { importGuidePayload } = guideImportModule;
 
 function parseCliArgs(argv) {
   const options = {
     slugs: [],
-    skipGuides: false,
-    guideConcurrency: Math.max(1, Number(process.env.GUIDE_SYNC_CONCURRENCY || 3)),
     skipCnHistory: false,
   };
 
   for (const arg of argv.slice(2)) {
-    if (arg === "--skip-guides") {
-      options.skipGuides = true;
-      continue;
-    }
-
     if (arg === "--skip-cn-history") {
       options.skipCnHistory = true;
-      continue;
-    }
-
-    if (arg.startsWith("--guide-concurrency=")) {
-      const value = Number(arg.split("=")[1]);
-      if (Number.isFinite(value) && value > 0) {
-        options.guideConcurrency = Math.max(1, Math.floor(value));
-      }
       continue;
     }
 
@@ -183,86 +165,6 @@ async function runChampionIconSync({ championRows, requestedSlugs = [] }) {
   return report;
 }
 
-async function runGuideSync({ slugs, concurrency }) {
-  const { runGuideScrapePipeline } = await import(
-    pathToFileURL(path.join(rootDir, "ui", "scripts", "parse-wildriftfire-guide.cjs")).href
-  );
-  console.log(`[guide-sync] start: champions=${slugs.length} concurrency=${concurrency}`);
-
-  const synced = [];
-  const skippedNoGuide = [];
-  const skippedSameHash = [];
-  const failed = [];
-  let cursor = 0;
-
-  function isWildRiftFireNoGuideError(error) {
-    return error?.source === "wildriftfire" && Number(error?.statusCode) === 404;
-  }
-
-  async function worker() {
-    while (cursor < slugs.length) {
-      const index = cursor;
-      cursor += 1;
-      const slug = slugs[index];
-      const startedAt = Date.now();
-
-      try {
-        const { guide, report } = await runGuideScrapePipeline(slug);
-        const persisted = await importGuidePayload(guide);
-
-        if (persisted.skipped) {
-          skippedSameHash.push({ slug, reason: persisted.reason });
-          console.log(
-            `[guide-sync] ${index + 1}/${slugs.length} ${slug} -> skipped | reason=${persisted.reason} elapsed=${Date.now() - startedAt}ms`,
-          );
-          continue;
-        }
-
-        synced.push({ slug, persisted, report });
-        console.log(
-          `[guide-sync] ${index + 1}/${slugs.length} ${slug} -> ok | variants=${report.steps.parse.variants} patch=${report.summary.patch || "n/a"} elapsed=${Date.now() - startedAt}ms`,
-        );
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-
-        if (isWildRiftFireNoGuideError(error)) {
-          skippedNoGuide.push(slug);
-          console.warn(
-            `[guide-sync] ${index + 1}/${slugs.length} ${slug} -> skipped-no-guide | elapsed=${Date.now() - startedAt}ms`,
-          );
-          continue;
-        }
-
-        failed.push({ slug, error: message });
-        console.error(
-          `[guide-sync] ${index + 1}/${slugs.length} ${slug} -> failed | ${message}`,
-        );
-      }
-    }
-  }
-
-  await Promise.all(
-    Array.from({ length: Math.min(concurrency, slugs.length) }, () => worker()),
-  );
-
-  const report = {
-    total: slugs.length,
-    synced: synced.length,
-    skippedNoGuide: skippedNoGuide.length,
-    skippedSameHash: skippedSameHash.length,
-    failed: failed.length,
-    skippedNoGuideSlugs: skippedNoGuide,
-    skippedSameHashEntries: skippedSameHash,
-    failedEntries: failed,
-  };
-
-  console.log(
-    `[guide-sync] done -> total=${report.total} synced=${report.synced} skippedNoGuide=${report.skippedNoGuide} skippedSameHash=${report.skippedSameHash} failed=${report.failed}`,
-  );
-
-  return report;
-}
-
 async function main() {
   const options = parseCliArgs(process.argv);
   const startedAt = Date.now();
@@ -287,7 +189,6 @@ async function main() {
     championCatalog,
     championIcons: null,
     cnHistory: null,
-    guides: null,
   };
 
   console.log("[full-sync] step=champion-icons start");
@@ -301,24 +202,13 @@ async function main() {
     report.cnHistory = await runCnHistoryImport();
   }
 
-  if (!options.skipGuides) {
-    console.log("[full-sync] step=guides start");
-    report.guides = await runGuideSync({
-      slugs: syncPlan.slugs,
-      concurrency: options.guideConcurrency,
-    });
-  }
-
   report.finishedAt = new Date().toISOString();
   report.elapsedMs = Date.now() - startedAt;
 
   console.log("[full-sync] report:");
   console.log(JSON.stringify(report, null, 2));
 
-  if (
-    (report.championIcons?.failed || 0) > 0 ||
-    (report.guides?.failed || 0) > 0
-  ) {
+  if ((report.championIcons?.failed || 0) > 0) {
     process.exitCode = 1;
   }
 }

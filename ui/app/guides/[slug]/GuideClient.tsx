@@ -11,6 +11,7 @@ import styles from "./page.module.css";
 import { ApprovedGuide, getApprovedGuide, GuideLevels } from "./GuideRevision";
 import {
   getRankedCoreSnapshotAvailability,
+  guideLaneOptions,
   mordekaiserBaronPlan,
   selectUnassignedGuideArchive,
 } from "../guide-available-content.js";
@@ -402,8 +403,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
       defaultVariant?.lane ||
         (isGenericVariantTitle(defaultVariant?.title) ? "" : defaultVariant?.title || ""),
     ) || "") ||
-    (toGuideLaneKey(guide.metadata.recommendedRole || "") || "") ||
-    "mid";
+    toGuideLaneKey(guide.metadata.recommendedRole || "") || "";
   const [preferredRank, setPreferredRank] = useState("diamond_plus");
   const [preferredLane, setPreferredLane] = useState(defaultLane);
   const laneOf = (item: GuideVariant) => toGuideLaneKey(item.lane || item.title || "");
@@ -419,7 +419,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
     ...(item.spellsAndRunes?.runes || []),
     ...(item.spellsAndRunes?.summonerSpells || []),
   ];
-  const laneTabs = GUIDE_LANES.map((lane) => {
+  const contentTabs = GUIDE_LANES.map((lane) => {
     const snapshotAvailability = getRankedCoreSnapshotAvailability(
       rankedCoreSnapshots,
       guide.champion.slug,
@@ -441,10 +441,9 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
     available: Boolean(tab.edition || tab.hasArchive || tab.ranks.size ||
       (tab.lane === "top" && guide.champion.slug === "mordekaiser")),
   }));
-  const selectedLane = selectAvailableGuideOption(
-    preferredLane,
-    laneTabs.filter((tab) => tab.available).map((tab) => tab.lane),
-  ) || defaultLane;
+  const options = guideLaneOptions(contentTabs, rankedContext);
+  const laneTabs = contentTabs.map((tab) => ({ ...tab, available: options.includes(tab.lane) }));
+  const selectedLane = selectAvailableGuideOption(preferredLane, options) || "";
   const selectedTab = laneTabs.find((tab) => tab.lane === selectedLane);
   const edition = selectedTab?.edition ?? null;
   const approved = guideEditionStatus(edition?.page.reviewedPatch, latestPatch) === "current" ? edition : null;
@@ -562,7 +561,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
             </div>
           </div>
 
-          {laneTabs.length ? (
+          {options.length ? (
             <div className={styles.variantTabs}>
               {laneTabs.map((item) => {
                 const active = item.available && selectedLane === item.lane;
@@ -610,12 +609,12 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
           ) : null}
 
           <div className={styles.heroMeta}>
-            <div className={styles.metaPill}>
-              <span className={styles.metaPillLabel}>Роль</span>
-              <span className={styles.metaPillValue}>
-                {displayedRoleLabel || "-"}
-              </span>
-            </div>
+            {displayedRoleLabel ? (
+              <div className={styles.metaPill}>
+                <span className={styles.metaPillLabel}>Роль</span>
+                <span className={styles.metaPillValue}>{displayedRoleLabel}</span>
+              </div>
+            ) : null}
             {guide.official?.difficulty ? (
               <div className={styles.metaPill}>
                 <span className={styles.metaPillLabel}>Сложность</span>
