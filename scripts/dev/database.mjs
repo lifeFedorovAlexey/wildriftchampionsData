@@ -6,7 +6,7 @@ import { root, runtime, apiRequire, connectDatabase, verifyDatabase } from './co
 export const setupScripts = [
   'setup-stats-table.mjs', 'setup-guides-table.mjs', 'setup-admin-tables.mjs',
   'setup-chat-tables.mjs', 'setup-quiz-tables.mjs', 'setup-news-tables.mjs',
-  'setup-patch-notes-tables.mjs', 'setup-riftgg-cn-stats-table.mjs',
+  'setup-patch-notes-tables.mjs',
   'setup-champion-lore-table.mjs', 'setup-champion-stable-tips-table.mjs', 'setup-assistant-responses-table.mjs',
 ];
 
@@ -18,7 +18,7 @@ export const gameTables = [
   'guide_variant_matchups', 'news_articles', 'champion_events', 'patch_notes',
   'patch_note_source_revisions', 'patch_note_changes', 'patch_data_snapshots',
   'patch_data_snapshot_corrections', 'patch_data_transitions', 'patch_data_discrepancies',
-  'riftgg_cn_dictionaries', 'riftgg_cn_matchups', 'riftgg_cn_builds', 'skin_collections', 'skin_entries',
+  'skin_collections', 'skin_entries',
 ];
 
 export async function migrate(config, run) {

@@ -20,7 +20,6 @@ const [
   championIconsModule,
   objectStorageModule,
   cnHistoryImportModule,
-  riftGgImportModule,
   guideImportModule,
 ] =
   await Promise.all([
@@ -31,7 +30,6 @@ const [
     import(pathToFileURL(path.join(rootDir, "wr-api", "lib", "championIcons.mjs")).href),
     import(pathToFileURL(path.join(rootDir, "wr-api", "lib", "objectStorage.mjs")).href),
     import(pathToFileURL(path.join(rootDir, "wr-api", "scripts", "import-cn-history.mjs")).href),
-    import(pathToFileURL(path.join(rootDir, "wr-api", "scripts", "import-riftgg-cn-stats.mjs")).href),
     import(pathToFileURL(path.join(rootDir, "wr-api", "lib", "guideImport.mjs")).href),
   ]);
 
@@ -42,24 +40,17 @@ const { filterChampionsForPublicPool, summarizeChampionPublicPool } = publicPool
 const { createChampionIconStore, buildIconStorageKey } = championIconsModule;
 const { createObjectStorageClient, shouldUseS3PublicUrls } = objectStorageModule;
 const { runCnHistoryImport } = cnHistoryImportModule;
-const { runRiftGgCnStatsImport } = riftGgImportModule;
 const { importGuidePayload } = guideImportModule;
 
 function parseCliArgs(argv) {
   const options = {
     slugs: [],
-    skipRiftGg: false,
     skipGuides: false,
     guideConcurrency: Math.max(1, Number(process.env.GUIDE_SYNC_CONCURRENCY || 3)),
     skipCnHistory: false,
   };
 
   for (const arg of argv.slice(2)) {
-    if (arg === "--skip-riftgg") {
-      options.skipRiftGg = true;
-      continue;
-    }
-
     if (arg === "--skip-guides") {
       options.skipGuides = true;
       continue;
@@ -78,6 +69,7 @@ function parseCliArgs(argv) {
       continue;
     }
 
+    if (arg.startsWith("--")) throw new Error(`Unknown option: ${arg}`);
     options.slugs.push(String(arg || "").trim());
   }
 
@@ -295,7 +287,6 @@ async function main() {
     championCatalog,
     championIcons: null,
     cnHistory: null,
-    riftgg: null,
     guides: null,
   };
 
@@ -308,13 +299,6 @@ async function main() {
   if (!options.skipCnHistory) {
     console.log("[full-sync] step=cn-history start");
     report.cnHistory = await runCnHistoryImport();
-  }
-
-  if (!options.skipRiftGg) {
-    console.log("[full-sync] step=riftgg start");
-    report.riftgg = await runRiftGgCnStatsImport({
-      requestedSlugs: options.slugs.length ? syncPlan.slugs : [],
-    });
   }
 
   if (!options.skipGuides) {
@@ -333,7 +317,6 @@ async function main() {
 
   if (
     (report.championIcons?.failed || 0) > 0 ||
-    (report.riftgg?.failed || 0) > 0 ||
     (report.guides?.failed || 0) > 0
   ) {
     process.exitCode = 1;
