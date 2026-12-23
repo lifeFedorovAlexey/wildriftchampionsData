@@ -18,7 +18,6 @@ import {
   type BulkResponse,
   GuideApiRequestError,
   fetchGuideFromApi,
-  fetchGuideSlugsFromApi,
   fetchTierlistBulk,
   findTierLabelForChampion,
   toLaneKey,
@@ -201,7 +200,6 @@ export default async function GuidePage({
   const latestPatch = latestOfficialGuidePatch(patchNotes);
   const rankedContext = findGuideRankedContext(bulk, guide.champion.slug, sharedGuideNames.mapToRiotSlug);
   const guideWithOwnTiers = applyOwnTiers(guide, bulk);
-  guideWithOwnTiers.availableGuideSlugs = await fetchGuideSlugsFromApi();
   const guideLeadParagraph = `Гайд на ${guideWithOwnTiers.champion.name}: сборки, руны, матчапы, заклинания и порядок прокачки в одном месте.`;
 
   return (

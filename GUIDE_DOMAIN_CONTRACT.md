@@ -14,8 +14,6 @@
 
 - `guide_summaries` + `guide_*`
   это нормализованный authored guide-слой из `WildRiftFire`
-- `riftgg_cn_matchups` + `riftgg_cn_builds` + `riftgg_cn_dictionaries`
-  это stats/build слой из `RiftGG CN`
 - `champions`
   это общий champion identity/index слой
 - `guide_entities`
@@ -52,7 +50,7 @@
 - API должен принимать alias на входе временно, но возвращать наружу только canonical slug
 - UI должен строить URL, sitemap, internal links и кэш-ключи только на canonical slug
 - `guideSummaries.slug`, `guideOfficialMeta.guideSlug`, `guideVariants.guideSlug` и соседние guide-таблицы должны концептуально жить в canonical namespace
-- `RiftGG` и legacy/local slugs не должны выходить наружу как основные slug'и guide domain
+- legacy/local slugs не должны выходить наружу как основные slug'и guide domain
 
 ## 3. Source Alias Map
 
@@ -68,7 +66,6 @@
 
 - `riot`
 - `wildriftfire`
-- `riftgg`
 - `legacyLocal`
 - `cn`
 
@@ -84,7 +81,6 @@
 
 - базовый список champion slug aliases живёт в одном shared-модуле
 - `ui` и `wr-api` импортируют его, а не дублируют свои версии
-- source-specific dictionary aliases для `RiftGG` rune/spell/item остаются отдельным слоем, потому что это не champion identity, а entity alias resolution
 
 ## 4. Merge Policy Between Sources
 
@@ -118,37 +114,11 @@ Guide-domain должен собираться не по принципу “о�
 - authored variants
 - authored counters/synergies
 
-### 4.3 Stats/build overlay owner
-
-Источник истины:
-
-- `RiftGG CN`
-
-Отсюда берутся:
-
-- `riftgg.availableRanks`
-- `riftgg.availableLanes`
-- `riftgg.matchups`
-- `riftgg.coreItems`
-- `riftgg.runes`
-- `riftgg.spells`
-- `riftgg.dictionaries.*` raw dictionary basis
-
-### 4.4 Asset/tooltip enrichment owner
+### 4.3 Asset/tooltip enrichment owner
 
 Источник истины:
 
 - `guide_entities`
-
-Использование:
-
-- если для `RiftGG` dictionary/entity slug найден canonical or aliased local guide entity, берём локальные `imageUrl` / `tooltipImageUrl`
-- если enrichment не найден, остаёмся на raw `RiftGG` dictionary payload
-
-То есть merge rule здесь такая:
-
-- data semantics from `RiftGG`
-- media/tooltip overrides from `guide_entities`, only when alias resolution succeeded
 
 ## 5. Fallback Rules
 
@@ -160,26 +130,16 @@ Guide-domain должен собираться не по принципу “о�
 
 - базовый список чемпионов приходит из `champions`
 - authored guide summary подключается, если есть
-- available lanes from `RiftGG` подключаются, если есть
 
 Значит:
 
 - чемпион без `WildRiftFire` guide всё равно должен иметь index presence
-- чемпион без `RiftGG` всё равно должен иметь index presence
 - чемпион без обоих источников всё равно должен быть виден в общем champion-guides каталоге как placeholder
 
 ### 5.2 Guide detail
 
 `GET /api/guides/:slug` должен работать по partial-source модели:
 
-- если есть `WildRiftFire`, но нет `RiftGG`:
-  возвращаем authored guide detail + `riftgg: null`
-- если есть `RiftGG`, но нет `WildRiftFire`:
-  возвращаем champion shell + empty authored sections + `riftgg` block
-- если есть оба:
-  возвращаем merged detail
-- если нет ни одного, но чемпион есть в `champions`:
-  временно допустим либо `404`, либо explicit placeholder detail, но это надо выбрать один раз и держать консистентно
 
 Решение для дальнейшей реализации:
 
@@ -211,8 +171,7 @@ Guide detail и summary должны явно нести source coverage.
 {
   "sourceCoverage": {
     "championIndex": true,
-    "wildriftfire": true,
-    "riftgg": false
+    "wildriftfire": true
   }
 }
 ```
@@ -230,8 +189,7 @@ Guide detail и summary должны явно нести source coverage.
 1. новые места не создают свои remap-таблицы
 2. любое новое alias правило добавляется только в единый guide/champion slug map
 3. guide import канонизирует champion slug до записи в `guide_*`
-4. `RiftGG` import канонизирует champion slug до записи в `riftgg_cn_*`
-5. API на входе резолвит alias -> canonical, на выходе всегда отдаёт canonical
+4. API на входе резолвит alias -> canonical, на выходе всегда отдаёт canonical
 
 ## 8. Что это значит для следующих шагов
 
@@ -251,7 +209,6 @@ Guide detail и summary должны явно нести source coverage.
 Добавляем `skip-on-same-hash` только для authored guide source:
 
 - если `WildRiftFire` contentHash не изменился, authored subtree не переписывается
-- `RiftGG` при этом остаётся независимым stats source
 
 ### Шаг 6
 
@@ -267,7 +224,6 @@ Guide detail и summary должны явно нести source coverage.
 - canonical guide slug = official Wild Rift slug
 - alias support остаётся только как compatibility layer
 - `WildRiftFire` owns authored guide content
-- `RiftGG` owns stats/build overlay
 - `champions` owns champion identity
 - `guide_entities` owns local media/tooltip enrichment
 - guide index должен покрывать всех чемпионов по union-модели

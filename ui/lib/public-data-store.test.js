@@ -88,7 +88,7 @@ test("local snapshot serves the public read surface without the API", async () =
     "winrates-snapshot.json": { filters: { date: "2026-04-02" }, items: [] },
     "guides.json": { count: 1, items: [{ slug: "ahri", name: "Ари" }] },
     "guides.slugs.json": ["ahri"],
-    "guides/ahri.json": { slug: "ahri", title: "Гайд Ари" },
+    "guides/ahri.json": { retiredOverlay: { entries: [1] }, slug: "ahri", title: "Гайд Ари" },
     "patch-notes.json": { count: 1, items: [{ version: "7.3b", title: "Патч 7.3b" }] },
     "patch-notes/7.3b.json": { version: "7.3b", title: "Патч 7.3b" },
     "trend-events/ahri/mid.json": {

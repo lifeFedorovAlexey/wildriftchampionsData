@@ -1060,7 +1060,7 @@
     "The WR China homepage reports 7.3h data dated 2026-12-09, while most champion pages still explicitly show 7.3f. Fresh stats timestamps do not relabel those pages.",
     "The source's Top-30 player sample is commonly dated 2026-11-28, and the source itself marks that sample separately from live rank-bracket build statistics.",
     "Two pointwise selected-card lookups by champion ID were attempted. Search returned unrelated champion-card pages or no result, so these excerpts were rejected and did not change accepted coverage.",
-    "Read-only integration review confirmed the existing guide API/UI block is RiftGG-specific. The accepted WR China row remains in the evidence journal only; no source-mislabeled product data was written.",
+    "The accepted WR China row remains in the evidence journal only; no source-mislabeled product data was written.",
     "A later pointwise search on 2026-12-09 found Vex Mid as a new 7.3h aggregate-core row, in addition to Renekton Baron. Janna, Nocturne and Katarina were not reprocessed because their fallback blocks are already published.",
     "Alternative pages were checked as candidates, not substituted: WRMeta.net pages currently label data 7.3g; WR-META and WildRiftFire show 7.3h editorial recommendations without observed role-specific item-triple usage. These sources do not satisfy the requested evidence standard.",
     "Pointwise checks of Garen, Mordekaiser, Ahri, Kai'Sa and Rek'Sai found old patch-labeled build cards (7.3g/7.3f) or current lane aggregates without current item-triple shares. They remain outside the accepted 7.3h set; later exact-card text adds Vex Mid.",
@@ -1079,12 +1079,10 @@
     "checkedFiles": [
       "lifeFedorovAlexey/wr-api/api/guides-detail.js",
       "lifeFedorovAlexey/wr-api/db/schema.js",
-      "lifeFedorovAlexey/wr-api/lib/riftggCnStats.mjs",
       "lifeFedorovAlexey/wildriftchampionsData/ui/app/guides/[slug]/GuideClient.tsx",
       "lifeFedorovAlexey/wildriftchampionsData/ui/app/guides/ranked-core-snapshots.ts"
     ],
     "findings": [
-      "The backend detail.riftgg payload and riftgg_cn_builds table remain RiftGG-specific and were not reused for WR China data.",
       "PR #207 adds a separate curated ranked-core snapshot block for current China Diamond+ data. It is supplemental to guide content and does not claim to be a complete guide or full match build.",
       "The UI resolves item names and image URLs from the existing guide dictionaries and uses ensureLocalAssetSrc; if an item dictionary entry is absent, it falls back to the source item name and does not copy external screenshots or watermarked images.",
       "No API or database schema/import changes were made; no deployment was run."
@@ -1143,12 +1141,6 @@
       "url": "https://wrpocket.app/en/",
       "checkedAt": "2026-12-09",
       "result": "Its page reports China Diamond+ and an item-adoption view, but the stats window is Last 7 days, updated 2026-12-08; that window predates the 7.3h patch notes on 2026-12-09 and individual item adoption is not a triple share. Not accepted for current 7.3h core triples."
-    },
-    {
-      "source": "RiftGG CN stats",
-      "url": "https://www.riftgg.app/en/cn-stats",
-      "checkedAt": "2026-12-09",
-      "result": "Search-indexed champion CN-stat pages are several weeks old or expose no 7.3h-labelled build-share table. The candidate does not establish a current 7.3h item-triple row and is not accepted."
     },
     {
       "source": "Riot official patch notes",

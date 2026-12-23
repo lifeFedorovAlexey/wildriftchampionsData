@@ -91,6 +91,8 @@ test("fetchGuideFromApi falls back to alias guide slugs and normalizes champion 
             slug: "wukong",
             name: "Wukong",
           },
+          retiredOverlay: { entries: [1] },
+          variants: [{ lane: "top" }],
         }),
         { status: 200 },
       );
@@ -104,6 +106,8 @@ test("fetchGuideFromApi falls back to alias guide slugs and normalizes champion 
     assert.equal(requestedUrls[0]?.includes("/api/guides/monkeyking?lang=ru_ru"), true);
     assert.equal(requestedUrls[1]?.includes("/api/guides/wukong?lang=ru_ru"), true);
     assert.equal(result?.champion?.slug, "wukong");
+    assert.equal(Object.hasOwn(result, "retiredOverlay"), false);
+    assert.deepEqual(result.variants, [{ lane: "top" }]);
   } finally {
     global.fetch = previousFetch;
   }

@@ -1,3 +1,4 @@
+import { publicGuideDetail } from "./public-guide-detail.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { isPublicSnapshotPath } from "./stats-api-origin.js";
@@ -251,7 +252,7 @@ export async function readPublicApi(pathname, query = new URLSearchParams(), env
     const slug = safeSegment(segments[2]);
     if (!slug) return { status: 400, payload: { error: "Missing slug" } };
     try {
-      return { status: 200, payload: await readJsonFile(release, `guides/${slug}.json`) };
+      return { status: 200, payload: publicGuideDetail(await readJsonFile(release, `guides/${slug}.json`)) };
     } catch (error) {
       if (error?.code === "ENOENT") return { status: 404, payload: { error: "Not Found" } };
       throw error;

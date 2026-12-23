@@ -95,7 +95,6 @@ export type GuideData = {
     tier?: string | null;
     blurb?: string | null;
   };
-  availableGuideSlugs?: string[];
   variants?: GuideVariant[];
   buildBreakdown?: {
     featuredItems: GuideEntity[];
@@ -141,7 +140,7 @@ function formatAbilityHotkey(subtitle?: string | null) {
   return subtitle || "";
 }
 
-function localizeRiftRank(value?: string | null) {
+function localizeRank(value?: string | null) {
   const normalized = String(value || "").trim().toLowerCase();
   if (normalized === "diamond_plus") return "Алмаз";
   if (normalized === "master_plus") return "Мастер";
@@ -192,10 +191,10 @@ function getVariantRoleLabel(variant?: GuideVariant) {
 function getDisplayedRoleLabel(
   guide: GuideData,
   variant?: GuideVariant,
-  selectedRiftLane?: string | null,
+  selectedLane?: string | null,
 ) {
   return (
-    localizeGuideLane(selectedRiftLane || "") ||
+    localizeGuideLane(selectedLane || "") ||
     getVariantRoleLabel(variant) ||
     localizeGuideLane(guide.metadata.recommendedRole || "") ||
     ""
@@ -205,10 +204,10 @@ function getDisplayedRoleLabel(
 function buildOfficialSummary(
   guide: GuideData,
   variant?: GuideVariant,
-  selectedRiftLane?: string | null,
+  selectedLane?: string | null,
 ) {
   const title = guide.champion.title || guide.official?.champion?.title || "";
-  const role = getDisplayedRoleLabel(guide, variant, selectedRiftLane);
+  const role = getDisplayedRoleLabel(guide, variant, selectedLane);
   const difficulty = guide.official?.difficulty || "";
   const championName = repairGuideText(guide.champion.name);
   const championTitle = repairGuideText(title);
@@ -398,15 +397,15 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   const spellDict = guide.dictionaries?.summonerSpells;
   const abilities = guide.abilitiesRu ?? [];
   const heroVideoSrc = guide.official?.heroMedia?.localVideoPath || null;
-  const defaultRiftLane =
+  const defaultLane =
     (toGuideLaneKey(
       defaultVariant?.lane ||
         (isGenericVariantTitle(defaultVariant?.title) ? "" : defaultVariant?.title || ""),
     ) || "") ||
     (toGuideLaneKey(guide.metadata.recommendedRole || "") || "") ||
     "mid";
-  const [preferredRiftRank, setPreferredRiftRank] = useState("diamond_plus");
-  const [preferredRiftLane, setPreferredRiftLane] = useState(defaultRiftLane);
+  const [preferredRank, setPreferredRank] = useState("diamond_plus");
+  const [preferredLane, setPreferredLane] = useState(defaultLane);
   const laneOf = (item: GuideVariant) => toGuideLaneKey(item.lane || item.title || "");
 
   const archivedVariants = variants.filter((item) =>
@@ -420,7 +419,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
     ...(item.spellsAndRunes?.runes || []),
     ...(item.spellsAndRunes?.summonerSpells || []),
   ];
-  const riftLaneTabs = GUIDE_LANES.map((lane) => {
+  const laneTabs = GUIDE_LANES.map((lane) => {
     const snapshotAvailability = getRankedCoreSnapshotAvailability(
       rankedCoreSnapshots,
       guide.champion.slug,
@@ -442,25 +441,25 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
     available: Boolean(tab.edition || tab.hasArchive || tab.ranks.size ||
       (tab.lane === "top" && guide.champion.slug === "mordekaiser")),
   }));
-  const selectedRiftLane = selectAvailableGuideOption(
-    preferredRiftLane,
-    riftLaneTabs.filter((tab) => tab.available).map((tab) => tab.lane),
-  ) || defaultRiftLane;
-  const selectedTab = riftLaneTabs.find((tab) => tab.lane === selectedRiftLane);
+  const selectedLane = selectAvailableGuideOption(
+    preferredLane,
+    laneTabs.filter((tab) => tab.available).map((tab) => tab.lane),
+  ) || defaultLane;
+  const selectedTab = laneTabs.find((tab) => tab.lane === selectedLane);
   const edition = selectedTab?.edition ?? null;
   const approved = guideEditionStatus(edition?.page.reviewedPatch, latestPatch) === "current" ? edition : null;
-  const riftRanks = [...(selectedTab?.ranks || [])];
-  const selectedRiftRank = selectAvailableGuideOption(
-    preferredRiftRank,
-    riftRanks.filter((rank) => selectedTab?.ranks.has(rank)),
+  const availableRanks = [...(selectedTab?.ranks || [])];
+  const selectedRank = selectAvailableGuideOption(
+    preferredRank,
+    availableRanks.filter((rank) => selectedTab?.ranks.has(rank)),
   );
-  const roleVariants = selectGuideRole(archivedVariants, selectedRiftLane, laneOf) as GuideVariant[];
-  const unknownRoleVariants = selectUnassignedGuideArchive(archivedVariants, selectedRiftLane, defaultRiftLane, laneOf) as GuideVariant[];
-  const rankedSnapshot = rankedContext[selectedRiftLane];
-  const baronPlan = selectedRiftLane === "top" && guide.champion.slug === "mordekaiser" ? mordekaiserBaronPlan : [];
+  const roleVariants = selectGuideRole(archivedVariants, selectedLane, laneOf) as GuideVariant[];
+  const unknownRoleVariants = selectUnassignedGuideArchive(archivedVariants, selectedLane, defaultLane, laneOf) as GuideVariant[];
+  const rankedSnapshot = rankedContext[selectedLane];
+  const baronPlan = selectedLane === "top" && guide.champion.slug === "mordekaiser" ? mordekaiserBaronPlan : [];
   const displayVariant = roleVariants.find((item) => item.isDefault) || roleVariants[0];
-  const displayedRoleLabel = getDisplayedRoleLabel(guide, displayVariant, selectedRiftLane);
-  const heroSummary = approved?.page.heroTip || buildOfficialSummary(guide, displayVariant, selectedRiftLane);
+  const displayedRoleLabel = getDisplayedRoleLabel(guide, displayVariant, selectedLane);
+  const heroSummary = approved?.page.heroTip || buildOfficialSummary(guide, displayVariant, selectedLane);
   const previousLevels = displayVariant?.skillOrder?.rows?.flatMap((row) => {
     const bySlug = abilityDict?.[row.slug];
     const byOrder = displayVariant?.skillOrder.quickOrder?.find((ability) => ability.slug === row.slug);
@@ -475,16 +474,16 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   }).sort((a, b) => a.level - b.level) || [];
   const showPreviousLevels = validGuideLevels(previousLevels);
 
-  const selectedRiftLaneLabel = localizeGuideLane(selectedRiftLane) || selectedRiftLane;
-  const rankedCoreSnapshot = latestPatch === rankedCoreSnapshotPatch && selectedRiftRank === "diamond_plus" && !approved
-    ? rankedCoreSnapshots.find(({ champion, lane }) => champion === guide.champion.slug && lane === selectedRiftLane)
+  const selectedLaneLabel = localizeGuideLane(selectedLane) || selectedLane;
+  const rankedCoreSnapshot = latestPatch === rankedCoreSnapshotPatch && selectedRank === "diamond_plus" && !approved
+    ? rankedCoreSnapshots.find(({ champion, lane }) => champion === guide.champion.slug && lane === selectedLane)
     : undefined;
-  const rankedRunePages = rankedCoreSnapshot ? getCurrentRankedRunePages(guide.champion.slug, selectedRiftLane) : [];
+  const rankedRunePages = rankedCoreSnapshot ? getCurrentRankedRunePages(guide.champion.slug, selectedLane) : [];
   const rankedCoreEvidenceStatus = rankedCoreSnapshot
     ? rankedCoreSnapshotEvidence[`${rankedCoreSnapshot.champion}|${rankedCoreSnapshot.lane}`] ?? "unconfirmed"
     : "unconfirmed";
   const patchNotes = rankedGuideNotes(guide.champion.slug, latestPatch);
-  const gearNotes = rankedGearNotes(guide.champion.slug, selectedRiftLane, latestPatch);
+  const gearNotes = rankedGearNotes(guide.champion.slug, selectedLane, latestPatch);
   const createBuildBundles = (entries: GuideVariant[]) => entries.map((item, index) => {
     const buildSections = [
       {
@@ -563,16 +562,16 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
             </div>
           </div>
 
-          {riftLaneTabs.length ? (
+          {laneTabs.length ? (
             <div className={styles.variantTabs}>
-              {riftLaneTabs.map((item) => {
-                const active = item.available && selectedRiftLane === item.lane;
+              {laneTabs.map((item) => {
+                const active = item.available && selectedLane === item.lane;
 
                 return (
                   <button
                     key={item.lane}
                     type="button"
-                    onClick={() => setPreferredRiftLane(item.lane)}
+                    onClick={() => setPreferredLane(item.lane)}
                     disabled={!item.available}
                     className={!item.available ? styles.variantTabDisabled : active ? styles.variantTabActive : styles.variantTab}
                     aria-pressed={active}
@@ -584,24 +583,24 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
             </div>
           ) : null}
 
-          {!edition && selectedRiftRank ? (
-            <div className={styles.riftFilters}>
-              <div className={styles.riftFilterGroup}>
+          {!edition && selectedRank ? (
+            <div className={styles.rankFilters}>
+              <div className={styles.rankFilterGroup}>
                 <div className={styles.sectionEyebrow}>Ранг</div>
                 <div className={styles.variantTabs}>
-                  {riftRanks.map((rank) => {
+                  {availableRanks.map((rank) => {
                     const available = selectedTab?.ranks.has(rank);
-                    const active = selectedRiftRank === rank;
+                    const active = selectedRank === rank;
                     return (
                       <button
                         key={rank}
                         type="button"
-                        onClick={() => setPreferredRiftRank(rank)}
+                        onClick={() => setPreferredRank(rank)}
                         disabled={!available}
                         aria-pressed={active}
                         className={!available ? styles.variantTabDisabled : active ? styles.variantTabActive : styles.variantTab}
                       >
-                        <span>{localizeRiftRank(rank)}</span>
+                        <span>{localizeRank(rank)}</span>
                       </button>
                     );
                   })}
@@ -652,7 +651,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
       {rankedSnapshot ? (
         <section className={styles.panel} aria-labelledby="ranked-guide-snapshot">
           <h2 id="ranked-guide-snapshot" className={styles.panelTitle}>На этой роли в рейтинге</h2>
-          <p className={styles.riftEmptyState}>
+          <p className={styles.guideNote}>
             Китай · Алмаз+ · {rankedSnapshot.date.split("-").reverse().join(".")}
           </p>
           <p>Победы: {formatPercent(rankedSnapshot.winRate)} · Выбор: {formatPercent(rankedSnapshot.pickRate)}</p>
@@ -662,8 +661,8 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
       {rankedCoreSnapshot ? (
         <section className={styles.panel} aria-labelledby="ranked-core-items">
           <h2 id="ranked-core-items" className={styles.panelTitle}>Ядра сборок: три предмета</h2>
-          <p className={styles.riftEmptyState}>
-            Китай · Алмаз+ · {selectedRiftLaneLabel} · {rankedCoreEvidenceStatus === "confirmed" ? `патч ${rankedCoreSnapshotPatch} · таблица обновлена` : "датировка источника не подтверждена · дата записи в каталоге"} <time dateTime={rankedCoreSnapshot.date}>{rankedCoreSnapshot.date.slice(8, 10)}.{rankedCoreSnapshot.date.slice(5, 7)}.{rankedCoreSnapshot.date.slice(0, 4)}</time>
+          <p className={styles.guideNote}>
+            Китай · Алмаз+ · {selectedLaneLabel} · {rankedCoreEvidenceStatus === "confirmed" ? `патч ${rankedCoreSnapshotPatch} · таблица обновлена` : "датировка источника не подтверждена · дата записи в каталоге"} <time dateTime={rankedCoreSnapshot.date}>{rankedCoreSnapshot.date.slice(8, 10)}.{rankedCoreSnapshot.date.slice(5, 7)}.{rankedCoreSnapshot.date.slice(0, 4)}</time>
           </p>
           <dl className={styles.rankedPatchGuide}>
             {rankedCoreSnapshot.cores.map(([pickRate, items, itemSlugs]) => {
@@ -725,10 +724,10 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
                   </div>
                 ))}
               </dl>
-              <p className={styles.riftEmptyState}>Доли рун посчитаны отдельно. Они не показывают, что эти руны игрались с конкретной тройкой предметов.</p>
+              <p className={styles.guideNote}>Доли рун посчитаны отдельно. Они не показывают, что эти руны игрались с конкретной тройкой предметов.</p>
             </>
           ) : null}
-          <p className={styles.riftEmptyState}>
+          <p className={styles.guideNote}>
             Доля выбора относится к строке источника, а не к полному билду. Порядок покупки не указан.
             Варианты из тех же предметов не дублируются, их доли не суммируются.
             {rankedCoreEvidenceStatus === "confirmed"
@@ -769,7 +768,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
         ...(archiveUnknown ? [{title: "Архив: роль сборки не указана", bundles: unassignedBundles}] : [])].map(({title, bundles}) => (
         <details key={title} className={styles.panel}>
           <summary className={styles.panelTitle}>{title}</summary>
-          <p className={styles.riftEmptyState}>Не подтверждено для текущего патча.</p>
+          <p className={styles.guideNote}>Не подтверждено для текущего патча.</p>
           <div className={styles.variantBuildList}>
             {bundles
               .filter((bundle) => bundle.hasBuilds)
