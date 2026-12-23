@@ -1,24 +1,25 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { sections, activeSection, isCurrentPath } from "./site-navigation.js";
 
-import { filterSiteNavigation } from "./site-navigation.js";
-
-const items = [
-  { label: "Гайды", href: "/guides" },
-  { label: "Квизы", href: "/quizzes" },
-  { label: "Поддержать", href: "/support" },
-];
-
-test("quiz navigation is hidden from unauthenticated visitors", () => {
-  assert.deepEqual(
-    filterSiteNavigation(items, { authenticated: false }).map((item) => item.href),
-    ["/guides", "/support"],
-  );
+test("the header always shows all seven sections in order, including the quiz entry", () => {
+  assert.deepEqual(sections.map((section) => section.label), [
+    "Статистика чемпионов", "Тир-листы", "Графики", "Гайды", "Патчноуты", "Квизы", "Чат",
+  ]);
+  assert.equal(activeSection("/quizzes/12/play")?.label, "Квизы");
+  assert.equal(activeSection("/me/chat")?.label, "Чат");
 });
 
-test("quiz navigation is visible to authenticated users", () => {
-  assert.deepEqual(
-    filterSiteNavigation(items, { authenticated: true }).map((item) => item.href),
-    ["/guides", "/quizzes", "/support"],
-  );
+test("children select their parent without selecting adjacent routes", () => {
+  for (const href of ["/tier-inq", "/tierlist", "/streamers/42"]) {
+    assert.equal(activeSection(href)?.label, "Тир-листы");
+  }
+  for (const href of ["/picks-bans", "/trends"]) {
+    assert.equal(activeSection(href)?.label, "Графики");
+  }
+  assert.equal(activeSection("/")?.href, "/");
+  assert.equal(activeSection("/tierlists"), undefined);
+  assert.equal(activeSection("/me"), undefined);
+  assert.equal(isCurrentPath("/patch-notes/7.3", "/patch-notes"), true);
+  assert.equal(isCurrentPath("/guides", "/"), false);
 });
