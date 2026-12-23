@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { PatchNoteSummary } from "./patch-notes-lib";
-import { formatPatchDate, patchChangeAnchor } from "./patch-notes-shared";
+import { formatPatchDate, patchArtworkProps, patchChangeAnchor } from "./patch-notes-shared";
 import { getPatchReview } from "./patch-reviews";
 import styles from "./patch-notes.module.css";
 
@@ -31,14 +31,7 @@ export default function PatchNoteCard({ patch, patchIndex }: { patch: PatchNoteS
     <article className={styles.card}>
       {artwork && (
         <div className={styles.cardArtwork} aria-hidden="true">
-          <Image
-            src={artwork}
-            alt=""
-            fill
-            sizes="(max-width: 760px) 100vw, 650px"
-            loading={patchIndex === 0 && /^\/(?!\/)/.test(artwork) ? "eager" : "lazy"}
-            unoptimized
-          />
+          <Image {...patchArtworkProps(artwork, patchIndex)} alt="" />
         </div>
       )}
       <div className={styles.cardContent}>
