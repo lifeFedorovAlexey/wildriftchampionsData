@@ -80,49 +80,6 @@ type GuideVariant = {
   synergies: GuideEntity[];
 };
 
-type RiftGgDictionaryItem = {
-  slug: string;
-  name: string;
-  imageUrl?: string | null;
-  tooltipImageUrl?: string | null;
-  price?: string | null;
-  effects?: string[];
-  description?: string[];
-};
-
-type RiftGgMatchupEntry = {
-  opponentSlug: string;
-  opponent?: {
-    slug: string;
-    name: string;
-    iconUrl?: string | null;
-    roles?: string[];
-  } | null;
-  winRate?: number | null;
-  pickRate?: number | null;
-  winRateRank?: number | null;
-  pickRateRank?: number | null;
-};
-
-type RiftGgBuildEntry = {
-  entrySlugs: string[];
-  winRate?: number | null;
-  pickRate?: number | null;
-  winRateRank?: number | null;
-  pickRateRank?: number | null;
-};
-
-type RiftGgLaneBlock<TEntry> = {
-  rank: string;
-  lane: string;
-  dataDate?: string | null;
-  entries?: TEntry[];
-  best?: RiftGgMatchupEntry[];
-  worst?: RiftGgMatchupEntry[];
-};
-
-const INITIAL_RIFT_MATCHUPS_PREVIEW_COUNT = 5;
-
 const { localizeGuideLane, repairGuideText, toGuideLaneKey } = guideShared;
 
 export type GuideData = {
@@ -163,20 +120,6 @@ export type GuideData = {
     summonerSpells?: Record<string, GuideEntity>;
     abilities?: Record<string, GuideEntity>;
   };
-  riftgg?: {
-    source: string;
-    availableRanks?: string[];
-    availableLanes?: string[];
-    matchups?: RiftGgLaneBlock<RiftGgMatchupEntry>[];
-    coreItems?: RiftGgLaneBlock<RiftGgBuildEntry>[];
-    runes?: RiftGgLaneBlock<RiftGgBuildEntry>[];
-    spells?: RiftGgLaneBlock<RiftGgBuildEntry>[];
-    dictionaries?: {
-      items?: Record<string, RiftGgDictionaryItem>;
-      runes?: Record<string, RiftGgDictionaryItem>;
-      spells?: Record<string, RiftGgDictionaryItem>;
-    };
-  } | null;
 };
 
 function withTooltip(
@@ -209,16 +152,6 @@ function localizeRiftRank(value?: string | null) {
 
 function formatPercent(value?: number | null) {
   return typeof value === "number" && Number.isFinite(value) ? `${value.toFixed(1)}%` : "—";
-}
-
-function getRiftWinRateClass(value?: number | null) {
-  if (typeof value !== "number" || !Number.isFinite(value)) {
-    return styles.riftStatValueNeutral;
-  }
-
-  if (value > 50) return styles.riftStatValuePositive;
-  if (value < 50) return styles.riftStatValueNegative;
-  return styles.riftStatValueNeutral;
 }
 
 function isGenericVariantTitle(value?: string | null) {
@@ -287,28 +220,6 @@ function buildOfficialSummary(
   ]
     .filter(Boolean)
     .join(" ");
-}
-
-function toRiftTooltip(item?: RiftGgDictionaryItem | null): EntityTooltip | null {
-  if (!item) return null;
-
-  const stats = item.price ? [`Стоимость: ${item.price}`] : [];
-  const lines = Array.isArray(item.effects) && item.effects.length
-    ? item.effects
-    : Array.isArray(item.description)
-      ? item.description
-      : [];
-
-  if (!stats.length && !lines.length) {
-    return null;
-  }
-
-  return {
-    title: repairGuideText(item.name),
-    imageUrl: item.tooltipImageUrl || item.imageUrl || null,
-    stats,
-    lines: lines.map((line) => repairGuideText(line)),
-  };
 }
 
 function GuideAssetImage({
@@ -468,289 +379,6 @@ function hasItemsInSections(sections: Array<{ label: string; items: GuideEntity[
   return sections.some((section) => section.items.length > 0);
 }
 
-function getEntityInitials(value?: string | null) {
-  return String(value || "")
-    .split(/[\s:-]+/)
-    .map((part) => part.trim().charAt(0))
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
-
-function splitRiftMatchupPreview(items: RiftGgMatchupEntry[]) {
-  const total = items.length;
-
-  if (total <= INITIAL_RIFT_MATCHUPS_PREVIEW_COUNT * 2) {
-    const lowerHalfCount = Math.floor(total / 2);
-    const upperHalfCount = Math.floor(total / 2);
-    const hasMiddleItem = total % 2 === 1;
-    const middleIndex = Math.floor(total / 2);
-    const middleItem = hasMiddleItem ? items[middleIndex] : null;
-    const middleGoesToBest = (middleItem?.winRate ?? 0) >= 50;
-
-    const bestCount = upperHalfCount + (hasMiddleItem && middleGoesToBest ? 1 : 0);
-    const worstCount = lowerHalfCount + (hasMiddleItem && !middleGoesToBest ? 1 : 0);
-
-    return {
-      best: items.slice(0, bestCount),
-      worst: worstCount > 0 ? items.slice(total - worstCount) : [],
-    };
-  }
-
-  return {
-    best: items.slice(0, INITIAL_RIFT_MATCHUPS_PREVIEW_COUNT),
-    worst: items.slice(-INITIAL_RIFT_MATCHUPS_PREVIEW_COUNT),
-  };
-}
-
-function RiftBuildPanel({
-  title,
-  blocks,
-  dictionary,
-  selectedRankLabel,
-  selectedLaneLabel,
-}: {
-  title: string;
-  blocks: RiftGgLaneBlock<RiftGgBuildEntry>[];
-  dictionary?: Record<string, RiftGgDictionaryItem>;
-  selectedRankLabel: string;
-  selectedLaneLabel: string;
-}) {
-  const isSpellsPanel = title === "Заклинания";
-  const emptyScope = [selectedRankLabel, selectedLaneLabel].filter(Boolean).join(" / ");
-
-  if (!blocks.length) {
-    return (
-      <section className={styles.panel}>
-        <h2 className={styles.panelTitle}>{title}</h2>
-        <p className={styles.riftEmptyState}>
-          {emptyScope
-            ? `Для среза ${emptyScope} RiftGG пока не отдаёт этот блок.`
-            : "RiftGG пока не отдаёт этот блок для выбранного среза."}
-        </p>
-      </section>
-    );
-  }
-
-  return (
-    <section className={styles.panel}>
-      <h2 className={styles.panelTitle}>{title}</h2>
-      <div className={isSpellsPanel ? styles.riftBuildRowsCompact : styles.riftBuildRows}>
-        {blocks[0].entries?.slice(0, 7).map((entry, index) => (
-          <article key={`${title}-${index}`} className={styles.riftBuildCard}>
-            <div className={styles.riftBuildMeta}>
-              {entry.winRateRank ? <div className={styles.riftRankBadge}>#{entry.winRateRank}</div> : null}
-              <div className={styles.riftBuildStat}>
-                <div className={styles.riftStatLabel}>Процент побед</div>
-                <div className={`${styles.riftStatValue} ${getRiftWinRateClass(entry.winRate)}`}>{formatPercent(entry.winRate)}</div>
-              </div>
-              <div className={styles.riftBuildStat}>
-                <div className={styles.riftStatLabel}>Коэффициент выбора</div>
-                <div className={styles.riftStatMuted}>{formatPercent(entry.pickRate)}</div>
-              </div>
-            </div>
-            <div className={isSpellsPanel ? styles.riftBuildItemsCompact : styles.riftBuildItems}>
-              {entry.entrySlugs.map((slug) => {
-                const dictItem = dictionary?.[slug];
-                const entity: GuideEntity = {
-                  slug,
-                  name: dictItem?.name || slug,
-                  imageUrl: dictItem?.imageUrl || null,
-                  tooltip: toRiftTooltip(dictItem),
-                };
-
-                return (
-                  <article key={`${title}-${index}-${slug}`} className={styles.riftBuildItem}>
-                    <TooltipTrigger tooltip={entity.tooltip} fallbackName={entity.name}>
-                      <div className={styles.riftBuildItemMedia}>
-                        {entity.imageUrl ? (
-                          <GuideAssetImage
-                            alt={entity.name}
-                            className={styles.riftBuildItemIcon}
-                            height={44}
-                            scope="GuideClient.riftBuild"
-                            src={entity.imageUrl}
-                            width={44}
-                          />
-                        ) : (
-                          <div className={styles.riftBuildItemFallback} aria-hidden="true">
-                            {getEntityInitials(entity.name)}
-                          </div>
-                        )}
-                      </div>
-                    </TooltipTrigger>
-                    <div className={styles.riftBuildItemName}>{entity.name}</div>
-                  </article>
-                );
-              })}
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function RiftMatchupCompactCard({
-  item,
-  availableSlugSet,
-}: {
-  item: RiftGgMatchupEntry;
-  availableSlugSet: Set<string>;
-}) {
-  const slug = item.opponentSlug;
-  const name = item.opponent?.name || slug;
-  const hasGuide = availableSlugSet.has(slug);
-  const content = (
-    <article className={styles.riftMatchupCard}>
-      <div className={styles.riftMatchupMetaRow}>
-        {item.winRateRank ? (
-          <div className={styles.riftCompactRankCircle}>#{item.winRateRank}</div>
-        ) : null}
-        <div className={styles.riftBuildStat}>
-          <div className={styles.riftStatLabel}>Процент побед</div>
-          <div className={`${styles.riftStatValue} ${getRiftWinRateClass(item.winRate)}`}>
-            {formatPercent(item.winRate)}
-          </div>
-        </div>
-        <div className={styles.riftBuildStat}>
-          <div className={styles.riftStatLabel}>Коэффициент выбора</div>
-          <div className={styles.riftStatMuted}>{formatPercent(item.pickRate)}</div>
-        </div>
-      </div>
-      <div className={styles.riftMatchupHead}>
-        <ChampionAvatar
-          name={name}
-          src={item.opponent?.iconUrl || null}
-          shape="circle"
-          mobileSize={48}
-          desktopSize={48}
-        />
-        <div>
-          <div className={styles.riftMatchupName}>{name}</div>
-          {item.opponent?.roles?.length ? (
-            <div className={styles.riftMatchupLane}>{localizeGuideLane(item.opponent.roles[0])}</div>
-          ) : null}
-        </div>
-      </div>
-    </article>
-  );
-
-  return hasGuide ? (
-    <a key={slug} className={styles.riftMatchupLink} href={`/guides/${slug}`}>
-      {content}
-    </a>
-  ) : (
-    <div key={slug}>{content}</div>
-  );
-}
-
-function RiftMatchupsPanel({
-  bestItems,
-  worstItems,
-  availableGuideSlugs = [],
-}: {
-  bestItems: RiftGgMatchupEntry[];
-  worstItems: RiftGgMatchupEntry[];
-  availableGuideSlugs?: string[];
-}) {
-  const availableSlugSet = new Set(availableGuideSlugs);
-  const orderedItems = bestItems;
-  const preview = splitRiftMatchupPreview(orderedItems);
-  const topItems = preview.best;
-  const bottomItems = preview.worst;
-  const previewKey = `${bestItems.map((item) => item.opponentSlug).join(",")}::${worstItems
-    .map((item) => item.opponentSlug)
-    .join(",")}`;
-  const [expandedPreviewKey, setExpandedPreviewKey] = useState<string | null>(null);
-  const isExpanded = expandedPreviewKey === previewKey;
-
-  if (!bestItems.length) {
-    return (
-      <section className={styles.panel}>
-        <h2 className={styles.panelTitle}>Матчапы</h2>
-        <div className={styles.sectionEyebrow}>Лучшие</div>
-        <p className={styles.riftEmptyState}>Статистика отсутствует для данной позиции.</p>
-        <div className={styles.sectionEyebrow}>Худшие</div>
-        <p className={styles.riftEmptyState}>Статистика отсутствует для данной позиции.</p>
-      </section>
-    );
-  }
-
-  return (
-    <section className={styles.panel}>
-      <h2 className={styles.panelTitle}>Матчапы</h2>
-
-      {isExpanded ? (
-        <>
-          <div className={styles.sectionEyebrow}>Лучшие</div>
-          <div className={styles.riftMatchupsGrid}>
-            {orderedItems.map((item) => (
-              <RiftMatchupCompactCard
-                key={`all-${item.opponentSlug}`}
-                item={item}
-                availableSlugSet={availableSlugSet}
-              />
-            ))}
-          </div>
-          <div className={styles.riftMatchupsBottomLabel}>Худшие</div>
-        </>
-      ) : (
-        <>
-          <div className={styles.sectionEyebrow}>Лучшие</div>
-          <div className={styles.riftMatchupsGrid}>
-            {topItems.map((item) => (
-              <RiftMatchupCompactCard
-                key={`top-${item.opponentSlug}`}
-                item={item}
-                availableSlugSet={availableSlugSet}
-              />
-            ))}
-          </div>
-          {orderedItems.length > INITIAL_RIFT_MATCHUPS_PREVIEW_COUNT ? (
-            <div className={styles.riftMatchupsDivider}>
-                <button
-                  type="button"
-                  className={styles.riftMoreButton}
-                  onClick={() => setExpandedPreviewKey(previewKey)}
-                >
-                  {`Весь список (${Math.max(bestItems.length, worstItems.length)})`}
-                </button>
-            </div>
-          ) : null}
-          <div className={styles.sectionEyebrow}>Худшие</div>
-          <div className={styles.riftMatchupsGrid}>
-            {bottomItems.map((item) => (
-              <RiftMatchupCompactCard
-                key={`bottom-${item.opponentSlug}`}
-                item={item}
-                availableSlugSet={availableSlugSet}
-              />
-            ))}
-          </div>
-        </>
-      )}
-
-      {isExpanded && orderedItems.length > INITIAL_RIFT_MATCHUPS_PREVIEW_COUNT ? (
-        <div className={styles.riftPanelFooter}>
-          <button
-            type="button"
-            className={styles.riftMoreButton}
-            onClick={() =>
-              setExpandedPreviewKey((value) =>
-                value === previewKey ? null : previewKey,
-              )
-            }
-          >
-            {isExpanded ? "Скрыть список" : `Весь список (${Math.max(bestItems.length, worstItems.length)})`}
-          </button>
-        </div>
-      ) : null}
-    </section>
-  );
-}
-
 export default function GuideClient({ guide, latestPatch, rankedContext, creatorOpinions }: {
   guide: GuideData;
   creatorOpinions?: ReactNode;
@@ -770,21 +398,14 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   const spellDict = guide.dictionaries?.summonerSpells;
   const abilities = guide.abilitiesRu ?? [];
   const heroVideoSrc = guide.official?.heroMedia?.localVideoPath || null;
-  const riftgg = guide.riftgg || null;
-
-  const defaultRiftRank =
-    riftgg?.availableRanks?.[0] ||
-    riftgg?.matchups?.[0]?.rank ||
-    "diamond_plus";
   const defaultRiftLane =
     (toGuideLaneKey(
       defaultVariant?.lane ||
         (isGenericVariantTitle(defaultVariant?.title) ? "" : defaultVariant?.title || ""),
     ) || "") ||
     (toGuideLaneKey(guide.metadata.recommendedRole || "") || "") ||
-    riftgg?.availableLanes?.[0] ||
     "mid";
-  const [preferredRiftRank, setPreferredRiftRank] = useState(defaultRiftRank);
+  const [preferredRiftRank, setPreferredRiftRank] = useState("diamond_plus");
   const [preferredRiftLane, setPreferredRiftLane] = useState(defaultRiftLane);
   const laneOf = (item: GuideVariant) => toGuideLaneKey(item.lane || item.title || "");
 
@@ -799,17 +420,6 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
     ...(item.spellsAndRunes?.runes || []),
     ...(item.spellsAndRunes?.summonerSpells || []),
   ];
-  const hideRemovedStats = (blocks: RiftGgLaneBlock<RiftGgBuildEntry>[] = []) =>
-    blocks.map((block) => ({
-      ...block,
-      entries: block.entries?.filter((entry) => !containsRemovedRankedEntity(entry.entrySlugs)),
-    })).filter((block) => block.entries?.length);
-  const matchups = riftgg?.matchups?.filter((block) => block.entries?.length) || [];
-  const coreItems = hideRemovedStats(riftgg?.coreItems);
-  const runes = hideRemovedStats(riftgg?.runes);
-  const spells = riftgg?.spells?.filter((block) => block.entries?.length) || [];
-  const rankBlocks = [...matchups, ...coreItems, ...runes, ...spells];
-
   const riftLaneTabs = GUIDE_LANES.map((lane) => {
     const snapshotAvailability = getRankedCoreSnapshotAvailability(
       rankedCoreSnapshots,
@@ -823,7 +433,6 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
       label: localizeGuideLane(lane),
       edition: getApprovedGuide(guide.champion.slug, lane),
       ranks: new Set([
-        ...rankBlocks.filter((block) => block.lane === lane).map((block) => block.rank),
         ...snapshotAvailability.ranks,
       ]),
       hasArchive: archivedVariants.some((item) => laneOf(item) === lane && archiveBuildEntries(item).length > 0),
@@ -840,13 +449,11 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   const selectedTab = riftLaneTabs.find((tab) => tab.lane === selectedRiftLane);
   const edition = selectedTab?.edition ?? null;
   const approved = guideEditionStatus(edition?.page.reviewedPatch, latestPatch) === "current" ? edition : null;
-  const riftRanks = [...new Set([...(riftgg?.availableRanks || []), ...(selectedTab?.ranks || [])])];
+  const riftRanks = [...(selectedTab?.ranks || [])];
   const selectedRiftRank = selectAvailableGuideOption(
     preferredRiftRank,
     riftRanks.filter((rank) => selectedTab?.ranks.has(rank)),
   );
-  const pickRiftBlock = <TEntry,>(blocks: RiftGgLaneBlock<TEntry>[]) =>
-    blocks.filter((block) => block.rank === selectedRiftRank && block.lane === selectedRiftLane);
   const roleVariants = selectGuideRole(archivedVariants, selectedRiftLane, laneOf) as GuideVariant[];
   const unknownRoleVariants = selectUnassignedGuideArchive(archivedVariants, selectedRiftLane, defaultRiftLane, laneOf) as GuideVariant[];
   const rankedSnapshot = rankedContext[selectedRiftLane];
@@ -868,11 +475,6 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   }).sort((a, b) => a.level - b.level) || [];
   const showPreviousLevels = validGuideLevels(previousLevels);
 
-  const selectedMatchups = pickRiftBlock(matchups);
-  const selectedCoreItems = pickRiftBlock(coreItems);
-  const selectedRunes = pickRiftBlock(runes);
-  const selectedSpells = pickRiftBlock(spells);
-  const selectedRiftRankLabel = localizeRiftRank(selectedRiftRank);
   const selectedRiftLaneLabel = localizeGuideLane(selectedRiftLane) || selectedRiftLane;
   const rankedCoreSnapshot = latestPatch === rankedCoreSnapshotPatch && selectedRiftRank === "diamond_plus" && !approved
     ? rankedCoreSnapshots.find(({ champion, lane }) => champion === guide.champion.slug && lane === selectedRiftLane)
@@ -881,22 +483,6 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   const rankedCoreEvidenceStatus = rankedCoreSnapshot
     ? rankedCoreSnapshotEvidence[`${rankedCoreSnapshot.champion}|${rankedCoreSnapshot.lane}`] ?? "unconfirmed"
     : "unconfirmed";
-  const selectedMatchupEntries = selectedMatchups[0]?.entries || [];
-  const bestMatchups = selectedMatchupEntries
-    .slice()
-    .sort((left, right) => {
-      const winDelta = (right.winRate ?? -Infinity) - (left.winRate ?? -Infinity);
-      if (winDelta !== 0) return winDelta;
-      return (right.pickRate ?? -Infinity) - (left.pickRate ?? -Infinity);
-    });
-  const worstMatchups = selectedMatchupEntries
-    .slice()
-    .sort((left, right) => {
-      const winDelta = (left.winRate ?? Infinity) - (right.winRate ?? Infinity);
-      if (winDelta !== 0) return winDelta;
-      return (right.pickRate ?? -Infinity) - (left.pickRate ?? -Infinity);
-    });
-
   const patchNotes = rankedGuideNotes(guide.champion.slug, latestPatch);
   const gearNotes = rankedGearNotes(guide.champion.slug, selectedRiftLane, latestPatch);
   const createBuildBundles = (entries: GuideVariant[]) => entries.map((item, index) => {
@@ -1089,7 +675,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
                     <span className={styles.rankedCoreItems}>
                       {names.map((name, index) => {
                         const item = resolveRankedGuideEntity(
-                          "items", name, itemDict, riftgg?.dictionaries?.items, itemSlugs?.[index],
+                          "items", name, itemDict, undefined, itemSlugs?.[index],
                         );
                         return (
                           <span key={name} className={styles.rankedCoreItem}>
@@ -1120,7 +706,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
                     <dt>Доля выбора: {pickRate}</dt>
                     <dd className={styles.rankedCoreItems}>
                       {names.map((name) => {
-                        const rune = resolveRankedGuideEntity("runes", name, runeDict, riftgg?.dictionaries?.runes);
+                        const rune = resolveRankedGuideEntity("runes", name, runeDict, undefined);
                         return (
                           <span key={name} className={styles.rankedCoreItem}>
                             <GuideAssetImage
@@ -1179,44 +765,6 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
           <GuideLevels levels={previousLevels} />
         </section>
       ) : null}
-      {!edition && riftgg && (selectedMatchups.length || selectedCoreItems.length || selectedRunes.length || selectedSpells.length) ? (
-        <details className={styles.panel}>
-          <summary className={styles.panelTitle}>Прежняя статистика этой роли</summary>
-          <div className={styles.topGrid}>
-            <RiftMatchupsPanel
-              bestItems={bestMatchups}
-              worstItems={worstMatchups}
-              availableGuideSlugs={guide.availableGuideSlugs}
-            />
-          </div>
-
-          <div className={styles.topGrid}>
-            <RiftBuildPanel
-              title="Основные предметы"
-              blocks={selectedCoreItems}
-              dictionary={riftgg.dictionaries?.items}
-              selectedRankLabel={selectedRiftRankLabel}
-              selectedLaneLabel={selectedRiftLaneLabel}
-            />
-            <RiftBuildPanel
-              title="Руны"
-              blocks={selectedRunes}
-              dictionary={riftgg.dictionaries?.runes}
-              selectedRankLabel={selectedRiftRankLabel}
-              selectedLaneLabel={selectedRiftLaneLabel}
-            />
-          </div>
-
-          <RiftBuildPanel
-            title="Заклинания"
-            blocks={selectedSpells}
-            dictionary={riftgg.dictionaries?.spells}
-            selectedRankLabel={selectedRiftRankLabel}
-            selectedLaneLabel={selectedRiftLaneLabel}
-          />
-        </details>
-      ) : null}
-
       {[...(archive ? [{title: "Архив: сборки этой роли", bundles: guideVariantBundles}] : []),
         ...(archiveUnknown ? [{title: "Архив: роль сборки не указана", bundles: unassignedBundles}] : [])].map(({title, bundles}) => (
         <details key={title} className={styles.panel}>
