@@ -1,4 +1,5 @@
 const PATCH_REVIEW_VIDEO_IDS: Record<string, string> = {
+  "7.3i": "-rI3pdzU7ZA",
   "7.3h": "kIO2JD5gXpw",
   "7.3g": "zmJKr0ED54I",
   "7.3f": "odw63C2TSps",
@@ -28,6 +29,7 @@ const PATCH_REVIEW_VIDEO_IDS: Record<string, string> = {
 };
 
 const PATCH_REVIEW_RUTUBE_URLS: Record<string, string> = {
+  "7.3i": "https://rutube.ru/video/dfcb45746bbf7264ffb29271e82a20bc/",
   "7.3h": "https://rutube.ru/video/ec2a44f340327b8355c59f1dfdfca852/",
   "7.3g": "https://rutube.ru/video/4824b3444db2f64fcb695e1bfee20b40/",
   "7.3f": "https://rutube.ru/video/e217164340ae1d86a7e19790002c6b1f/",
@@ -40,6 +42,7 @@ const PATCH_REVIEW_RUTUBE_URLS: Record<string, string> = {
   "7.0d": "https://rutube.ru/video/4ae5aae7e86b018a4488642be66d0c8c/",
 };
 const PATCH_REVIEW_RUTUBE_THUMBNAILS: Record<string, string> = {
+  "7.3i": "https://pic.rtbcdn.ru/video/2026-12-23/28/e0/28e00c987ac9d9fc725db359004a2e52.jpg",
   "7.3h": "https://pic.rtbcdn.ru/video/2026-12-09/a1/ea/a1ea8bcd7fed9e577b049610f479fef7.jpg",
   "7.3g": "https://pic.rtbcdn.ru/video/2026-11-25/c3/92/c3929a289ab33bfdb142291c369f80dd.jpg",
   "7.3f": "https://pic.rtbcdn.ru/video/2026-11-11/0b/38/0b38141c04e38051dec7447dd64570f0.jpg",
