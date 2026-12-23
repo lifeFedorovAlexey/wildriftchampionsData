@@ -1,3 +1,4 @@
+import { publicGuideDetail } from "../../lib/public-guide-detail.js";
 import { getStatsApiBaseUrl } from "../../lib/stats-api-origin.js";
 import { buildApiUrl, fetchApiJson } from "../../lib/server-api.js";
 import guideShared from "../../shared/guides-shared.js";
@@ -46,7 +47,7 @@ function normalizeGuidePayloadSlug(guide, requestedSlug) {
   );
 
   return {
-    ...guide,
+    ...publicGuideDetail(guide),
     champion: guide.champion
       ? {
           ...guide.champion,

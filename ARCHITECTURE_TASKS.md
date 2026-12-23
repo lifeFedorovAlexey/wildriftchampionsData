@@ -28,9 +28,7 @@
 
 ### Hotfix-слой
 
-- Убраны дубли `RiftGG` по последнему `dataDate` на `rank + lane`.
 - Добавлена наблюдаемость по `slug-warn`.
-- Доведён item asset pipeline для `RiftGG`.
 - Исправлены special item icons и fallback asset flow.
 - Убран preload-warning вокруг error boundary.
 - Убран mobile menu accessibility warning.

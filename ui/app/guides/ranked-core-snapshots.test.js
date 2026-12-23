@@ -644,7 +644,7 @@ test("newest checked China Diamond+ role blocks override the historical data wit
   assert.deepEqual(actual, expected);
   const client = readFileSync(new URL("./[slug]/GuideClient.tsx", import.meta.url), "utf8");
   assert.match(client, /currentRankedCoreSnapshots as rankedCoreSnapshots/);
-  assert.match(client, /getCurrentRankedRunePages\(guide\.champion\.slug, selectedRiftLane\)/);
+  assert.match(client, /getCurrentRankedRunePages\(guide\.champion\.slug, selectedLane\)/);
   assert.match(client, /Ядра сборок: три предмета/);
   assert.match(client, /Страницы рун · отдельная статистика/);
 });
