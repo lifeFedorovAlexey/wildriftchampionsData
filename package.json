@@ -24,10 +24,11 @@
     "basic-ftp": "6.2.4",
     "minimatch@>=7 <12": "^11.0.1",
     "glob@>=9 <15": "^14.0.2",
-    "undici": "^7.24.0"
+    "undici@>=7 <8": "^7.24.0"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
+    "jsdom": "^31.3.0",
     "node-fetch": "^3.3.2",
     "puppeteer": "^26.3.0",
     "three": "^0.187.0"
