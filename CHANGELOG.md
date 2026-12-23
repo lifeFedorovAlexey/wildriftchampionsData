@@ -3,7 +3,6 @@
 ## 1.2.2 - 2026-04-08
 
 - stabilized the guides domain around the normalized `guide_summaries` plus `guide_*` model and removed the dead `champion_guides` schema remnant
-- added `contentHash`-based skip logic for guide imports so unchanged WildRiftFire payloads no longer rewrite child guide tables
 
 ## 1.2.1 - 2026-04-06
 
@@ -24,5 +23,4 @@
 - reworked homepage and shared UI primitives for a cleaner stats-first experience
 - added reusable UI building blocks for avatars, search, pills and loading skeletons
 - expanded guides flow support and tests around guide sync and API origin resolution
-- hardened WildRiftFire sync diagnostics with CI config validation and import endpoint preflight
 

@@ -11,21 +11,6 @@ const SLUG_RIOT_REMAP = {
   masteryi: "master-yi",
 };
 
-const WILDRIFTFIRE_GUIDE_SLUG_ALIASES = {
-  nunu: "nunu-amp-willump",
-  "nunu-and-willump": "nunu-amp-willump",
-  "nunu-willump": "nunu-amp-willump",
-  monkeyking: "wukong",
-  xinzhao: "xin-zhao",
-  aurelionsol: "aurelion-sol",
-  jarvaniv: "jarvan-iv",
-  leesin: "lee-sin",
-  drmundo: "dr-mundo",
-  missfortune: "miss-fortune",
-  twistedfate: "twisted-fate",
-  masteryi: "master-yi",
-};
-
 const RIOT_CHAMPION_SLUG_ALIASES = {
   nunu: ["nunu", "nunu-and-willump", "nunu-willump"],
   monkeyking: ["wukong"],
@@ -214,7 +199,6 @@ function toGuideLaneKey(value = "") {
 
 module.exports = {
   SLUG_RIOT_REMAP,
-  WILDRIFTFIRE_GUIDE_SLUG_ALIASES,
   RIOT_CHAMPION_SLUG_ALIASES,
   mapToRiotSlug,
   mapToLocalSlug,

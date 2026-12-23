@@ -1062,7 +1062,6 @@
     "Two pointwise selected-card lookups by champion ID were attempted. Search returned unrelated champion-card pages or no result, so these excerpts were rejected and did not change accepted coverage.",
     "The accepted WR China row remains in the evidence journal only; no source-mislabeled product data was written.",
     "A later pointwise search on 2026-12-09 found Vex Mid as a new 7.3h aggregate-core row, in addition to Renekton Baron. Janna, Nocturne and Katarina were not reprocessed because their fallback blocks are already published.",
-    "Alternative pages were checked as candidates, not substituted: WRMeta.net pages currently label data 7.3g; WR-META and WildRiftFire show 7.3h editorial recommendations without observed role-specific item-triple usage. These sources do not satisfy the requested evidence standard.",
     "Pointwise checks of Garen, Mordekaiser, Ahri, Kai'Sa and Rek'Sai found old patch-labeled build cards (7.3g/7.3f) or current lane aggregates without current item-triple shares. They remain outside the accepted 7.3h set; later exact-card text adds Vex Mid.",
     "An attempted public-site check for the Renekton guide was inconclusive: the indexed excerpt was dated 2026-12-03 and the direct text-tool open was a six-month cached snapshot. The branch feature is not deployed, so live rendering is explicitly not claimed.",
     "Initial pointwise selected-card queries found Janna as an already-published 7.3h page. A later champion-matched selected-card result for Vex (?champ=10141) explicitly says 7.3h, stats 2026-12-09; Vex Mid is now accepted. Its separate /c/vex/ page is older 7.3f and was excluded.",
@@ -1129,12 +1128,6 @@
       "url": "https://wr-meta.com/387-reksai.html",
       "checkedAt": "2026-12-09",
       "result": "Page is marked PATCH 7.3H and updated 09 Dec 2026, but presents a recommended build without a region-specific observed triple distribution or use share. Not accepted as observed China Diamond+ evidence."
-    },
-    {
-      "source": "WildRiftFire",
-      "url": "https://www.wildriftfire.com/guide/reksai",
-      "checkedAt": "2026-12-09",
-      "result": "Guide is marked patch 7.3h and includes a final six-item build, five runes and spells, but labels it as a build guide/recommendation and provides no player/match provenance or usage share. Not accepted as an observed full loadout."
     },
     {
       "source": "Wild Rift Pocket",
