@@ -36,7 +36,7 @@ export default function PatchNoteCard({ patch, patchIndex }: { patch: PatchNoteS
             alt=""
             fill
             sizes="(max-width: 760px) 100vw, 650px"
-            loading={patchIndex === 0 ? "eager" : "lazy"}
+            loading={patchIndex === 0 && /^\/(?!\/)/.test(artwork) ? "eager" : "lazy"}
             unoptimized
           />
         </div>

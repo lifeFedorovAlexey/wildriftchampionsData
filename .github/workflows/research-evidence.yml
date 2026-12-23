@@ -1,0 +1,18 @@
+name: Research evidence
+on:
+  pull_request:
+    paths:
+      - "research/**"
+      - ".github/workflows/research-evidence.yml"
+  push:
+    branches: [main]
+    paths:
+      - "research/**"
+      - ".github/workflows/research-evidence.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
