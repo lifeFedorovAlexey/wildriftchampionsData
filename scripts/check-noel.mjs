@@ -13,7 +13,7 @@ assert.equal(song.readUInt32LE(40) / song.readUInt32LE(28), 138 / 30, "Keep only
 assert.equal(song.readInt16LE(44), 0, "Fade in at the cut");
 assert.equal(song.readInt16LE(song.length - 2), 0, "Fade out at the cut");
 const defaults = { translation: [0, 0, 0], scale: [1, 1, 1], rotation: [0, 0, 0, 1] };
-function endpoint(clip, last) {
+function sample(clip, frame) {
   const pose = model.nodes.map(node => ({ ...defaults, ...node }));
   for (const { target, sampler } of clip.channels) {
     const track = model.accessors[clip.samplers[sampler].output];
@@ -21,7 +21,7 @@ function endpoint(clip, last) {
     assert.equal(track.componentType, 5126);
     const size = defaults[target.path].length;
     const offset = length + 28 + (view.byteOffset ?? 0) + (track.byteOffset ?? 0)
-      + (last ? track.count - 1 : 0) * (view.byteStride ?? size * 4);
+      + Math.min(frame, track.count - 1) * (view.byteStride ?? size * 4);
     pose[target.node][target.path] = Array.from({ length: size }, (_, i) => glb.readFloatLE(offset + i * 4));
   }
   return pose;
@@ -29,14 +29,29 @@ function endpoint(clip, last) {
 assert.equal(model.animations.length, 5);
 for (const [i, clip] of model.animations.entries()) {
   const next = model.animations[(i + 1) % model.animations.length];
-  const start = endpoint(next, false);
-  for (const [n, node] of endpoint(clip, true).entries()) {
+  const start = sample(next, 0);
+  for (const [n, node] of sample(clip, Infinity).entries()) {
     for (const key of Object.keys(defaults)) {
       const same = sign => node[key].every((x, j) => Math.abs(x - sign * start[n][key][j]) < .0002);
       assert.ok(same(1) || (key === "rotation" && same(-1)),
         `${clip.name} → ${next.name}: ${node.name} ${key} jumps`);
     }
   }
+}
+
+const atFrame = (scene, frame, name) => sample(model.animations[scene - 1], frame)
+  .find(node => node.name === name).translation;
+const boxX = atFrame(3, 0, "Noel • Gift")[0];
+assert.ok(boxX - .43 > -.6, "The gift needs clearance from the speaker at the left edge");
+const starAt = frame => atFrame(5, frame, "Noel • Star");
+assert.ok(starAt(0)[1] < .25 && starAt(48)[1] < .25, "The star stays on the ground until pickup");
+assert.ok(atFrame(5, 27, "mixamorig:Hips")[1] - atFrame(5, 48, "mixamorig:Hips")[1] > .15);
+assert.ok(starAt(78)[1] > .8 && starAt(78)[1] < 1.4);
+assert.ok(Math.abs(starAt(124)[1] - 1.606) < .002);
+const mounted = starAt(124);
+for (let frame = 125; frame <= 225; frame++) {
+  assert.ok(starAt(frame).every((value, axis) => Math.abs(value - mounted[axis]) < .0002),
+    "The star stays on the tree after release");
 }
 
 const origin = "http://127.0.0.1:" + Number(process.argv[2] ?? 3017);
