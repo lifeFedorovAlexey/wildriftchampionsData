@@ -147,6 +147,7 @@ try {
       const bubble = panel.querySelector("section").getBoundingClientRect();
       const list = panel.querySelector("ul").getBoundingClientRect();
       if (bubble.bottom - list.bottom < 13) return false;
+      if (innerWidth <= 640 && panel.querySelector("ul a").getBoundingClientRect().bottom > list.bottom) return false;
       return avatars.length === 1 && avatar.top >= bubble.bottom && avatar.top - bubble.bottom <= 12
         && Math.abs(avatar.left + avatar.width / 2 - bubble.left - bubble.width / 2) <= 1
         && avatar.height <= 500 && innerWidth - bubble.right <= 75
