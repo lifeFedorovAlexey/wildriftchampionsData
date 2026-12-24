@@ -8,6 +8,7 @@ import {
   type AnimationAction,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { DanceMusic } from "./noel-music";
 import styles from "./VirtualAssistant.module.css";
 
 const titles = ["Танец с подарком", "Падающая звезда", "Снова в танец", "Не смей", "Звезда возвращается"];
@@ -41,7 +42,27 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const next = useRef<(() => void) | null>(null);
+  const music = useRef<DanceMusic | null>(null);
+  const [sound, setSound] = useState<"off" | "loading" | "on" | "error">("off");
   const [current, setCurrent] = useState(0);
+
+  async function toggleSound() {
+    onInteract();
+    const player = music.current;
+    if (!player) return;
+    if (sound === "on") {
+      player.mute();
+      setSound("off");
+      return;
+    }
+    setSound("loading");
+    try {
+      await player.enable();
+      if (player === music.current) setSound("on");
+    } catch {
+      if (player === music.current) setSound("error");
+    }
+  }
 
   useEffect(() => {
     const element = canvas.current;
@@ -49,6 +70,7 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
 
     const renderer = new WebGLRenderer({ canvas: element, alpha: true, antialias: true });
     const scene = new Scene();
+    const song = music.current = new DanceMusic();
     const camera = new OrthographicCamera(-1.55, 1.55, 1.2, -1.2, .1, 20);
     camera.position.set(0, 1.82, 9);
     camera.lookAt(0, 1.035, 0);
@@ -101,12 +123,14 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
       }
       previous = time;
       mixer?.update(seconds);
+      if (action) song.sync(index + 1, action.time);
       frameShot();
       renderer.render(scene, camera);
       frame = requestAnimationFrame(animate);
     };
     const visibility = () => {
       cancelAnimationFrame(frame);
+      if (document.hidden) song.stop();
       previous = performance.now();
       if (!document.hidden && mixer) frame = requestAnimationFrame(animate);
     };
@@ -127,6 +151,7 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
       const player = new AnimationMixer(gltf.scene);
       mixer = player;
       const play = () => {
+        song.stop();
         player.stopAllAction();
         action = player.clipAction(gltf.animations[index]);
         action.clampWhenFinished = true;
@@ -148,6 +173,8 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
     return () => {
       disposed = true;
       next.current = null;
+      music.current = null;
+      song.dispose();
       cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", visibility);
       observer.disconnect();
@@ -158,6 +185,7 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
   }, [initial, reduceMotion]);
 
   return (
+    <>
     <button type="button" className={styles.characterButton}
       onClick={() => { onInteract(); next.current?.(); }}
       disabled={!current || reduceMotion} data-noel={current}
@@ -166,5 +194,19 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
       {(!current || reduceMotion) && <Image unoptimized className={styles.poster}
         src="/virtual-assistant/noel.png" fill alt="" />}
     </button>
+    {current > 0 && !reduceMotion && (
+      <button type="button" className={styles.speaker} onClick={toggleSound}
+        aria-label="Музыка танца Люкс" aria-pressed={sound === "on"} disabled={sound === "loading"}
+        title={sound === "on" ? "Выключить музыку" : sound === "error" ? "Не удалось загрузить музыку. Повторить" :
+          "Включить Firestarter в танце с поднятыми руками"}>
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+          strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" />
+          <path d={sound === "on" ? "M16 8q3 4 0 8M19 5q5 7 0 14" : "M16 10l5 5m0-5-5 5"} />
+        </svg>
+        {sound === "error" && <span role="status">Ошибка загрузки музыки</span>}
+      </button>
+    )}
+    </>
   );
 }

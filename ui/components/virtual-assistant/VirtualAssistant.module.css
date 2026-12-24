@@ -55,6 +55,35 @@
   pointer-events: none;
 }
 
+.speaker {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(#1a304c, #091422);
+  color: #bed0e9;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.speaker[aria-pressed="true"],
+.speaker:hover {
+  color: #ffda8d;
+}
+
+.speaker span {
+  position: absolute;
+  right: 100%;
+  padding: 6px;
+  background: #091422;
+}
+
 .characterButton canvas {
   display: block;
   width: 100%;

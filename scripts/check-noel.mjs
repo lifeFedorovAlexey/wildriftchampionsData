@@ -40,6 +40,17 @@ try {
   const page = await browser.newPage();
   const errors = [];
   let modelRequests = 0;
+  let songRequests = 0;
+  await page.evaluateOnNewDocument(() => {
+    window.cues = [];
+    for (const method of ["start", "stop"]) {
+      const original = AudioBufferSourceNode.prototype[method];
+      AudioBufferSourceNode.prototype[method] = function (...args) {
+        window.cues.push([method, document.querySelector("[data-noel]")?.dataset.noel, this.buffer?.duration]);
+        return original.apply(this, args);
+      };
+    }
+  });
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (msg) => {
     if (msg.type() === "error" || msg.text().includes("Couldn't load texture")) errors.push(msg.text());
@@ -49,6 +60,7 @@ try {
     const url = new URL(request.url());
     if (url.pathname.includes("faerie-lux")) errors.push("Old fairy asset requested");
     if (url.pathname.endsWith("noel.glb")) modelRequests++;
+    if (url.pathname.endsWith("firestarter.wav")) songRequests++;
     if (url.origin === origin || url.protocol === "data:") request.continue();
     else request.abort();
   });
@@ -80,6 +92,8 @@ try {
   await motion("reduce");
   await page.goto(origin + "/?noel=2", { waitUntil: "networkidle2" });
   await page.waitForSelector(scene(0) + " img");
+  const speaker = 'button[aria-label="Музыка танца Люкс"]';
+  assert.equal(await page.$(speaker), null);
   assert.equal(modelRequests, normalRequests);
   assert.equal(await tableTop(), top, "Direct links must not move the filters or table");
   await motion("no-preference");
@@ -103,6 +117,23 @@ try {
     await page.waitForSelector(scene((i + 3) % 5 + 1), { timeout: 2000 });
   }
   assert.equal(modelRequests, requests, "Switching scenes downloaded the GLB again");
+  assert.equal(songRequests, 0);
+  assert.equal(await page.$eval(speaker, el => el.ariaPressed), "false");
+  await page.click(speaker);
+  await page.waitForSelector(speaker + '[aria-pressed="true"]');
+  assert.equal(await page.evaluate(() => window.cues.length), 0);
+  await page.click(scene(3));
+  await page.waitForSelector(scene(4));
+  await page.waitForFunction(() => window.cues.length, { timeout: 20000 });
+  assert.deepEqual(await page.evaluate(() => window.cues), [["start", "4", 4.6]]);
+  await page.click(speaker);
+  assert.equal(await page.evaluate(() => window.cues.at(-1)[0]), "stop");
+  await page.click(speaker);
+  await page.waitForFunction(() => window.cues.length === 3);
+  await page.click(scene(4));
+  await page.waitForSelector(scene(5));
+  assert.equal(await page.evaluate(() => window.cues.at(-1)[0]), "stop");
+  assert.equal(songRequests, 1);
   await page.click(close);
   await page.waitForSelector("[data-noel]", { hidden: true });
   assert.deepEqual(errors, []);

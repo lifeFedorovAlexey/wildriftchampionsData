@@ -166,7 +166,7 @@ export default function VirtualAssistant({ news, inline = false }: { news: Assis
           title={closeQueued ? "Свернуть сразу" : "Свернуть через анимацию"}
         >×</button>
       </div>
-      <NoelCharacter initial={initialScene} reduceMotion={reduceMotion}
+      <NoelCharacter key={String(reduceMotion)} initial={initialScene} reduceMotion={reduceMotion}
         onInteract={() => { if (isPreview) saveManualPreference("0"); }} />
     </aside>
   );
