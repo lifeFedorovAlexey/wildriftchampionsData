@@ -96,8 +96,7 @@
   padding: 12px 16px 16px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #70859c transparent;
+  scrollbar-width: none;
   list-style: none;
   font-size: 13px;
   line-height: 1.38;
@@ -126,7 +125,6 @@
   text-underline-offset: 2px;
 }
 
-.minimizeButton,
 .restoreButton {
   display: grid;
   place-items: center;
@@ -139,25 +137,24 @@
 }
 
 .minimizeButton {
+  display: grid;
+  place-items: center;
   grid-area: 1 / 1;
   justify-self: end;
   z-index: 1;
   width: var(--control-size);
   height: var(--control-size);
   padding: 0;
-  font-size: 22px;
-}
-
-.bubble + .minimizeButton {
+  font: 22px/1 "Segoe UI", sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
   background: transparent;
   border: 0;
-  color: #eed9b4;
-  outline-offset: -4px;
+  color: #c3cfdf;
 }
 
-.bubble + .minimizeButton:hover {
+.minimizeButton:hover {
   color: white;
-  background: #ffffff0f;
 }
 
 .characterButton:focus-visible,
@@ -166,6 +163,10 @@
 .minimizeButton:focus-visible {
   outline: 2px solid #a5dcff;
   outline-offset: 2px;
+}
+
+.minimizeButton:focus-visible {
+  outline-offset: -7px;
 }
 
 .inlineButton {

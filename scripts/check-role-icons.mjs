@@ -188,13 +188,18 @@ try {
   await page.waitForSelector(news);
   for (const [width, height] of [[800, 600], [375, 568], [1280, 720]]) {
     await page.setViewport({ width, height });
+    await page.hover(news + " button");
     const canDismiss = await page.$eval(news, (panel) => {
       const close = panel.querySelector("button");
       const list = panel.querySelector("ul");
       const bubble = panel.querySelector("section").getBoundingClientRect();
       list.scrollTop = list.scrollHeight;
       const rect = close.getBoundingClientRect();
+      const style = getComputedStyle(close);
       return rect.right <= bubble.right && rect.bottom <= list.getBoundingClientRect().top &&
+        style.backgroundColor === "rgba(0, 0, 0, 0)" && style.borderWidth === "0px" &&
+        getComputedStyle(list).scrollbarWidth === "none" &&
+        list.scrollHeight - list.clientHeight - list.scrollTop < 1 &&
         list.clientHeight > 0 && list.scrollWidth <= list.clientWidth &&
         close.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2));
     });
@@ -206,6 +211,9 @@ try {
       }).map((button) => button.title || button.ariaLabel));
     assert.deepEqual(blocked, [], "News cover filters at " + width + ": " + blocked.join(", "));
   }
+  await page.focus(news + " button");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector(news, { hidden: true, timeout: 3000 });
 } finally {
   await browser.close();
 }
