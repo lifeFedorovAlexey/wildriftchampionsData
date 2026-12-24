@@ -1,6 +1,5 @@
 .header {
-  --ink: #f9fbff;
-  --gold: #f2d299;
+  --ink: #c3cfdf;
   --bar-height: var(--app-header-height);
   --bar-bg: linear-gradient(110deg, #030911, #050d1b 44%, #030810 83%);
   position: sticky;
@@ -43,7 +42,7 @@
 
 .header :is(a, button, summary):focus-visible {
   outline: none;
-  color: var(--gold);
+  color: #fff;
   background-color: #29415e;
 }
 
@@ -95,7 +94,7 @@
 .list :is(a, summary):hover,
 .list [data-active="true"],
 .header [aria-current="page"]:not(.entry) {
-  color: var(--gold);
+  color: #fff;
 }
 
 .desktop {

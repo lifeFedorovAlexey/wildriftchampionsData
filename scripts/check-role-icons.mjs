@@ -121,7 +121,8 @@ try {
         links[0].getBoundingClientRect().right <= links[1].getBoundingClientRect().left &&
         (innerWidth < 1100 || (active && getComputedStyle(current, "::after").content === "none" &&
           active.textShadow === "none" && active.boxShadow === "none" && active.borderWidth === "0px" &&
-          active.webkitTextStrokeWidth === "0px" && active.color !== getComputedStyle(header).color));
+          active.webkitTextStrokeWidth === "0px" && active.color === "rgb(255, 255, 255)" &&
+          active.color !== getComputedStyle(header).color));
     });
     assert.ok(headerFits, "Navigation overlap or missing active link at " + width);
     const heading = await page.$eval("h1", (title) => ({
@@ -157,6 +158,12 @@ try {
     assert.ok(lanes.every((lane) => lane.top > rankBottom), "Roles must sit below ranks at " + width);
     assert.ok(Math.abs(center - lanes[2].center) < 2, "Filter rows must share a centre at " + width);
   }
+
+  await page.setViewport({ width: 390, height: 850 });
+  await page.click('header button[aria-label="Открыть меню"]');
+  const mobileCurrent = 'header dialog[open] nav [aria-current="page"]';
+  assert.equal(await page.$eval(mobileCurrent, (link) => getComputedStyle(link).color), "rgb(255, 255, 255)");
+  await page.click('header button[aria-label="Закрыть меню"]');
 
   for (const label of ["Алмаз", "Мастер", "Все"]) {
     await page.click(`${rankGroup} button[title="${label}"]`);
