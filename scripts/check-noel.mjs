@@ -7,6 +7,11 @@ import puppeteer from "puppeteer";
 const glb = readFileSync(new URL("../ui/public/virtual-assistant/noel.glb", import.meta.url));
 const length = glb.readUInt32LE(12);
 const model = JSON.parse(glb.subarray(20, 20 + length));
+const song = readFileSync(new URL("../ui/public/virtual-assistant/firestarter.wav", import.meta.url));
+assert.equal(song.toString("ascii", 0, 4), "RIFF");
+assert.equal(song.readUInt32LE(40) / song.readUInt32LE(28), 138 / 30, "Keep only the hands-up cue");
+assert.equal(song.readInt16LE(44), 0, "Fade in at the cut");
+assert.equal(song.readInt16LE(song.length - 2), 0, "Fade out at the cut");
 const defaults = { translation: [0, 0, 0], scale: [1, 1, 1], rotation: [0, 0, 0, 1] };
 function endpoint(clip, last) {
   const pose = model.nodes.map(node => ({ ...defaults, ...node }));
