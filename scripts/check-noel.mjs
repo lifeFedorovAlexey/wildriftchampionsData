@@ -101,18 +101,20 @@ try {
   await page.waitForSelector(scene(3), { timeout: 18000 });
   const requests = modelRequests;
   for (const [i, [width, height, minimum]] of [
-    [320, 568, 130], [390, 844, 340], [800, 600, 270], [1100, 600, 500], [1440, 850, 580],
+    [320, 568, 130], [390, 844, 400], [800, 600, 180], [1280, 720, 300], [1440, 850, 430],
   ].entries()) {
     await page.setViewport({ width, height });
     const fits = await page.$eval(news, (panel, minimum) => {
       const avatars = document.querySelectorAll("[data-noel]");
       const avatar = panel.querySelector("[data-noel]").getBoundingClientRect();
       const bubble = panel.querySelector("section").getBoundingClientRect();
-      return avatars.length === 1 && (avatar.top >= bubble.bottom || avatar.left >= bubble.right)
+      return avatars.length === 1 && avatar.top >= bubble.bottom && avatar.top - bubble.bottom <= 12
+        && Math.abs(avatar.left + avatar.width / 2 - bubble.left - bubble.width / 2) <= 1
+        && avatar.height <= 500 && innerWidth - bubble.right <= 75
         && avatar.height >= minimum && avatar.top >= 0 && avatar.left >= 0
         && avatar.right <= innerWidth && avatar.bottom <= innerHeight;
     }, minimum);
-    assert.ok(fits, "Large character must fit beside or below the news at " + width);
+    assert.ok(fits, "News should sit directly above the character on the right at " + width);
     await page.click("[data-noel]");
     await page.waitForSelector(scene((i + 3) % 5 + 1), { timeout: 2000 });
   }

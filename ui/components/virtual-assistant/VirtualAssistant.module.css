@@ -262,7 +262,31 @@
   font-weight: 700;
 }
 
-@media (min-width: 720px), (orientation: landscape) and (max-height: 480px) {
+@media (min-width: 720px) and (min-height: 481px) {
+  .assistant {
+    --safe-top: max(env(safe-area-inset-top), 260px);
+    --character-size: min(500px, var(--viewport-height) - 144px);
+    --stage-width: min(460px, var(--character-size) * 1.25);
+  }
+
+  .controlRail {
+    position: relative;
+  }
+
+  .controlRail:has(.bubble)::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: calc(50% - 7px);
+    width: 14px;
+    height: 14px;
+    background: #0a1525;
+    box-shadow: 1px 1px #446082;
+    transform: rotate(45deg);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
   .assistant {
     --character-size: min(620px, 100dvh - 40px, var(--viewport-width) * .56);
     --stage-width: min(var(--character-size) * 1.15, var(--viewport-width) * .56);
