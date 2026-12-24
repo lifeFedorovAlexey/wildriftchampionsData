@@ -66,7 +66,7 @@ function WinratesContent({
         <div className={styles.tableTools}>
           {formattedUpdatedAt || formattedSourceStatsDate ? (
             <details className={styles.tableMeta}>
-              <summary>
+              <summary data-snow="edge">
                 <FaRegClock aria-hidden="true" />
                 <span className="sr-only">{formattedSourceStatsDate ? "Данные за " : "Обновлено "}</span>
                 {formattedSourceStatsDate ?? formattedUpdatedAt}

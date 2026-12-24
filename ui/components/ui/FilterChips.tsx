@@ -27,6 +27,7 @@ export default function FilterChips<T extends string | number>({
         return (
           <button
             key={opt.key}
+            data-snow="chip"
             type="button"
             className={styles.chip}
             aria-pressed={active}

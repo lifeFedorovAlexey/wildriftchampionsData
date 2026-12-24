@@ -125,7 +125,7 @@ export default function WinratesTable({
   return (
     <div className={styles.wrap}>
       <span id={sortDescription} className="sr-only">{sort.dir === "asc" ? "По возрастанию" : "По убыванию"}</span>
-      <div className={`${styles.grid} ${styles.header}`}>
+      <div className={`${styles.grid} ${styles.header}`} data-snow="edge">
         <span className={styles.index}>#</span>
         <div className={styles.heroHeading}>
           Чемпион <span title="Изменение винрейта за 7 дней">7 дн.</span>

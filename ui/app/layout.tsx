@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
+import Snowfall from "@/components/Snowfall";
 import "./globals.css";
 import TelegramInit from "@/components/TelegramInit";
 import YandexMetrikaInit from "@/components/YandexMetrikaInit";
@@ -88,6 +89,7 @@ export default async function RootLayout({
           {children}
           <Footer />
         </StyledComponentsRegistry>
+        <Snowfall />
 
         {!localDev && <noscript>
           <div>

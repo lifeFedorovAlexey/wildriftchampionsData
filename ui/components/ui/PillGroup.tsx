@@ -31,7 +31,7 @@ export function PillButton({
     .join(" ");
 
   return (
-    <button type="button" className={composedClassName} {...props}>
+    <button type="button" data-snow={iconOnly ? "medal" : "chip"} className={composedClassName} {...props}>
       {children}
     </button>
   );
