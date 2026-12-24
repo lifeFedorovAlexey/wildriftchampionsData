@@ -125,10 +125,31 @@
 }
 
 .characterButton:focus-visible,
+.inlineButton:focus-visible,
 .restoreButton:focus-visible,
 .minimizeButton:focus-visible {
   outline: 2px solid #a5dcff;
   outline-offset: 2px;
+}
+
+.inlineButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding-inline: 8px;
+  font: 600 12px "Segoe UI", sans-serif;
+  color: #c1d5ef;
+  cursor: pointer;
+}
+
+.inlineButton > span:first-child {
+  color: #f6cf87;
+  font-size: 16px;
+}
+
+.inlineButton:hover {
+  color: #ffdfa2;
 }
 
 .restoreButton {

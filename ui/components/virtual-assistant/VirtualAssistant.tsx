@@ -60,7 +60,7 @@ function NewsBubble({ news }: { news: AssistantNewsItem[] }) {
   );
 }
 
-export default function VirtualAssistant({ news }: { news: AssistantNewsItem[] }) {
+export default function VirtualAssistant({ news, inline = false }: { news: AssistantNewsItem[]; inline?: boolean }) {
   const [mounted, setMounted] = useState(false);
   const [preference, setPreference] = useState<string | null>("0");
   const [isPreview, setIsPreview] = useState(false);
@@ -79,7 +79,7 @@ export default function VirtualAssistant({ news }: { news: AssistantNewsItem[] }
     const timer = window.setTimeout(() => {
       let stored = null;
       try {
-        stored = localStorage.getItem(ASSISTANT_MINIMIZED);
+        if (!inline) stored = localStorage.getItem(ASSISTANT_MINIMIZED);
       } catch {
         // Browser storage is optional; manual controls still work.
       }
@@ -88,10 +88,10 @@ export default function VirtualAssistant({ news }: { news: AssistantNewsItem[] }
       setMounted(true);
     }, 0);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [inline]);
 
   useEffect(() => {
-    if (!mounted || !pageVisible || !hasNews || phase !== "minimized") return;
+    if (inline || !mounted || !pageVisible || !hasNews || phase !== "minimized") return;
     const delay = newsPreviewDelay(preference, Date.now());
     if (delay === null) return;
     const timer = window.setTimeout(() => {
@@ -99,7 +99,7 @@ export default function VirtualAssistant({ news }: { news: AssistantNewsItem[] }
       dispatch({ type: "restore" });
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [hasNews, mounted, pageVisible, phase, preference]);
+  }, [hasNews, inline, mounted, pageVisible, phase, preference]);
 
   useEffect(() => {
     if (!isPreview || !pageVisible) return;
@@ -147,7 +147,7 @@ export default function VirtualAssistant({ news }: { news: AssistantNewsItem[] }
   const saveManualPreference = (value: string) => {
     setIsPreview(false);
     setPreference(value);
-    savePreference(value);
+    if (!inline) savePreference(value);
   };
 
   const danceRequest = () => canAnimate
@@ -173,7 +173,7 @@ export default function VirtualAssistant({ news }: { news: AssistantNewsItem[] }
 
   if (!mounted) return null;
   if (phase === "minimized") return (
-    <button type="button" className={styles.restoreButton} onClick={restore} ref={restoreButton}>
+    <button type="button" className={inline ? styles.inlineButton : styles.restoreButton} onClick={restore} ref={restoreButton}>
       <span aria-hidden="true">✦</span> <span className={styles.restoreLabel}>Новости Люкс</span>
     </button>
   );

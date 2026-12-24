@@ -75,6 +75,19 @@ try {
   }
 
   const stamp = "main details";
+  const news = 'aside[aria-label="Новости от Люкс"]';
+  const opener = 'button ::-p-text(Новости Люкс)';
+  assert.equal(await page.$(news), null, "News must not cover the table on arrival");
+  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+  await page.click(opener);
+  await page.waitForSelector(news);
+  await page.click(news + ' button[aria-label="Свернуть виртуального помощника"]');
+  await page.waitForSelector(news, { hidden: true });
+  assert.equal(await page.evaluate(() => document.activeElement.innerText.includes("Новости Люкс")), true);
+  await page.keyboard.press("Enter");
+  await page.waitForSelector(news);
+  await page.click(news + ' button[aria-label="Свернуть виртуального помощника"]');
+  await page.waitForSelector(news, { hidden: true });
   await page.click(stamp + " summary");
   assert.ok(await page.$eval(stamp, (el) => el.open && el.innerText.includes("МСК")));
   await page.click(stamp + " summary");

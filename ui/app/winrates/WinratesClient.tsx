@@ -25,6 +25,7 @@ type SortState =
   | { column: null; dir: null };
 
 function WinratesContent({
+  inlineNews,
   rows,
   sort,
   onSort,
@@ -35,6 +36,7 @@ function WinratesContent({
   laneKey,
   onLaneChange,
 }: {
+  inlineNews?: AssistantNewsItem[];
   rows: WinrateRow[];
   sort: SortState;
   onSort: (column: "winRate" | "pickRate" | "banRate" | "strengthLevel") => void;
@@ -61,20 +63,23 @@ function WinratesContent({
 
       <section className={styles.tableFrame}>
         <h2 className="sr-only">Сводная таблица</h2>
-        {formattedUpdatedAt || formattedSourceStatsDate ? (
-          <details className={styles.tableMeta}>
-            <summary>
-              <FaRegClock aria-hidden="true" />
-              <span className="sr-only">{formattedSourceStatsDate ? "Данные за " : "Обновлено "}</span>
-              {formattedSourceStatsDate ?? formattedUpdatedAt}
-              <FaChevronDown aria-hidden="true" />
-            </summary>
-            <div>
-              {formattedSourceStatsDate && <span>Данные за {formattedSourceStatsDate}</span>}
-              {formattedUpdatedAt && <span>Обновлено {formattedUpdatedAt} МСК</span>}
-            </div>
-          </details>
-        ) : null}
+        <div className={styles.tableTools}>
+          {formattedUpdatedAt || formattedSourceStatsDate ? (
+            <details className={styles.tableMeta}>
+              <summary>
+                <FaRegClock aria-hidden="true" />
+                <span className="sr-only">{formattedSourceStatsDate ? "Данные за " : "Обновлено "}</span>
+                {formattedSourceStatsDate ?? formattedUpdatedAt}
+                <FaChevronDown aria-hidden="true" />
+              </summary>
+              <div>
+                {formattedSourceStatsDate && <span>Данные за {formattedSourceStatsDate}</span>}
+                {formattedUpdatedAt && <span>Обновлено {formattedUpdatedAt} МСК</span>}
+              </div>
+            </details>
+          ) : null}
+          {inlineNews && <VirtualAssistant inline news={inlineNews} />}
+        </div>
 
         <WinratesTable
           rows={rows}
@@ -155,6 +160,7 @@ export default function WinratesClient({
 
   const content = (
     <WinratesContent
+      inlineNews={embedded ? assistantNews : undefined}
       rows={rows}
       sort={sort}
       onSort={onSort}
@@ -167,14 +173,7 @@ export default function WinratesClient({
     />
   );
 
-  if (embedded) {
-    return (
-      <>
-        {content}
-        <VirtualAssistant news={assistantNews} />
-      </>
-    );
-  }
+  if (embedded) return content;
 
   return (
     <>
