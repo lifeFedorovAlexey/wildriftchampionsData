@@ -135,6 +135,30 @@ try {
       assert.deepEqual(await active(), direction ? [[label, direction, true]] : []);
     }
   }
+
+  const footerLinks = await page.$$eval("footer a", (links) => links.map((link) => link.getAttribute("href")));
+  assert.deepEqual(footerLinks, [
+    "/", "/", "/tier-inq", "/picks-bans", "/guides", "/patch-notes", "/support",
+    "https://lolm.qq.com", "https://wildrift.leagueoflegends.com",
+    "https://boosty.to/lifeonfire/donate", "https://boosty.to/lifeonfire/donate",
+  ]);
+  await page.$eval("footer", (footer) => footer.scrollIntoView());
+  await page.$$eval("footer img", (images) => Promise.all(images.map((image) => image.decode())));
+  for (const width of [320, 390, 600, 601, 960, 961, 1440]) {
+    await page.setViewport({ width, height: 850 });
+    const fits = await page.$eval("footer", (footer) => {
+      const links = Array.from(footer.querySelectorAll("a"), (a) => a.getBoundingClientRect());
+      const qr = footer.querySelector('img[alt^="QR"]').getBoundingClientRect();
+      const brand = footer.querySelector('a[href="/"]');
+      return footer.scrollWidth <= footer.clientWidth && qr.width === 116 && qr.height === 116 &&
+        brand.textContent === document.querySelector("header a").textContent &&
+        getComputedStyle(brand).fontFamily === getComputedStyle(document.querySelector("header")).fontFamily &&
+        links.every((rect, i) => rect.left >= 0 && rect.right <= innerWidth && rect.height >= 32 &&
+          links.slice(i + 1).every((other) => rect.right <= other.left || other.right <= rect.left ||
+            rect.bottom <= other.top || other.bottom <= rect.top));
+    });
+    assert.ok(fits, "Footer links overlap or images are clipped at " + width);
+  }
 } finally {
   await browser.close();
 }

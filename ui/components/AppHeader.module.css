@@ -19,7 +19,6 @@
   padding-inline: clamp(8px, 3vw, 66px);
 }
 
-.brand,
 .entry,
 .action,
 .toggle {
@@ -44,42 +43,6 @@
   outline: none;
   color: #fff;
   background-color: #29415e;
-}
-
-.brand {
-  gap: clamp(6px, 2vw, 14px);
-  margin-right: auto;
-}
-
-.crest {
-  height: calc(var(--bar-height) * .93);
-  aspect-ratio: 96 / 118;
-  background: center / contain no-repeat url("/header-crest.svg");
-}
-
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: .3em;
-  font-size: clamp(12px, 3.65vw, 20px);
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: .01em;
-  color: #edf1f7;
-}
-
-.wordmark span {
-  font-size: 1.16em;
-  letter-spacing: .015em;
-  color: #ffc254;
-}
-
-@media (forced-colors: none) {
-  .wordmark span {
-    background: linear-gradient(#fff3bf 5%, #ffcb65 48%, #f1a233 84%);
-    background-clip: text;
-    color: transparent;
-  }
 }
 
 .action,
@@ -198,24 +161,9 @@
   min-height: 44px;
 }
 
-@media (max-width: 359px) {
-  .crest { height: 44px; }
-  .brand { gap: 5px; }
-  .wordmark { font-size: 3.5vw; }
-}
-
 @media (min-width: 1100px) {
   .bar {
     padding-inline: min(3.2vw, 70px) min(2.5vw, 54px);
-  }
-
-  .brand {
-    gap: min(.95vw, 21px);
-    margin-right: min(4.25vw, 92px);
-  }
-
-  .wordmark {
-    font-size: min(1.44vw, 31.3px);
   }
 
   .toggle {

@@ -9,6 +9,7 @@ import {
   FaCircleQuestion,
 } from "react-icons/fa6";
 import { activeSection, isCurrentPath, sections } from "@/lib/site-navigation.js";
+import SiteBrand from "./SiteBrand";
 import styles from "./AppHeader.module.css";
 
 const mobileIcons = new Map([
@@ -16,15 +17,6 @@ const mobileIcons = new Map([
   ["/guides", FaBookOpen], ["/patch-notes", FaNewspaper],
   ["/quizzes", FaCircleQuestion], ["/me/chat", FaComments],
 ]);
-
-function Brand({ onClick }: { onClick?: () => void }) {
-  return (
-    <Link href="/" className={styles.brand} aria-label="Wildrift All Stats.ru" onClick={onClick}>
-      <span className={styles.crest} aria-hidden="true" />
-      <span className={styles.wordmark}>Wildrift All <span>Stats.ru</span></span>
-    </Link>
-  );
-}
 
 function Submenu({ items, onSelect }: {
   items: { label: string; href: string }[];
@@ -76,7 +68,7 @@ export default function AppHeader() {
   return (
     <header className={styles.header}>
       <div className={styles.bar}>
-        <Brand />
+        <SiteBrand />
         <nav className={styles.desktop} ref={nav} aria-label="Разделы сайта"
           onKeyDown={(event) => {
             if (event.key === "Escape" && open) {
@@ -123,7 +115,7 @@ export default function AppHeader() {
           }
         }}>
         <div className={styles.bar}>
-          <Brand onClick={closeMobile} />
+          <SiteBrand onClick={closeMobile} />
           <Link href="/me" className={styles.action} aria-label="Профиль" onClick={closeMobile}>
             <FaUser aria-hidden="true" />
           </Link>
