@@ -7,11 +7,6 @@ import puppeteer from "puppeteer";
 const glb = readFileSync(new URL("../ui/public/virtual-assistant/noel.glb", import.meta.url));
 const length = glb.readUInt32LE(12);
 const model = JSON.parse(glb.subarray(20, 20 + length));
-const song = readFileSync(new URL("../ui/public/virtual-assistant/firestarter.wav", import.meta.url));
-assert.equal(song.toString("ascii", 0, 4), "RIFF");
-assert.equal(song.readUInt32LE(40) / song.readUInt32LE(28), 138 / 30, "Keep only the hands-up cue");
-assert.equal(song.readInt16LE(44), 0, "Fade in at the cut");
-assert.equal(song.readInt16LE(song.length - 2), 0, "Fade out at the cut");
 const defaults = { translation: [0, 0, 0], scale: [1, 1, 1], rotation: [0, 0, 0, 1] };
 function sample(clip, frame) {
   const pose = model.nodes.map(node => ({ ...defaults, ...node }));
@@ -66,7 +61,18 @@ try {
   let songRequests = 0;
   let speakers = 0;
   await page.evaluateOnNewDocument(() => {
-    window.cues = [];
+    window.players = [];
+    const source = AudioContext.prototype.createMediaElementSource;
+    AudioContext.prototype.createMediaElementSource = function (media) {
+      window.players.push(media);
+      return source.call(this, media);
+    };
+    const createGain = AudioContext.prototype.createGain;
+    AudioContext.prototype.createGain = function () {
+      const gain = createGain.call(this);
+      window.gain = gain.gain;
+      return gain;
+    };
     const gl = WebGL2RenderingContext.prototype;
     const draw = gl.drawElements;
     gl.drawElements = function (...args) {
@@ -81,13 +87,6 @@ try {
       }
       return draw.apply(this, args);
     };
-    for (const method of ["start", "stop"]) {
-      const original = AudioBufferSourceNode.prototype[method];
-      AudioBufferSourceNode.prototype[method] = function (...args) {
-        window.cues.push([method, document.querySelector("[data-noel]")?.dataset.noel, this.buffer?.duration]);
-        return original.apply(this, args);
-      };
-    }
   });
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (msg) => {
@@ -99,7 +98,7 @@ try {
     if (url.pathname.includes("faerie-lux")) errors.push("Old fairy asset requested");
     if (url.pathname.endsWith("noel.glb")) modelRequests++;
     if (url.pathname.endsWith("noel-speaker.glb")) speakers++;
-    if (url.pathname.endsWith("firestarter.wav")) songRequests++;
+    if (url.pathname.endsWith("firestarter.m4a")) songRequests++;
     if (url.origin === origin || url.protocol === "data:") request.continue();
     else request.abort();
   });
@@ -180,21 +179,30 @@ try {
   assert.equal(await page.$eval(speaker, el => el.ariaPressed), "false");
   await page.click(speaker);
   await page.waitForSelector(speaker + '[aria-pressed="true"]');
-  assert.equal(await page.evaluate(() => window.cues.length), 0);
+  await page.waitForFunction(() => window.players[0]?.currentTime > .1);
+  assert.ok(await page.evaluate(() => window.players[0].duration > 170 && window.players[0].loop
+    && window.gain.value > .05 && window.gain.value < .12));
+  const before = await page.evaluate(() => window.players[0].currentTime);
   await page.click(scene(3));
   await page.waitForSelector(scene(4));
-  await page.waitForFunction(() => window.cues.length, { timeout: 20000 });
-  assert.deepEqual(await page.evaluate(() => window.cues), [["start", "4", 4.6]]);
-  await page.click(speaker);
-  assert.equal(await page.evaluate(() => window.cues.at(-1)[0]), "stop");
-  await page.click(speaker);
-  await page.waitForFunction(() => window.cues.length === 3);
+  await page.waitForFunction(() => window.gain.value > .32, { timeout: 20000 });
+  assert.ok(await page.evaluate(t => window.players[0].currentTime > t + 5, before));
   await page.click(scene(4));
   await page.waitForSelector(scene(5));
-  assert.equal(await page.evaluate(() => window.cues.at(-1)[0]), "stop");
-  assert.equal(songRequests, 1);
+  await page.waitForFunction(() => window.gain.value < .12);
+  assert.ok(await page.evaluate(() => !window.players[0].paused));
+  await page.click(speaker);
+  const paused = await page.evaluate(() => window.players[0].currentTime);
+  assert.ok(await page.evaluate(() => window.players[0].paused));
+  await page.click(speaker);
+  await page.waitForFunction(time => window.players[0].currentTime > time, {}, paused);
+  assert.equal(await page.evaluate(() => window.players.length), 1);
+  await page.evaluate(() => { const song = window.players[0]; song.currentTime = song.duration - .3; });
+  await page.waitForFunction(() => window.players[0].currentTime < 2 && !window.players[0].paused);
+  assert.ok(songRequests > 0);
   await page.click(close);
   await page.waitForSelector("[data-noel]", { hidden: true });
+  assert.ok(await page.evaluate(() => window.players[0].paused));
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

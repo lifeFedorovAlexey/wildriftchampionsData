@@ -124,7 +124,7 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
     };
     const visibility = () => {
       cancelAnimationFrame(frame);
-      if (document.hidden) song.stop();
+      if (document.hidden) song.sync(0, 0);
       previous = performance.now();
       if (!document.hidden && mixer) frame = requestAnimationFrame(animate);
     };
@@ -154,7 +154,6 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
       const player = new AnimationMixer(gltf.scene);
       mixer = player;
       const play = () => {
-        song.stop();
         player.stopAllAction();
         action = player.clipAction(gltf.animations[index]);
         action.clampWhenFinished = true;
@@ -201,7 +200,7 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
         style={{ visibility: hasSpeaker && current ? "visible" : "hidden" }}
         aria-label="Музыка танца Люкс" aria-pressed={sound === "on"} disabled={sound === "loading"}
         title={sound === "on" ? "Выключить музыку" : sound === "error" ? "Не удалось загрузить музыку. Повторить" :
-          "Включить Firestarter в танце с поднятыми руками"}>
+          "Включить Firestarter по кругу"}>
         {sound === "error" && <span role="status">Ошибка загрузки музыки</span>}
       </button>
     )}
