@@ -1,4 +1,6 @@
 .wrap {
+  --gain: #7edec0;
+  --loss: #ffa090;
   font-variant-numeric: tabular-nums;
   font-family: "Segoe UI", sans-serif;
   --separator: 1px solid #9cbbde1a;
@@ -113,10 +115,12 @@
   grid-row: 1 / 3;
   position: relative;
   overflow: visible;
-  border-color: transparent;
+  border: 1px solid transparent;
+  padding: 1px;
   background:
-    linear-gradient(#101b2d, #101b2d) padding-box,
-    linear-gradient(155deg, #ffedb2 8%, #d5a455 30%, #93602f 60%, #ffdb87 90%) border-box;
+    linear-gradient(#060e1c, #060e1c) padding-box,
+    linear-gradient(165deg, #ffedc4, #b58946 32%, #76532f 58%, #ffda8c 94%) border-box;
+  box-shadow: 0 0 0 1px #040b16, 0 2px 5px #02061099;
   color: #fff;
 }
 
@@ -125,17 +129,29 @@
   border-radius: inherit;
 }
 
+.avatar::before,
 .avatar::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: -4px;
   transform: translateX(-50%);
-  width: 8px;
-  height: 9px;
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  background: conic-gradient(#ffda84 25%, #b47b35 0 50%, #e8af55 0 75%, #fff0bd 0);
   pointer-events: none;
+}
+
+.avatar::before {
+  bottom: -5px;
+  width: 98%;
+  height: 42%;
+  clip-path: polygon(0 0, 22% 40%, 50% 57%, 78% 40%, 100% 0, 86% 53%, 64% 76%, 50% 100%, 36% 76%, 14% 53%);
+  background: linear-gradient(90deg, #ffe3a0, #916232 20%, #f2c97c 35%, #60401e 50%, #f2c97c 65%, #916232 80%, #ffe3a0);
+}
+
+.avatar::after {
+  bottom: -6px;
+  width: 7px;
+  height: 8px;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: conic-gradient(#ffda84 25%, #aa6d24 0 50%, #e8af55 0 75%, #fff5d3 0);
 }
 
 .heroName,
@@ -146,6 +162,7 @@
 }
 
 .heroName {
+  text-transform: uppercase;
   color: #f0f5ff;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -170,7 +187,7 @@
   position: absolute;
   z-index: -1;
   inset: 9px 1px -5px auto;
-  width: 55%;
+  width: min(55%, 100% - 64px);
   pointer-events: none;
 }
 
@@ -211,7 +228,11 @@
 }
 
 .metric {
-  color: inherit;
+  color: #ccdbee;
+}
+
+.metric:only-child {
+  font-weight: 700;
 }
 
 .metricTrendInline,
@@ -285,6 +306,10 @@
 }
 
 @media (min-width: 768px) {
+  .avatar::after {
+    width: 8px;
+    height: 9px;
+  }
   .grid {
     grid-template-columns: 36px minmax(0, 1fr) 62px repeat(3, 14%);
     gap: 10px;
@@ -330,12 +355,36 @@
 
   .metricTrendInline {
     display: grid;
-    gap: 3px;
-    justify-items: center;
-    width: 48px;
-    font-size: 10px;
-    opacity: .82;
+    grid-template-columns: clamp(38px, 4vw, 62px) 7ch;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
     line-height: 1;
+  }
+
+  .metricTrendInline > span:last-child {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  .metricTrendInline .area {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 26px;
+    z-index: auto;
+  }
+
+  .metricTrendInline .area svg {
+    mask-image: linear-gradient(90deg, transparent, #000 32%);
+  }
+
+  .metricTrendInline .areaFill {
+    opacity: .6;
+  }
+
+  .metricTrendInline .area path[stroke] {
+    stroke-width: 1.4px;
   }
 
   .metric {

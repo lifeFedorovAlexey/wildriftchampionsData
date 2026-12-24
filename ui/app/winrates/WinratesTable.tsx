@@ -4,7 +4,6 @@ import { useId } from "react";
 import { FaCaretDown, FaCaretUp } from "react-icons/fa6";
 
 import ChampionAvatar from "@/components/ui/ChampionAvatar";
-import TrendSparkline from "@/components/styled/TrendSparkline";
 import type { WinrateRow } from "./types";
 import styles from "./WinratesTable.module.css";
 import { isNewInSlice, normalizeIconSrc } from "./winrates-lib.js";
@@ -18,21 +17,9 @@ const columns = [
 
 function winRateColor(v: number | null) {
   if (v == null) return "inherit";
-  if (v > 50) return "#50e697";
-  if (v < 50) return "#ff727e";
+  if (v > 50) return "var(--gain)";
+  if (v < 50) return "var(--loss)";
   return "inherit";
-}
-
-function pickRateColor(v: number | null) {
-  if (v == null) return "inherit";
-  if (v < 3) return "#ff727e";
-  return "#50e697";
-}
-
-function banRateColor(v: number | null) {
-  if (v == null) return "inherit";
-  if (v > 10) return "#ff727e";
-  return "#50e697";
 }
 
 function formatPercentDelta(delta: number | null) {
@@ -45,17 +32,17 @@ function formatPercentDelta(delta: number | null) {
   }
 
   if (delta > 0) {
-    return { text: `+${delta.toFixed(2)}%`, color: "#50e697" };
+    return { text: `+${delta.toFixed(2)}%`, color: "var(--gain)" };
   }
 
   if (delta < 0) {
-    return { text: `${delta.toFixed(2)}%`, color: "#ff727e" };
+    return { text: `${delta.toFixed(2)}%`, color: "var(--loss)" };
   }
 
   return { text: "0.00%", color: "rgba(148, 163, 184, 0.82)" };
 }
 
-function WinRateArea({ values }: { values: WinrateRow["winRateTrend"] }) {
+function TrendArea({ values }: { values: WinrateRow["winRateTrend"] }) {
   const gradient = useId();
   const points = values.flatMap((value, index) =>
     value != null && Number.isFinite(value) ? [{ value, index }] : []);
@@ -106,20 +93,20 @@ function MetricCell({
   value, color, trend, delta,
 }: {
   value: number | null;
-  color: string;
+  color?: string;
   trend?: WinrateRow["pickRateTrend"];
   delta?: number | null;
 }) {
   const movement = formatPercentDelta(delta ?? null);
   return (
-    <div className={styles.metricCell} style={{ color }}>
+    <div className={styles.metricCell}>
       {trend && (
         <div className={styles.metricTrendInline} style={{ color: movement.color }}>
-          {delta != null && <TrendSparkline values={trend} color={movement.color} />}
+          {delta != null && <TrendArea values={trend} />}
           <span>{movement.text}</span>
         </div>
       )}
-      <span className={styles.metric}>
+      <span className={styles.metric} style={{ color }}>
         {value != null ? value.toFixed(2) + "%" : "—"}
       </span>
     </div>
@@ -169,7 +156,7 @@ export default function WinratesTable({
           <div key={row.slug} className={`${styles.grid} ${styles.row}`} tabIndex={0}>
             <span className={styles.index}>{idx + 1}</span>
             <div className={styles.heroCell} style={{ color: movement.color }}>
-              <WinRateArea values={row.winRateTrend} />
+              <TrendArea values={row.winRateTrend} />
               <ChampionAvatar
                 name={row.name}
                 src={normalizeIconSrc(row.icon)}
@@ -192,9 +179,9 @@ export default function WinratesTable({
             </div>
             <span className={styles.tier} style={{ color: row.tierColor }}>{row.tierLabel}</span>
             <MetricCell value={row.winRate} color={winRateColor(row.winRate)} />
-            <MetricCell value={row.pickRate} color={pickRateColor(row.pickRate)}
+            <MetricCell value={row.pickRate}
               trend={row.pickRateTrend} delta={row.pickRateDelta} />
-            <MetricCell value={row.banRate} color={banRateColor(row.banRate)}
+            <MetricCell value={row.banRate}
               trend={row.banRateTrend} delta={row.banRateDelta} />
           </div>
         );

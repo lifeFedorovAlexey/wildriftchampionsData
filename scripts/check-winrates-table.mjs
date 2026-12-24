@@ -25,13 +25,24 @@ try {
         cells.slice(-3).every((metric) => metric.scrollWidth <= metric.clientWidth);
     }));
     assert.ok(fits, "Clipped champion stats at " + width);
+    const aligned = await page.$$eval(rows, (items) => [4, 5].every((index) => {
+      const anchor = (row) => {
+        const rect = row.children[index].lastElementChild.getBoundingClientRect();
+        return innerWidth >= 1024 ? rect.right : rect.left + rect.width / 2;
+      };
+      return items.every((row) => Math.abs(anchor(row) - anchor(items[0])) < 1);
+    }));
+    assert.ok(aligned, "Missing history moved pick or ban values at " + width);
     const portraitsFit = await page.$$eval(rows, (items) => items.every((row) => {
       const portrait = row.children[1].querySelector(":scope > div");
       const frame = getComputedStyle(portrait);
       const diamond = getComputedStyle(portrait, "::after");
       const bottom = portrait.getBoundingClientRect().bottom - parseFloat(frame.borderBottomWidth)
         - parseFloat(diamond.bottom);
+      const setting = getComputedStyle(portrait, "::before");
       return frame.backgroundImage.includes("gradient") && frame.overflow === "visible" &&
+        parseFloat(frame.paddingTop) >= 1 && setting.content !== "none" &&
+        parseFloat(setting.width) > parseFloat(diamond.width) &&
         diamond.content !== "none" && diamond.clipPath.startsWith("polygon") &&
         bottom > portrait.getBoundingClientRect().bottom && bottom < row.getBoundingClientRect().bottom;
     }));
@@ -60,6 +71,10 @@ try {
     };
   }));
   const visible = charts.filter(({ delta }) => delta !== "—" && delta !== "NEW");
+  const secondaryTrends = await page.$$eval(rows, (items) => items.flatMap((row) =>
+    [4, 5].flatMap((index) => [...row.children[index].querySelectorAll("path[stroke]")]
+      .map((line) => line.getAttribute("d")))));
+  assert.ok(secondaryTrends.length > 0 && secondaryTrends.every((line) => line.includes(" C")));
   assert.ok(visible.length > 0);
   assert.equal(new Set(visible.map(({ gradient }) => gradient)).size, visible.length);
   for (const chart of charts) {
