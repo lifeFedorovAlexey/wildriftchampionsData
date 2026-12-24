@@ -111,6 +111,9 @@ try {
   assert.ok(art && art.includes("demacia-plaza"), "Missing Demacia plaza");
   for (const width of [390, 360, 320, 839, 840, 1100, 1440]) {
     await page.setViewport({ width, height: 850 });
+    const archOffset = await page.$eval('main img[alt=""]', (image) =>
+      parseFloat(getComputedStyle(image).objectPosition.split(" ")[1]) / image.clientHeight);
+    assert.ok(archOffset < -0.1 && archOffset > -0.17, "Plaza crop outside the arch at " + width);
     const headerFits = await page.$eval("header", (header) => {
       const links = [...header.querySelectorAll("a,button")].filter((el) => el.offsetWidth);
       const current = links.find((el) => el.dataset.active === "true");

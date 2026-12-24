@@ -12,12 +12,13 @@
   height: max(470px, 56vw);
   z-index: -1;
   pointer-events: none;
-  mask-image: linear-gradient(#000 65%, transparent);
+  mask-image: linear-gradient(#000 50%, transparent 83%);
 }
 
 .backdrop img {
   object-fit: cover;
-  object-position: center top;
+  /* Frame the plaza's two arches around the filters. */
+  object-position: center min(-56px, -9vw);
 }
 
 .backdrop::after {
