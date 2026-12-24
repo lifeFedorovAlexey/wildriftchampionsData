@@ -114,10 +114,14 @@ try {
     const headerFits = await page.$eval("header", (header) => {
       const links = [...header.querySelectorAll("a,button")].filter((el) => el.offsetWidth);
       const current = links.find((el) => el.dataset.active === "true");
+      const accent = links[0].querySelector("span > span");
+      const active = current && getComputedStyle(current);
       return header.scrollWidth <= header.clientWidth &&
+        parseFloat(getComputedStyle(accent).fontSize) > parseFloat(getComputedStyle(accent.parentElement).fontSize) &&
         links[0].getBoundingClientRect().right <= links[1].getBoundingClientRect().left &&
-        (innerWidth < 1100 || (current && getComputedStyle(current, "::after").content === "none" &&
-          getComputedStyle(current).color !== getComputedStyle(header).color));
+        (innerWidth < 1100 || (active && getComputedStyle(current, "::after").content === "none" &&
+          active.textShadow === "none" && active.boxShadow === "none" && active.borderWidth === "0px" &&
+          active.webkitTextStrokeWidth === "0px" && active.color !== getComputedStyle(header).color));
     });
     assert.ok(headerFits, "Navigation overlap or missing active link at " + width);
     const heading = await page.$eval("h1", (title) => ({

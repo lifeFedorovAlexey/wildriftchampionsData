@@ -44,8 +44,7 @@
 .header :is(a, button, summary):focus-visible {
   outline: none;
   color: var(--gold);
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+  background-color: #29415e;
 }
 
 .brand {
@@ -60,14 +59,26 @@
 }
 
 .wordmark {
-  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
   font: 700 clamp(12px, 3.65vw, 20px)/1 Georgia, serif;
   letter-spacing: .035em;
-  color: #fff7e4;
+  color: #edf1f7;
 }
 
 .wordmark span {
-  color: var(--gold);
+  font-size: 1.16em;
+  letter-spacing: .04em;
+  color: #ffc254;
+}
+
+@media (forced-colors: none) {
+  .wordmark span {
+    background: linear-gradient(#fff3bf 5%, #ffcb65 48%, #f1a233 84%);
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 .action,
@@ -202,8 +213,8 @@
     gap: .65em;
     font-size: clamp(12px, 1.055vw, 23px);
     line-height: 1;
-    font-weight: 750;
-    letter-spacing: -.018em;
+    font-weight: 600;
+    font-synthesis: none;
   }
 
   .entry svg {
