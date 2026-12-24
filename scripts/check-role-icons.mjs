@@ -176,6 +176,17 @@ try {
   await page.waitForSelector(news);
   for (const [width, height] of [[800, 600], [375, 568], [1280, 720]]) {
     await page.setViewport({ width, height });
+    const canDismiss = await page.$eval(news, (panel) => {
+      const close = panel.querySelector("button");
+      const list = panel.querySelector("ul");
+      const bubble = panel.querySelector("section").getBoundingClientRect();
+      list.scrollTop = list.scrollHeight;
+      const rect = close.getBoundingClientRect();
+      return rect.right <= bubble.right && rect.bottom <= list.getBoundingClientRect().top &&
+        list.clientHeight > 0 && list.scrollWidth <= list.clientWidth &&
+        close.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2));
+    });
+    assert.ok(canDismiss, "News close button must stay in the panel at " + width);
     const blocked = await page.$$eval(`${rankGroup} button, main button[aria-label][aria-pressed]`, (buttons) =>
       buttons.filter((button) => {
         const { left, top, width, height } = button.getBoundingClientRect();

@@ -27,9 +27,7 @@
 
 .controlRail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--control-size);
   align-items: start;
-  gap: var(--layout-gap);
 }
 
 .characterButton {
@@ -59,46 +57,71 @@
 }
 
 .bubble {
-  position: relative;
-  grid-column: 1;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   box-sizing: border-box;
   max-height: min(var(--news-max-height),
     calc(var(--viewport-height) - var(--character-size) - var(--layout-gap)));
-  overflow: auto;
-  padding: 14px 16px;
-  border: 1px solid rgba(154, 209, 255, 0.36);
-  border-radius: 16px;
-  background: linear-gradient(145deg, #121a35, #11152a);
-  color: var(--text-main);
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(130deg, #11223a, #091423 80%);
+  box-shadow: 0 12px 32px #0009, 0 0 0 1px #446082;
+  color: #cbd9ed;
+  font-family: "Segoe UI", sans-serif;
   pointer-events: auto;
 }
 
 .name {
-  margin: 0 0 9px;
-  color: #d8c0ff;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  margin: 0;
+  padding-inline: 16px var(--control-size);
+  line-height: var(--control-size);
+  color: #f5d69d;
+  font-size: 15px;
+  font-weight: 700;
+  background: linear-gradient(110deg, #203955, #112036);
+  box-shadow: inset 0 -1px #d7b57b44;
+}
+
+.name::before {
+  content: "✦";
+  margin-right: 8px;
 }
 
 .newsList {
   display: grid;
   gap: 10px;
   margin: 0;
-  padding: 0;
+  padding: 12px 16px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #70859c transparent;
   list-style: none;
   font-size: 13px;
   line-height: 1.38;
 }
 
+.newsList li + li {
+  padding-top: 10px;
+  border-top: 1px solid #9cbbde29;
+}
+
+.newsList strong {
+  color: #f1f6ff;
+}
+
 .newsList p {
-  margin: 2px 0;
+  margin: 4px 0;
 }
 
 .newsList a {
-  color: #aee0ff;
+  color: #f1d097;
+  font-weight: 600;
+}
+
+.newsList a:hover {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -116,12 +139,25 @@
 }
 
 .minimizeButton {
-  grid-column: 2;
-  grid-row: 1;
+  grid-area: 1 / 1;
+  justify-self: end;
+  z-index: 1;
   width: var(--control-size);
   height: var(--control-size);
   padding: 0;
   font-size: 22px;
+}
+
+.bubble + .minimizeButton {
+  background: transparent;
+  border: 0;
+  color: #eed9b4;
+  outline-offset: -4px;
+}
+
+.bubble + .minimizeButton:hover {
+  color: white;
+  background: #ffffff0f;
 }
 
 .characterButton:focus-visible,
