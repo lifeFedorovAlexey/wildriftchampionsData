@@ -31,17 +31,10 @@
 @media (min-width: 840px) {
   .shell.horizontal {
     display: grid;
-    grid-template-columns: 352px 1px 352px;
+    grid-template-columns: 352px 352px;
     align-items: center;
     justify-content: center;
-    gap: clamp(24px, 3vw, 40px);
-  }
-
-  .horizontal::before {
-    content: "";
-    grid-area: 1 / 2;
-    height: 46px;
-    background: linear-gradient(transparent, #e7c487, transparent);
+    gap: clamp(60px, 24vw - 130px, 230px);
   }
 
   .horizontal .lanes {

@@ -105,9 +105,19 @@ try {
   await page.waitForSelector('button[title="Алмаз"]');
   await checkControls("Период", ["Неделя", "Месяц", "Всё"]);
 
-  await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
-  for (const width of [390, 360, 320, 839, 840, 1440]) {
+  await page.goto(origin + "/", { waitUntil: "load" });
+  assert.ok(assets.has("/demacia-hall.png"), "Missing homepage art");
+  for (const width of [390, 360, 320, 839, 840, 1100, 1440]) {
     await page.setViewport({ width, height: 850 });
+    const headerFits = await page.$eval("header", (header) => {
+      const links = [...header.querySelectorAll("a,button")].filter((el) => el.offsetWidth);
+      const current = links.find((el) => el.dataset.active === "true");
+      return header.scrollWidth <= header.clientWidth &&
+        links[0].getBoundingClientRect().right <= links[1].getBoundingClientRect().left &&
+        (innerWidth < 1100 || (current && getComputedStyle(current, "::after").content === "none" &&
+          getComputedStyle(current).color !== getComputedStyle(header).color));
+    });
+    assert.ok(headerFits, "Navigation overlap or missing active link at " + width);
     const heading = await page.$eval("h1", (title) => ({
       text: title.textContent,
       height: title.getBoundingClientRect().height,
