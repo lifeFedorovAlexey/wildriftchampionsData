@@ -1,45 +1,30 @@
-"use client";
+import type { CSSProperties } from "react";
+import { LANE_OPTIONS } from "@/lib/workflow-options";
+import styles from "./RoleIcon.module.css";
 
-import React from "react";
-import { ROLE_ICON_SPRITE, ROLE_SPRITE_URL } from "./screensConstants";
+export function hasRoleIcon(key: string) {
+  return LANE_OPTIONS.some((lane) => lane.key === key);
+}
 
 export function RoleIcon({
   laneKey,
-  size = 24,
+  size = 32,
 }: {
-  laneKey: keyof typeof ROLE_ICON_SPRITE;
+  laneKey: string;
   size?: number;
 }) {
-  const cfg = ROLE_ICON_SPRITE[laneKey];
-  if (!cfg) return null;
-  const spriteSlotSize = 28;
-  const scale = size / spriteSlotSize;
+  if (!hasRoleIcon(laneKey)) return null;
+  const style = {
+    width: size,
+    height: size,
+    backgroundImage: `url("/roles/${laneKey}-base.webp")`,
+    "--symbol": `url("/roles/${laneKey}-symbol.webp")`,
+  } as CSSProperties;
 
   return (
-    <div
-      style={{
-        width: size,
-        height: size,
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flexShrink: 0,
-      }}
-    >
-      <div
-        style={{
-          width: spriteSlotSize,
-          height: spriteSlotSize,
-          backgroundImage: `url(${ROLE_SPRITE_URL})`,
-          backgroundRepeat: "no-repeat",
-          backgroundPosition: `${cfg.x}px ${cfg.y}px`,
-          backgroundSize: "205px 28px",
-          transform: `scale(${scale})`,
-          transformOrigin: "center",
-          flexShrink: 0,
-        }}
-      />
-    </div>
+    <span className={styles.medallion} style={style} aria-hidden="true">
+      <span className={styles.symbol} />
+    </span>
   );
 }
 

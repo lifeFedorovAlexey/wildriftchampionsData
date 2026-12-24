@@ -2,7 +2,7 @@
 
 import React from "react";
 import { LANE_OPTIONS } from "@/components/screensConstants";
-import { RoleIcon } from "./RoleIcon";
+import { hasRoleIcon, RoleIcon } from "./RoleIcon";
 import { PillButton, PillGroup } from "./ui/PillGroup";
 
 export type LaneKey = (typeof LANE_OPTIONS)[number]["key"];
@@ -25,9 +25,7 @@ export function LaneFilter<T extends string = LaneKey>({
       {options.map((opt) => {
         const active = opt.key === value;
         const disabled = disabledKeys.includes(opt.key);
-        const isIconLane = ["top", "jungle", "mid", "adc", "support"].includes(
-          String(opt.key),
-        );
+        const isIconLane = hasRoleIcon(opt.key);
 
         return (
           <PillButton
@@ -38,15 +36,9 @@ export function LaneFilter<T extends string = LaneKey>({
             onClick={() => onChange(opt.key)}
             title={disabled ? "Нет статистики по чемпиону" : opt.label}
             aria-label={opt.label}
+            aria-pressed={active}
           >
-            {isIconLane ? (
-              <RoleIcon
-                laneKey={opt.key as "top" | "jungle" | "mid" | "adc" | "support"}
-                size={30}
-              />
-            ) : (
-              opt.label
-            )}
+            {isIconLane ? <RoleIcon laneKey={opt.key} size={44} /> : opt.label}
           </PillButton>
         );
       })}

@@ -25,7 +25,6 @@ export function PillButton({
     styles.button,
     active ? styles.buttonActive : "",
     iconOnly ? styles.iconButton : "",
-    active && iconOnly ? styles.iconButtonActive : "",
     className,
   ]
     .filter(Boolean)

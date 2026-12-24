@@ -787,7 +787,7 @@ export default function StreamerTierlistEditor({
                 role="tab"
                 aria-selected={active}
               >
-                {lane === "overall" ? null : <RoleIcon laneKey={lane} size={24} />}
+                <RoleIcon laneKey={lane} />
                 <span>{STREAMER_LANE_LABELS[lane]}</span>
                 <span className={styles.laneCount}>
                   {countAssignedForLane(draft, lane, tiersOrder)}

@@ -52,7 +52,7 @@ export default function PublicStreamerTierlistBoard({
               className={`${styles.boardTab} ${active ? styles.boardTabActive : ""}`.trim()}
               onClick={() => setSelectedLane(lane)}
             >
-              {lane === "overall" ? null : <RoleIcon laneKey={lane} size={24} />}
+              <RoleIcon laneKey={lane} />
               <span>{LANE_LABELS[lane]}</span>
               <span className={styles.boardTabCount}>{countLaneChampions(payload, lane)}</span>
             </button>

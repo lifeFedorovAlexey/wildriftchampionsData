@@ -1,0 +1,64 @@
+.medallion {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  background: center / contain no-repeat;
+  pointer-events: none;
+}
+
+.symbol {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--symbol) center / contain no-repeat;
+}
+
+button:is([aria-pressed="true"], [aria-selected="true"]) .medallion {
+  filter: brightness(1.07) drop-shadow(0 0 4px #29acff);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .medallion {
+    transition: filter 180ms, transform 220ms;
+  }
+
+  .symbol {
+    transition: transform 280ms cubic-bezier(.2, .9, .35, 1.35);
+  }
+
+  button:enabled:is([aria-pressed="true"], [aria-selected="true"], :focus-visible) .medallion {
+    --glint: "";
+    transform: scale(1.08);
+  }
+
+  button:enabled:is([aria-pressed="true"], [aria-selected="true"], :focus-visible) .symbol {
+    transform: translateY(-3%) scale(1.07);
+  }
+
+  .symbol::after {
+    content: var(--glint, none);
+    display: block;
+    height: 100%;
+    mask: var(--symbol) center / contain no-repeat;
+    background: linear-gradient(115deg, transparent 44%, #fff9deb3 50%, transparent 56%) 100% 0 / 260% 100%;
+    animation: glint 680ms ease-in-out forwards;
+  }
+
+  @media (hover: hover) {
+    button:enabled:hover .symbol {
+      transform: translateY(-4%) scale(1.09);
+    }
+
+    button:enabled:hover .medallion {
+      --glint: "";
+    }
+
+    button:enabled:hover:not([aria-selected="true"], [aria-pressed="true"]) .medallion {
+      filter: brightness(1.05) drop-shadow(0 0 4px #fdcd7880);
+    }
+  }
+}
+
+@keyframes glint {
+  to { background-position: 0 0; }
+}
