@@ -56,8 +56,8 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true },
   },
   icons: {
-    icon: { url: "/favicon.svg", type: "image/svg+xml" },
-    apple: "/favicon.svg",
+    icon: { url: "/favicon.svg?v=demacia", type: "image/svg+xml", sizes: "any" },
+    apple: "/favicon.svg?v=demacia",
   },
   other: {
     "geo.region": "RU",

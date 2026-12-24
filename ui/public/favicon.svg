@@ -1,8 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-labelledby="title">
-  <title id="title">Wild Rift All Stats</title>
-  <rect width="120" height="120" rx="28" fill="#111827"/>
-  <path d="M60 14 96 28v26c0 24-15 40-36 52C39 94 24 78 24 54V28l36-14Z" fill="#facc15"/>
-  <path d="M60 25 86 35v19c0 17-10 29-26 39-16-10-26-22-26-39V35l26-10Z" fill="#172033"/>
-  <text x="60" y="68" fill="#facc15" font-family="Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">WR</text>
-  <circle cx="60" cy="82" r="3" fill="#facc15"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 96 118">
+  <title>Wild Rift All Stats</title>
+  <defs>
+    <linearGradient id="gold" x2="0.3" y2="1">
+      <stop stop-color="#fffbe4"/><stop offset=".24" stop-color="#e5b56c"/>
+      <stop offset=".44" stop-color="#70401b"/><stop offset=".53" stop-color="#ffedb8"/>
+      <stop offset=".76" stop-color="#b78340"/><stop offset="1" stop-color="#432917"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#fffbe1"/><stop offset=".52" stop-color="#e7b361"/>
+      <stop offset="1" stop-color="#fff8cd"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#5379aa"/><stop offset=".35" stop-color="#e9f4ff"/>
+      <stop offset=".51" stop-color="white"/><stop offset=".52" stop-color="#8faac7"/>
+      <stop offset="1" stop-color="#c7e8ff"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".6" y2="1">
+      <stop stop-color="#82e6ff"/><stop offset=".35" stop-color="#268af5"/>
+      <stop offset=".65" stop-color="#08347e"/><stop offset="1" stop-color="#72bbff"/>
+    </linearGradient>
+    <g id="wing">
+      <path fill="url(#blue)" d="M11 78 42 84 46 107 17 92 21 89Z"/>
+      <path fill="#061d49" d="m14 81 21 7 6 14-16-12 6 1Z"/>
+      <path fill="url(#steel)" d="m16 91 11 1 14 10-17-7Z"/>
+      <path fill="url(#gold)" d="M4 21Q9 41 32 50L40 78 25 76Q8 71 5 59L12 62Q1 55 1 42L7 48Q-1 33 4 21"/>
+      <path fill="url(#edge)" d="M4 21Q11 39 30 45L32 53Q9 42 4 21M1 41Q11 58 31 61L31 65Q10 61 1 41M5 59Q14 68 31 69L33 74Q14 72 5 59"/>
+      <path fill="#572d13" d="M5 39Q14 51 30 55L32 59Q12 52 5 39M8 57Q17 64 29 65L31 68Q15 65 8 57"/>
+      <path fill="url(#gold)" d="M36 32Q14 50 30 74L14 68Q21 84 41 83L46 72Q26 64 36 32"/>
+      <path fill="url(#edge)" d="M36 32Q25 62 45 70L42 79Q24 62 36 32M14 68Q24 78 37 78L32 73Q23 73 14 68"/>
+      <path fill="#fff8dc" d="M36 32Q29 37 26 48L31 42ZM4 21Q0 30 5 39L4 31Z"/>
+      <path fill="url(#gold)" d="M22 84 45 75 46 89 36 87Z"/>
+      <path fill="#fff1bf" d="M22 84 40 76 39 80Z"/>
+    </g>
+  </defs>
+  <path fill="url(#steel)" d="m48 1 6 11-2 4 3 61-7 40-7-40 3-61-2-4Z"/>
+  <use href="#wing"/><use href="#wing" transform="translate(96) scale(-1 1)"/>
+  <path fill="#fcc777" d="m48 117-6-34h12Z"/>
+  <path fill="url(#steel)" d="m48 113-3-28h6Z"/>
+  <path fill="url(#gold)" d="m48 65 13 14-13 13-13-13Z"/>
+  <path fill="url(#edge)" d="m48 65 13 14-13-9-13 9Z"/>
+  <path fill="url(#steel)" d="m48 73 6 6-6 6-6-6Z"/>
+  <path fill="#fff" d="m48 73 1 5 5 1-5 1-1 5-1-5-5-1 5-1Z"/>
 </svg>
