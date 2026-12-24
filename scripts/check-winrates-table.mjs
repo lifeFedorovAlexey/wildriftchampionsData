@@ -16,6 +16,13 @@ try {
   const sorters = 'main button[aria-label^="Сортировать по"]';
   const rows = 'main div[tabindex="0"]';
   assert.ok(await page.$(rows), "Expected populated champion stats");
+  const glass = await page.$eval(rows, (row) => {
+    const style = getComputedStyle(row);
+    const wrap = getComputedStyle(row.parentElement);
+    return wrap.backdropFilter.includes("blur(") && style.backgroundImage.includes("rgba(")
+      && style.opacity === "1" && style.filter === "none";
+  });
+  assert.ok(glass, "Only the background behind the stats should be translucent and blurred");
   for (const width of [320, 360, 390, 625, 768, 1024, 1440]) {
     await page.setViewport({ width, height: 1100 });
     const fits = await page.$$eval(rows, (items) => items.every((row) => {

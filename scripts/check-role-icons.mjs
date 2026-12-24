@@ -106,7 +106,9 @@ try {
   await checkControls("Период", ["Неделя", "Месяц", "Всё"]);
 
   await page.goto(origin + "/", { waitUntil: "load" });
-  assert.ok(assets.has("/demacia-hall.png"), "Missing homepage art");
+  const art = await page.$eval('main img[alt=""]', (img) =>
+    img.complete && img.naturalWidth > 0 && decodeURIComponent(img.currentSrc));
+  assert.ok(art && art.includes("demacia-plaza"), "Missing Demacia plaza");
   for (const width of [390, 360, 320, 839, 840, 1100, 1440]) {
     await page.setViewport({ width, height: 850 });
     const headerFits = await page.$eval("header", (header) => {
@@ -150,7 +152,8 @@ try {
     if (width < 840) {
       assert.ok(Math.abs(center - lanes[2].center) < 2, "Stacked filters must share a centre");
     } else {
-      assert.ok(ranks.at(-1).right < lanes[0].center - 22, "Filter groups overlap");
+      const gap = lanes[0].center - 22 - ranks.at(-1).right;
+      assert.ok(gap >= 6 && gap <= 22, "Keep the filter groups together at " + width);
       assert.ok(Math.abs(ranks[2].top + ranks[2].height / 2 - lanes[2].top - 22) < 3,
         "Wide filters should align in one row");
     }

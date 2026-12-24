@@ -1,4 +1,5 @@
 .wrap {
+  backdrop-filter: var(--stats-glass, none);
   --gain: #7edec0;
   --loss: #ffa090;
   font-variant-numeric: tabular-nums;
@@ -83,7 +84,7 @@
   scroll-margin-top: calc(var(--app-header-height) + 48px);
   font-size: 10px;
   min-height: 48px;
-  background: linear-gradient(100deg, #0e1c30, #091322 42%, #0a1424);
+  background: var(--stats-row, linear-gradient(100deg, #0e1c30, #091322 42%, #0a1424));
   border-bottom: var(--separator);
 }
 

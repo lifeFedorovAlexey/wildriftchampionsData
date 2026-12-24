@@ -1,28 +1,32 @@
 .page {
+  --stats-glass: blur(5px);
+  --stats-row: linear-gradient(100deg, #08162bd1, #041024b8 40%, #071326ce);
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 var(--space-3) var(--space-6);
 }
 
-.page::before {
-  content: "";
+.backdrop {
   position: absolute;
   inset: var(--app-header-height) 0 auto;
-  height: calc(55px + 38vw);
+  height: max(470px, 56vw);
   z-index: -1;
   pointer-events: none;
-  background:
-    linear-gradient(180deg, #060e2280, #09183252 48px, #07152a9c 114px, #03091ad9 70%),
-    radial-gradient(ellipse 34% 160px at 50% 40px, #061328a8, transparent),
-    url("/demacia-hall.png") center calc(48px - 93vw) / 110% auto no-repeat;
-  mask-image: linear-gradient(#000 60%, transparent);
+  mask-image: linear-gradient(#000 65%, transparent);
 }
 
-@media (max-width: 839px) {
-  .page::before {
-    height: calc(80px + 38vw);
-    background-position: center, center, center calc(69px - 93vw);
-  }
+.backdrop img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#06152c80, #06163055 50px, #041328ad 110px, #06152c77 190px, #030a1aab 85%),
+    radial-gradient(ellipse 55% 130px at 50% 40px, #03102670, transparent);
 }
 
 @media (min-width: 768px) {

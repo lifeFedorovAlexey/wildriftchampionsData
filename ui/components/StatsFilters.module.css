@@ -31,10 +31,10 @@
 @media (min-width: 840px) {
   .shell.horizontal {
     display: grid;
-    grid-template-columns: 352px 352px;
+    grid-template-columns: 352px 288px;
     align-items: center;
     justify-content: center;
-    gap: clamp(60px, 24vw - 130px, 230px);
+    gap: 16px;
   }
 
   .horizontal .lanes {
