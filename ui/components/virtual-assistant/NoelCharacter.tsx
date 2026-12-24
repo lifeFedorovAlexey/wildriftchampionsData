@@ -5,15 +5,16 @@ import { useEffect, useRef, useState } from "react";
 import {
   AnimationMixer, DirectionalLight, HemisphereLight, LoopOnce, Mesh, MeshStandardMaterial,
   OrthographicCamera, Scene, SkinnedMesh, Texture, TextureLoader, WebGLRenderer,
-  type AnimationAction,
+  type AnimationAction, type Object3D,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DanceMusic } from "./noel-music";
+import { mountSpeaker } from "./noel-speaker";
 import styles from "./VirtualAssistant.module.css";
 
 const titles = ["Танец с подарком", "Падающая звезда", "Снова в танец", "Не смей", "Звезда возвращается"];
 
-function dispose(scene: Scene) {
+function dispose(scene: Object3D) {
   const textures = new Set<Texture>();
   scene.traverse((obj) => {
     if (!(obj instanceof Mesh)) return;
@@ -39,10 +40,12 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
   onInteract: () => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const speaker = useRef<HTMLButtonElement>(null);
   const next = useRef<(() => void) | null>(null);
   const music = useRef<DanceMusic | null>(null);
   const [sound, setSound] = useState<"off" | "loading" | "on" | "error">("off");
   const [current, setCurrent] = useState(0);
+  const [hasSpeaker, setHasSpeaker] = useState(false);
 
   async function toggleSound() {
     onInteract();
@@ -64,7 +67,8 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
 
   useEffect(() => {
     const element = canvas.current;
-    if (!element || reduceMotion || !element.getContext("webgl2", { alpha: true, antialias: true })) return;
+    const button = speaker.current;
+    if (!element || !button || reduceMotion || !element.getContext("webgl2", { alpha: true, antialias: true })) return;
 
     const renderer = new WebGLRenderer({ canvas: element, alpha: true, antialias: true });
     const scene = new Scene();
@@ -72,6 +76,8 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
     const camera = new OrthographicCamera(-1.55, 1.55, 1.2, -1.2, .1, 20);
     camera.position.set(0, 1.82, 9);
     camera.lookAt(0, 1.035, 0);
+    scene.add(camera);
+    let prop: ReturnType<typeof mountSpeaker> | undefined;
     const key = new DirectionalLight(0xffebd7, 2.05);
     key.position.set(-3, 4.8, 4);
     const rim = new DirectionalLight(0xffe8c6, 2.1);
@@ -94,11 +100,13 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
       camera.top = half;
       camera.bottom = -half;
       camera.updateProjectionMatrix();
+      prop?.place(button, element);
       renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1.5), 2));
       renderer.setSize(element.clientWidth, element.clientHeight, false);
     };
     const observer = new ResizeObserver(resize);
     observer.observe(element);
+    observer.observe(button);
     resize();
 
     const animate = (time: number) => {
@@ -110,6 +118,7 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
       previous = time;
       mixer?.update(seconds);
       if (action) song.sync(index + 1, action.time);
+      prop?.animate(seconds, song.active, song.bass());
       renderer.render(scene, camera);
       frame = requestAnimationFrame(animate);
     };
@@ -126,6 +135,15 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
     loader.register((parser) => {
       parser.textureLoader = new TextureLoader(parser.options.manager);
       return { name: "NoelTextures" };
+    });
+    loader.load("/virtual-assistant/noel-speaker.glb", (gltf) => {
+      if (disposed) {
+        dispose(gltf.scene);
+        return;
+      }
+      prop = mountSpeaker(gltf.scene, camera);
+      prop.place(button, element);
+      setHasSpeaker(true);
     });
     loader.load("/virtual-assistant/noel.glb", (gltf) => {
       scene.add(gltf.scene);
@@ -178,16 +196,12 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
       {(!current || reduceMotion) && <Image unoptimized className={styles.poster}
         src="/virtual-assistant/noel.png" fill alt="" />}
     </button>
-    {current > 0 && !reduceMotion && (
-      <button type="button" className={styles.speaker} onClick={toggleSound}
+    {!reduceMotion && (
+      <button type="button" ref={speaker} className={styles.speaker} onClick={toggleSound}
+        style={{ visibility: hasSpeaker && current ? "visible" : "hidden" }}
         aria-label="Музыка танца Люкс" aria-pressed={sound === "on"} disabled={sound === "loading"}
         title={sound === "on" ? "Выключить музыку" : sound === "error" ? "Не удалось загрузить музыку. Повторить" :
           "Включить Firestarter в танце с поднятыми руками"}>
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
-          strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" />
-          <path d={sound === "on" ? "M16 8q3 4 0 8M19 5q5 7 0 14" : "M16 10l5 5m0-5-5 5"} />
-        </svg>
         {sound === "error" && <span role="status">Ошибка загрузки музыки</span>}
       </button>
     )}

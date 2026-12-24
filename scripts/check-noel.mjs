@@ -41,6 +41,7 @@ try {
   const errors = [];
   let modelRequests = 0;
   let songRequests = 0;
+  let speakers = 0;
   await page.evaluateOnNewDocument(() => {
     window.cues = [];
     const gl = WebGL2RenderingContext.prototype;
@@ -74,6 +75,7 @@ try {
     const url = new URL(request.url());
     if (url.pathname.includes("faerie-lux")) errors.push("Old fairy asset requested");
     if (url.pathname.endsWith("noel.glb")) modelRequests++;
+    if (url.pathname.endsWith("noel-speaker.glb")) speakers++;
     if (url.pathname.endsWith("firestarter.wav")) songRequests++;
     if (url.origin === origin || url.protocol === "data:") request.continue();
     else request.abort();
@@ -86,6 +88,7 @@ try {
     assert.equal(await page.$("[data-noel]"), null);
   }
   assert.equal(modelRequests, 0);
+  assert.equal(speakers, 0);
   const news = 'aside[aria-label="Новости от Люкс"]';
   const opener = 'button ::-p-text(Новости Люкс)';
   const close = news + ' button[aria-label="Свернуть виртуального помощника"]';
@@ -141,6 +144,13 @@ try {
   }
   assert.equal(shots.size, 1, "Camera zoom must stay fixed for the full loop");
   assert.equal(songRequests, 0);
+  assert.equal(speakers, requests);
+  assert.ok(await page.$eval(speaker, el => {
+    const r = el.getBoundingClientRect();
+    const canvas = document.querySelector("[data-noel] canvas").getBoundingClientRect();
+    return !el.querySelector("svg") && r.width >= 44 && r.left >= canvas.left && r.bottom <= canvas.bottom
+      && r.right < canvas.left + canvas.width * .26 && el === document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 4);
+  }), "The power control must be on the 3D speaker");
   assert.equal(await page.$eval(speaker, el => el.ariaPressed), "false");
   await page.click(speaker);
   await page.waitForSelector(speaker + '[aria-pressed="true"]');

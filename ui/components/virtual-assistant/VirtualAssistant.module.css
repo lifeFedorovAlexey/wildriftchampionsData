@@ -57,29 +57,25 @@
 
 .speaker {
   position: absolute;
-  bottom: 0;
-  right: 0;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+  bottom: min(4%, 14px);
+  left: calc(50% - var(--stage-width) / 2 + 4px);
+  width: clamp(44px, var(--stage-width) * .17, 80px);
+  aspect-ratio: .74;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: linear-gradient(#1a304c, #091422);
-  color: #bed0e9;
+  background: transparent;
   cursor: pointer;
   pointer-events: auto;
 }
 
-.speaker[aria-pressed="true"],
-.speaker:hover {
-  color: #ffda8d;
+.speaker:focus-visible {
+  outline: 2px solid #ffda8d;
+  outline-offset: 2px;
 }
 
 .speaker span {
   position: absolute;
-  right: 100%;
+  left: 100%;
   padding: 6px;
   background: #091422;
 }
@@ -287,6 +283,9 @@
 }
 
 @media (orientation: landscape) and (max-height: 480px) {
+  .speaker {
+    left: calc(100% - var(--stage-width) + 4px);
+  }
   .assistant {
     --character-size: min(620px, 100dvh - 40px, var(--viewport-width) * .56);
     --stage-width: min(var(--character-size) * 1.15, var(--viewport-width) * .56);
@@ -305,6 +304,10 @@
 }
 
 @media (max-width: 640px) {
+  .speaker {
+    bottom: min(52px, var(--character-size) * .22);
+  }
+
   .newsList {
     font-size: 12px;
   }

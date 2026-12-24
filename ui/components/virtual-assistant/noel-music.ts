@@ -5,8 +5,18 @@ export class DanceMusic {
   private context?: AudioContext;
   private clip?: AudioBuffer;
   private playing?: AudioBufferSourceNode;
+  private analyser?: AnalyserNode;
+  private bins = new Uint8Array(8);
   private enabled = false;
   private readonly abort = new AbortController();
+
+  get active() { return this.enabled; }
+
+  bass() {
+    if (!this.playing || !this.analyser) return 0;
+    this.analyser.getByteFrequencyData(this.bins);
+    return (Math.max(...this.bins.subarray(1, 5)) / 255) ** 4;
+  }
 
   async enable() {
     const context = this.context ??= new AudioContext();
@@ -30,7 +40,13 @@ export class DanceMusic {
     source.buffer = this.clip;
     const volume = this.context.createGain();
     volume.gain.value = .45;
-    source.connect(volume).connect(this.context.destination);
+    if (!this.analyser) {
+      this.analyser = this.context.createAnalyser();
+      this.analyser.fftSize = 1024;
+      this.analyser.smoothingTimeConstant = .32;
+      this.analyser.connect(this.context.destination);
+    }
+    source.connect(volume).connect(this.analyser);
     source.start(0, offset);
     this.playing = source;
   }
