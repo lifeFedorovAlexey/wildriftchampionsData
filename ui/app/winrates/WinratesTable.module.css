@@ -107,8 +107,31 @@
 
 .heroCell .avatar {
   grid-row: 1 / 3;
-  border-color: #9ab4d282;
+  position: relative;
+  overflow: visible;
+  border-color: transparent;
+  background:
+    linear-gradient(#101b2d, #101b2d) padding-box,
+    linear-gradient(155deg, #ffedb2 8%, #d5a455 30%, #93602f 60%, #ffdb87 90%) border-box;
   color: #fff;
+}
+
+.avatar > img,
+.avatar > span {
+  border-radius: inherit;
+}
+
+.avatar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 9px;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: conic-gradient(#ffda84 25%, #b47b35 0 50%, #e8af55 0 75%, #fff0bd 0);
+  pointer-events: none;
 }
 
 .heroName,

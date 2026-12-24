@@ -25,6 +25,17 @@ try {
         cells.slice(-3).every((metric) => metric.scrollWidth <= metric.clientWidth);
     }));
     assert.ok(fits, "Clipped champion stats at " + width);
+    const portraitsFit = await page.$$eval(rows, (items) => items.every((row) => {
+      const portrait = row.children[1].querySelector(":scope > div");
+      const frame = getComputedStyle(portrait);
+      const diamond = getComputedStyle(portrait, "::after");
+      const bottom = portrait.getBoundingClientRect().bottom - parseFloat(frame.borderBottomWidth)
+        - parseFloat(diamond.bottom);
+      return frame.backgroundImage.includes("gradient") && frame.overflow === "visible" &&
+        diamond.content !== "none" && diamond.clipPath.startsWith("polygon") &&
+        bottom > portrait.getBoundingClientRect().bottom && bottom < row.getBoundingClientRect().bottom;
+    }));
+    assert.ok(portraitsFit, "Missing or clipped portrait trim at " + width);
     const controls = await page.$$eval(sorters, (buttons) =>
       buttons.map((button) => button.scrollWidth <= button.clientWidth));
     assert.deepEqual(controls, [true, true, true, true], "Clipped sort buttons at " + width);
@@ -52,6 +63,15 @@ try {
     assert.match(chart.delta, /^[+-]?\d+\.\d{2}%$/);
     assert.equal(chart.fill, "url(#" + chart.gradient + ")");
     assert.match(chart.line, /^M[\d.]+,[\d.]+( C[\d., ]+)+$/);
+    // Both derivatives must agree where consecutive cubic segments meet.
+    const points = chart.line.slice(1).split(/ C| /).map((pair) => pair.split(",").map(Number));
+    for (let i = 3; i < points.length - 1; i += 3) {
+      for (const axis of [0, 1]) {
+        const [a, b, c, d, e] = points.slice(i - 2, i + 3).map((point) => point[axis]);
+        assert.ok(Math.abs((c - b) - (d - c)) < 1e-6, "Broken tangent");
+        assert.ok(Math.abs((a - 2 * b + c) - (c - 2 * d + e)) < 1e-6, "Abrupt curvature change");
+      }
+    }
   }
 
   const stamp = "main details";

@@ -69,21 +69,18 @@ function WinRateArea({ values }: { values: WinrateRow["winRateTrend"] }) {
     x: (index / (values.length - 1)) * 94,
     y: 19 - ((value - (min + max) / 2) / range) * 24,
   }));
-  // Monotone cubic segments keep every observation and avoid invented peaks.
-  const slopes = coords.slice(1).map(({ x, y }, i) =>
-    (y - coords[i].y) / (x - coords[i].x));
-  const tangents = coords.map((_, i) => {
-    const a = slopes[i - 1] ?? slopes[0];
-    const b = slopes[i] ?? slopes[slopes.length - 1];
-    return a * b > 0 ? (2 * a * b) / (a + b) : 0;
-  });
-  const line = coords.map(({ x, y }, i) => {
-    if (!i) return `${x},${y}`;
-    const prev = coords[i - 1];
-    const dx = (x - prev.x) / 3;
-    return `C${prev.x + dx},${prev.y + dx * tangents[i - 1]} ${x - dx},${y - dx * tangents[i]} ${x},${y}`;
-  }).join(" ");
+  // A cubic B-spline rounds daily fluctuations. Repeat the endpoints so the
+  // curve still starts and ends at the observed rates.
+  const first = coords[0];
   const last = coords[coords.length - 1];
+  const knots = [first, ...coords, last, last];
+  let line = `${first.x},${first.y}`;
+  for (let i = 0; i < knots.length - 2; i++) {
+    const a = knots[i], b = knots[i + 1], c = knots[i + 2];
+    line += ` C${(2 * a.x + b.x) / 3},${(2 * a.y + b.y) / 3}`;
+    line += ` ${(a.x + 2 * b.x) / 3},${(a.y + 2 * b.y) / 3}`;
+    line += ` ${(a.x + 4 * b.x + c.x) / 6},${(a.y + 4 * b.y + c.y) / 6}`;
+  }
 
   return (
     <span className={styles.area} aria-hidden="true">
@@ -95,7 +92,7 @@ function WinRateArea({ values }: { values: WinrateRow["winRateTrend"] }) {
             <stop offset="1" stopColor="currentColor" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <path d={`M${line} V40 H${coords[0].x} Z`} fill={`url(#${gradient})`}
+        <path d={`M${line} V40 H${first.x} Z`} fill={`url(#${gradient})`}
           className={styles.areaFill} />
         <path d={`M${line}`} fill="none" stroke="currentColor" strokeWidth="1.8"
           vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
