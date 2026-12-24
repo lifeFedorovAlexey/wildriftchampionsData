@@ -36,8 +36,7 @@ type GuideListItem = {
 
 const normalize = normalizeGuideText;
 
-const LANE_FILTER_OPTIONS: ReadonlyArray<{ key: "all" | LaneKey; label: string }> = [
-  { key: "all", label: "Все" },
+const LANE_FILTER_OPTIONS: ReadonlyArray<{ key: LaneKey; label: string }> = [
   { key: "top", label: "Барон" },
   { key: "jungle", label: "Лес" },
   { key: "mid", label: "Мид" },
@@ -191,7 +190,7 @@ export default function GuidesIndexClient({
         <div className={styles.filtersRow}>
           <LaneFilter
             value={laneFilter}
-            onChange={setLaneFilter}
+            onChange={(key) => setLaneFilter(key === laneFilter ? "all" : key)}
             options={LANE_FILTER_OPTIONS}
           />
           <label className={styles.sortLabel}>

@@ -10,6 +10,14 @@ try {
   await page.setRequestInterception(true);
   page.on("request", (request) => {
     const url = new URL(request.url());
+    if (url.pathname.endsWith("/api/latest-stats-snapshot")) {
+      return request.respond({ contentType: "application/json", body: JSON.stringify({
+        items: [{ slug: "ahri", rank: "diamondPlus", lane: "mid", pickRate: 12, banRate: 4 }],
+      }) });
+    }
+    if (url.pathname.endsWith("/api/champions")) {
+      return request.respond({ contentType: "application/json", body: '[{"slug":"ahri","name":"Ahri"}]' });
+    }
     if (url.origin === origin || url.protocol === "data:") request.continue();
     else request.abort();
   });
@@ -30,8 +38,10 @@ try {
       assert.ok(assets.has(path) && layers[n].includes(path), path);
     }
   }
-  const all = await page.$('button[aria-pressed="true"]');
-  assert.equal(await all.$("span"), null);
+  const group = await icons[0].evaluateHandle((icon) => icon.parentElement.parentElement);
+  const selectedCount = () => group.evaluate((row) => row.querySelectorAll('[aria-pressed="true"]').length);
+  assert.equal(await group.evaluate((row) => row.querySelectorAll("button").length), LANE_OPTIONS.length);
+  assert.equal(await selectedCount(), 0);
   for (const width of [1440, 390, 360, 320]) {
     await page.setViewport({ width, height: 850 });
     const boxes = await Promise.all(icons.map((icon) => icon.boundingBox()));
@@ -44,7 +54,7 @@ try {
   const select = (index) => icons[index].evaluate((icon) => icon.parentElement.click());
   await icons[1].evaluate((icon) => { icon.parentElement.disabled = true; });
   await select(1);
-  assert.equal(await all.evaluate((button) => button.ariaPressed), "true");
+  assert.equal(await selectedCount(), 0);
   await icons[1].evaluate((icon) => { icon.parentElement.disabled = false; });
   await select(1);
   await page.waitForFunction((element) => getComputedStyle(element).transform !== "none",
@@ -56,8 +66,19 @@ try {
   await page.waitForFunction((icon) => icon.closest("button").ariaPressed === "true",
     { timeout: 2500 }, icons[3]);
   assert.equal(await icons[3].evaluate((icon) => icon.getAnimations({ subtree: true }).length), 0);
-  await all.click();
-  await page.waitForFunction((button) => button.ariaPressed === "true", { timeout: 2500 }, all);
+  assert.equal(await selectedCount(), 1);
+  await select(3);
+  await page.waitForFunction((row) => !row.querySelector('[aria-pressed="true"]'), { timeout: 2500 }, group);
+
+  await page.goto(origin + "/picks-bans", { waitUntil: "networkidle2" });
+  const mid = await page.waitForSelector('button[aria-label="Мид"]');
+  assert.equal(await mid.evaluate((button) => button.parentElement.children.length), LANE_OPTIONS.length);
+  const allLanes = () => page.evaluate(() => document.body.innerText.includes("Все линии"));
+  assert.ok(await allLanes());
+  await mid.click();
+  assert.equal(await allLanes(), false);
+  await mid.click();
+  assert.ok(await allLanes());
 } finally {
   await browser.close();
 }

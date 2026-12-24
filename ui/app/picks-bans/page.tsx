@@ -471,19 +471,11 @@ export default function PicksBansPage() {
               rankValue={rankRange}
               onRankChange={(key) => setRankRange(key as RankRangeKey)}
               laneValue={laneFilter}
-              onLaneChange={(key) => setLaneFilter(key as PicksBansLaneKey)}
+              onLaneChange={(key) => setLaneFilter(key === laneFilter ? "all" : key)}
               rankOptions={[
                 { key: "low", label: "Лоу эло" },
                 { key: "high", label: "Хай эло" },
                 { key: "all", label: "Все ранги" },
-              ]}
-              laneOptions={[
-                { key: "top", label: "Топ" },
-                { key: "jungle", label: "Лес" },
-                { key: "mid", label: "Мид" },
-                { key: "adc", label: "Стрелок" },
-                { key: "support", label: "Саппорт" },
-                { key: "all", label: "Все" },
               ]}
               compact
               extraControls={
