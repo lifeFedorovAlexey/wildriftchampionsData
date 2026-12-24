@@ -194,18 +194,24 @@
   }
 }
 
-@media (min-width: 760px) {
-  .filtersPanel {
-    padding: 16px 8px 2px;
-  }
-}
-
-@media (min-width: 1024px) {
+@media (min-width: 840px) {
   .shell {
-    gap: 12px;
+    gap: 16px;
   }
 
   .filtersPanel {
-    padding: 16px 20px 2px;
+    padding: 16px 0 0;
+  }
+
+  /* The date and news sit in the clear space beside the medallions. */
+  .tableTools {
+    margin-top: -32px;
+    pointer-events: none;
+  }
+
+  .tableTools > button,
+  .tableMeta summary,
+  .tableMeta > div {
+    pointer-events: auto;
   }
 }

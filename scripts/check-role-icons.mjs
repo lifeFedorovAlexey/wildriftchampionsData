@@ -181,7 +181,7 @@ try {
       rank.left >= 0 && rank.right <= width), "Rank filters do not fit at " + width);
     const lanes = await page.$$eval(selector, (icons) => icons.map((icon) => {
       const rect = icon.getBoundingClientRect();
-      return { center: rect.left + rect.width / 2, top: rect.top };
+      return { center: rect.left + rect.width / 2, top: rect.top, bottom: rect.bottom };
     }));
     assert.equal(lanes.length, LANE_OPTIONS.length);
     assert.ok(lanes.every((lane) => Math.abs(lane.top - lanes[2].top) < 3), "Wrapped medallions");
@@ -189,6 +189,19 @@ try {
     const rankBottom = ranks[0].top + ranks[0].height;
     assert.ok(lanes.every((lane) => lane.top > rankBottom), "Roles must sit below ranks at " + width);
     assert.ok(Math.abs(center - lanes[2].center) < 2, "Filter rows must share a centre at " + width);
+    if (width >= 840) {
+      assert.ok(lanes.every((lane, i) => Math.abs(lane.center - (ranks[i].left + ranks[i].right) / 2) < 1),
+        "Role and rank columns must align at " + width);
+      const tableTop = await page.$eval('main button[aria-label="Сортировать по винрейту"]',
+        (button) => button.parentElement.getBoundingClientRect().top);
+      assert.ok(Math.abs(tableTop - lanes[2].bottom - gap) <= 3, "Uneven vertical spacing at " + width);
+      const reachable = await page.$$eval(selector, (icons) => icons.every((icon) => {
+        const button = icon.closest("button");
+        const rect = button.getBoundingClientRect();
+        return button.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.bottom - 3));
+      }));
+      assert.ok(reachable, "Date or news overlap roles at " + width);
+    }
   }
 
   await page.setViewport({ width: 390, height: 850 });
