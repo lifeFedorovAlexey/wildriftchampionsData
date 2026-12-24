@@ -15,10 +15,8 @@ export default async function HomePage() {
   const error = loadError ? "Не удалось загрузить статистику чемпионов." : null;
 
   return (
-    <div className={styles.page}>
-      <section className={styles.hero}>
-        <h1 className={styles.title}>Статистика чемпионов</h1>
-      </section>
+    <main className={styles.page}>
+      <h1 className="sr-only">Статистика чемпионов</h1>
 
       <WinratesClient
         rowsBySlice={rowsBySlice}
@@ -29,6 +27,6 @@ export default async function HomePage() {
         assistantNews={assistantNews}
         embedded
       />
-    </div>
+    </main>
   );
 }

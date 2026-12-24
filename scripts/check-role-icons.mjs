@@ -79,6 +79,20 @@ try {
   assert.equal(await allLanes(), false);
   await mid.click();
   assert.ok(await allLanes());
+
+  await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
+  for (const width of [390, 1440]) {
+    await page.setViewport({ width, height: 850 });
+    const heading = await page.$eval("h1", (title) => ({
+      text: title.textContent,
+      height: title.getBoundingClientRect().height,
+    }));
+    assert.equal(heading.text, "Статистика чемпионов");
+    assert.ok(heading.height <= 1, "Duplicate visible homepage title at " + width);
+    const gap = await page.$eval('button[title="Алмаз"]', (rank) =>
+      rank.getBoundingClientRect().top - document.querySelector("header").getBoundingClientRect().bottom);
+    assert.ok(gap >= 0 && gap <= 24, "Unexpected gap above rank filters: " + gap);
+  }
 } finally {
   await browser.close();
 }
