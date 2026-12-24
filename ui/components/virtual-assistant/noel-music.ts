@@ -1,5 +1,5 @@
 const background = .09;
-const accent = .38;
+const fadeSeconds = 1.5;
 
 export class DanceMusic {
   private context?: AudioContext;
@@ -8,7 +8,6 @@ export class DanceMusic {
   private analyser?: AnalyserNode;
   private bins = new Uint8Array(8);
   private enabled = false;
-  private raised = false;
 
   get active() { return this.enabled; }
 
@@ -24,7 +23,8 @@ export class DanceMusic {
       const audio = new Audio("/virtual-assistant/firestarter.m4a");
       audio.loop = true;
       this.volume = context.createGain();
-      this.volume.gain.value = background;
+      this.volume.gain.value = 0;
+      audio.onplaying = audio.onseeked = () => this.scheduleFades();
       this.analyser = context.createAnalyser();
       this.analyser.fftSize = 1024;
       this.analyser.smoothingTimeConstant = .32;
@@ -35,18 +35,25 @@ export class DanceMusic {
     this.enabled = true;
   }
 
-  // Only change the gain. The recording has its own loop independent of the five clips.
-  sync(scene: number, time: number) {
-    const raised = this.enabled && scene === 4 && time >= 206 / 30 && time < 344 / 30;
-    if (raised === this.raised || !this.context || !this.volume) return;
-    this.raised = raised;
-    this.volume.gain.setTargetAtTime(raised ? accent : background, this.context.currentTime, raised ? .14 : .24);
+  // A native media loop seeks back to zero. Schedule the envelope on the audio clock.
+  private scheduleFades() {
+    if (!this.audio || this.audio.paused || !this.context || !this.volume) return;
+    const remaining = this.audio.duration - this.audio.currentTime;
+    if (!Number.isFinite(remaining) || remaining <= 0) return;
+    const now = this.context.currentTime;
+    const gain = this.volume.gain;
+    const fadeIn = Math.max(0, fadeSeconds - this.audio.currentTime);
+    const fadeOut = Math.max(0, remaining - fadeSeconds);
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(background * Math.min(1 - fadeIn / fadeSeconds, remaining / fadeSeconds), now);
+    if (fadeIn > 0) gain.linearRampToValueAtTime(background, now + fadeIn);
+    if (fadeOut > 0) gain.setValueAtTime(background, now + fadeOut);
+    gain.linearRampToValueAtTime(0, now + remaining);
   }
 
   mute() {
     this.enabled = false;
     this.audio?.pause();
-    this.sync(0, 0);
   }
 
   dispose() {

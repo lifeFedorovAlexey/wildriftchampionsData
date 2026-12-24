@@ -180,16 +180,18 @@ try {
   await page.click(speaker);
   await page.waitForSelector(speaker + '[aria-pressed="true"]');
   await page.waitForFunction(() => window.players[0]?.currentTime > .1);
+  assert.ok(await page.evaluate(() => window.gain.value > 0 && window.gain.value < .05));
+  await page.waitForFunction(() => window.players[0].currentTime > 1.6);
   assert.ok(await page.evaluate(() => window.players[0].duration > 170 && window.players[0].loop
     && window.gain.value > .05 && window.gain.value < .12));
-  const before = await page.evaluate(() => window.players[0].currentTime);
+  const steady = await page.evaluate(() => window.gain.value);
   await page.click(scene(3));
   await page.waitForSelector(scene(4));
-  await page.waitForFunction(() => window.gain.value > .32, { timeout: 20000 });
-  assert.ok(await page.evaluate(t => window.players[0].currentTime > t + 5, before));
+  await page.waitForFunction(() => window.players[0].currentTime > 10);
+  assert.equal(await page.evaluate(() => window.gain.value), steady, "No volume boost during the dance");
   await page.click(scene(4));
   await page.waitForSelector(scene(5));
-  await page.waitForFunction(() => window.gain.value < .12);
+  assert.equal(await page.evaluate(() => window.gain.value), steady);
   assert.ok(await page.evaluate(() => !window.players[0].paused));
   await page.click(speaker);
   const paused = await page.evaluate(() => window.players[0].currentTime);
@@ -197,8 +199,10 @@ try {
   await page.click(speaker);
   await page.waitForFunction(time => window.players[0].currentTime > time, {}, paused);
   assert.equal(await page.evaluate(() => window.players.length), 1);
-  await page.evaluate(() => { const song = window.players[0]; song.currentTime = song.duration - .3; });
-  await page.waitForFunction(() => window.players[0].currentTime < 2 && !window.players[0].paused);
+  await page.evaluate(() => { const song = window.players[0]; song.currentTime = song.duration - 2; });
+  await page.waitForFunction(() => window.players[0].currentTime > 170 && window.gain.value < .035);
+  await page.waitForFunction(() => window.players[0].currentTime < 1 && !window.players[0].paused);
+  await page.waitForFunction(() => window.gain.value > .085);
   assert.ok(songRequests > 0);
   await page.click(close);
   await page.waitForSelector("[data-noel]", { hidden: true });

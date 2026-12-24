@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   AnimationMixer, DirectionalLight, HemisphereLight, LoopOnce, Mesh, MeshStandardMaterial,
   OrthographicCamera, Scene, SkinnedMesh, Texture, TextureLoader, WebGLRenderer,
-  type AnimationAction, type Object3D,
+  type Object3D,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DanceMusic } from "./noel-music";
@@ -87,7 +87,6 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
     let disposed = false;
     let frame = 0;
     let mixer: AnimationMixer | undefined;
-    let action: AnimationAction | undefined;
     let index = initial - 1;
     let previous = 0;
     const resize = () => {
@@ -117,14 +116,12 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
       }
       previous = time;
       mixer?.update(seconds);
-      if (action) song.sync(index + 1, action.time);
       prop?.animate(seconds, song.active, song.bass());
       renderer.render(scene, camera);
       frame = requestAnimationFrame(animate);
     };
     const visibility = () => {
       cancelAnimationFrame(frame);
-      if (document.hidden) song.sync(0, 0);
       previous = performance.now();
       if (!document.hidden && mixer) frame = requestAnimationFrame(animate);
     };
@@ -155,7 +152,7 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
       mixer = player;
       const play = () => {
         player.stopAllAction();
-        action = player.clipAction(gltf.animations[index]);
+        const action = player.clipAction(gltf.animations[index]);
         action.clampWhenFinished = true;
         action.reset().setLoop(LoopOnce, 1).play();
         player.update(0);
