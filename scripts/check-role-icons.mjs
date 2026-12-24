@@ -153,14 +153,9 @@ try {
     assert.equal(lanes.length, LANE_OPTIONS.length);
     assert.ok(lanes.every((lane) => Math.abs(lane.top - lanes[2].top) < 3), "Wrapped medallions");
     const center = (ranks[2].left + ranks[2].right) / 2;
-    if (width < 840) {
-      assert.ok(Math.abs(center - lanes[2].center) < 2, "Stacked filters must share a centre");
-    } else {
-      const gap = lanes[0].center - 22 - ranks.at(-1).right;
-      assert.ok(gap >= 6 && gap <= 22, "Keep the filter groups together at " + width);
-      assert.ok(Math.abs(ranks[2].top + ranks[2].height / 2 - lanes[2].top - 22) < 3,
-        "Wide filters should align in one row");
-    }
+    const rankBottom = ranks[0].top + ranks[0].height;
+    assert.ok(lanes.every((lane) => lane.top > rankBottom), "Roles must sit below ranks at " + width);
+    assert.ok(Math.abs(center - lanes[2].center) < 2, "Filter rows must share a centre at " + width);
   }
 
   for (const label of ["Алмаз", "Мастер", "Все"]) {

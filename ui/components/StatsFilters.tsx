@@ -27,7 +27,6 @@ type Props<TRank extends string, TLane extends string> = {
   disabledLaneKeys?: ReadonlyArray<TLane>;
   extraControls?: ReactNode;
   compact?: boolean;
-  horizontal?: boolean;
 };
 
 export default function StatsFilters<TRank extends string, TLane extends string>({
@@ -41,14 +40,13 @@ export default function StatsFilters<TRank extends string, TLane extends string>
   disabledLaneKeys,
   extraControls,
   compact = false,
-  horizontal = false,
 }: Props<TRank, TLane>) {
   const className = compact
     ? `${styles.shell} ${styles.compact}`
     : styles.shell;
 
   return (
-    <section className={horizontal ? `${className} ${styles.horizontal}` : className}>
+    <section className={className}>
       <div className={styles.row}>
         <RankFilter
           value={rankValue}

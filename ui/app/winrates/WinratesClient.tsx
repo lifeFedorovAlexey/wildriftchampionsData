@@ -56,7 +56,6 @@ function WinratesContent({
             onRankChange={onRankChange}
             laneValue={laneKey}
             onLaneChange={onLaneChange}
-            horizontal={Boolean(inlineNews)}
             compact
           />
         </div>

@@ -28,20 +28,6 @@
   gap: var(--space-2);
 }
 
-@media (min-width: 840px) {
-  .shell.horizontal {
-    display: grid;
-    grid-template-columns: 352px 288px;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-  }
-
-  .horizontal .lanes {
-    margin-top: 0;
-  }
-}
-
 @media (min-width: 1024px) {
   .shell {
     gap: var(--space-3);
