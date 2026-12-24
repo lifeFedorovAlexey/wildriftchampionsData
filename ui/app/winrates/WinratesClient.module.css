@@ -18,6 +18,21 @@
   gap: 0;
 }
 
+.filtersPanel:has(> aside) {
+  justify-content: center;
+  align-items: center;
+  grid-template-columns: minmax(0, 352px);
+  gap: 8px;
+  padding-top: 0;
+}
+
+@media (min-width: 760px) {
+  .filtersPanel:has(> aside) {
+    grid-template-columns: minmax(0, 390px) 352px;
+    gap: clamp(20px, 4vw, 68px);
+  }
+}
+
 .tableFrame {
   min-width: 0;
 }
