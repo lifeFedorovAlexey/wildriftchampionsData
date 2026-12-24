@@ -62,6 +62,14 @@ try {
   let speakers = 0;
   await page.evaluateOnNewDocument(() => {
     window.players = [];
+    const fetch = window.fetch.bind(window);
+    window.loads = [];
+    window.fetch = (url, options) => {
+      if (String(url).startsWith("/virtual-assistant/")) {
+        window.loads.push([document.readyState, options?.priority]);
+      }
+      return fetch(url, options);
+    };
     const source = AudioContext.prototype.createMediaElementSource;
     AudioContext.prototype.createMediaElementSource = function (media) {
       window.players.push(media);
@@ -99,7 +107,7 @@ try {
     if (url.pathname.endsWith("noel.glb")) modelRequests++;
     if (url.pathname.endsWith("noel-speaker.glb")) speakers++;
     if (url.pathname.endsWith("firestarter.m4a")) songRequests++;
-    if (url.origin === origin || url.protocol === "data:") request.continue();
+    if (url.origin === origin || url.protocol === "data:" || url.protocol === "blob:") request.continue();
     else request.abort();
   });
   const scene = (n) => '[data-noel="' + n + '"]';
@@ -108,13 +116,17 @@ try {
   for (const suffix of ["/", "/?noel=6"]) {
     await page.goto(origin + suffix, { waitUntil: "networkidle2" });
     assert.equal(await page.$("[data-noel]"), null);
+    await page.waitForFunction(() => window.loads.length >= 3);
+    assert.deepEqual(await page.evaluate(() => window.loads), Array(3).fill(["complete", "low"]));
+    assert.equal(await page.evaluate(() => window.players.length), 0);
   }
-  assert.equal(modelRequests, 0);
-  assert.equal(speakers, 0);
+  assert.equal(modelRequests, 2);
+  assert.equal(speakers, 2);
+  assert.equal(songRequests, 2);
   const news = 'aside[aria-label="Новости от Люкс"]';
   const opener = 'button ::-p-text(Новости Люкс)';
   const close = news + ' button[aria-label="Свернуть виртуального помощника"]';
-  await page.goto(origin, { waitUntil: "networkidle2" });
+  const warmed = [modelRequests, speakers, songRequests];
   const tableTop = () => page.$eval('main button[aria-label="Сортировать по винрейту"]', (element) =>
     element.getBoundingClientRect().top);
   const top = await tableTop();
@@ -124,6 +136,7 @@ try {
   assert.equal(await page.$$eval(news + " [data-noel]", (items) => items.length), 1,
     "The winter model must replace the news assistant");
   await page.waitForSelector(scene(1));
+  assert.deepEqual([modelRequests, speakers, songRequests], warmed, "Opening must reuse background fetches");
   await page.click(close);
   await page.waitForSelector(news, { hidden: true });
   const normalRequests = modelRequests;
@@ -168,7 +181,7 @@ try {
     shots.add(await page.evaluate(() => new Promise(resolve => { window.measureShot = resolve; })));
   }
   assert.equal(shots.size, 1, "Camera zoom must stay fixed for the full loop");
-  assert.equal(songRequests, 0);
+  assert.equal(await page.evaluate(() => window.players.length), 0);
   assert.equal(speakers, requests);
   assert.ok(await page.$eval(speaker, el => {
     const r = el.getBoundingClientRect();
@@ -203,7 +216,7 @@ try {
   await page.waitForFunction(() => window.players[0].currentTime > 170 && window.gain.value < .035);
   await page.waitForFunction(() => window.players[0].currentTime < 1 && !window.players[0].paused);
   await page.waitForFunction(() => window.gain.value > .085);
-  assert.ok(songRequests > 0);
+  assert.equal(songRequests, requests, "Enabling music must reuse the M4A");
   await page.click(close);
   await page.waitForSelector("[data-noel]", { hidden: true });
   assert.ok(await page.evaluate(() => window.players[0].paused));

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { ASSISTANT_MINIMIZED } from "./assistant-config";
+import { scheduleNoelAssets } from "./noel-assets";
 import { newsPreviewDelay, NEWS_PREVIEW_MS } from "./assistant-playback.js";
 import styles from "./VirtualAssistant.module.css";
 
@@ -72,6 +73,8 @@ export default function VirtualAssistant({ news, inline = false }: { news: Assis
   const reduceMotion = useSyncExternalStore(subscribeToMotion, prefersReducedMotion, reducedMotionOnServer);
   const pageVisible = useSyncExternalStore(subscribeToVisibility, pageIsVisible, pageHiddenOnServer);
   const hasNews = news.length > 0;
+
+  useEffect(scheduleNoelAssets, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {

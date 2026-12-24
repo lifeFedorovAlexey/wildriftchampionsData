@@ -9,6 +9,7 @@ import {
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DanceMusic } from "./noel-music";
+import { noelAsset } from "./noel-assets";
 import { mountSpeaker } from "./noel-speaker";
 import styles from "./VirtualAssistant.module.css";
 
@@ -133,7 +134,12 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
       parser.textureLoader = new TextureLoader(parser.options.manager);
       return { name: "NoelTextures" };
     });
-    loader.load("/virtual-assistant/noel-speaker.glb", (gltf) => {
+    const load = async (file: "noel-speaker.glb" | "noel.glb") => {
+      const data = await noelAsset(file);
+      if (!disposed) return loader.parseAsync(data, "/virtual-assistant/");
+    };
+    load("noel-speaker.glb").then((gltf) => {
+      if (!gltf) return;
       if (disposed) {
         dispose(gltf.scene);
         return;
@@ -141,8 +147,9 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
       prop = mountSpeaker(gltf.scene, camera);
       prop.place(button, element);
       setHasSpeaker(true);
-    });
-    loader.load("/virtual-assistant/noel.glb", (gltf) => {
+    }).catch(error => console.error("Could not load the Noel speaker", error));
+    load("noel.glb").then((gltf) => {
+      if (!gltf) return;
       scene.add(gltf.scene);
       if (disposed) {
         dispose(scene);
@@ -166,7 +173,7 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
       player.addEventListener("finished", () => queueMicrotask(() => next.current?.()));
       play();
       visibility();
-    }, undefined, (error) => console.error("Could not load the Noel animation", error));
+    }).catch(error => console.error("Could not load the Noel animation", error));
 
     return () => {
       disposed = true;

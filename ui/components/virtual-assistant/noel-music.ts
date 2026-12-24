@@ -1,3 +1,5 @@
+import { noelAsset } from "./noel-assets";
+
 const background = .09;
 const fadeSeconds = 1.5;
 
@@ -19,8 +21,10 @@ export class DanceMusic {
 
   async enable() {
     const context = this.context ??= new AudioContext();
+    const [, data] = await Promise.all([context.resume(), noelAsset("firestarter.m4a")]);
+    if (context.state === "closed") return;
     if (!this.audio) {
-      const audio = new Audio("/virtual-assistant/firestarter.m4a");
+      const audio = new Audio(URL.createObjectURL(new Blob([data], { type: "audio/mp4" })));
       audio.loop = true;
       this.volume = context.createGain();
       this.volume.gain.value = 0;
@@ -31,7 +35,7 @@ export class DanceMusic {
       context.createMediaElementSource(audio).connect(this.analyser).connect(this.volume).connect(context.destination);
       this.audio = audio;
     }
-    await Promise.all([context.resume(), this.audio.play()]);
+    await this.audio.play();
     this.enabled = true;
   }
 
@@ -58,6 +62,7 @@ export class DanceMusic {
 
   dispose() {
     this.mute();
+    if (this.audio) URL.revokeObjectURL(this.audio.src);
     this.audio?.removeAttribute("src");
     this.audio?.load();
     void this.context?.close();
