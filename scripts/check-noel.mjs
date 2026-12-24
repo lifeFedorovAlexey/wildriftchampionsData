@@ -1,6 +1,38 @@
 // Run against the local UI with populated stats: node scripts/check-noel.mjs 3017
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import puppeteer from "puppeteer";
+
+// Compare local bone and prop transforms, including tracks constant in only one clip.
+const glb = readFileSync(new URL("../ui/public/virtual-assistant/noel.glb", import.meta.url));
+const length = glb.readUInt32LE(12);
+const model = JSON.parse(glb.subarray(20, 20 + length));
+const defaults = { translation: [0, 0, 0], scale: [1, 1, 1], rotation: [0, 0, 0, 1] };
+function endpoint(clip, last) {
+  const pose = model.nodes.map(node => ({ ...defaults, ...node }));
+  for (const { target, sampler } of clip.channels) {
+    const track = model.accessors[clip.samplers[sampler].output];
+    const view = model.bufferViews[track.bufferView];
+    assert.equal(track.componentType, 5126);
+    const size = defaults[target.path].length;
+    const offset = length + 28 + (view.byteOffset ?? 0) + (track.byteOffset ?? 0)
+      + (last ? track.count - 1 : 0) * (view.byteStride ?? size * 4);
+    pose[target.node][target.path] = Array.from({ length: size }, (_, i) => glb.readFloatLE(offset + i * 4));
+  }
+  return pose;
+}
+assert.equal(model.animations.length, 5);
+for (const [i, clip] of model.animations.entries()) {
+  const next = model.animations[(i + 1) % model.animations.length];
+  const start = endpoint(next, false);
+  for (const [n, node] of endpoint(clip, true).entries()) {
+    for (const key of Object.keys(defaults)) {
+      const same = sign => node[key].every((x, j) => Math.abs(x - sign * start[n][key][j]) < .0002);
+      assert.ok(same(1) || (key === "rotation" && same(-1)),
+        `${clip.name} → ${next.name}: ${node.name} ${key} jumps`);
+    }
+  }
+}
 
 const origin = "http://127.0.0.1:" + Number(process.argv[2] ?? 3017);
 const browser = await puppeteer.launch({ headless: true });
