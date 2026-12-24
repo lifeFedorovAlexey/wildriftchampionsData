@@ -105,7 +105,32 @@ try {
   await page.waitForSelector('button[title="Алмаз"]');
   await checkControls("Период", ["Неделя", "Месяц", "Всё"]);
 
+  await page.setViewport({ width: 1440, height: 850 });
+  const desktopNav = "header > div > nav";
+  const selectedSections = () => page.$$eval(desktopNav + ' [data-active="true"]', (items) =>
+    items.map((item) => item.getAttribute("aria-controls")));
+  assert.deepEqual(await selectedSections(), ["nav-picks-bans"]);
+  await page.click(desktopNav + ' [aria-controls="nav-tier-inq"]');
+  assert.deepEqual(await selectedSections(), ["nav-picks-bans"], "Opening a menu changed the current section");
+  await page.keyboard.press("Escape");
+  await page.click(desktopNav + ' [aria-controls="nav-picks-bans"]');
+  await page.waitForSelector('#nav-picks-bans a[aria-current="page"]', { visible: true, timeout: 3000 });
+  const markedItems = (nav) => [...nav.querySelectorAll("a,button,summary,span")]
+    .filter((el) => el.offsetWidth && getComputedStyle(el, "::after").content !== "none")
+    .map((el) => el.textContent.trim());
+  assert.deepEqual(await page.$eval(desktopNav, markedItems), ["Графики"]);
+  await page.setViewport({ width: 390, height: 850 });
+  await page.click('header button[aria-label="Открыть меню"]');
+  assert.deepEqual(await page.$eval("header dialog[open] nav", markedItems), ["Графики"]);
+  await page.click('header button[aria-label="Закрыть меню"]');
+
   await page.goto(origin + "/", { waitUntil: "load" });
+  const selectionStyle = (element) => {
+    const line = getComputedStyle(element, "::after");
+    return [getComputedStyle(element).color, line.backgroundImage, line.height];
+  };
+  const winRateStyle = await page.$eval('main button[aria-label="Сортировать по винрейту"]', selectionStyle);
+  assert.ok(winRateStyle[1].includes("linear-gradient"));
   const art = await page.$eval('main img[alt=""]', (img) =>
     img.complete && img.naturalWidth > 0 && decodeURIComponent(img.currentSrc));
   assert.ok(art && art.includes("demacia-plaza"), "Missing Demacia plaza");
@@ -120,14 +145,18 @@ try {
       const accent = links[0].querySelector("span > span");
       const active = current && getComputedStyle(current);
       return header.scrollWidth <= header.clientWidth &&
+        getComputedStyle(accent).fontFamily === getComputedStyle(header).fontFamily &&
         parseFloat(getComputedStyle(accent).fontSize) > parseFloat(getComputedStyle(accent.parentElement).fontSize) &&
         links[0].getBoundingClientRect().right <= links[1].getBoundingClientRect().left &&
-        (innerWidth < 1100 || (active && getComputedStyle(current, "::after").content === "none" &&
+        (innerWidth < 1100 || (active &&
           active.textShadow === "none" && active.boxShadow === "none" && active.borderWidth === "0px" &&
-          active.webkitTextStrokeWidth === "0px" && active.color === "rgb(255, 255, 255)" &&
+          active.webkitTextStrokeWidth === "0px" &&
           active.color !== getComputedStyle(header).color));
     });
     assert.ok(headerFits, "Navigation overlap or missing active link at " + width);
+    if (width >= 1100) {
+      assert.deepEqual(await page.$eval(desktopNav + ' [aria-current="page"]', selectionStyle), winRateStyle);
+    }
     const heading = await page.$eval("h1", (title) => ({
       text: title.textContent,
       height: title.getBoundingClientRect().height,
@@ -164,8 +193,8 @@ try {
 
   await page.setViewport({ width: 390, height: 850 });
   await page.click('header button[aria-label="Открыть меню"]');
-  const mobileCurrent = 'header dialog[open] nav [aria-current="page"]';
-  assert.equal(await page.$eval(mobileCurrent, (link) => getComputedStyle(link).color), "rgb(255, 255, 255)");
+  const mobileCurrent = 'header dialog[open] nav [aria-current="page"] span';
+  assert.deepEqual(await page.$eval(mobileCurrent, selectionStyle), winRateStyle);
   await page.click('header button[aria-label="Закрыть меню"]');
 
   for (const label of ["Алмаз", "Мастер", "Все"]) {

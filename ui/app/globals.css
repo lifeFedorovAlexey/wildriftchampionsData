@@ -3,6 +3,8 @@
 
 :root {
   --app-header-height: clamp(68px, 5.85vw, 127px);
+  --selection-text: #f1d39a;
+  --selection-line: linear-gradient(90deg, transparent, #efc77e 30% 70%, transparent);
   --page-max-width: 920px;
   --app-bg: #0b0e1c;
   --surface-0: rgba(8, 13, 27, 0.9);

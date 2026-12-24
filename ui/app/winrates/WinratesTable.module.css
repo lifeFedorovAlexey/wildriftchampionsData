@@ -64,7 +64,7 @@
 }
 
 .sortable[aria-pressed="true"] {
-  color: #f1d39a;
+  color: var(--selection-text);
 }
 
 .sortable[aria-pressed="true"]::after {
@@ -73,7 +73,7 @@
   bottom: -3px;
   width: min(90%, 84px);
   height: 2px;
-  background: linear-gradient(90deg, transparent, #efc77e 30% 70%, transparent);
+  background: var(--selection-line);
 }
 
 .sortable svg {

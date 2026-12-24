@@ -86,7 +86,7 @@ export default function AppHeader() {
           }}>
           {sections.map((item) => {
             const expanded = open === item.href;
-            const selected = open ? expanded : item === active;
+            const selected = item === active;
             return item.children ? (
               <div className={styles.group} key={item.href}>
                 <button className={styles.entry} type="button" data-active={selected}
@@ -134,7 +134,7 @@ export default function AppHeader() {
         <nav className={styles.list} aria-label="Разделы сайта">
           {sections.map((item) => {
             const Icon = mobileIcons.get(item.href);
-            const label = <>{Icon && <Icon aria-hidden="true" />}{item.label}</>;
+            const label = <>{Icon && <Icon aria-hidden="true" />}<span>{item.label}</span></>;
             return item.children ? (
               <details key={item.href} open>
                 <summary data-active={item === active}>
@@ -150,7 +150,7 @@ export default function AppHeader() {
             );
           })}
           <Link href="/support" onClick={closeMobile} aria-current={pathname === "/support" ? "page" : undefined}>
-            <FaHeart aria-hidden="true" />Поддержать
+            <FaHeart aria-hidden="true" /><span>Поддержать</span>
           </Link>
         </nav>
       </dialog>

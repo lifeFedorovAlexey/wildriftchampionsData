@@ -61,14 +61,16 @@
   display: inline-flex;
   align-items: center;
   gap: .3em;
-  font: 700 clamp(12px, 3.65vw, 20px)/1 Georgia, serif;
-  letter-spacing: .035em;
+  font-size: clamp(12px, 3.65vw, 20px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: .01em;
   color: #edf1f7;
 }
 
 .wordmark span {
   font-size: 1.16em;
-  letter-spacing: .04em;
+  letter-spacing: .015em;
   color: #ffc254;
 }
 
@@ -89,12 +91,29 @@
 
 .action:hover,
 .entry:hover,
-.entry[data-active="true"],
 .dropdown a:hover,
-.list :is(a, summary):hover,
-.list [data-active="true"],
-.header [aria-current="page"]:not(.entry) {
+.list :is(a, summary):hover {
   color: #fff;
+}
+
+.header nav :is([data-active="true"], [aria-current="page"]) {
+  position: relative;
+  color: var(--selection-text);
+  font-weight: 700;
+}
+
+.entry[data-active="true"]::after,
+.list > a[aria-current="page"] span::after,
+.list summary[data-active="true"] span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: max(0px, 50% - 1.45em);
+  transform: translateX(-50%);
+  width: min(95%, 11em);
+  height: 2px;
+  background: var(--selection-line);
+  pointer-events: none;
 }
 
 .desktop {
@@ -128,7 +147,7 @@
 .list {
   padding: 14px 6%;
   font-size: 15px;
-  font-weight: 750;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -146,10 +165,19 @@
   display: none;
 }
 
+.list :is(a, summary) > span {
+  position: relative;
+  line-height: 49px;
+}
+
 .list svg:first-child {
   width: 20px;
   font-size: 18px;
   color: #85bcf5;
+}
+
+.list :is([data-active="true"], [aria-current="page"]) svg:first-child {
+  color: inherit;
 }
 
 .list summary svg:last-child {
