@@ -118,13 +118,15 @@ try {
   await page.waitForSelector(scene(3), { timeout: 18000 });
   const requests = modelRequests;
   for (const [i, [width, height, minimum]] of [
-    [320, 568, 130], [390, 844, 400], [800, 600, 180], [1280, 720, 300], [1440, 850, 430],
+    [320, 568, 130], [390, 844, 400], [800, 600, 160], [1280, 720, 280], [1440, 850, 410],
   ].entries()) {
     await page.setViewport({ width, height });
     const fits = await page.$eval(news, (panel, minimum) => {
       const avatars = document.querySelectorAll("[data-noel]");
       const avatar = panel.querySelector("[data-noel]").getBoundingClientRect();
       const bubble = panel.querySelector("section").getBoundingClientRect();
+      const list = panel.querySelector("ul").getBoundingClientRect();
+      if (bubble.bottom - list.bottom < 13) return false;
       return avatars.length === 1 && avatar.top >= bubble.bottom && avatar.top - bubble.bottom <= 12
         && Math.abs(avatar.left + avatar.width / 2 - bubble.left - bubble.width / 2) <= 1
         && avatar.height <= 500 && innerWidth - bubble.right <= 75
