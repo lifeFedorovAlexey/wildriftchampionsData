@@ -44,6 +44,9 @@ const atFrame = (scene, frame, name) => sample(model.animations[scene - 1], fram
 const boxX = atFrame(3, 0, "Noel • Gift")[0];
 assert.ok(boxX - .43 > -.6, "The gift needs clearance from the speaker at the left edge");
 const starAt = frame => atFrame(5, frame, "Noel • Star");
+const landed = atFrame(2, 137, "Noel • Star");
+assert.ok(landed[2] < atFrame(2, 137, "Noel • Fir")[2], "Star must fall behind the fir");
+assert.ok(landed.every((x, i) => Math.abs(x - starAt(0)[i]) < .005), "Pickup starts at the landing spot");
 assert.ok(starAt(0)[1] < .25 && starAt(48)[1] < .25, "The star stays on the ground until pickup");
 assert.ok(atFrame(5, 27, "mixamorig:Hips")[1] - atFrame(5, 48, "mixamorig:Hips")[1] > .15);
 assert.ok(starAt(78)[1] > .8 && starAt(78)[1] < 1.4);
