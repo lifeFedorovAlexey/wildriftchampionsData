@@ -106,7 +106,7 @@ try {
   await checkControls("Период", ["Неделя", "Месяц", "Всё"]);
 
   await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
-  for (const width of [390, 360, 320, 1440]) {
+  for (const width of [390, 360, 320, 839, 840, 1440]) {
     await page.setViewport({ width, height: 850 });
     const heading = await page.$eval("h1", (title) => ({
       text: title.textContent,
@@ -137,7 +137,13 @@ try {
     assert.equal(lanes.length, LANE_OPTIONS.length);
     assert.ok(lanes.every((lane) => Math.abs(lane.top - lanes[2].top) < 3), "Wrapped medallions");
     const center = (ranks[2].left + ranks[2].right) / 2;
-    assert.ok(Math.abs(center - lanes[2].center) < 2, "Rank and lane filters must share a centre");
+    if (width < 840) {
+      assert.ok(Math.abs(center - lanes[2].center) < 2, "Stacked filters must share a centre");
+    } else {
+      assert.ok(ranks.at(-1).right < lanes[0].center - 22, "Filter groups overlap");
+      assert.ok(Math.abs(ranks[2].top + ranks[2].height / 2 - lanes[2].top - 22) < 3,
+        "Wide filters should align in one row");
+    }
   }
 
   for (const label of ["Алмаз", "Мастер", "Все"]) {

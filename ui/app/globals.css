@@ -2,6 +2,7 @@
 @source not "../.next-*/**";
 
 :root {
+  --app-header-height: clamp(68px, 5.85vw, 127px);
   --page-max-width: 920px;
   --app-bg: #0b0e1c;
   --surface-0: rgba(8, 13, 27, 0.9);

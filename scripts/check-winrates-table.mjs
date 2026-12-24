@@ -39,6 +39,14 @@ try {
     const controls = await page.$$eval(sorters, (buttons) =>
       buttons.map((button) => button.scrollWidth <= button.clientWidth));
     assert.deepEqual(controls, [true, true, true, true], "Clipped sort buttons at " + width);
+    const headerGap = await page.$eval(sorters, (sorter) => {
+      const header = document.querySelector("header");
+      window.scrollTo({ top: 360, behavior: "instant" });
+      const gap = sorter.parentElement.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return gap;
+    });
+    assert.ok(Math.abs(headerGap) < 1, "Sort controls detached from navigation at " + width);
   }
 
   const charts = await page.$$eval(rows, (items) => items.map((row) => {

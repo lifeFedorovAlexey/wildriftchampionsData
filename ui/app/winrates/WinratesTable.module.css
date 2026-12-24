@@ -14,12 +14,15 @@
 }
 
 .header {
+  position: sticky;
+  top: var(--app-header-height);
+  z-index: 3;
   padding-block: 2px;
   color: #9fafc6;
   font-size: 10px;
   font-weight: 600;
   border-block: var(--separator);
-  background: linear-gradient(180deg, #152238a6, #0d1728a6);
+  background: linear-gradient(180deg, #182b44, #102036);
   border-radius: 0 10px 0 0;
 }
 
@@ -75,9 +78,10 @@
 }
 
 .row {
+  scroll-margin-top: calc(var(--app-header-height) + 48px);
   font-size: 10px;
   min-height: 48px;
-  background: #0a1221aa;
+  background: linear-gradient(100deg, #0e1c30, #091322 42%, #0a1424);
   border-bottom: var(--separator);
 }
 

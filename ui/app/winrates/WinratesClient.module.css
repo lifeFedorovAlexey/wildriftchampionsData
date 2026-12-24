@@ -1,6 +1,6 @@
 .shell {
   display: grid;
-  gap: 14px;
+  gap: 10px;
 }
 
 .filtersPanel {
@@ -32,8 +32,8 @@
 
 .tableMeta {
   width: 100%;
-  color: #acbed4;
-  font: 500 11px/1.4 "Segoe UI", sans-serif;
+  color: #b8cae0;
+  font: 500 12px/1.4 "Segoe UI", sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -52,7 +52,7 @@
   padding: 5px 18px 5px 10px;
   cursor: pointer;
   font-weight: 600;
-  background: linear-gradient(105deg, #1c2d45, #101d30);
+  background: linear-gradient(105deg, #213752, #14263e);
   clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 100%, 0 100%);
   border-radius: 7px 0 0;
 }
@@ -196,16 +196,16 @@
 
 @media (min-width: 760px) {
   .filtersPanel {
-    padding: 18px 18px 2px;
+    padding: 16px 8px 2px;
   }
 }
 
 @media (min-width: 1024px) {
   .shell {
-    gap: 16px;
+    gap: 12px;
   }
 
   .filtersPanel {
-    padding: 20px 20px 4px;
+    padding: 16px 20px 2px;
   }
 }

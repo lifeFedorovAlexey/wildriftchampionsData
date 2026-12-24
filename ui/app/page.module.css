@@ -4,6 +4,27 @@
   padding: 0 var(--space-3) var(--space-6);
 }
 
+.page::before {
+  content: "";
+  position: absolute;
+  inset: var(--app-header-height) 0 auto;
+  height: 280px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #03091388, #03091333 18%, #030815bb 42%, #030715 86%),
+    url("/stats-horizon.svg") center -4px / max(100%, 1080px) 194px no-repeat,
+    radial-gradient(ellipse at 54% 15%, #163860, #091729 62%, #050c19);
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+
+@media (max-width: 839px) {
+  .page::before {
+    background-size: auto, 760px 210px, auto;
+    background-position: center, 24% 30px, center;
+  }
+}
+
 @media (min-width: 768px) {
   .page {
     padding: 0 var(--space-4) var(--space-7);
