@@ -19,21 +19,6 @@
   justify-content: space-between;
 }
 
-@media (min-width: 840px) {
-  .aligned {
-    --filter-columns: repeat(5, 1fr);
-    --filter-width: 468px;
-  }
-
-  .aligned .lanes > div {
-    display: grid;
-    grid-template-columns: var(--filter-columns);
-    width: min(100%, var(--filter-width));
-    justify-items: center;
-    column-gap: 7px;
-  }
-}
-
 .extra {
   display: flex;
   justify-content: center;

@@ -56,7 +56,6 @@ function WinratesContent({
             onRankChange={onRankChange}
             laneValue={laneKey}
             onLaneChange={onLaneChange}
-            alignColumns
             compact
           />
         </div>

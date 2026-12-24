@@ -27,7 +27,6 @@ type Props<TRank extends string, TLane extends string> = {
   disabledLaneKeys?: ReadonlyArray<TLane>;
   extraControls?: ReactNode;
   compact?: boolean;
-  alignColumns?: boolean;
 };
 
 export default function StatsFilters<TRank extends string, TLane extends string>({
@@ -41,10 +40,10 @@ export default function StatsFilters<TRank extends string, TLane extends string>
   disabledLaneKeys,
   extraControls,
   compact = false,
-  alignColumns = false,
 }: Props<TRank, TLane>) {
-  const className = [styles.shell, compact && styles.compact, alignColumns && styles.aligned]
-    .filter(Boolean).join(" ");
+  const className = compact
+    ? `${styles.shell} ${styles.compact}`
+    : styles.shell;
 
   return (
     <section className={className}>

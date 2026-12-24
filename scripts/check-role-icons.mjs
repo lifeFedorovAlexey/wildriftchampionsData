@@ -176,6 +176,9 @@ try {
         fits: rank.scrollWidth <= rank.clientWidth,
       })));
     assert.deepEqual(ranks.map((rank) => rank.label), RANK_OPTIONS.map((rank) => rank.label));
+    const [diamond, master, gm, challenger, all] = ranks.map((rank) => rank.right - rank.left);
+    assert.ok(Math.max(gm, all) < diamond && diamond < master && master < challenger,
+      "Rank buttons must keep their label-specific widths at " + width);
     assert.ok(ranks.every((rank) => rank.height <= (width < 480 ? 30 : 32)), "Oversized ranks at " + width);
     assert.ok(ranks.every((rank) => rank.top === ranks[0].top && rank.fits &&
       rank.left >= 0 && rank.right <= width), "Rank filters do not fit at " + width);
@@ -190,8 +193,9 @@ try {
     assert.ok(lanes.every((lane) => lane.top > rankBottom), "Roles must sit below ranks at " + width);
     assert.ok(Math.abs(center - lanes[2].center) < 2, "Filter rows must share a centre at " + width);
     if (width >= 840) {
-      assert.ok(lanes.every((lane, i) => Math.abs(lane.center - (ranks[i].left + ranks[i].right) / 2) < 1),
-        "Role and rank columns must align at " + width);
+      const step = lanes[1].center - lanes[0].center;
+      assert.ok(lanes.every((lane, i) => Math.abs(lane.center - lanes[0].center - i * step) < 1),
+        "Role spacing must stay uniform at " + width);
       const tableTop = await page.$eval('main button[aria-label="Сортировать по винрейту"]',
         (button) => button.parentElement.getBoundingClientRect().top);
       assert.ok(Math.abs(tableTop - lanes[2].bottom - gap) <= 3, "Uneven vertical spacing at " + width);

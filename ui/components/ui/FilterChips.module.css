@@ -8,9 +8,9 @@
 
 .fiveRanks {
   display: grid;
-  width: min(100%, var(--filter-width, 352px));
+  width: min(100%, 352px);
   /* Keep the middle rank centred despite the longer fourth label. */
-  grid-template-columns: var(--filter-columns, 1fr 1.16fr .8fr 1.45fr .71fr);
+  grid-template-columns: 1fr 1.16fr .8fr 1.45fr .71fr;
 }
 
 .fiveRanks .chip {
