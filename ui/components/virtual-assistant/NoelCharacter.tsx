@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   AnimationMixer, DirectionalLight, HemisphereLight, LoopOnce, Mesh, MeshStandardMaterial,
-  MathUtils, OrthographicCamera, Scene, SkinnedMesh, Texture, TextureLoader, WebGLRenderer,
+  OrthographicCamera, Scene, SkinnedMesh, Texture, TextureLoader, WebGLRenderer,
   type AnimationAction,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -12,8 +12,6 @@ import { DanceMusic } from "./noel-music";
 import styles from "./VirtualAssistant.module.css";
 
 const titles = ["Танец с подарком", "Падающая звезда", "Снова в танец", "Не смей", "Звезда возвращается"];
-// Horizontal and vertical half extents in model units. Allow room for the flying star.
-const framing = [[.8, 1.05], [1.57, 1.24], [1.27, 1.16], [.86, 1.15], [1.43, 1.27]];
 
 function dispose(scene: Scene) {
   const textures = new Set<Texture>();
@@ -85,29 +83,17 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
     let mixer: AnimationMixer | undefined;
     let action: AnimationAction | undefined;
     let index = initial - 1;
-    let aspect = 1;
     let previous = 0;
-    const frameShot = () => {
-      if (!action) return;
-      const extent = ([x, y]: number[]) => Math.max(x / aspect, y);
-      const from = extent(framing[index]);
-      const to = extent(framing[(index + 1) % framing.length]);
-      const remaining = action.getClip().duration - action.time;
-      // Widen before the props appear, tighten after they shrink away.
-      const t = from < to ? MathUtils.smoothstep(remaining, .65, 1.65) : MathUtils.smoothstep(remaining, 0, .75);
-      const half = MathUtils.lerp(to, from, t);
-      const center = Math.min(0, half - 1.14);
-      if (camera.right === half * aspect && camera.top === center + half) return;
-      camera.right = half * aspect;
-      camera.left = -camera.right;
-      camera.top = center + half;
-      camera.bottom = center - half;
-      camera.updateProjectionMatrix();
-    };
     const resize = () => {
       if (!element.clientWidth || !element.clientHeight) return;
-      aspect = element.clientWidth / element.clientHeight;
-      frameShot();
+      // A single fixed shot fits the full kick, airborne star and raised hands.
+      const aspect = element.clientWidth / element.clientHeight;
+      const half = Math.max(1.18, 1.43 / aspect);
+      camera.right = .135 + half * aspect;
+      camera.left = .135 - half * aspect;
+      camera.top = half;
+      camera.bottom = -half;
+      camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1.5), 2));
       renderer.setSize(element.clientWidth, element.clientHeight, false);
     };
@@ -124,7 +110,6 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
       previous = time;
       mixer?.update(seconds);
       if (action) song.sync(index + 1, action.time);
-      frameShot();
       renderer.render(scene, camera);
       frame = requestAnimationFrame(animate);
     };
@@ -157,7 +142,6 @@ export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
         action.clampWhenFinished = true;
         action.reset().setLoop(LoopOnce, 1).play();
         player.update(0);
-        frameShot();
         renderer.render(scene, camera);
         setCurrent(index + 1);
       };

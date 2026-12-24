@@ -43,6 +43,20 @@ try {
   let songRequests = 0;
   await page.evaluateOnNewDocument(() => {
     window.cues = [];
+    const gl = WebGL2RenderingContext.prototype;
+    const draw = gl.drawElements;
+    gl.drawElements = function (...args) {
+      if (window.measureShot && this.canvas.closest("[data-noel]")) {
+        const program = this.getParameter(this.CURRENT_PROGRAM);
+        const projection = this.getUniformLocation(program, "projectionMatrix");
+        if (projection) {
+          const m = this.getUniform(program, projection);
+          window.measureShot([m[0], m[5]].join(","));
+          window.measureShot = null;
+        }
+      }
+      return draw.apply(this, args);
+    };
     for (const method of ["start", "stop"]) {
       const original = AudioBufferSourceNode.prototype[method];
       AudioBufferSourceNode.prototype[method] = function (...args) {
@@ -119,6 +133,13 @@ try {
     await page.waitForSelector(scene((i + 3) % 5 + 1), { timeout: 2000 });
   }
   assert.equal(modelRequests, requests, "Switching scenes downloaded the GLB again");
+  const shots = new Set();
+  for (const id of [4, 5, 1, 2, 3]) {
+    await page.click("[data-noel]");
+    await page.waitForSelector(scene(id));
+    shots.add(await page.evaluate(() => new Promise(resolve => { window.measureShot = resolve; })));
+  }
+  assert.equal(shots.size, 1, "Camera zoom must stay fixed for the full loop");
   assert.equal(songRequests, 0);
   assert.equal(await page.$eval(speaker, el => el.ariaPressed), "false");
   await page.click(speaker);
