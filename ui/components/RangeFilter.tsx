@@ -1,6 +1,6 @@
 "use client";
 
-import { PillButton, PillGroup } from "./ui/PillGroup";
+import FilterChips from "./ui/FilterChips";
 
 type RangeValue = "week" | "month" | "all";
 
@@ -11,20 +11,15 @@ type Props = {
 
 export default function RangeFilter({ value, onChange }: Props) {
   return (
-    <div style={{ marginTop: 12, marginBottom: 12, minHeight: 34 }}>
-      <PillGroup>
-        <PillButton active={value === "week"} onClick={() => onChange("week")}>
-          Неделя
-        </PillButton>
-
-        <PillButton active={value === "month"} onClick={() => onChange("month")}>
-          Месяц
-        </PillButton>
-
-        <PillButton active={value === "all"} onClick={() => onChange("all")}>
-          Всё
-        </PillButton>
-      </PillGroup>
-    </div>
+    <FilterChips<RangeValue>
+      label="Период"
+      value={value}
+      onChange={onChange}
+      options={[
+        { key: "week", label: "Неделя" },
+        { key: "month", label: "Месяц" },
+        { key: "all", label: "Всё" },
+      ]}
+    />
   );
 }

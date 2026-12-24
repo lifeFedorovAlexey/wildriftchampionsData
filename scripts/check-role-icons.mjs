@@ -80,6 +80,31 @@ try {
   await mid.click();
   assert.ok(await allLanes());
 
+  const rankGroup = '[role="group"][aria-label="Ранг"]';
+  async function checkControls(name, labels) {
+    const group = `[role="group"][aria-label="${name}"]`;
+    const currentRank = () => page.$eval(`${rankGroup} [aria-pressed=true]`, (rank) => rank.textContent);
+    const initialRank = await currentRank();
+    assert.deepEqual(await page.$$eval(`${group} button`, (buttons) =>
+      buttons.map((button) => button.textContent)), labels);
+    for (const label of labels) {
+      await page.click(`${group} button[title="${label}"]`);
+      const active = await page.$$eval(`${group} button[aria-pressed=true]`, (buttons) =>
+        buttons.map((button) => ({
+          label: button.textContent,
+          marked: getComputedStyle(button, "::after").content !== "none",
+          height: button.offsetHeight,
+        })));
+      assert.deepEqual(active, [{ label, marked: true, height: 30 }]);
+      assert.equal(await currentRank(), initialRank);
+    }
+  }
+  await checkControls("Объём выдачи", ["Топ 5", "Топ 10", "Топ 20", "Все"]);
+  assert.ok(await page.evaluate(() => document.body.innerText.includes("Все чемпионы")));
+  await page.goto(origin + "/trends", { waitUntil: "networkidle2" });
+  await page.waitForSelector('button[title="Алмаз"]');
+  await checkControls("Период", ["Неделя", "Месяц", "Всё"]);
+
   await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
   for (const width of [390, 360, 320, 1440]) {
     await page.setViewport({ width, height: 850 });
@@ -115,7 +140,6 @@ try {
     assert.ok(Math.abs(center - lanes[2].center) < 2, "Rank and lane filters must share a centre");
   }
 
-  const rankGroup = '[role="group"][aria-label="Ранг"]';
   for (const label of ["Алмаз", "Мастер", "Все"]) {
     await page.click(`${rankGroup} button[title="${label}"]`);
     const selected = await page.$$eval(`${rankGroup} button`, (buttons) =>

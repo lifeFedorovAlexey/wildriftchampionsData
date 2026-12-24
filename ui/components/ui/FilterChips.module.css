@@ -1,4 +1,4 @@
-.rankFilter,
+.group,
 .fiveRanks {
   display: flex;
   flex-wrap: wrap;
@@ -84,7 +84,6 @@
 @media (max-width: 479px) {
   .chip {
     min-height: 30px;
-    padding-inline: clamp(4px, 6vw - 16px, 11px);
     font-size: 12px;
   }
 }

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { FaXmark } from "react-icons/fa6";
 
 import ChampionAvatar from "@/components/ui/ChampionAvatar";
+import FilterChips from "@/components/ui/FilterChips";
 import LoadingRing from "@/components/LoadingRing";
 import PageWrapper from "@/components/PageWrapper";
 import StatsFilters from "@/components/StatsFilters";
@@ -480,26 +481,18 @@ export default function PicksBansPage() {
               compact
               extraControls={
                 <div className={styles.filterBlock}>
-                  <div className={styles.filterLabel}>Объем выдачи</div>
-                  <div className={styles.pillRow}>
-                    {[5, 10, 20].map((value) => (
-                      <button
-                        key={value}
-                        type="button"
-                        className={`${styles.pill} ${limit === value ? styles.pillActive : ""}`}
-                        onClick={() => setLimit(value as 5 | 10 | 20)}
-                      >
-                        Топ {value}
-                      </button>
-                    ))}
-                    <button
-                      type="button"
-                      className={`${styles.pill} ${limit === "all" ? styles.pillActive : ""}`}
-                      onClick={() => setLimit("all")}
-                    >
-                      Все
-                    </button>
-                  </div>
+                  <div className={styles.filterLabel}>Объём выдачи</div>
+                  <FilterChips<typeof limit>
+                    label="Объём выдачи"
+                    value={limit}
+                    onChange={setLimit}
+                    options={[
+                      { key: 5, label: "Топ 5" },
+                      { key: 10, label: "Топ 10" },
+                      { key: 20, label: "Топ 20" },
+                      { key: "all", label: "Все" },
+                    ]}
+                  />
                 </div>
               }
             />
