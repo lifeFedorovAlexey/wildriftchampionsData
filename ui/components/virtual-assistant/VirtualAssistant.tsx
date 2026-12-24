@@ -1,14 +1,14 @@
 "use client";
 
-import Image from "next/image";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { ASSISTANT_MINIMIZED, CLOSE_CLIP, DANCE_CLIPS, IDLE_CLIP } from "./assistant-config";
-import { assistantAssetUrl, prepareAssistantClip } from "./assistant-media";
-import { assistantPlayback, initialPlayback, newsPreviewDelay, NEWS_PREVIEW_MS } from "./assistant-playback.js";
-import SpriteAnimator from "./SpriteAnimator";
+import { ASSISTANT_MINIMIZED } from "./assistant-config";
+import { newsPreviewDelay, NEWS_PREVIEW_MS } from "./assistant-playback.js";
 import styles from "./VirtualAssistant.module.css";
+
+const NoelCharacter = dynamic(() => import("./NoelCharacter"), { ssr: false });
 
 export type AssistantNewsItem = {
   label: string;
@@ -65,14 +65,12 @@ export default function VirtualAssistant({ news, inline = false }: { news: Assis
   const [preference, setPreference] = useState<string | null>("0");
   const [isPreview, setIsPreview] = useState(false);
   const assistant = useRef<HTMLElement>(null);
-  const [playback, dispatch] = useReducer(assistantPlayback, undefined, initialPlayback);
+  const [phase, setPhase] = useState<"minimized" | "open" | "closing">("minimized");
+  const [initialScene, setInitialScene] = useState(1);
   const focusRestoreOnClose = useRef(false);
   const restoreButton = useRef<HTMLButtonElement>(null);
   const reduceMotion = useSyncExternalStore(subscribeToMotion, prefersReducedMotion, reducedMotionOnServer);
   const pageVisible = useSyncExternalStore(subscribeToVisibility, pageIsVisible, pageHiddenOnServer);
-  const canAnimate = pageVisible && !reduceMotion;
-  const { phase, pending, playbackId } = playback;
-
   const hasNews = news.length > 0;
 
   useEffect(() => {
@@ -84,7 +82,13 @@ export default function VirtualAssistant({ news, inline = false }: { news: Assis
         // Browser storage is optional; manual controls still work.
       }
       setPreference(stored);
-      if (stored !== "0") dispatch({ type: "minimize" });
+      const scene = new URLSearchParams(window.location.search).get("noel");
+      if (scene && /^[1-5]$/.test(scene)) {
+        setInitialScene(Number(scene));
+        setPhase("open");
+      } else {
+        setPhase(stored === "0" ? "open" : "minimized");
+      }
       setMounted(true);
     }, 0);
     return () => window.clearTimeout(timer);
@@ -96,7 +100,7 @@ export default function VirtualAssistant({ news, inline = false }: { news: Assis
     if (delay === null) return;
     const timer = window.setTimeout(() => {
       setIsPreview(true);
-      dispatch({ type: "restore" });
+      setPhase("open");
     }, delay);
     return () => window.clearTimeout(timer);
   }, [hasNews, inline, mounted, pageVisible, phase, preference]);
@@ -108,7 +112,7 @@ export default function VirtualAssistant({ news, inline = false }: { news: Assis
       setPreference("preview-dismissed");
       savePreference("preview-dismissed");
       setIsPreview(false);
-      dispatch({ type: "minimize" });
+      setPhase("minimized");
     }, NEWS_PREVIEW_MS);
     return () => window.clearTimeout(timer);
   }, [isPreview, pageVisible]);
@@ -120,29 +124,10 @@ export default function VirtualAssistant({ news, inline = false }: { news: Assis
   }, [phase]);
 
   useEffect(() => {
-    if (!reduceMotion) return;
-    const timer = window.setTimeout(() => dispatch({ type: "pause" }), 0);
+    if (phase !== "closing") return;
+    const timer = window.setTimeout(() => setPhase("minimized"), reduceMotion || !pageVisible ? 0 : 280);
     return () => window.clearTimeout(timer);
-  }, [reduceMotion]);
-
-  useEffect(() => subscribeToVisibility(() => {
-    if (!pageIsVisible()) dispatch({ type: "pause" });
-  }), []);
-
-  useEffect(() => {
-    if (!pending || pending.ready || !canAnimate) return;
-    const requestedClip = pending.kind === "close" ? CLOSE_CLIP : DANCE_CLIPS[pending.index];
-    if (!requestedClip) return;
-    let obsolete = false;
-    const finishPreparation = () => {
-      if (!obsolete) dispatch({ type: "prepared", pending });
-    };
-    // Failure also releases the queue: the player visibly falls back to the retained anchor.
-    void prepareAssistantClip(requestedClip.file).then(finishPreparation, finishPreparation);
-    return () => { obsolete = true; };
-  }, [canAnimate, pending]);
-
-  const onBoundary = useCallback((id: number) => dispatch({ type: "boundary", playbackId: id }), []);
+  }, [phase, reduceMotion, pageVisible]);
 
   const saveManualPreference = (value: string) => {
     setIsPreview(false);
@@ -150,25 +135,15 @@ export default function VirtualAssistant({ news, inline = false }: { news: Assis
     if (!inline) savePreference(value);
   };
 
-  const danceRequest = () => canAnimate
-    ? { type: "dance", clipCount: DANCE_CLIPS.length, randomValue: Math.random() }
-    : undefined;
-
   const minimize = () => {
     focusRestoreOnClose.current = true;
     saveManualPreference(`closed:${Date.now()}`);
-    dispatch({ type: "close", reduceMotion });
+    setPhase(reduceMotion || phase === "closing" ? "minimized" : "closing");
   };
 
   const restore = () => {
     saveManualPreference("0");
-    dispatch({ type: "restore", dance: danceRequest() });
-  };
-
-  const dance = () => {
-    if (isPreview) saveManualPreference("0");
-    const request = danceRequest();
-    if (request) dispatch(request);
+    setPhase("open");
   };
 
   if (!mounted) return null;
@@ -178,14 +153,11 @@ export default function VirtualAssistant({ news, inline = false }: { news: Assis
     </button>
   );
 
-  const activeDance = phase === "dance" ? DANCE_CLIPS[playback.danceIndex ?? 0] : null;
-  const activeClip = phase === "closing" ? CLOSE_CLIP : activeDance ?? IDLE_CLIP;
-  const closeQueued = phase === "closing" || pending?.kind === "close";
-
+  const closeQueued = phase === "closing";
   return (
-    <aside ref={assistant} className={styles.assistant} aria-label="Новости от Люкс">
+    <aside ref={assistant} className={closeQueued ? styles.assistant + " " + styles.closing : styles.assistant} aria-label="Новости от Люкс">
       <div className={styles.controlRail}>
-        {!closeQueued && hasNews ? <NewsBubble news={news} /> : null}
+        {hasNews ? <NewsBubble news={news} /> : null}
         <button
           type="button"
           className={styles.minimizeButton}
@@ -194,20 +166,8 @@ export default function VirtualAssistant({ news, inline = false }: { news: Assis
           title={closeQueued ? "Свернуть сразу" : "Свернуть через анимацию"}
         >×</button>
       </div>
-      <button
-        type="button"
-        className={styles.characterButton}
-        onClick={dance}
-        disabled={closeQueued}
-        aria-label={reduceMotion ? "Открыть новости Люкс" : "Люкс: показать новости и следующий танец"}
-        data-assistant-animation={activeDance?.label ?? phase}
-      >
-        {!canAnimate ? (
-          <Image unoptimized fill src={assistantAssetUrl("poster.webp")} alt="" sizes="(max-width: 640px) 160px, 232px" className={styles.poster} />
-        ) : (
-          <SpriteAnimator clip={activeClip} playbackId={playbackId} onBoundary={onBoundary} />
-        )}
-      </button>
+      <NoelCharacter initial={initialScene} reduceMotion={reduceMotion}
+        onInteract={() => { if (isPreview) saveManualPreference("0"); }} />
     </aside>
   );
 }

@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimationMixer, DirectionalLight, HemisphereLight, LoopOnce, Mesh, MeshStandardMaterial,
   OrthographicCamera, Scene, SkinnedMesh, Texture, TextureLoader, WebGLRenderer,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import styles from "./NoelPreview.module.css";
+import styles from "./VirtualAssistant.module.css";
 
 const titles = ["Танец с подарком", "Падающая звезда", "Снова в танец", "Не смей", "Звезда возвращается"];
 
@@ -31,23 +31,18 @@ function dispose(scene: Scene) {
   }
 }
 
-const motion = "(prefers-reduced-motion: reduce)";
-function subscribe(listener: () => void) {
-  const query = window.matchMedia(motion);
-  query.addEventListener("change", listener);
-  return () => query.removeEventListener("change", listener);
-}
-
-export default function NoelPreview({ initial }: { initial: number }) {
-  const [closed, setClosed] = useState(false);
-  const reduceMotion = useSyncExternalStore(subscribe, () => window.matchMedia(motion).matches, () => true);
+export default function NoelCharacter({ initial, reduceMotion, onInteract }: {
+  initial: number;
+  reduceMotion: boolean;
+  onInteract: () => void;
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const next = useRef<(() => void) | null>(null);
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
     const element = canvas.current;
-    if (closed || !element || reduceMotion || !element.getContext("webgl2", { alpha: true, antialias: true })) return;
+    if (!element || reduceMotion || !element.getContext("webgl2", { alpha: true, antialias: true })) return;
 
     const renderer = new WebGLRenderer({ canvas: element, alpha: true, antialias: true });
     const scene = new Scene();
@@ -65,6 +60,13 @@ export default function NoelPreview({ initial }: { initial: number }) {
     let mixer: AnimationMixer | undefined;
     let previous = 0;
     const resize = () => {
+      const aspect = element.clientWidth / Math.max(1, element.clientHeight);
+      if (!aspect) return;
+      camera.right = Math.max(1.47, 1.2 * aspect);
+      camera.left = -camera.right;
+      camera.top = camera.right / aspect;
+      camera.bottom = -camera.top;
+      camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1.5), 2));
       renderer.setSize(element.clientWidth, element.clientHeight, false);
     };
@@ -133,19 +135,16 @@ export default function NoelPreview({ initial }: { initial: number }) {
       dispose(scene);
       renderer.dispose();
     };
-  }, [initial, reduceMotion, closed]);
+  }, [initial, reduceMotion]);
 
-  if (closed) return null;
   return (
-    <aside className={styles.preview} aria-label="Новогодняя Люкс">
-      <button type="button" className={styles.stage} onClick={() => next.current?.()}
-        disabled={!current || reduceMotion} data-noel={current}
-        aria-label={current && !reduceMotion ? titles[current - 1] + ". Следующая сценка" : "Новогодняя Люкс"}>
-        <canvas ref={canvas} aria-hidden="true" />
-        {(!current || reduceMotion) && <Image unoptimized className={styles.poster}
-          src="/virtual-assistant/noel.png" fill alt="" />}
-      </button>
-      <button type="button" className={styles.close} aria-label="Скрыть новогоднюю Люкс" onClick={() => setClosed(true)}>×</button>
-    </aside>
+    <button type="button" className={styles.characterButton}
+      onClick={() => { onInteract(); next.current?.(); }}
+      disabled={!current || reduceMotion} data-noel={current}
+      aria-label={current && !reduceMotion ? titles[current - 1] + ". Следующая сценка" : "Новогодняя Люкс"}>
+      <canvas ref={canvas} aria-hidden="true" />
+      {(!current || reduceMotion) && <Image unoptimized className={styles.poster}
+        src="/virtual-assistant/noel.png" fill alt="" />}
+    </button>
   );
 }

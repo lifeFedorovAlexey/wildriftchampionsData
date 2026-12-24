@@ -1,7 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { FaChevronDown, FaRegClock } from "react-icons/fa6";
 
@@ -18,14 +16,6 @@ import {
 
 type RankKey = "diamondPlus" | "masterPlus" | "king" | "peak" | "overall";
 type LaneKey = "top" | "jungle" | "mid" | "adc" | "support";
-
-const NoelPreview = dynamic(() => import("@/components/virtual-assistant/NoelPreview"), { ssr: false });
-
-function NoelSlot() {
-  const value = useSearchParams().get("noel");
-  if (!value || !/^[1-5]$/.test(value)) return null;
-  return <NoelPreview key={value} initial={Number(value)} />;
-}
 
 type SortState =
   | {
@@ -60,7 +50,6 @@ function WinratesContent({
   return (
     <div className={styles.shell}>
       <section className={styles.filtersPanel}>
-        {inlineNews && <NoelSlot />}
         <div className={styles.filterSection}>
           <StatsFilters
             rankValue={rankKey}

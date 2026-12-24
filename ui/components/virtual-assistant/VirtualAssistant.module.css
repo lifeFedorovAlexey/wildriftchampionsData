@@ -1,6 +1,5 @@
 .assistant {
-  --avatar-target: 232px;
-  --news-max-height: 330px;
+  --news-max-height: min(260px, var(--viewport-height));
   --control-size: 44px;
   --layout-gap: 10px;
   --safe-right: max(12px, env(safe-area-inset-right));
@@ -10,9 +9,9 @@
   --safe-top: max(env(safe-area-inset-top), clamp(12px, 100dvh - 160px, 294px));
   --viewport-width: calc(100dvw - var(--safe-right) - var(--safe-left));
   --viewport-height: calc(100dvh - var(--safe-bottom) - var(--safe-top));
-  --avatar-limit: max(48px, 100dvh - 500px);
-  --character-size: max(0px, min(var(--avatar-target), var(--avatar-limit), var(--viewport-width),
-    calc(var(--viewport-height) - var(--control-size) - var(--layout-gap))));
+  --character-size: max(52px, min(450px, var(--viewport-width) * 1.1,
+    var(--viewport-height) - 130px));
+  --stage-width: min(var(--viewport-width), var(--character-size) * 1.2);
 
   position: fixed;
   right: var(--safe-right);
@@ -20,7 +19,9 @@
   z-index: 80;
   display: grid;
   gap: var(--layout-gap);
-  width: min(344px, var(--viewport-width));
+  justify-items: center;
+  align-items: start;
+  width: min(var(--viewport-width), max(344px, var(--stage-width)));
   pointer-events: none;
   isolation: isolate;
 }
@@ -28,18 +29,47 @@
 .controlRail {
   display: grid;
   align-items: start;
+  width: min(344px, 100%);
 }
 
 .characterButton {
   position: relative;
-  justify-self: end;
-  width: var(--character-size);
+  width: var(--stage-width);
   height: var(--character-size);
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 5px #02081888);
+}
+
+.characterButton::after {
+  content: "";
+  position: absolute;
+  inset: max(0px, 100% - var(--viewport-height)) 18% 0;
   pointer-events: auto;
+}
+
+.characterButton:disabled::after {
+  pointer-events: none;
+}
+
+.characterButton canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .closing {
+    animation: dismiss .28s ease-in forwards;
+    pointer-events: none;
+  }
+}
+
+@keyframes dismiss {
+  to { transform: translateY(18px); opacity: 0; }
 }
 
 .characterButton:disabled {
@@ -62,8 +92,7 @@
   flex-direction: column;
   min-width: 0;
   box-sizing: border-box;
-  max-height: min(var(--news-max-height),
-    calc(var(--viewport-height) - var(--character-size) - var(--layout-gap)));
+  max-height: min(var(--news-max-height), var(--viewport-height) - var(--character-size) - var(--layout-gap));
   overflow: hidden;
   border-radius: 12px;
   background: linear-gradient(130deg, #11223a, #091423 80%);
@@ -204,13 +233,25 @@
   font-weight: 700;
 }
 
-@media (max-width: 640px) {
+@media (min-width: 720px), (orientation: landscape) and (max-height: 480px) {
   .assistant {
-    --avatar-target: 160px;
-    --news-max-height: 265px;
-    width: min(330px, var(--viewport-width));
+    --character-size: min(620px, 100dvh - 40px, var(--viewport-width) * .56);
+    --stage-width: min(var(--character-size) * 1.15, var(--viewport-width) * .56);
+    width: min(var(--viewport-width), 354px + var(--stage-width));
+    grid-template-columns: minmax(0, 1fr) var(--stage-width);
   }
 
+  .controlRail {
+    margin-top: max(0px, var(--character-size) - var(--viewport-height));
+    justify-self: end;
+  }
+
+  .bubble {
+    max-height: var(--news-max-height);
+  }
+}
+
+@media (max-width: 640px) {
   .newsList {
     font-size: 12px;
   }

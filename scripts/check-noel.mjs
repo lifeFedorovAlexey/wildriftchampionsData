@@ -15,6 +15,7 @@ try {
   await page.setRequestInterception(true);
   page.on("request", (request) => {
     const url = new URL(request.url());
+    if (url.pathname.includes("faerie-lux")) errors.push("Old fairy asset requested");
     if (url.pathname.endsWith("noel.glb")) modelRequests++;
     if (url.origin === origin || url.protocol === "data:") request.continue();
     else request.abort();
@@ -27,31 +28,50 @@ try {
     assert.equal(await page.$("[data-noel]"), null);
   }
   assert.equal(modelRequests, 0);
+  const news = 'aside[aria-label="Новости от Люкс"]';
+  const opener = 'button ::-p-text(Новости Люкс)';
+  const close = news + ' button[aria-label="Свернуть виртуального помощника"]';
+  await page.goto(origin, { waitUntil: "networkidle2" });
+  const tableTop = () => page.$eval('main button[aria-label="Сортировать по винрейту"]', (element) =>
+    element.getBoundingClientRect().top);
+  const top = await tableTop();
+  await page.click(opener);
+  await page.waitForSelector(news);
+  await page.waitForSelector(news + " [data-noel]", { timeout: 5000 });
+  assert.equal(await page.$$eval(news + " [data-noel]", (items) => items.length), 1,
+    "The winter model must replace the news assistant");
+  await page.waitForSelector(scene(1));
+  await page.click(close);
+  await page.waitForSelector(news, { hidden: true });
+  const normalRequests = modelRequests;
+  assert.ok(normalRequests > 0);
   await motion("reduce");
   await page.goto(origin + "/?noel=2", { waitUntil: "networkidle2" });
   await page.waitForSelector(scene(0) + " img");
-  assert.equal(modelRequests, 0);
+  assert.equal(modelRequests, normalRequests);
+  assert.equal(await tableTop(), top, "Direct links must not move the filters or table");
   await motion("no-preference");
   await page.waitForSelector(scene(2));
   await page.waitForSelector(scene(3), { timeout: 18000 });
   const requests = modelRequests;
-  for (const [i, width] of [320, 390, 759, 760, 1440].entries()) {
-    await page.setViewport({ width, height: 850 });
-    const noOverlap = await page.$eval("[data-noel]", (target) => {
-      const rect = target.getBoundingClientRect();
-      const others = document.querySelectorAll("main [data-snow]");
-      return rect.width > 0 && rect.left >= 0 && rect.right <= innerWidth &&
-        Array.from(others).every((other) => {
-          const r = other.getBoundingClientRect();
-          return rect.right <= r.left || rect.bottom <= r.top || rect.left >= r.right;
-        });
-    });
-    assert.ok(noOverlap, "Noel overlaps the stats controls at " + width);
+  for (const [i, [width, height, minimum]] of [
+    [320, 568, 130], [390, 844, 340], [800, 600, 270], [1100, 600, 500], [1440, 850, 580],
+  ].entries()) {
+    await page.setViewport({ width, height });
+    const fits = await page.$eval(news, (panel, minimum) => {
+      const avatars = document.querySelectorAll("[data-noel]");
+      const avatar = panel.querySelector("[data-noel]").getBoundingClientRect();
+      const bubble = panel.querySelector("section").getBoundingClientRect();
+      return avatars.length === 1 && (avatar.top >= bubble.bottom || avatar.left >= bubble.right)
+        && avatar.height >= minimum && avatar.top >= 0 && avatar.left >= 0
+        && avatar.right <= innerWidth && avatar.bottom <= innerHeight;
+    }, minimum);
+    assert.ok(fits, "Large character must fit beside or below the news at " + width);
     await page.click("[data-noel]");
     await page.waitForSelector(scene((i + 3) % 5 + 1), { timeout: 2000 });
   }
   assert.equal(modelRequests, requests, "Switching scenes downloaded the GLB again");
-  await page.click('[aria-label="Скрыть новогоднюю Люкс"]');
+  await page.click(close);
   await page.waitForSelector("[data-noel]", { hidden: true });
   assert.deepEqual(errors, []);
 } finally {
