@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { FaChevronDown, FaRegClock } from "react-icons/fa6";
 
 import PageWrapper from "@/components/PageWrapper";
 import StatsFilters from "@/components/StatsFilters";
@@ -59,18 +60,21 @@ function WinratesContent({
       </section>
 
       <section className={styles.tableFrame}>
-        <div className={styles.tableTop}>
-          <div>
-            <strong className={styles.tableTitle}>Сводная таблица</strong>
-            {formattedUpdatedAt || formattedSourceStatsDate ? (
-              <p className={styles.tableMeta}>
-                {formattedUpdatedAt ? `Прогон: ${formattedUpdatedAt}` : null}
-                {formattedUpdatedAt && formattedSourceStatsDate ? " · " : null}
-                {formattedSourceStatsDate ? `Источник: ${formattedSourceStatsDate}` : null}
-              </p>
-            ) : null}
-          </div>
-        </div>
+        <h2 className="sr-only">Сводная таблица</h2>
+        {formattedUpdatedAt || formattedSourceStatsDate ? (
+          <details className={styles.tableMeta}>
+            <summary>
+              <FaRegClock aria-hidden="true" />
+              <span className="sr-only">{formattedSourceStatsDate ? "Данные за " : "Обновлено "}</span>
+              {formattedSourceStatsDate ?? formattedUpdatedAt}
+              <FaChevronDown aria-hidden="true" />
+            </summary>
+            <div>
+              {formattedSourceStatsDate && <span>Данные за {formattedSourceStatsDate}</span>}
+              {formattedUpdatedAt && <span>Обновлено {formattedUpdatedAt} МСК</span>}
+            </div>
+          </details>
+        ) : null}
 
         <WinratesTable
           rows={rows}

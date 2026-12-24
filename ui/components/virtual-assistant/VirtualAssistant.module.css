@@ -6,10 +6,11 @@
   --safe-right: max(12px, env(safe-area-inset-right));
   --safe-left: max(12px, env(safe-area-inset-left));
   --safe-bottom: max(12px, env(safe-area-inset-bottom));
-  --safe-top: max(12px, env(safe-area-inset-top));
+  /* Reserve the winrates filters and sort controls above the scrollable news. */
+  --safe-top: max(env(safe-area-inset-top), clamp(12px, 100dvh - 160px, 294px));
   --viewport-width: calc(100dvw - var(--safe-right) - var(--safe-left));
   --viewport-height: calc(100dvh - var(--safe-bottom) - var(--safe-top));
-  --avatar-limit: 52dvh;
+  --avatar-limit: max(48px, 100dvh - 500px);
   --character-size: max(0px, min(var(--avatar-target), var(--avatar-limit), var(--viewport-width),
     calc(var(--viewport-height) - var(--control-size) - var(--layout-gap))));
 
@@ -143,14 +144,6 @@
   box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45);
   font-size: 12px;
   font-weight: 700;
-}
-
-@media (max-width: 1100px) {
-  .assistant {
-    /* Keep the header and filters clear while leaving room for scrollable news. */
-    --safe-top: max(env(safe-area-inset-top), clamp(12px, 100dvh - 170px, 204px));
-    --avatar-limit: max(48px, 100dvh - 460px);
-  }
 }
 
 @media (max-width: 640px) {

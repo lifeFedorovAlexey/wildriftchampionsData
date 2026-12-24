@@ -8,11 +8,23 @@ import {
   buildStatsPaths,
   buildStatsUrls,
   buildWinrateRows,
+  isNewInSlice,
   nextSortState,
   normalizeIconSrc,
   sortPreparedRows,
   strengthToTier,
 } from "./winrates-lib.js";
+
+test("NEW requires a current win rate with no earlier stats in this slice", () => {
+  const row = { winRateTrend: [null, null, 53.75], pickRateTrend: [null, null, 1.87], banRateTrend: [null, null, 0.52] };
+  assert.equal(isNewInSlice(row), true);
+  for (const key of Object.keys(row)) {
+    assert.equal(isNewInSlice({ ...row, [key]: [0, null, 1] }), false);
+  }
+  assert.equal(isNewInSlice({ ...row, winRateTrend: [null, null, null] }), false);
+  assert.equal(isNewInSlice({ winRateTrend: [50], pickRateTrend: [2], banRateTrend: [1] }), false);
+  assert.equal(isNewInSlice({ ...row, banRateTrend: [] }), false);
+});
 
 test("buildLatestMap keeps the latest record for each rank/lane slice", () => {
   const items = [

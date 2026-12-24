@@ -1,0 +1,77 @@
+// Run against a local frontend with populated winrates: node scripts/check-winrates-table.mjs [port]
+import assert from "node:assert/strict";
+import puppeteer from "puppeteer";
+
+const origin = "http://127.0.0.1:" + Number(process.argv[2] ?? 3300);
+const browser = await puppeteer.launch({ headless: true });
+try {
+  const page = await browser.newPage();
+  await page.setRequestInterception(true);
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.origin === origin || url.protocol === "data:") request.continue();
+    else request.abort();
+  });
+  await page.goto(origin, { waitUntil: "networkidle2" });
+  const sorters = 'main button[aria-label^="Сортировать по"]';
+  const rows = 'main div[tabindex="0"]';
+  assert.ok(await page.$(rows), "Expected populated champion stats");
+  for (const width of [320, 360, 390, 625, 768, 1024, 1440]) {
+    await page.setViewport({ width, height: 1100 });
+    const fits = await page.$$eval(rows, (items) => items.every((row) => {
+      const cells = Array.from(row.children).filter((cell) => cell.offsetWidth);
+      return row.scrollWidth <= row.clientWidth &&
+        cells.length === 6 &&
+        cells.slice(-3).every((metric) => metric.scrollWidth <= metric.clientWidth);
+    }));
+    assert.ok(fits, "Clipped champion stats at " + width);
+    const controls = await page.$$eval(sorters, (buttons) =>
+      buttons.map((button) => button.scrollWidth <= button.clientWidth));
+    assert.deepEqual(controls, [true, true, true, true], "Clipped sort buttons at " + width);
+  }
+
+  const charts = await page.$$eval(rows, (items) => items.map((row) => {
+    const hero = row.children[1];
+    const svg = hero.querySelector("svg");
+    const fill = svg?.querySelector("path")?.getAttribute("fill");
+    return {
+      delta: hero.lastElementChild.lastChild.textContent,
+      gradient: svg?.querySelector("linearGradient")?.id,
+      fill, line: svg?.querySelector('path[stroke]')?.getAttribute("d"),
+    };
+  }));
+  const visible = charts.filter(({ delta }) => delta !== "—" && delta !== "NEW");
+  assert.ok(visible.length > 0);
+  assert.equal(new Set(visible.map(({ gradient }) => gradient)).size, visible.length);
+  for (const chart of charts) {
+    if (chart.delta === "—" || chart.delta === "NEW") {
+      assert.equal(chart.line, undefined);
+      assert.equal(chart.fill, undefined);
+      continue;
+    }
+    assert.match(chart.delta, /^[+-]?\d+\.\d{2}%$/);
+    assert.equal(chart.fill, "url(#" + chart.gradient + ")");
+    assert.match(chart.line, /^M[\d.]+,[\d.]+( C[\d., ]+)+$/);
+  }
+
+  const stamp = "main details";
+  await page.click(stamp + " summary");
+  assert.ok(await page.$eval(stamp, (el) => el.open && el.innerText.includes("МСК")));
+  await page.click(stamp + " summary");
+  assert.ok(await page.$eval(stamp, (el) => !el.open));
+
+  const active = () => page.$$eval(sorters, (buttons) => buttons
+    .filter((button) => button.ariaPressed === "true")
+    .map((button) => [button.ariaLabel, document.getElementById(button.getAttribute("aria-describedby"))?.textContent,
+      getComputedStyle(button, "::after").content !== "none"]));
+  assert.deepEqual(await active(), [["Сортировать по винрейту", "По убыванию", true]]);
+  for (const metric of ["пикрейту", "банрейту", "тиру", "винрейту"]) {
+    const label = "Сортировать по " + metric;
+    for (const direction of ["По убыванию", "По возрастанию", null]) {
+      await page.click(`main button[aria-label="${label}"]`);
+      assert.deepEqual(await active(), direction ? [[label, direction, true]] : []);
+    }
+  }
+} finally {
+  await browser.close();
+}

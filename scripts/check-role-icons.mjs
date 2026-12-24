@@ -158,13 +158,13 @@ try {
     await restore.click();
   }
   await page.waitForSelector(news);
-  for (const [width, height] of [[800, 600], [375, 568]]) {
+  for (const [width, height] of [[800, 600], [375, 568], [1280, 720]]) {
     await page.setViewport({ width, height });
     const blocked = await page.$$eval(`${rankGroup} button, main button[aria-label][aria-pressed]`, (buttons) =>
       buttons.filter((button) => {
         const { left, top, width, height } = button.getBoundingClientRect();
         return !button.contains(document.elementFromPoint(left + width / 2, top + height / 2));
-      }).map((button) => button.title));
+      }).map((button) => button.title || button.ariaLabel));
     assert.deepEqual(blocked, [], "News cover filters at " + width + ": " + blocked.join(", "));
   }
 } finally {

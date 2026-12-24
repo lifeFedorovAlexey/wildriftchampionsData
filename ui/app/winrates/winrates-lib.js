@@ -33,6 +33,14 @@
 import { getStatsApiBaseUrl } from "../../lib/stats-api-origin.js";
 const WEEK_IN_MS = 7 * 24 * 60 * 60 * 1000;
 
+// NEW refers to the current rank/lane window, not the champion's release date.
+export function isNewInSlice({ winRateTrend, pickRateTrend, banRateTrend }) {
+  return Number.isFinite(winRateTrend.at(-1)) &&
+    [winRateTrend, pickRateTrend, banRateTrend].every((series) =>
+      series.length === winRateTrend.length && series.length > 1 &&
+      series.slice(0, -1).every((value) => value == null));
+}
+
 export function fetchJson(url, nextOptions) {
   return fetch(url, nextOptions).then(async (res) => {
     if (!res.ok) {

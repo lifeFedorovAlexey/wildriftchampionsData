@@ -10,31 +10,10 @@ function SkeletonRow({ index }: { index: number }) {
         <span className={styles.skeletonAvatar} />
         <span className={styles.skeletonName} />
       </div>
-      <div className={`${tableStyles.trendCell} ${tableStyles.mobileOnly}`}>
-        <span className={styles.skeletonTrend} />
-        <span className={styles.skeletonValue} />
-      </div>
-      <div className={tableStyles.center}>
-        <span className={styles.skeletonTier} />
-      </div>
-      <div className={tableStyles.metric}>
-        <span className={styles.skeletonMetric} />
-      </div>
-      <div className={`${tableStyles.metricTrendCell} ${tableStyles.desktopOnly}`}>
-        <span className={styles.skeletonTrend} />
-      </div>
-      <div className={tableStyles.metric}>
-        <span className={styles.skeletonMetric} />
-      </div>
-      <div className={`${tableStyles.metricTrendCell} ${tableStyles.desktopOnly}`}>
-        <span className={styles.skeletonTrend} />
-      </div>
-      <div className={tableStyles.metric}>
-        <span className={styles.skeletonMetric} />
-      </div>
-      <div className={`${tableStyles.metricTrendCell} ${tableStyles.desktopOnly}`}>
-        <span className={styles.skeletonTrend} />
-      </div>
+      <div><span className={styles.skeletonTier} /></div>
+      {["winRate", "pickRate", "banRate"].map((key) => (
+        <div key={key}><span className={styles.skeletonMetric} /></div>
+      ))}
     </div>
   );
 }
@@ -66,34 +45,17 @@ export default function Loading() {
         </section>
 
         <section className={styles.tableFrame} style={{ minHeight: "720px" }}>
-          <div className={styles.tableTop}>
-            <div>
-              <strong className={styles.tableTitle}>Сводная таблица</strong>
-              <p className={styles.tableMeta}>Загружаем свежий срез…</p>
-            </div>
-          </div>
+          <strong className="sr-only">Сводная таблица</strong>
+          <p className={styles.tableMeta}>Загружаем свежий срез…</p>
 
           <div className={tableStyles.wrap}>
             <div className={`${tableStyles.grid} ${tableStyles.header}`}>
-              <div className={tableStyles.left}>#</div>
-              <div className={tableStyles.left}>Герой</div>
-              <div className={`${tableStyles.center} ${tableStyles.mobileOnly}`}>7д</div>
-              <div className={tableStyles.center}>Тир</div>
-              <div className={tableStyles.right}>Винрейт</div>
-              <div
-                className={`${tableStyles.metricTrendHeader} ${tableStyles.desktopOnly}`}
-                aria-hidden="true"
-              />
-              <div className={tableStyles.right}>Пики</div>
-              <div
-                className={`${tableStyles.metricTrendHeader} ${tableStyles.desktopOnly}`}
-                aria-hidden="true"
-              />
-              <div className={tableStyles.right}>Баны</div>
-              <div
-                className={`${tableStyles.metricTrendHeader} ${tableStyles.desktopOnly}`}
-                aria-hidden="true"
-              />
+              <span className={tableStyles.index}>#</span>
+              <span className={tableStyles.heroHeading}>Чемпион</span>
+              <span>Тир</span>
+              <span>WR</span>
+              <span>PR</span>
+              <span>BR</span>
             </div>
 
             {Array.from({ length: 12 }, (_, index) => (

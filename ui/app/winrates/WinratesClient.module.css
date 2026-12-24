@@ -19,40 +19,51 @@
 }
 
 .tableFrame {
-  overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  border-radius: var(--radius-xl);
-  background: rgba(8, 15, 29, 0.92);
-  box-shadow: none;
-  contain: layout paint;
-}
-
-.tableTop {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 18px 18px 0;
-  min-height: 52px;
-}
-
-.tableTitle {
-  display: block;
-  font-size: 16px;
-}
-
-.tableHint {
-  margin: 6px 0 0;
-  color: rgba(226, 232, 240, 0.66);
-  font-size: 13px;
+  min-width: 0;
 }
 
 .tableMeta {
-  margin: 6px 0 0;
-  color: rgba(184, 220, 245, 0.78);
-  font-size: 12px;
-  line-height: 1.4;
-  min-height: 17px;
+  color: #acbed4;
+  font: 500 11px/1.4 "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableMeta summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: 6px;
+  padding: 5px 18px 5px 10px;
+  cursor: pointer;
+  font-weight: 600;
+  background: linear-gradient(105deg, #1c2d45, #101d30);
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 100%, 0 100%);
+  border-radius: 7px 0 0;
+}
+
+.tableMeta summary::-webkit-details-marker {
+  display: none;
+}
+
+.tableMeta summary:is(:hover, :focus-visible) {
+  color: white;
+  background: #263b55;
+}
+
+.tableMeta summary svg:last-child {
+  width: 8px;
+}
+
+.tableMeta[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+
+.tableMeta > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 16px;
+  padding: 6px 10px;
+  background: #101d30;
 }
 
 .errorBox {
@@ -130,6 +141,7 @@
 
 .skeletonName {
   width: 86px;
+  max-width: 100%;
   height: 14px;
   border-radius: var(--radius-pill);
 }
