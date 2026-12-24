@@ -1,36 +1,90 @@
-.rankFilter {
+.rankFilter,
+.fiveRanks {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: clamp(4px, 2vw - 2px, 7px);
   justify-content: center;
 }
 
+.fiveRanks {
+  display: grid;
+  width: min(100%, 352px);
+  /* Keep the middle rank centred despite the longer fourth label. */
+  grid-template-columns: 1fr 1.16fr .8fr 1.45fr .71fr;
+}
+
+.fiveRanks .chip {
+  padding-inline: 2px;
+}
+
 .chip {
+  position: relative;
   min-height: 32px;
-  padding: 6px 12px;
+  padding: 5px 13px;
   border-radius: 999px;
-  border: 1px solid rgba(71, 85, 105, 0.72);
-  background: rgba(15, 23, 42, 0.42);
-  color: var(--text-strong);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(165deg, #182539, #101927 60%, #0b121e) padding-box,
+    linear-gradient(#485b74, #293649 62%, #394759) border-box;
+  box-shadow: inset 0 1px 2px #d4e8ff12;
+  color: #dbe5f2;
+  font: 700 13px/1.1 "Segoe UI", sans-serif;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #0006;
   cursor: pointer;
 }
 
-.chip:hover {
-  border-color: rgba(125, 211, 252, 0.34);
+.chip:enabled:hover {
+  color: #fff;
+  box-shadow: inset 0 0 10px #a6d4ff42, 0 0 8px #6ba7ee24;
 }
 
-.active {
-  border-color: rgba(129, 140, 248, 0.9);
-  background: rgba(67, 56, 202, 0.28);
-  box-shadow: inset 0 0 0 1px rgba(191, 219, 254, 0.08);
+.chip:focus-visible {
+  outline: 2px solid #a4d6ff;
+  outline-offset: 3px;
 }
 
-@media (min-width: 1024px) {
+.chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.chip[aria-pressed="true"] {
+  color: #fff;
+  background:
+    radial-gradient(ellipse 65% 25% at bottom, #ffe7b955, transparent) padding-box,
+    linear-gradient(165deg, #44648a, #2b425d 52%, #19283a) padding-box,
+    linear-gradient(#f0f5fa, #94a5b6 53%, #bb914d 86%, #ffda8b) border-box;
+  box-shadow: inset 0 1px 2px #fff5, inset 0 -2px 4px #a1bcdc40, 0 1px 0 #b4843c;
+}
+
+.chip[aria-pressed="true"]::before,
+.chip[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+}
+
+.chip[aria-pressed="true"]::before {
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff1c4, transparent);
+}
+
+.chip[aria-pressed="true"]::after {
+  width: 0.58em;
+  height: 0.58em;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: conic-gradient(#ffdf94 25%, #be8842 0 50%, #e7b85c 0 75%, #fff1c0 0);
+}
+
+@media (max-width: 479px) {
   .chip {
-    min-height: 34px;
-    padding: 7px 13px;
+    min-height: 30px;
+    padding-inline: clamp(4px, 6vw - 16px, 11px);
+    font-size: 12px;
   }
 }

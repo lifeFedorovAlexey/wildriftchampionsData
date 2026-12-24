@@ -56,7 +56,7 @@ export default function StatsFilters<TRank extends string, TLane extends string>
         />
       </div>
 
-      <div className={styles.row}>
+      <div className={styles.lanes}>
         <LaneFilter
           value={laneValue}
           onChange={onLaneChange}

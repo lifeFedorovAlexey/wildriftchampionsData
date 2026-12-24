@@ -6,7 +6,7 @@
 .filtersPanel {
   display: grid;
   gap: 18px;
-  padding: 14px 16px;
+  padding: 16px 8px 2px;
   border: none;
   border-radius: var(--radius-lg);
   background: transparent;
@@ -168,7 +168,7 @@
 
 @media (min-width: 760px) {
   .filtersPanel {
-    padding: 16px 18px;
+    padding: 18px 18px 2px;
   }
 }
 
@@ -178,6 +178,6 @@
   }
 
   .filtersPanel {
-    padding: 18px 20px;
+    padding: 20px 20px 4px;
   }
 }

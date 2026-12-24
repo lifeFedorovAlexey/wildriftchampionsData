@@ -1,7 +1,7 @@
 // Run against the local frontend: node scripts/check-role-icons.mjs [port]
 import assert from "node:assert/strict";
 import puppeteer from "puppeteer";
-import { LANE_OPTIONS } from "../ui/lib/workflow-options.js";
+import { LANE_OPTIONS, RANK_OPTIONS } from "../ui/lib/workflow-options.js";
 
 const origin = "http://127.0.0.1:" + Number(process.argv[2] ?? 3300);
 const browser = await puppeteer.launch({ headless: true });
@@ -81,7 +81,7 @@ try {
   assert.ok(await allLanes());
 
   await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
-  for (const width of [390, 1440]) {
+  for (const width of [390, 360, 320, 1440]) {
     await page.setViewport({ width, height: 850 });
     const heading = await page.$eval("h1", (title) => ({
       text: title.textContent,
@@ -92,6 +92,40 @@ try {
     const gap = await page.$eval('button[title="Алмаз"]', (rank) =>
       rank.getBoundingClientRect().top - document.querySelector("header").getBoundingClientRect().bottom);
     assert.ok(gap >= 0 && gap <= 24, "Unexpected gap above rank filters: " + gap);
+    const ranks = await page.$eval('button[title="Алмаз"]', (button) =>
+      Array.from(button.parentElement.children, (rank) => ({
+        label: rank.textContent,
+        height: rank.getBoundingClientRect().height,
+        top: rank.getBoundingClientRect().top,
+        right: rank.getBoundingClientRect().right,
+        left: rank.getBoundingClientRect().left,
+        fits: rank.scrollWidth <= rank.clientWidth,
+      })));
+    assert.deepEqual(ranks.map((rank) => rank.label), RANK_OPTIONS.map((rank) => rank.label));
+    assert.ok(ranks.every((rank) => rank.height <= (width < 480 ? 30 : 32)), "Oversized ranks at " + width);
+    assert.ok(ranks.every((rank) => rank.top === ranks[0].top && rank.fits &&
+      rank.left >= 0 && rank.right <= width), "Rank filters do not fit at " + width);
+    const lanes = await page.$$eval(selector, (icons) => icons.map((icon) => {
+      const rect = icon.getBoundingClientRect();
+      return { center: rect.left + rect.width / 2, top: rect.top };
+    }));
+    assert.equal(lanes.length, LANE_OPTIONS.length);
+    assert.ok(lanes.every((lane) => Math.abs(lane.top - lanes[2].top) < 3), "Wrapped medallions");
+    const center = (ranks[2].left + ranks[2].right) / 2;
+    assert.ok(Math.abs(center - lanes[2].center) < 2, "Rank and lane filters must share a centre");
+  }
+
+  const rankGroup = '[role="group"][aria-label="Ранг"]';
+  for (const label of ["Алмаз", "Мастер", "Все"]) {
+    await page.click(`${rankGroup} button[title="${label}"]`);
+    const selected = await page.$$eval(`${rankGroup} button`, (buttons) =>
+      buttons.map((button) => ({
+        label: button.textContent,
+        pressed: button.ariaPressed === "true",
+        marked: getComputedStyle(button, "::after").content !== "none",
+      })));
+    assert.deepEqual(selected.filter((rank) => rank.pressed || rank.marked),
+      [{ label, pressed: true, marked: true }]);
   }
 } finally {
   await browser.close();

@@ -1,8 +1,7 @@
 "use client";
 
-import React from "react";
 import { RANK_OPTIONS } from "./screensConstants";
-import { PillButton, PillGroup } from "./ui/PillGroup";
+import styles from "./RankFilter.module.css";
 
 export type RankKey = (typeof RANK_OPTIONS)[number]["key"];
 
@@ -20,24 +19,30 @@ export function RankFilter<T extends string = RankKey>({
   disabledKeys = [],
 }: RankFilterProps<T>) {
   return (
-    <PillGroup>
+    <div
+      className={options.length === 5 ? styles.fiveRanks : styles.rankFilter}
+      role="group"
+      aria-label="Ранг"
+    >
       {options.map((opt) => {
         const active = opt.key === value;
         const disabled = disabledKeys.includes(opt.key);
 
         return (
-          <PillButton
+          <button
             key={opt.key}
-            active={active}
+            type="button"
+            className={styles.chip}
+            aria-pressed={active}
             disabled={disabled}
             onClick={() => onChange(opt.key)}
             title={disabled ? "Нет статистики по чемпиону" : opt.label}
           >
             {opt.label}
-          </PillButton>
+          </button>
         );
       })}
-    </PillGroup>
+    </div>
   );
 }
 
