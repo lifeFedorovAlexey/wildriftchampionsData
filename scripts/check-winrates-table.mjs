@@ -138,10 +138,11 @@ try {
 
   const footerLinks = await page.$$eval("footer a", (links) => links.map((link) => link.getAttribute("href")));
   assert.deepEqual(footerLinks, [
-    "/", "/", "/tier-inq", "/picks-bans", "/guides", "/patch-notes", "/support",
-    "https://lolm.qq.com", "https://wildrift.leagueoflegends.com",
+    "/", "https://lolm.qq.com", "https://wildrift.leagueoflegends.com",
     "https://boosty.to/lifeonfire/donate", "https://boosty.to/lifeonfire/donate",
   ]);
+  assert.deepEqual(await page.$$eval("footer h2", (titles) => titles.map((title) => title.textContent)),
+    ["Источники данных"]);
   await page.$eval("footer", (footer) => footer.scrollIntoView());
   await page.$$eval("footer img", (images) => Promise.all(images.map((image) => image.decode())));
   for (const width of [320, 390, 600, 601, 960, 961, 1440]) {
@@ -150,7 +151,9 @@ try {
       const links = Array.from(footer.querySelectorAll("a"), (a) => a.getBoundingClientRect());
       const qr = footer.querySelector('img[alt^="QR"]').getBoundingClientRect();
       const brand = footer.querySelector('a[href="/"]');
+      const gap = brand.parentElement.getBoundingClientRect().bottom - brand.getBoundingClientRect().bottom;
       return footer.scrollWidth <= footer.clientWidth && qr.width === 116 && qr.height === 116 &&
+        gap >= (innerWidth <= 600 ? 128 : 72) &&
         brand.textContent === document.querySelector("header a").textContent &&
         getComputedStyle(brand).fontFamily === getComputedStyle(document.querySelector("header")).fontFamily &&
         links.every((rect, i) => rect.left >= 0 && rect.right <= innerWidth && rect.height >= 32 &&

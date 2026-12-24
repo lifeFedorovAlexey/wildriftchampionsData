@@ -29,21 +29,18 @@
   padding-block: 28px;
 }
 
-.site,
-.sources,
-.support > div {
+.site {
+  display: grid;
+  justify-items: start;
+  padding-bottom: 72px;
+}
+
+.sources {
   display: grid;
   justify-items: start;
   gap: 8px;
 }
 
-.nav {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  column-gap: clamp(16px, 2vw, 28px);
-}
-
-.nav a,
 .sources a {
   display: flex;
   gap: 6px;
@@ -140,12 +137,10 @@
     gap: 16px;
   }
 
-  .nav {
-    grid-template-columns: auto auto;
-    column-gap: 24px;
+  .site {
+    padding-bottom: 128px;
   }
 
-  .nav a,
   .sources a {
     min-height: 40px;
   }
