@@ -51,7 +51,7 @@ test("the public catalog omits dropped channels without removing their source re
 
 test("only the champion's verified archival opinions are shown, with exact source links", () => {
   assert.equal(archivePatch, "7.3g");
-  assert.deepEqual(opinionsForChampion("akali").map(({ author, time, publishedDate, sourceUrl }) =>
+  assert.deepEqual(opinionsForChampion("akali").filter(({ patchVersion }) => patchVersion === archivePatch).map(({ author, time, publishedDate, sourceUrl }) =>
     [author.id, time, publishedDate, sourceUrl]), [[
     "sosa", "30:40", "2026-12-03", "https://www.youtube.com/watch?v=cLrTjk9OHM0&t=1840s",
   ]]);
@@ -210,7 +210,7 @@ test("patch opinions match their guides and are never copied to later patches", 
     ["sylas", "0:38"], ["kaisa", "1:19"], ["reksai", "1:10"],
   ]);
   assert.ok(rebenggaShort.every(({ patchVersion }) => patchVersion === "7.3g"));
-  assert.deepEqual(opinionsForPatch("7.3i"), []);
+  assert.ok(opinionsForPatch("7.3i").every(({ patchVersion }) => patchVersion === "7.3i"));
 });
 
 test("Rebengga’s full 7.3g overview adds five nonduplicate, dated opinions", () => {
@@ -367,7 +367,7 @@ test("creator badges include only versions with verified entries, newest first a
   assert.deepEqual(badges.get("kp4"), ["7.3g"]);
   assert.deepEqual(badges.get("kazur"), ["7.3h", "7.3g"]);
   assert.deepEqual(badges.get("personazh"), ["7.3h", "7.3g"]);
-  assert.deepEqual(badges.get("rebengga"), ["7.3h", "7.3g"]);
+  assert.deepEqual(badges.get("rebengga"), ["7.3i", "7.3h", "7.3g"]);
   assert.deepEqual(badges.get("pooh"), ["7.3g"]);
   assert.deepEqual(badges.get("infirst"), ["7.3g"]);
 });
@@ -705,7 +705,7 @@ test("Emerok's Fizz advice resolves to the existing international creator", () =
   assert.equal(entry.publishedAt, null);
   assert.equal(entry.time, "5:01");
   assert.match(entry.opinion, /прокачивать W до максимума/);
-  assert.equal(opinionsForChampion("fizz")[0].sourceUrl, entry.sourceUrl);
+  assert.equal(opinionsForChampion("fizz").filter(({ patchVersion }) => patchVersion === "7.3h")[0].sourceUrl, entry.sourceUrl);
   assert.deepEqual(opinionPatchesByAuthor().get(creator.id), ["7.3h"]);
 });
 
@@ -724,7 +724,7 @@ test("KDU's Rek’Sai opinion keeps the exact date-only metadata, attribution an
     "https://www.youtube.com/watch?v=cVmNX8O_fco&t=3428s",
     "Считает Рек’Сай на линии Барона сильной после недавнего усиления.",
   ]);
-  assert.equal(opinionsForChampion("reksai")[0].sourceUrl, entry.sourceUrl);
+  assert.equal(opinionsForChampion("reksai").filter(({ patchVersion }) => patchVersion === "7.3h")[0].sourceUrl, entry.sourceUrl);
   assert.deepEqual(opinionPatchesByAuthor().get(creator.id), ["7.3h"]);
   assert.equal(opinionsForPatch(archivePatch).some(({ sourceUrl }) =>
     sourceUrl === entry.sourceUrl), false);
@@ -743,7 +743,7 @@ test("Emerok’s dated Braum support opinion remains independent of his Fizz ent
   ], ["braum", creator.id, creator.channelUrl, "7.3h", "2026-12-14", null, "8:52"]);
   assert.match(entry.opinion, /рядом со стрелком.*автоатаки.*пассивке Браума/);
   assert.match(entry.opinion, /начнёт бой.*Алистара/);
-  assert.equal(opinionsForChampion("braum")[0].sourceUrl, sourceUrl);
+  assert.equal(opinionsForChampion("braum").filter(({ patchVersion }) => patchVersion === "7.3h")[0].sourceUrl, sourceUrl);
   assert.equal(opinionsForPatch(archivePatch).some(({ sourceUrl: url }) => url === sourceUrl), false);
 });
 
@@ -767,7 +767,7 @@ test("KDU’s December 15 replay adds four distinct role opinions under a single
       ["kdu", creator.channelUrl, "2026-12-15", null, time]);
     assert.equal(entry.sourceUrl, `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`);
     assert.match(entry.opinion, claim);
-    assert.equal(opinionsForChampion(slug)[0].sourceUrl, entry.sourceUrl);
+    assert.equal(opinionsForChampion(slug).filter(({ patchVersion }) => patchVersion === "7.3h")[0].sourceUrl, entry.sourceUrl);
   }
   assert.equal(opinionsForPatch(archivePatch).some(fromReplay), false);
 });
@@ -787,7 +787,7 @@ test("Emerok’s December 15 Kindred jungle replay is attributed once, with the 
     "https://www.youtube.com/watch?v=kkPxo6zF0UQ&t=162s",
     "В этом матче идёт за верхней меткой Киндред, когда видит вражеского лесника внизу: рассчитывает добраться до метки первым.",
   ]);
-  assert.equal(opinionsForChampion("kindred")[0].sourceUrl, entry.sourceUrl);
+  assert.equal(opinionsForChampion("kindred").filter(({ patchVersion }) => patchVersion === "7.3h")[0].sourceUrl, entry.sourceUrl);
   assert.equal(opinionsForPatch(archivePatch).some(fromReplay), false);
 });
 
@@ -806,7 +806,7 @@ test("KDU’s December 17 replay contributes two distinct champion opinions", ()
       ["kdu", "2026-12-17", null, time]);
     assert.equal(entry.sourceUrl, `https://www.youtube.com/watch?v=${id}&t=${seconds}s`);
     assert.match(entry.opinion, claim);
-    assert.equal(opinionsForChampion(slug)[0].sourceUrl, entry.sourceUrl);
+    assert.equal(opinionsForChampion(slug).filter(({ patchVersion }) => patchVersion === "7.3h")[0].sourceUrl, entry.sourceUrl);
   }
   assert.equal(opinionsForPatch(archivePatch).some(fromReplay), false);
 });
@@ -826,7 +826,7 @@ test("December 18 KDU and Rebengga originals stay separate and keep exact chapte
     assert.deepEqual([row.championSlug, row.author.id, row.publishedDate, row.publishedAt, row.time],
       [slug, author, "2026-12-18", null, time]);
     assert.match(row.opinion, claim);
-    assert.equal(opinionsForChampion(slug)[0].sourceUrl, url);
+    assert.equal(opinionsForChampion(slug).filter(({ patchVersion }) => patchVersion === "7.3h")[0].sourceUrl, url);
     assert.ok(!opinionsForPatch(archivePatch).some(item => item.sourceUrl === url));
   }
 });
@@ -838,4 +838,30 @@ test("Smolder has one situational 7.3h opinion with the verified source", () => 
     ["emerok", "7.3h", "2026-12-20", "12:52", "https://www.youtube.com/watch?v=Z_7VwZmLe9Q&t=772s"],
   ]);
   assert.match(rows[0].opinion, /ману.*спокойно разогнаться.*если бы нужно было раньше.*крит/iu);
+});
+
+test("7.3i creator opinions retain exact source dates, unique rows and champion placement", () => {
+  const rows = opinionsForPatch("7.3i");
+  assert.equal(rows.length, 55);
+  assert.equal(new Set(rows.map(({ championSlug }) => championSlug)).size, 46);
+  const expected = new Map([["i-a8kSk8CO8", ["rebengga", "2026-12-24", 43]], ["duNoFkjz7nI", ["rebengga", "2026-12-23", 8]], ["FGgAGJSrPIQ", ["godiksan", "2026-12-23", 4]]]);
+  const exact = new Set();
+  const counts = new Map();
+  for (const row of rows) {
+    const url = new URL(row.sourceUrl);
+    const id = url.searchParams.get("v");
+    const [author, date] = expected.get(id);
+    assert.equal(row.author.id, author);
+    assert.equal(row.publishedDate, date);
+    assert.match(url.searchParams.get("t"), /^\d+s$/);
+    const key = row.championSlug + ":" + row.sourceUrl;
+    assert.ok(!exact.has(key));
+    exact.add(key);
+    counts.set(id, (counts.get(id) || 0) + 1);
+    assert.ok(opinionsForChampion(row.championSlug).some(item => item.patchVersion === "7.3i" && item.sourceUrl === row.sourceUrl));
+    assert.ok(!opinionsForPatch("7.3h").some(item => item.sourceUrl === row.sourceUrl));
+  }
+  for (const [id, [, , count]] of expected) assert.equal(counts.get(id), count);
+  assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3i"),
+    { version: "7.3i", authors: 2, videos: 3, champions: 46, opinions: 55 });
 });
