@@ -123,7 +123,7 @@ jobs:
             temp=$(mktemp -d /tmp/connection-upgrade.XXXXXXXX)
             trap 'rm -f "$temp/old.py" "$temp/new.py" "$temp/upgrade.py"; rmdir "$temp"' EXIT
             chmod 700 "$temp"
-            git -C "$repo" show "289421b2a9e0c2749f8cf7a65cbd5134bb955981:ops/connection-probe/server.py" > "$temp/old.py"
+            git -C "$repo" show "50e9eb381b0395f39868a77ffb009a4ba8deb28a:ops/connection-probe/server.py" > "$temp/old.py"
             git -C "$repo" show "$EXACT_SHA:ops/connection-probe/server.py" > "$temp/new.py"
             git -C "$repo" show "$EXACT_SHA:ops/connection-probe/upgrade.py" > "$temp/upgrade.py"
             python3 -I -B "$temp/upgrade.py" "$temp/old.py" "$temp/new.py"

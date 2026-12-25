@@ -16,6 +16,13 @@ class Protocol(unittest.TestCase):
             sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
         r=server.udp_reverse_trace('127.0.0.1',port,2)
         self.assertEqual(r['status'],'ok');self.assertTrue(r['reached']);self.assertIn('127.0.0.1',r['hops'][0]['ips'])
+    def test_tcp_reverse_unprivileged(self):
+        # Closed loopback port: synchronous refusal must never invent a hop.
+        with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as sock:
+            sock.bind(('127.0.0.1',0))
+        r=server.tcp_reverse_trace('127.0.0.1')
+        self.assertIn(r['status'],('ok','no_reply'));self.assertTrue(all(h['ttl']>=1 for h in r['hops']))
+        self.assertTrue(all(ip=='127.0.0.1' for h in r['hops'] for ip in h['ips']))
     def test_http(self):
         h=server.Bounded(("127.0.0.1",0),self.p);thread=threading.Thread(target=h.serve_forever,daemon=True);thread.start()
         try:
