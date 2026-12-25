@@ -5,6 +5,12 @@ on:
       - 'ops/connection-probe/**'
       - '.github/workflows/connection-probe.yml'
   workflow_dispatch:
+    inputs:
+      action:
+        description: 'Install or read-only UDP audit'
+        type: choice
+        options: [deploy, audit]
+        default: deploy
 permissions:
   contents: read
 concurrency:
@@ -21,7 +27,7 @@ jobs:
           python3 -B test_probe.py
           python3 -B -c "import install; assert len(install.target_offset('server { listen 443 ssl; server_name wildriftallstats.ru; location / { return 200; } }'))==1; assert install.target_offset('server { listen 80; server_name wildriftallstats.ru; }')==[]"
   deploy:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.action == 'deploy'
     needs: test
     runs-on: ubuntu-latest
     steps:
@@ -47,3 +53,50 @@ jobs:
             git -C "$repo" show "$EXACT_SHA:ops/connection-probe/server.py" > "$temp/server.py"
             git -C "$repo" show "$EXACT_SHA:ops/connection-probe/install.py" > "$temp/install.py"
             python3 -I -B "$temp/install.py" "$temp/server.py"
+  audit:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.action == 'audit'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read-only UDP listener and firewall audit
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
+        env:
+          WAN_DIAG_KEY: ${{ secrets.WAN_DIAG_KEY }}
+        with:
+          host: ${{ secrets.TIMEWEB_HOST }}
+          username: ${{ secrets.TIMEWEB_USER }}
+          password: ${{ secrets.TIMEWEB_PASSWORD }}
+          envs: WAN_DIAG_KEY
+          script: |
+            set -eu
+            systemctl is-active connection-probe.service
+            ss -lun 'sport = :18768'
+            python3 -I -B - <<'PY'
+            import hashlib,hmac,http.client,json,os,secrets,socket,struct,subprocess,time,shutil
+            key=bytes.fromhex(os.environ["WAN_DIAG_KEY"])
+            nonce=secrets.token_bytes(16)
+            msg=b"CD1"+nonce+struct.pack("!QH",int(time.time()),0)
+            with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as s:
+                s.settimeout(2)
+                s.sendto(msg+hmac.new(key,msg,hashlib.sha256).digest(),("127.0.0.1",18768))
+                data,_=s.recvfrom(128)
+                assert len(data)==61 and data[:3]==b"CD2" and hmac.compare_digest(data[-32:],hmac.new(key,data[:-32],hashlib.sha256).digest())
+            c=http.client.HTTPConnection("127.0.0.1",18767,timeout=3)
+            c.request("GET","/__connection_probe/summary?nonce="+nonce.hex(),headers={"Authorization":"Bearer "+key.hex()})
+            r=c.getresponse();body=json.loads(r.read());assert r.status==200 and body["received"]==1 and body["sent"]==1
+            print("LOCAL_UDP_PASS")
+            c.close()
+            if shutil.which("ufw"):
+                q=subprocess.run(["ufw","status","verbose"],capture_output=True,text=True)
+                print("UFW", [line.strip() for line in q.stdout.splitlines() if line.startswith(("Status:","Default:")) or "18768" in line])
+            if shutil.which("nft"):
+                q=subprocess.run(["nft","-j","list","ruleset"],capture_output=True,text=True)
+                if q.returncode==0:
+                    rows=json.loads(q.stdout).get("nftables",[])
+                    print("INPUT_POLICIES",[{k:c.get(k) for k in ("family","table","name","policy")} for x in rows if (c:=x.get("chain")) and c.get("hook")=="input"])
+                    print("RULES_REFERENCING_18768",sum(1 for x in rows if "rule" in x and "18768" in json.dumps(x["rule"])))
+            if shutil.which("iptables"):
+                q=subprocess.run(["iptables","-S","INPUT"],capture_output=True,text=True)
+                print("IPTABLES_INPUT_POLICY", [line for line in q.stdout.splitlines() if line.startswith("-P INPUT")])
+                print("IPTABLES_INPUT_PORT_RULES",sum(1 for l in q.stdout.splitlines() if "18768" in l))
+            PY
