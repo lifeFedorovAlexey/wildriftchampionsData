@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { countUnverifiedCaptureSlots } from "./capture-icon-counts";
 import { resolveRankedGuideEntity } from "./ranked-guide-icons";
 
 import styles from "./capture-archive.module.css";
@@ -146,7 +147,7 @@ function CaptureIconLine({
     })
     .filter((icon): icon is { key: string; label: string; imageUrl: string } => Boolean(icon.imageUrl));
 
-  const unknownCount = Math.max(0, total - visibleIcons.length);
+  const unknownCount = countUnverifiedCaptureSlots(total, icons, kind);
   if (!visibleIcons.length && !unknownCount) return null;
   const label = kind === "item" ? "Предметы" : kind === "rune" ? "Руны" : "Заклинания";
   return (
