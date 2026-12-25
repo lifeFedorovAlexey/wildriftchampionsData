@@ -109,8 +109,9 @@ def check_http(token,public):
         headers={"Authorization":"Bearer "+token} if token else {}
         c.request("GET","/__connection_probe/status",headers=headers);r=c.getresponse();data=r.read(4096)
         if token:
-            if r.status!=200 or json.loads(data).get("protocol")!=1:raise RuntimeError("authenticated request failed")
-        elif r.status!=401:raise RuntimeError("missing auth acceptance")
+            if r.status!=200:raise RuntimeError("authenticated "+("public" if public else "loopback")+" HTTP "+str(r.status))
+            if json.loads(data).get("protocol")!=1:raise RuntimeError("unexpected protocol version")
+        elif r.status!=401:raise RuntimeError("unauthenticated "+("public" if public else "loopback")+" HTTP "+str(r.status))
     finally:c.close()
 def main():
     if os.getuid()!=0:raise RuntimeError("root only")
@@ -138,7 +139,17 @@ def main():
         if conf.read_bytes()!=original:raise RuntimeError("nginx changed concurrently")
         atomic(conf,(text[:offset]+"\n    "+MARK+"\n"+text[offset:]).encode(),mode);changed=True
         run("nginx","-t");run("systemctl","reload","nginx")
-        check_http(token,True);check_http(None,True)
+        deadline=time.monotonic()+15
+        while True:
+            try:
+                check_http(token,True);check_http(None,True);break
+            except (OSError,RuntimeError) as e:
+                # nginx reload is asynchronous: old worker may briefly return 404.
+                # Only readiness errors are retried, never an authentication failure.
+                msg=str(e)
+                print("Public readiness:",msg if isinstance(e,RuntimeError) else type(e).__name__,flush=True)
+                if ("HTTP 401" in msg or "HTTP 403" in msg or time.monotonic()>=deadline):raise
+                time.sleep(.3)
         run("systemctl","enable","connection-probe.service")
         print("PASS: authenticated HTTPS, unauthorized 401, UDP socket bound; application not restarted")
     except BaseException:
