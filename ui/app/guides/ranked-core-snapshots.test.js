@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { countUnverifiedCaptureSlots } from "./capture-icon-counts.js";
 
 test("ranked core snapshots keep source dates and verified role trios", () => {
   const snapshots = readFileSync(new URL("./ranked-core-snapshots.ts", import.meta.url), "utf8");
@@ -1404,4 +1405,39 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
   assert.match(guide, /<GuideAssetImage\s+scope="GuideClient\.rankedCoreItem"\s+src=\{item\.imageUrl\}/);
   assert.match(guide, /<GuideAssetImage\s+scope="GuideClient\.rankedRune"\s+src=\{rune\.imageUrl\}/);
   assert.match(guide, /ensureLocalAssetSrc\(scope, src\)/);
+});
+
+test("capture guide maps all verified Gwen item and rune ids and counts only missing mappings", async () => {
+  const icons = JSON.parse(readFileSync(new URL("./ranked-guide-icons.json", import.meta.url), "utf8"));
+  const { stripTypeScriptTypes } = await import("node:module");
+  const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
+  const slugSource = read("./ranked-core-snapshots.ts").split("\n")
+    .find((line) => line.startsWith("export const rankedEvidenceSlug = ")).replace("export ", "");
+  const src = read("./ranked-guide-icons.ts").replace(/^import .*;\n/gm, "");
+  const js = stripTypeScriptTypes(slugSource + "\nconst verifiedIcons = " + JSON.stringify(icons) + ";\n" + src);
+  const { resolveRankedGuideEntity: resolve } = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
+
+  for (const id of [
+    "amaranths-twinguard", "dusk-and-dawn", "gluttonous-greaves", "nashors-tooth",
+    "rabadons-deathcap", "void-staff", "boots-of-mana", "riftmaker",
+  ]) assert.ok(resolve("items", id).imageUrl, `missing Gwen item icon: ${id}`);
+  for (const id of [
+    "battle-zeal", "bone-plating", "legend-bloodline", "cut-down", "conqueror", "second-wind",
+  ]) assert.ok(resolve("runes", id).imageUrl, `missing Gwen rune icon: ${id}`);
+
+  assert.equal(countUnverifiedCaptureSlots(6, [
+    ...["a", "b", "c", "d", "e", "f"].map((id, slot) => ({ kind: "item", id, slot })),
+  ], "item"), 0);
+  assert.equal(countUnverifiedCaptureSlots(5, [
+    ...["a", "b", "c", "d", "e"].map((id, slot) => ({ kind: "rune", id, slot })),
+  ], "rune"), 0);
+  assert.equal(countUnverifiedCaptureSlots(2, [
+    { kind: "summonerspell", id: "flash", label: "flash" },
+    { kind: "summonerspell", id: "flash", label: "flash" },
+    { kind: "summonerspell", id: "ignite", label: "ignite" },
+  ], "summonerspell"), 0);
+  assert.equal(countUnverifiedCaptureSlots(6, [
+    { kind: "item", id: "a" }, { kind: "item", id: "b" }, { kind: "item", id: "c" },
+    { kind: "item", id: "d" }, { kind: "item", id: "e" },
+  ], "item"), 1);
 });
