@@ -1,0 +1,49 @@
+name: Connection probe
+on:
+  pull_request:
+    paths:
+      - 'ops/connection-probe/**'
+      - '.github/workflows/connection-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: connection-probe
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Test isolated protocol and nginx selector
+        run: |
+          cd ops/connection-probe
+          python3 -B test_probe.py
+          python3 -B -c "import install; assert len(install.target_offset('server { listen 443 ssl; server_name wildriftallstats.ru; location / { return 200; } }'))==1; assert install.target_offset('server { listen 80; server_name wildriftallstats.ru; }')==[]"
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy isolated probe on existing Timeweb
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
+        env:
+          WAN_DIAG_KEY: ${{ secrets.WAN_DIAG_KEY }}
+          EXACT_SHA: ${{ github.sha }}
+        with:
+          host: ${{ secrets.TIMEWEB_HOST }}
+          username: ${{ secrets.TIMEWEB_USER }}
+          password: ${{ secrets.TIMEWEB_PASSWORD }}
+          envs: WAN_DIAG_KEY,EXACT_SHA
+          script: |
+            set -eu
+            repo=/var/www/wildriftchampionsData/ui/repo
+            test -d "$repo/.git"
+            git -C "$repo" fetch origin main
+            git -C "$repo" merge-base --is-ancestor "$EXACT_SHA" origin/main
+            temp=$(mktemp -d /tmp/connection-probe.XXXXXXXX)
+            trap 'rm -f "$temp/server.py" "$temp/install.py"; rmdir "$temp"' EXIT
+            chmod 700 "$temp"
+            git -C "$repo" show "$EXACT_SHA:ops/connection-probe/server.py" > "$temp/server.py"
+            git -C "$repo" show "$EXACT_SHA:ops/connection-probe/install.py" > "$temp/install.py"
+            python3 -I -B "$temp/install.py" "$temp/server.py"
