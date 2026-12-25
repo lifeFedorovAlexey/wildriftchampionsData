@@ -1385,6 +1385,7 @@ test("ranked guide icons recover from sparse or aliased dictionaries without gue
     ["items", "Zeke's Convergence", "item-zekes-convergence"],
     ["items", "Stormrazor", "item-stormrazor"],
     ["runes", "Nimbus Cloak", "rune-nimbus-cloak"],
+    ["runes", "Coup de Grace", "rune-coup-de-grace"],
     ["items", "Statikk Shiv", "item-statikk-shiv"],
     ["runes", "Triumph", "rune-triumph"],
     ["items", "Malignance", "item-malignance"],
