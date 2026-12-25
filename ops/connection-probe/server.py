@@ -43,6 +43,41 @@ def udp_reverse_trace(ip,port=443,max_hops=20):
                          "loss":round(100*(3-min(3,len(rtts)))/3,1) if ips else None})
             if reached:break
     return {"status":"ok" if any(x["ips"] for x in hops) else "no_reply","hops":hops,"reached":reached,"method":"UDP/443 (Linux error queue)"}
+def tcp_reverse_trace(ip):
+    # Unprivileged TCP SYN/connect using Linux IP_RECVERR and extended ICMP errors.
+    hops=[];reached=False
+    for ttl in range(1,21):
+        ips=[];rtts=[]
+        for seq in range(3):
+            with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as sock:
+                sock.setsockopt(socket.IPPROTO_IP,11,1)
+                sock.setsockopt(socket.IPPROTO_IP,socket.IP_TTL,ttl)
+                sock.setblocking(False);start=time.monotonic()
+                rc=sock.connect_ex((ip,443))
+                poll=select.poll();poll.register(sock,select.POLLERR|select.POLLOUT|select.POLLHUP)
+                events=poll.poll(450) if rc else [(sock.fileno(),select.POLLOUT)]
+                addr=None
+                if events:
+                    try:
+                        _,anc,_,_=sock.recvmsg(256,256,socket.MSG_ERRQUEUE|socket.MSG_DONTWAIT)
+                        for level,typ,buf in anc:
+                            if level==socket.IPPROTO_IP and typ==11 and len(buf)>=24:
+                                _,origin,itype,icode,_,_,_=struct.unpack_from("=I4BII",buf)
+                                if origin==2 and itype in (3,11) and struct.unpack_from("=H",buf,16)[0]==socket.AF_INET:
+                                    x=socket.inet_ntoa(buf[20:24])
+                                    if x!="0.0.0.0":addr=x;break
+                    except OSError:pass
+                    if addr is None:
+                        try:
+                            if sock.getsockopt(socket.SOL_SOCKET,socket.SO_ERROR)==0 and sock.getpeername()[0]==ip:
+                                addr=ip;reached=True
+                        except OSError:pass
+                if addr:
+                    if addr not in ips:ips.append(addr)
+                    rtts.append(round((time.monotonic()-start)*1000,2))
+        hops.append({"ttl":ttl,"ips":ips,"rtt":round(statistics.mean(rtts),2) if rtts else None,"loss":round(100*(3-len(rtts))/3,1) if ips else None})
+        if reached:break
+    return {"status":"ok" if any(x["ips"] for x in hops) else "no_reply","hops":hops,"reached":reached,"method":"TCP/443 (Linux error queue)"}
 class Probe:
     def __init__(self,key):
         assert len(key)==32
@@ -88,7 +123,14 @@ class Probe:
         def worker():
             r={"status":"unavailable"}
             try:
-                r=udp_reverse_trace(ip);r["target"]=ip
+                u=udp_reverse_trace(ip);r=u
+                if not u.get("reached"):
+                    try:
+                        t=tcp_reverse_trace(ip)
+                        rank=lambda x:(bool(x.get("reached")),sum(bool(h.get("ips")) for h in x.get("hops",[])))
+                        selected=max((u,t),key=rank);r={**selected,"alternatives":{"udp":u,"tcp":t}}
+                    except OSError:pass
+                r["target"]=ip
             except (OSError,ValueError,struct.error) as ex:r={"status":"unavailable","reason":type(ex).__name__}
             with self.lock:self.reverse[ip]={"time":time.monotonic(),"data":r}
         threading.Thread(target=worker,daemon=True).start()
