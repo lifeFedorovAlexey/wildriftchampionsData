@@ -364,7 +364,7 @@ test("patch statistics count a source video only once across its opinions", () =
 test("creator badges include only versions with verified entries, newest first and without duplicates", () => {
   const badges = opinionPatchesByAuthor();
   assert.deepEqual(badges.get("inq"), ["7.3h", "7.3g"]);
-  assert.deepEqual(badges.get("kp4"), ["7.3g"]);
+  assert.deepEqual(badges.get("kp4"), ["7.3i", "7.3g"]);
   assert.deepEqual(badges.get("kazur"), ["7.3h", "7.3g"]);
   assert.deepEqual(badges.get("personazh"), ["7.3h", "7.3g"]);
   assert.deepEqual(badges.get("rebengga"), ["7.3i", "7.3h", "7.3g"]);
