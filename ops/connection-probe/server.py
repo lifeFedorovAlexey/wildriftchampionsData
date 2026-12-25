@@ -1,12 +1,48 @@
 #!/usr/bin/env python3
 """Authenticated bounded diagnostic endpoint; no user files or request logs."""
-import argparse, hashlib, hmac, http.server, ipaddress, json, os, pathlib, re, socket, statistics, struct, subprocess, threading, time, urllib.parse
+import argparse, hashlib, hmac, http.server, ipaddress, json, os, pathlib, re, secrets, select, socket, statistics, struct, subprocess, threading, time, urllib.parse
 PREFIX="/__connection_probe/"
 PORT=18768
 LIMIT=25_000_000
 NONCE_TTL=300
 SIZES={5_000_000,25_000_000}
 def sign(key,b):return hmac.new(key,b,hashlib.sha256).digest()
+def udp_reverse_trace(ip,port=443,max_hops=20):
+    """Linux UDP error queue, no root/cap_net_raw or arbitrary destinations."""
+    hops=[];reached=False
+    with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as sock:
+        sock.setsockopt(socket.IPPROTO_IP,11,1) # IP_RECVERR
+        sock.connect((ip,port));sock.setblocking(False)
+        poll=select.poll();poll.register(sock,select.POLLERR)
+        for ttl in range(1,max_hops+1):
+            sock.setsockopt(socket.IPPROTO_IP,socket.IP_TTL,ttl)
+            ips=[];rtts=[]
+            for seq in range(3):
+                nonce=secrets.token_bytes(12);start=time.monotonic()
+                try:sock.send(nonce)
+                except OSError:continue
+                deadline=start+.4
+                while time.monotonic()<deadline:
+                    if not poll.poll(max(1,int((deadline-time.monotonic())*1000))):break
+                    try:data,anc,flags,_=sock.recvmsg(128,256,socket.MSG_ERRQUEUE|socket.MSG_DONTWAIT)
+                    except BlockingIOError:continue
+                    except OSError:break
+                    if data[:len(nonce)]!=nonce:continue
+                    for level,typ,b in anc:
+                        if level!=socket.IPPROTO_IP or typ!=11 or len(b)<24:continue
+                        errno,origin,icmp_type,icmp_code,_,_,_=struct.unpack_from("=I4BII",b)
+                        if origin!=2 or icmp_type not in (3,11):continue
+                        if struct.unpack_from("=H",b,16)[0]!=socket.AF_INET:continue
+                        address=socket.inet_ntoa(b[20:24])
+                        if address=="0.0.0.0":continue
+                        if address not in ips:ips.append(address)
+                        rtts.append(round((time.monotonic()-start)*1000,2))
+                        if address==ip:reached=True
+                    break
+            hops.append({"ttl":ttl,"ips":ips,"rtt":round(statistics.mean(rtts),2) if rtts else None,
+                         "loss":round(100*(3-min(3,len(rtts)))/3,1) if ips else None})
+            if reached:break
+    return {"status":"ok" if any(x["ips"] for x in hops) else "no_reply","hops":hops,"reached":reached,"method":"UDP/443 (Linux error queue)"}
 class Probe:
     def __init__(self,key):
         assert len(key)==32
@@ -52,17 +88,8 @@ class Probe:
         def worker():
             r={"status":"unavailable"}
             try:
-                p=subprocess.run(["traceroute","-4","-n","-q","3","-w","1","-m","24","-U","-p","443",ip],capture_output=True,text=True,timeout=20,env={**os.environ,"LC_ALL":"C"})
-                hops=[]
-                for ln in p.stdout.splitlines():
-                    m=re.match(r"^\s*(\d+)\s+(.*)",ln)
-                    if not m:continue
-                    ips=list(dict.fromkeys(re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b",m[2])))
-                    times=[float(t) for t in re.findall(r"([\d.]+)\s*ms",m[2])]
-                    hops.append({"ttl":int(m[1]),"ips":ips,"rtt":round(statistics.mean(times),2) if times else None,
-                                 "loss":round(100*(3-min(3,len(times)))/3,1) if ips else None})
-                if hops:r={"status":"ok","hops":hops,"reached":any(ip in h["ips"] for h in hops),"method":"UDP/443"}
-            except (OSError,subprocess.TimeoutExpired):pass
+                r=udp_reverse_trace(ip);r["target"]=ip
+            except (OSError,ValueError,struct.error) as ex:r={"status":"unavailable","reason":type(ex).__name__}
             with self.lock:self.reverse[ip]={"time":time.monotonic(),"data":r}
         threading.Thread(target=worker,daemon=True).start()
         return {"status":"pending"}

@@ -9,7 +9,7 @@ on:
       action:
         description: 'Install or read-only UDP audit'
         type: choice
-        options: [deploy, audit]
+        options: [deploy, audit, upgrade, allow_udp]
         default: deploy
 permissions:
   contents: read
@@ -99,4 +99,62 @@ jobs:
                 q=subprocess.run(["iptables","-S","INPUT"],capture_output=True,text=True)
                 print("IPTABLES_INPUT_POLICY", [line for line in q.stdout.splitlines() if line.startswith("-P INPUT")])
                 print("IPTABLES_INPUT_PORT_RULES",sum(1 for l in q.stdout.splitlines() if "18768" in l))
+            PY
+  upgrade:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.action == 'upgrade'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Upgrade existing isolated probe only
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
+        env:
+          WAN_DIAG_KEY: ${{ secrets.WAN_DIAG_KEY }}
+          EXACT_SHA: ${{ github.sha }}
+        with:
+          host: ${{ secrets.TIMEWEB_HOST }}
+          username: ${{ secrets.TIMEWEB_USER }}
+          password: ${{ secrets.TIMEWEB_PASSWORD }}
+          envs: WAN_DIAG_KEY,EXACT_SHA
+          script: |
+            set -eu
+            repo=/var/www/wildriftchampionsData/ui/repo
+            git -C "$repo" fetch origin main
+            git -C "$repo" merge-base --is-ancestor "$EXACT_SHA" origin/main
+            temp=$(mktemp -d /tmp/connection-upgrade.XXXXXXXX)
+            trap 'rm -f "$temp/old.py" "$temp/new.py" "$temp/upgrade.py"; rmdir "$temp"' EXIT
+            chmod 700 "$temp"
+            git -C "$repo" show "289421b2a9e0c2749f8cf7a65cbd5134bb955981:ops/connection-probe/server.py" > "$temp/old.py"
+            git -C "$repo" show "$EXACT_SHA:ops/connection-probe/server.py" > "$temp/new.py"
+            git -C "$repo" show "$EXACT_SHA:ops/connection-probe/upgrade.py" > "$temp/upgrade.py"
+            python3 -I -B "$temp/upgrade.py" "$temp/old.py" "$temp/new.py"
+  allow_udp:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.action == 'allow_udp'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Allow exactly the approved public IPv4 on UDP 18768
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
+        env:
+          WAN_DIAG_IPV4: ${{ secrets.WAN_DIAG_IPV4 }}
+        with:
+          host: ${{ secrets.TIMEWEB_HOST }}
+          username: ${{ secrets.TIMEWEB_USER }}
+          password: ${{ secrets.TIMEWEB_PASSWORD }}
+          envs: WAN_DIAG_IPV4
+          script: |
+            set -eu
+            python3 -I -B - <<'PY'
+            import ipaddress,os,subprocess
+            ip=ipaddress.IPv4Address(os.environ["WAN_DIAG_IPV4"])
+            assert ip.is_global and not ip.is_multicast
+            def run(*a):
+                r=subprocess.run(a,capture_output=True,text=True,timeout=20,check=True);return r.stdout
+            before=run("ufw","status","verbose")
+            assert "Status: active" in before and "deny (incoming)" in before
+            # Only a single exact IPv4 host, fixed port/protocol; never change defaults.
+            run("ufw","allow","proto","udp","from",str(ip)+"/32","to","any","port","18768","comment","connection-probe-apartment")
+            after=run("ufw","status","verbose")
+            assert "deny (incoming)" in after
+            assert any("18768/udp" in line and str(ip) in line and "ALLOW" in line for line in after.splitlines()),"restricted rule not present"
+            print("RESTRICTED_UDP_RULE_PASS")
             PY

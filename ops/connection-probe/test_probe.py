@@ -1,4 +1,4 @@
-import hashlib,hmac,http.client,importlib.util,json,pathlib,struct,threading,time,unittest
+import hashlib,hmac,http.client,importlib.util,json,pathlib,socket,struct,threading,time,unittest
 import server
 class Protocol(unittest.TestCase):
     def setUp(self):
@@ -11,6 +11,11 @@ class Protocol(unittest.TestCase):
         self.p.mark_sent(r[0],r[1]);self.assertEqual(self.p.summary(nonce.hex()),{"status":"ok","received":1,"sent":1})
         self.assertIsNone(self.p.packet(pkt))
         self.assertIsNone(self.p.packet(pkt,now=time.time()+60))
+    def test_reverse_unprivileged(self):
+        with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as sock:
+            sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
+        r=server.udp_reverse_trace('127.0.0.1',port,2)
+        self.assertEqual(r['status'],'ok');self.assertTrue(r['reached']);self.assertIn('127.0.0.1',r['hops'][0]['ips'])
     def test_http(self):
         h=server.Bounded(("127.0.0.1",0),self.p);thread=threading.Thread(target=h.serve_forever,daemon=True);thread.start()
         try:
