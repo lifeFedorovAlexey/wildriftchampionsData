@@ -364,7 +364,7 @@ test("patch statistics count a source video only once across its opinions", () =
 test("creator badges include only versions with verified entries, newest first and without duplicates", () => {
   const badges = opinionPatchesByAuthor();
   assert.deepEqual(badges.get("inq"), ["7.3h", "7.3g"]);
-  assert.deepEqual(badges.get("kp4"), ["7.3g"]);
+  assert.deepEqual(badges.get("kp4"), ["7.3i", "7.3g"]);
   assert.deepEqual(badges.get("kazur"), ["7.3h", "7.3g"]);
   assert.deepEqual(badges.get("personazh"), ["7.3h", "7.3g"]);
   assert.deepEqual(badges.get("rebengga"), ["7.3i", "7.3h", "7.3g"]);
@@ -842,9 +842,9 @@ test("Smolder has one situational 7.3h opinion with the verified source", () => 
 
 test("7.3i creator opinions retain exact source dates, unique rows and champion placement", () => {
   const rows = opinionsForPatch("7.3i");
-  assert.equal(rows.length, 55);
+  assert.equal(rows.length, 63);
   assert.equal(new Set(rows.map(({ championSlug }) => championSlug)).size, 46);
-  const expected = new Map([["i-a8kSk8CO8", ["rebengga", "2026-12-24", 43]], ["duNoFkjz7nI", ["rebengga", "2026-12-23", 8]], ["FGgAGJSrPIQ", ["godiksan", "2026-12-23", 4]]]);
+  const expected = new Map([["i-a8kSk8CO8", ["rebengga", "2026-12-24", 43]], ["duNoFkjz7nI", ["rebengga", "2026-12-23", 8]], ["FGgAGJSrPIQ", ["godiksan", "2026-12-23", 4]], ["ggp4AXHpcsg", ["kp4", "2026-12-23", 8]]]);
   const exact = new Set();
   const counts = new Map();
   for (const row of rows) {
@@ -863,5 +863,5 @@ test("7.3i creator opinions retain exact source dates, unique rows and champion 
   }
   for (const [id, [, , count]] of expected) assert.equal(counts.get(id), count);
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3i"),
-    { version: "7.3i", authors: 2, videos: 3, champions: 46, opinions: 55 });
+    { version: "7.3i", authors: 3, videos: 4, champions: 46, opinions: 63 });
 });
