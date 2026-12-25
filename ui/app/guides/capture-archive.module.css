@@ -1,0 +1,180 @@
+.section,
+.directory {
+  display: grid;
+  gap: 8px;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: clamp(18px, 2.2vw, 20px);
+  font-weight: 800;
+}
+
+.roleList,
+.groups,
+.buildList,
+.championList {
+  display: grid;
+  gap: 0;
+}
+
+.buildList {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.roleCard {
+  min-width: 0;
+  border-bottom: 1px solid rgba(151, 168, 196, 0.18);
+}
+
+.championCard {
+  min-width: 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: rgba(10, 15, 27, 0.78);
+}
+
+.roleSummary,
+.championSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-height: 40px;
+  padding: 8px 2px;
+  color: var(--text-strong);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.championSummary > span {
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.groups {
+  padding: 2px 0 10px;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 12px;
+}
+
+.group {
+  min-width: 0;
+}
+
+.groupTitle {
+  margin: 0 0 6px;
+  color: var(--accent-blue);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.groupHint {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 12px;
+}
+
+.build {
+  min-width: 0;
+  padding: 8px 0 10px;
+  border-bottom: 1px solid rgba(151, 168, 196, 0.12);
+}
+
+.build:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.buildStats {
+  margin: 0 0 7px;
+  color: rgba(226, 232, 240, 0.82);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.iconRows {
+  display: grid;
+  gap: 6px;
+}
+
+.iconLine,
+.secondaryIcons {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.iconTile {
+  display: block;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border: 1px solid rgba(161, 174, 195, 0.42);
+  border-radius: 4px;
+  background: rgba(9, 15, 27, 0.9);
+}
+
+.runeTile {
+  border-radius: 50%;
+}
+
+.iconTile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.unknownSlot {
+  align-self: center;
+  color: var(--text-soft);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.secondaryIcons {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.championContent {
+  display: grid;
+  gap: 10px;
+  padding: 0 12px 12px;
+}
+
+.guideLink {
+  width: fit-content;
+  color: var(--accent-blue);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.guideLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .iconLine,
+  .secondaryIcons {
+    gap: 5px;
+  }
+
+  .iconTile {
+    width: 34px;
+    height: 34px;
+  }
+}

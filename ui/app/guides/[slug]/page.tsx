@@ -126,6 +126,16 @@ export async function generateMetadata({
     };
   }
 
+  if (guide.captureOnly) {
+    const championName = guide.champion.name;
+    return {
+      title: `Сборки ${championName} WR`,
+      description: `Сборки и статистика ${championName} по ролям в Wild Rift.`,
+      alternates: { canonical: `/guides/${slug}` },
+      robots: { index: false, follow: true },
+    };
+  }
+
   const championName = guide.champion.name;
   const championTitle = guide.champion.title || guide.official?.champion?.title || "";
   const roleText = buildGuideRoleText(guide);
@@ -200,11 +210,13 @@ export default async function GuidePage({
   const latestPatch = latestOfficialGuidePatch(patchNotes);
   const rankedContext = findGuideRankedContext(bulk, guide.champion.slug, sharedGuideNames.mapToRiotSlug);
   const guideWithOwnTiers = applyOwnTiers(guide, bulk);
-  const guideLeadParagraph = `Гайд на ${guideWithOwnTiers.champion.name}: сборки, руны, матчапы, заклинания и порядок прокачки в одном месте.`;
+  const guideLeadParagraph = guideWithOwnTiers.captureOnly
+    ? `Сборки и статистика ${guideWithOwnTiers.champion.name} по ролям.`
+    : `Гайд на ${guideWithOwnTiers.champion.name}: сборки, руны, матчапы, заклинания и порядок прокачки в одном месте.`;
 
   return (
     <PageWrapper
-      title={`Гайд: ${guideWithOwnTiers.champion.name}`}
+      title={guideWithOwnTiers.captureOnly ? `Сборки: ${guideWithOwnTiers.champion.name}` : `Гайд: ${guideWithOwnTiers.champion.name}`}
       paragraphs={[guideLeadParagraph]}
       topContent={
         <TopPillLink href="/guides">

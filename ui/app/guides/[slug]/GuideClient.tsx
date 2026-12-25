@@ -25,6 +25,7 @@ import { resolveGuideAbilityTooltip } from "../guide-ability-tooltip.js";
 import { rankedGearNotes } from "../ranked-patch-gear.js";
 import { containsRemovedRankedEntity, rankedGuideNotes } from "../ranked-patch-guide.js";
 import { GUIDE_LANES, guideEditionStatus, selectAvailableGuideOption, selectGuideRole, validGuideLevels } from "../guide-role-selection.js";
+import { GuideCaptureRoleRecords, type GuideCaptureRole } from "../GuideCaptureArchive";
 
 type EntityTooltip = {
   title?: string | null;
@@ -120,6 +121,8 @@ export type GuideData = {
     summonerSpells?: Record<string, GuideEntity>;
     abilities?: Record<string, GuideEntity>;
   };
+  captureArchive?: GuideCaptureRole[];
+  captureOnly?: boolean;
 };
 
 function withTooltip(
@@ -398,6 +401,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   const spellDict = guide.dictionaries?.summonerSpells;
   const abilities = guide.abilitiesRu ?? [];
   const heroVideoSrc = guide.official?.heroMedia?.localVideoPath || null;
+  const compactHeader = Boolean(guide.captureArchive?.length);
   const defaultLane =
     (toGuideLaneKey(
       defaultVariant?.lane ||
@@ -519,9 +523,9 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
   const archiveUnknown = !edition && unassignedBundles.some((bundle) => bundle.hasBuilds);
 
   return (
-    <div className={styles.page}>
-      <section className={styles.hero}>
-        {heroVideoSrc ? (
+    <div className={`${styles.page} ${compactHeader ? styles.pageCompact : ""}`}>
+      <section className={`${styles.hero} ${compactHeader ? styles.heroCompact : ""}`}>
+        {heroVideoSrc && !compactHeader ? (
           <div className={styles.heroBackdrop} aria-hidden="true">
             <video
               className={styles.heroBackdropVideo}
@@ -540,15 +544,16 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
 
         <div className={styles.heroContent}>
           <div className={styles.heroMain}>
-            {!heroVideoSrc && guide.champion.iconUrl ? (
+            {(!heroVideoSrc || compactHeader) && guide.champion.iconUrl ? (
               <ChampionAvatar
                 name={guide.champion.name}
                 src={guide.champion.iconUrl}
-                mobileSize={88}
-                desktopSize={88}
-                mobileRadius={22}
-                desktopRadius={22}
-                className={styles.heroIcon}
+                shape={compactHeader ? "circle" : "square"}
+                mobileSize={compactHeader ? 44 : 88}
+                desktopSize={compactHeader ? 50 : 88}
+                mobileRadius={compactHeader ? 22 : 22}
+                desktopRadius={compactHeader ? 25 : 22}
+                className={compactHeader ? styles.heroIconCompact : styles.heroIcon}
               />
             ) : null}
 
@@ -563,7 +568,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
 
           {options.length ? (
             <div className={styles.variantTabs}>
-              {laneTabs.map((item) => {
+              {laneTabs.filter((item) => !compactHeader || item.available).map((item) => {
                 const active = item.available && selectedLane === item.lane;
 
                 return (
@@ -608,7 +613,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
             </div>
           ) : null}
 
-          <div className={styles.heroMeta}>
+          {!compactHeader ? <div className={styles.heroMeta}>
             {displayedRoleLabel ? (
               <div className={styles.metaPill}>
                 <span className={styles.metaPillLabel}>Роль</span>
@@ -621,9 +626,9 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
                 <span className={styles.metaPillValue}>{guide.official.difficulty}</span>
               </div>
             ) : null}
-          </div>
+          </div> : null}
 
-          {heroSummary ? <p className={styles.heroBlurb}>{heroSummary}</p> : null}
+          {!compactHeader && heroSummary ? <p className={styles.heroBlurb}>{heroSummary}</p> : null}
         </div>
       </section>
 
@@ -799,6 +804,11 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
           </div>
         </details>
       ))}
+
+      <GuideCaptureRoleRecords
+        records={guide.captureArchive}
+        catalogs={{ items: itemDict, runes: runeDict, summonerSpells: spellDict }}
+      />
 
       {abilities.length ? (
         <section className={styles.panel}>

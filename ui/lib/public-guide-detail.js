@@ -8,5 +8,7 @@ export function publicGuideDetail(guide) {
     metadata: {},
     official,
     abilitiesRu,
+    ...(Array.isArray(guide.captureArchive) ? { captureArchive: guide.captureArchive } : {}),
+    ...(guide.captureOnly === true ? { captureOnly: true } : {}),
   };
 }
