@@ -9,7 +9,7 @@ on:
       action:
         description: 'Install or read-only UDP audit'
         type: choice
-        options: [deploy, audit, upgrade, allow_udp]
+        options: [deploy, audit, upgrade, allow_udp, install_udp_observer]
         default: deploy
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
         run: |
           cd ops/connection-probe
           python3 -B test_probe.py
+          python3 -B test_udp_audit.py
           python3 -B -c "import install; assert len(install.target_offset('server { listen 443 ssl; server_name wildriftallstats.ru; location / { return 200; } }'))==1; assert install.target_offset('server { listen 80; server_name wildriftallstats.ru; }')==[]"
   deploy:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.action == 'deploy'
@@ -158,3 +159,32 @@ jobs:
             assert any("18768/udp" in line and str(ip) in line and "ALLOW" in line for line in after.splitlines()),"restricted rule not present"
             print("RESTRICTED_UDP_RULE_PASS")
             PY
+
+  install_udp_observer:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.action == 'install_udp_observer'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install isolated passive UDP observer without changing firewall verdicts
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
+        env:
+          WAN_DIAG_IPV4: ${{ secrets.WAN_DIAG_IPV4 }}
+          WAN_DIAG_KEY: ${{ secrets.WAN_DIAG_KEY }}
+          EXACT_SHA: ${{ github.sha }}
+        with:
+          host: ${{ secrets.TIMEWEB_HOST }}
+          username: ${{ secrets.TIMEWEB_USER }}
+          password: ${{ secrets.TIMEWEB_PASSWORD }}
+          envs: WAN_DIAG_IPV4,WAN_DIAG_KEY,EXACT_SHA
+          script: |
+            set -eu
+            repo=/var/www/wildriftchampionsData/ui/repo
+            git -C "$repo" fetch origin main
+            git -C "$repo" merge-base --is-ancestor "$EXACT_SHA" origin/main
+            temp=$(mktemp -d /tmp/connection-observer.XXXXXXXX)
+            trap 'rm -f "$temp/old.py" "$temp/new.py" "$temp/udp_audit.py"; rmdir "$temp"' EXIT
+            chmod 700 "$temp"
+            git -C "$repo" cat-file blob 3cb4de32f1fb8adc47c189eadf1d65732111ed33 > "$temp/old.py"
+            git -C "$repo" show "$EXACT_SHA:ops/connection-probe/server.py" > "$temp/new.py"
+            git -C "$repo" show "$EXACT_SHA:ops/connection-probe/udp_audit.py" > "$temp/udp_audit.py"
+            python3 -I -B "$temp/udp_audit.py" install "$temp/old.py" "$temp/new.py"
