@@ -5,6 +5,7 @@ PREFIX="/__connection_probe/"
 PORT=18768
 LIMIT=25_000_000
 NONCE_TTL=300
+AUDIT_PATH=pathlib.Path('/run/connection-probe-audit/snapshot.json')
 SIZES={5_000_000,25_000_000}
 def sign(key,b):return hmac.new(key,b,hashlib.sha256).digest()
 def udp_reverse_trace(ip,port=443,max_hops=20):
@@ -83,6 +84,7 @@ class Probe:
         assert len(key)==32
         self.key=key;self.lock=threading.Lock();self.sessions={};self.reverse={};self.rates={}
         self.udp_window=0;self.udp_count=0
+        self.audit_epoch=time.time_ns();self.audit_in=0;self.audit_ok=0;self.audit_rejected=0;self.audit_out=0
     def authorized(self,value):
         return hmac.compare_digest(value or "","Bearer "+self.key.hex())
     def packet(self,p,now=None):
@@ -135,16 +137,37 @@ class Probe:
             with self.lock:self.reverse[ip]={"time":time.monotonic(),"data":r}
         threading.Thread(target=worker,daemon=True).start()
         return {"status":"pending"}
+    def audit(self):
+        with self.lock:
+            app={"epoch":self.audit_epoch,"received":self.audit_in,"accepted":self.audit_ok,"rejected":self.audit_rejected,"sent":self.audit_out}
+        try:
+            with AUDIT_PATH.open("rb") as stream:
+                data=stream.read(32769)
+            if len(data)>32768:raise ValueError("audit data too large")
+            firewall=json.loads(data)
+            if not isinstance(firewall,dict) or firewall.get("status")!="ok":raise ValueError("audit unavailable")
+        except (OSError,ValueError,TypeError):
+            firewall={"status":"unavailable"}
+        return {"app":app,"firewall":firewall}
     def serve_udp(self,addr,port):
         with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as s:
             s.bind((addr,port))
             while True:
                 p,peer=s.recvfrom(128)
                 r=self.packet(p)
+                external=not ipaddress.ip_address(peer[0]).is_loopback
+                if external:
+                    with self.lock:
+                        self.audit_in+=1
+                        if r:self.audit_ok+=1
+                        else:self.audit_rejected+=1
                 if r:
                     nonce,seq,reply=r
                     try:
-                        if s.sendto(reply,peer)==len(reply):self.mark_sent(nonce,seq)
+                        if s.sendto(reply,peer)==len(reply):
+                            self.mark_sent(nonce,seq)
+                            if external:
+                                with self.lock:self.audit_out+=1
                     except OSError:pass
 class Handler(http.server.BaseHTTPRequestHandler):
     protocol_version="HTTP/1.1"
@@ -172,7 +195,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if path==PREFIX+"summary" and method=="GET":
             nonce=q.get("nonce",[""])[0]
             if not re.fullmatch("[0-9a-f]{32}",nonce):self.reply(400,{"status":"invalid"});return
-            self.reply(200,self.probe.summary(nonce));return
+            result=self.probe.summary(nonce)
+            result["audit"]=self.probe.audit()
+            try:
+                source=ipaddress.IPv4Address(self.headers.get("X-Connection-Source",""))
+                if source.is_global:result["source_ipv4"]=str(source)
+            except ValueError:pass
+            self.reply(200,result);return
         if path==PREFIX+"reverse" and method=="GET":
             try:
                 ip=str(ipaddress.IPv4Address(self.headers.get("X-Connection-Source","")))
