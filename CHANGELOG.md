@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.4 - 2026-12-26
+
+- use the normalized champion slug for guide canonical and Open Graph URLs, including legacy aliases
+- add regression coverage for Dr. Mundo legacy slug normalization
+
 ## 1.2.2 - 2026-04-08
 
 - stabilized the guides domain around the normalized `guide_summaries` plus `guide_*` model and removed the dead `champion_guides` schema remnant

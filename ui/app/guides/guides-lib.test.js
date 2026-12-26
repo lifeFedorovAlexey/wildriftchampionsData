@@ -356,3 +356,14 @@ test("hydrateGuideIndexItems keeps local champion icons for guide placeholders t
   assert.deepEqual(items[0].laneKeys, ["adc"]);
   assert.equal(items[0].hasGuide, false);
 });
+
+test("fetchGuideFromApi canonicalizes the legacy Dr. Mundo slug", async () => {
+  const previousFetch = global.fetch;
+  global.fetch = async () => Response.json({ champion: { slug: "drmundo", name: "Dr. Mundo" }, variants: [] });
+  try {
+    const guide = await fetchGuideFromApi("drmundo");
+    assert.equal(guide.champion.slug, "dr-mundo");
+  } finally {
+    global.fetch = previousFetch;
+  }
+});

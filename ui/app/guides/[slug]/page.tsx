@@ -131,7 +131,7 @@ export async function generateMetadata({
     return {
       title: `Сборки ${championName} WR`,
       description: `Сборки и статистика ${championName} по ролям в Wild Rift.`,
-      alternates: { canonical: `/guides/${slug}` },
+      alternates: { canonical: `/guides/${guide.champion.slug}` },
       robots: { index: false, follow: true },
     };
   }
@@ -164,12 +164,12 @@ export async function generateMetadata({
       `руны ${championName} Wild Rift`,
     ],
     alternates: {
-      canonical: `/guides/${slug}`,
+      canonical: `/guides/${guide.champion.slug}`,
     },
     openGraph: {
       title: `Гайд на ${championName} WR`,
       description,
-      url: `/guides/${slug}`,
+      url: `/guides/${guide.champion.slug}`,
       type: "article",
       images: [{ url: image, width: 1200, height: 630 }],
       locale: "ru_RU",
