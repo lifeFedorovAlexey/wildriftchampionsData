@@ -26,7 +26,7 @@ function measure(element: HTMLElement, previous?: Surface): Surface {
   const edge = element.dataset.snow === "edge";
   const width = medal ? 27 : Math.max(1, rect.width - (edge ? 16 : rect.height * .62));
   const curve = medal ? 5 : edge ? 0 : 1.8;
-  const limit = medal ? 4 : edge ? 6 : 7;
+  const limit = medal ? 4 : edge ? 16 : 7;
   const count = Math.max(5, Math.ceil(width / 5));
   const left = rect.left + (rect.width - width) / 2;
   const top = rect.top + (medal ? (rect.height - 44) / 2 + 3 : .6);
@@ -38,13 +38,13 @@ function measure(element: HTMLElement, previous?: Surface): Surface {
     if (!i || i === count) return 0;
     const x = width * i / count;
     const wave = Math.cos(x / 11 + phase) * .19 + Math.sin(x / 4 + phase) * .14;
-    const cover = edge ? .49 + .39 * Math.sin(x / 39 + phase) + .25 * Math.cos(x / 23) : .81;
+    const cover = edge ? .65 + .28 * Math.sin(x / 39 + phase) + .17 * Math.cos(x / 23) : .81;
     return limit * Math.max(0, Math.min(1, cover + wave));
   });
   // Start with a light dusting and preserve cleared patches across layout changes.
   const depth = capacity.map((max, i) => previous
     ? Math.min(max, previous.depth[Math.round(i / count * (previous.depth.length - 1))])
-    : max * (.68 + .19 * Math.cos(phase + i * .7)));
+    : max * (edge ? .84 + .12 * Math.cos(phase + i * .7) : .68 + .19 * Math.cos(phase + i * .7)));
   return { left, top, width, curve, capacity, depth };
 }
 
@@ -83,7 +83,7 @@ function drawBank(ctx: CanvasRenderingContext2D, s: Surface) {
 }
 
 function flake(width: number, height: number): Particle {
-  const size = .65 + Math.random() ** 2 * 1.8;
+  const size = .75 + Math.random() ** 2 * 2.1;
   return {
     x: random(0, width), y: random(-8, height), vx: random(-9, 9),
     vy: random(20, 38) + size * 15, size, phase: random(0, 6.28), life: Infinity,
@@ -122,7 +122,7 @@ export function startSnowfall(canvas: HTMLCanvasElement) {
     canvas.width = pixels;
     canvas.height = Math.round(h * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    const count = Math.min(175, Math.ceil(width * height / 9500));
+    const count = Math.min(200, Math.ceil(width * height / 9000));
     flakes = flakes.filter(p => p.x < width && p.y < height).slice(0, count);
     while (flakes.length < count) flakes.push(flake(width, height));
     invalidate();
@@ -207,7 +207,7 @@ export function startSnowfall(canvas: HTMLCanvasElement) {
         flakes[i] = flake(width, -4);
         continue;
       }
-      ctx.globalAlpha = .15 + p.size * .24;
+      ctx.globalAlpha = .19 + p.size * .25;
       if (p.size > 2.26) {
         ctx.save();
         ctx.translate(p.x, p.y);
