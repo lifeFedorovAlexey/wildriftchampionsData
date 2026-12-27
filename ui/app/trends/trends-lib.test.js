@@ -98,3 +98,21 @@ test("buildTrendDays sorts, filters and appends trend series", () => {
   assert.equal(days[2].winTrend, 51);
   assert.equal(typeof days[0].date, "string");
 });
+
+
+test("week and month keep exact UTC calendar boundaries and labels", () => {
+  const asOf = new Date("2026-12-24T01:00:00Z");
+  const history = ["2026-11-23","2026-11-24","2026-12-17","2026-12-18","2026-12-23"]
+    .map(date => ({date,winRate:50,pickRate:5,banRate:1}));
+  assert.deepEqual(buildTrendDays(history,"week",asOf).map(x=>x.fullDate),["2026-12-18","2026-12-23"]);
+  assert.deepEqual(buildTrendDays(history,"month",asOf).map(x=>x.fullDate),["2026-11-24","2026-12-17","2026-12-18","2026-12-23"]);
+  assert.equal(buildTrendDays(history,"week",asOf)[0].date,"18.12");
+});
+
+test("stale April observation stays in All only, never fabricated into current week or month", () => {
+  const history = [{date:"2026-04-10",winRate:45.71,pickRate:12.45,banRate:39.7}];
+  const asOf = new Date("2026-12-24T01:00:00Z");
+  assert.equal(buildTrendDays(history,"week",asOf).length,0);
+  assert.equal(buildTrendDays(history,"month",asOf).length,0);
+  assert.equal(buildTrendDays(history,"all",asOf)[0].fullDate,"2026-04-10");
+});

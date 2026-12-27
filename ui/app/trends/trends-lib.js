@@ -77,7 +77,7 @@ export function resolveAvailableTrendFilters(availability, current) {
   return { rank: fallback.rank, lane: fallback.lane };
 }
 
-export function buildTrendDays(rawHistory, range) {
+export function buildTrendDays(rawHistory, range, asOf = new Date()) {
   const mapped = (rawHistory || [])
     .map((item) => {
       const date = new Date(item.date);
@@ -86,6 +86,7 @@ export function buildTrendDays(rawHistory, range) {
         date: date.toLocaleDateString("ru-RU", {
           day: "2-digit",
           month: "2-digit",
+          timeZone: "UTC",
         }),
         ts: date.getTime(),
         winRate: toNum(item.winRate),
@@ -95,8 +96,8 @@ export function buildTrendDays(rawHistory, range) {
     })
     .sort((left, right) => left.ts - right.ts);
 
-  const todayStart = new Date();
-  todayStart.setHours(0, 0, 0, 0);
+  const todayStart = new Date(asOf);
+  todayStart.setUTCHours(0, 0, 0, 0);
 
   const daysCount = range === "month" ? 31 : 7;
   const cutoff =

@@ -240,7 +240,10 @@ export default function Page() {
     }
 
     fetch(`${API_BASE}/api/champion-history?${params}`, { signal: controller.signal })
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) throw new Error("History request failed");
+        return response.json();
+      })
       .then((payload) => {
         if (controller.signal.aborted) return;
         if (Array.isArray(payload.availability)) {
@@ -259,7 +262,8 @@ export default function Page() {
             return;
           }
         }
-        const items = Array.isArray(payload.items) ? payload.items : [];
+        if (!Array.isArray(payload.items)) throw new Error("Invalid history response");
+        const items = payload.items;
         setRawHistory(items);
       })
       .catch((fetchError) => {
@@ -284,6 +288,10 @@ export default function Page() {
   }, [availabilityLoaded, filterAvailability, rankKey, selectedChampion]);
 
   const days = useMemo(() => buildTrendDays(rawHistory, range), [rawHistory, range]);
+  const lastObservedDate = useMemo(() => rawHistory.reduce<string | null>((latest, item) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date)) return latest;
+    return latest === null || item.date > latest ? item.date : latest;
+  }, null), [rawHistory]);
   const dateWindow = useMemo(() => {
     if (!days.length) return null;
 
@@ -363,8 +371,12 @@ export default function Page() {
         </div>
       ) : null}
 
-      {!loading && selectedChampion && !days.length ? (
-        <TextHint>Нет статистики в рамках линии, чемпиона или ранга.</TextHint>
+      {!loading && !error && selectedChampion && !days.length ? (
+        <TextHint>
+          {lastObservedDate
+            ? `Нет данных за выбранный период. Последний срез: ${lastObservedDate.split("-").reverse().join(".")}.`
+            : "Нет статистики для выбранных чемпиона, линии и ранга."}
+        </TextHint>
       ) : null}
 
       {!loading && selectedChampion && days.length > 0 && eventsError ? (
