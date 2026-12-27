@@ -51,6 +51,6 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "jscpd": "^5.4.4",
     "tailwindcss": "^4.3.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   }
 }
