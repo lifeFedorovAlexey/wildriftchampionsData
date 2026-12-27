@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { root, runtime, ports, origin, readConfig, initRuntime, childEnv, redact } from './dev/config.mjs';
 import { Processes, run, waitFor, portIsOpen, ensureTunnel, ensureStorageTunnel } from './dev/processes.mjs';
 import { migrate, seedFromOldLocal, databaseStatus } from './dev/database.mjs';
+import { refreshPublicStats } from './dev/refresh-public-stats.mjs';
 import { createDashboard, probe } from './dev/dashboard.mjs';
 import { setupStorage, storageStatus } from './dev/storage.mjs';
 
@@ -61,6 +62,8 @@ async function start() {
     processes.start('ui', process.execPath, ['--import', instrument, path.join(root, 'ui/node_modules/next/dist/bin/next'), 'dev', '--hostname', '127.0.0.1', '--port', String(ports.ui)], { cwd: path.join(root, 'ui'), env });
     await waitFor(async () => (await probe(`${origin('ui')}/api/auth/session`)).ok, 'Next.js', 120_000);
     state.ready = true;
+    // Refresh only missing dates from the public snapshot, never block UI startup.
+    void refreshPublicStats(config).catch(error => console.warn("[dev] Public stats refresh pending: " + redact(error.message, config)));
     console.log(`\n[dev] Site: ${origin('ui')}\n[dev] Dashboard / test login: ${origin('dashboard')}\n[dev] Stop: Ctrl+C or npm run dev:down\n`);
   } catch (error) { console.error(redact(error.message, config)); await shutdown(1); }
 }

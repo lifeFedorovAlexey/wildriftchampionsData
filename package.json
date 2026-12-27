@@ -9,6 +9,7 @@
     "dev:down": "node scripts/dev.mjs down",
     "dev:setup": "node scripts/dev.mjs setup",
     "dev:seed": "node scripts/dev.mjs seed",
+    "dev:refresh-stats": "node scripts/dev/refresh-public-stats.mjs",
     "dev:status": "node scripts/dev.mjs status",
     "dev:logs": "node scripts/dev.mjs logs",
     "dev:test": "node --test scripts/dev/*.test.mjs",
