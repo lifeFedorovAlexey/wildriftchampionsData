@@ -1,0 +1,55 @@
+{
+  "id": "cherkess",
+  "name": "Cherkess",
+  "game": "LoL PC",
+  "channels": ["https://x.com/Cherkesslol", "https://www.twitch.tv/cherkessadc/videos?filter=archives&sort=time", "https://www.twitch.tv/cherkessadc/clips"],
+  "checked": "2026-12-29",
+  "pendingVods": [
+    "2971486641", "2970681596", "2969590973", "2967985813", "2966886185",
+    "2966116982", "2966082060", "2964983939", "2964321567", "2963244839",
+    "2962128836", "2961260819", "2960697232", "2960335970", "2959614160",
+    "2959339763", "2958638075", "2957641929", "2917634295"
+  ],
+  "sources": [
+    {
+      "date": "2026-12-22", "post": "2135458241916080502", "lane": "top",
+      "version": "v1", "status": "historical",
+      "countersAgainst": {
+        "malphite": ["drmundo", "sylas", "chogath"],
+        "yone": ["jax", "renekton", "urgot"],
+        "aatrox": ["irelia", "malphite", "singed"],
+        "jax": ["garen", "singed", "poppy"],
+        "jayce": ["malphite", "kled", "drmundo"],
+        "garen": ["kayle", "camille", "vayne"],
+        "darius": ["quinn", "drmundo", "teemo"],
+        "renekton": ["quinn", "kled", "shen"],
+        "camille": ["teemo", "shen", "renekton"],
+        "fiora": ["poppy", "warwick", "kayle"],
+        "gangplank": ["kayle", "kled", "quinn"],
+        "ambessa": ["renekton", "warwick", "poppy"],
+        "ksante": ["kayle", "pantheon", "singed"],
+        "irelia": ["poppy", "malphite", "jax"],
+        "gnar": ["malphite", "irelia", "sylas"],
+        "mordekaiser": ["singed", "warwick", "zed"],
+        "sett": ["singed", "renekton", "vayne"],
+        "zaahen": ["poppy", "teemo", "singed"],
+        "ornn": ["mordekaiser", "fiora", "kayle"],
+        "olaf": ["kled", "tryndamere", "illaoi"]
+      }
+    },
+    {
+      "date": "2026-12-28", "post": "2137602143154549036", "lane": "top",
+      "version": "v2", "status": "pending-image"
+    },
+    {
+      "date": "2026-12-23", "post": "2135752941000634401", "lane": "top",
+      "status": "author-reply", "countersAgainst": {"ambessa": ["renekton"]},
+      "opinion": "По оценке Cherkess, Ренектон может получить преимущество по предметам за счёт сильной линии, даже если Амбесса начала с убийства."
+    },
+    {
+      "date": "2026-12-29", "post": "2137742260879999303", "lane": "top",
+      "status": "author-reply", "countersAgainst": {"mordekaiser": ["olaf"]},
+      "opinion": "Олаф обычно удачно играет против Мордекайзера."
+    }
+  ]
+}
