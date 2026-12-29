@@ -4,6 +4,22 @@ import { readFileSync } from "node:fs";
 import { guideLaneOptions, getRankedCoreSnapshotAvailability } from "./guide-available-content.js";
 import { GUIDE_LANES, guideEditionStatus, latestOfficialGuidePatch, selectAvailableGuideOption, selectGuideRole, validGuideLevels } from "./guide-role-selection.js";
 
+test("Baron counter links have distinct, named opponents and preserve direction", () => {
+  const { names, pairs } = JSON.parse(readFileSync(new URL("./[slug]/counterpicks-wr.json", import.meta.url), "utf8"));
+  const seen = new Set();
+  for (const { pick, against, note, reply } of pairs) {
+    assert.ok(Object.hasOwn(names, pick) && Object.hasOwn(names, against));
+    assert.notEqual(pick, against);
+    const key = pick + ":" + against;
+    assert.ok(!seen.has(key));
+    seen.add(key);
+    if (note) assert.match(reply, /^\d+$/);
+  }
+  assert.ok(seen.has("renekton:ambessa"));
+  assert.ok(!seen.has("ambessa:renekton"));
+  assert.ok(!Object.hasOwn(names, "quinn"));
+});
+
 test("the role model supports five roles without borrowing builds for empty roles", () => {
   const cases = [{ lane: "top", default: true }, { lane: "jungle" }, { lane: null }];
   assert.equal(GUIDE_LANES.length, 5);

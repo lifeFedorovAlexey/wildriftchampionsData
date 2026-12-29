@@ -190,7 +190,9 @@ export async function generateMetadata({
 
 export default async function GuidePage({
   params,
+  searchParams,
 }: {
+  searchParams: Promise<{ lane?: string | string[] }>;
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
@@ -225,6 +227,7 @@ export default async function GuidePage({
       }
     >
       <GuideClient
+        initialBaron={(await searchParams).lane === "top"}
         guide={guideWithOwnTiers}
         latestPatch={latestPatch}
         rankedContext={rankedContext}
