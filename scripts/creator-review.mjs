@@ -1,3 +1,4 @@
+import { pathToFileURL } from "node:url";
 import { catalogCreators } from "../ui/app/guides/creator-catalog.js";
 import { internationalCreators } from "../ui/app/guides/international-creators.js";
 import source from "../research/cherkess.json" with { type: "json" };
@@ -37,7 +38,7 @@ export function forGuide(champion, lane) {
   };
 }
 
-if (import.meta.main) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [champion, lane] = process.argv.slice(2);
   if (champion && !lane) throw new Error("Specify champion and lane, e.g. ambessa top");
   console.log(JSON.stringify(champion ? forGuide(champion, lane) : {
