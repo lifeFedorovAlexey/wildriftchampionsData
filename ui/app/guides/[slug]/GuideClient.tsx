@@ -2,6 +2,7 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import GuideCounters, { hasCounterGuide } from "./GuideCounters";
 import ChampionAvatar from "@/components/ui/ChampionAvatar";
 import { ensureLocalAssetSrc } from "@/lib/asset-safety";
 import { resolveRankedGuideEntity } from "../ranked-guide-icons";
@@ -382,7 +383,8 @@ function hasItemsInSections(sections: Array<{ label: string; items: GuideEntity[
   return sections.some((section) => section.items.length > 0);
 }
 
-export default function GuideClient({ guide, latestPatch, rankedContext, creatorOpinions }: {
+export default function GuideClient({ guide, latestPatch, rankedContext, creatorOpinions, initialBaron }: {
+  initialBaron?: boolean;
   guide: GuideData;
   creatorOpinions?: ReactNode;
   latestPatch: string | null;
@@ -409,7 +411,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
     ) || "") ||
     toGuideLaneKey(guide.metadata.recommendedRole || "") || "";
   const [preferredRank, setPreferredRank] = useState("diamond_plus");
-  const [preferredLane, setPreferredLane] = useState(defaultLane);
+  const [preferredLane, setPreferredLane] = useState(initialBaron ? "top" : defaultLane);
   const laneOf = (item: GuideVariant) => toGuideLaneKey(item.lane || item.title || "");
 
   const archivedVariants = variants.filter((item) =>
@@ -442,7 +444,8 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
     };
   }).map((tab) => ({
     ...tab,
-    available: Boolean(tab.edition || tab.hasArchive || tab.ranks.size ||
+    available: Boolean((tab.lane === "top" && hasCounterGuide(guide.champion.slug)) ||
+      tab.edition || tab.hasArchive || tab.ranks.size ||
       (tab.lane === "top" && guide.champion.slug === "mordekaiser")),
   }));
   const options = guideLaneOptions(contentTabs, rankedContext);
@@ -650,6 +653,7 @@ export default function GuideClient({ guide, latestPatch, rankedContext, creator
         </section>
       ) : null}
 
+      <GuideCounters slug={guide.champion.slug} lane={selectedLane} />
       {creatorOpinions}
 
       {rankedSnapshot ? (

@@ -1,0 +1,13 @@
+.matchPanel{background:#111e31;border:1px solid #263953;border-radius:16px;padding:clamp(14px,3vw,24px);color:#ecf2ff;font-family:"Segoe UI",sans-serif}
+.matchHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.matchHead h2{font-size:21px;line-height:1.25;margin:0;color:#f6f9ff;font-weight:700}
+.matchHead a,.matchDetail a{color:#8dd6ff;font-size:13px;text-decoration:none}
+.matchNote{margin:8px 0 0;font-size:14px;color:#b3c4dc;line-height:1.5}
+.matchGroup{margin-top:20px;border-top:1px solid #29405a;padding-top:16px}
+.matchGroup h3{color:#f7d89d;font-size:16px;line-height:1.45;margin:0 0 10px;font-weight:650}
+.matchRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.matchEntry{display:flex;align-items:center;gap:12px;padding:9px 13px 9px 10px;border-radius:11px;text-decoration:none;background:#192d46;color:#edf5ff;font-size:15px;font-weight:600;min-width:0}
+.matchEntry img{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px #c59b56}
+.matchEntry span:last-child{margin-left:auto;color:#8faecd;font-size:22px}
+.matchEntry:hover,.matchEntry:focus-visible{background:#244363;outline:1px solid #7abfea}
+.matchDetail{margin:12px 0 0;padding-left:12px;border-left:2px solid #d4ae6a;color:#c6d8ed;font-size:14px;line-height:1.6}

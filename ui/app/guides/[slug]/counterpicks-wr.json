@@ -1,0 +1,394 @@
+{
+  "iconBase": "https://s3.twcstorage.ru/bc483358-49a0-429d-ac19-9ee918779236/icons/",
+  "names": {
+    "aatrox": "Атрокс",
+    "akali": "Акали",
+    "ambessa": "Амбесса",
+    "camille": "Камилла",
+    "chogath": "Чо’Гат",
+    "darius": "Дариус",
+    "dr-mundo": "Доктор Мундо",
+    "fiora": "Фиора",
+    "garen": "Гарен",
+    "gnar": "Гнар",
+    "gragas": "Грагас",
+    "gwen": "Гвен",
+    "irelia": "Ирелия",
+    "jax": "Джакс",
+    "jayce": "Джейс",
+    "kayle": "Кейл",
+    "kennen": "Кеннен",
+    "ksante": "К’Санте",
+    "malphite": "Мальфит",
+    "mordekaiser": "Мордекайзер",
+    "nasus": "Насус",
+    "olaf": "Олаф",
+    "ornn": "Орн",
+    "pantheon": "Пантеон",
+    "poppy": "Поппи",
+    "renekton": "Ренектон",
+    "riven": "Ривен",
+    "sett": "Сетт",
+    "shen": "Шен",
+    "singed": "Синджед",
+    "sion": "Сион",
+    "sylas": "Сайлас",
+    "teemo": "Тимо",
+    "tryndamere": "Триндамир",
+    "urgot": "Ургот",
+    "vayne": "Вейн",
+    "volibear": "Волибир",
+    "yasuo": "Ясуо",
+    "yone": "Ёнэ"
+  },
+  "pairs": [
+    {
+      "pick": "dr-mundo",
+      "against": "malphite"
+    },
+    {
+      "pick": "sylas",
+      "against": "malphite"
+    },
+    {
+      "pick": "chogath",
+      "against": "malphite"
+    },
+    {
+      "pick": "jax",
+      "against": "yone"
+    },
+    {
+      "pick": "renekton",
+      "against": "yone"
+    },
+    {
+      "pick": "urgot",
+      "against": "yone"
+    },
+    {
+      "pick": "irelia",
+      "against": "aatrox"
+    },
+    {
+      "pick": "malphite",
+      "against": "aatrox"
+    },
+    {
+      "pick": "singed",
+      "against": "aatrox"
+    },
+    {
+      "pick": "garen",
+      "against": "jax"
+    },
+    {
+      "pick": "singed",
+      "against": "jax"
+    },
+    {
+      "pick": "poppy",
+      "against": "jax"
+    },
+    {
+      "pick": "malphite",
+      "against": "jayce"
+    },
+    {
+      "pick": "dr-mundo",
+      "against": "jayce"
+    },
+    {
+      "pick": "kayle",
+      "against": "garen"
+    },
+    {
+      "pick": "camille",
+      "against": "garen"
+    },
+    {
+      "pick": "vayne",
+      "against": "garen"
+    },
+    {
+      "pick": "dr-mundo",
+      "against": "darius"
+    },
+    {
+      "pick": "teemo",
+      "against": "darius"
+    },
+    {
+      "pick": "shen",
+      "against": "renekton"
+    },
+    {
+      "pick": "teemo",
+      "against": "camille"
+    },
+    {
+      "pick": "shen",
+      "against": "camille"
+    },
+    {
+      "pick": "renekton",
+      "against": "camille"
+    },
+    {
+      "pick": "poppy",
+      "against": "fiora"
+    },
+    {
+      "pick": "kayle",
+      "against": "fiora"
+    },
+    {
+      "pick": "renekton",
+      "against": "ambessa",
+      "note": "По оценке Cherkess, Ренектон может получить преимущество по предметам за счёт сильной линии, даже если Амбесса начала с убийства.",
+      "reply": "2135752941000634401"
+    },
+    {
+      "pick": "poppy",
+      "against": "ambessa"
+    },
+    {
+      "pick": "kayle",
+      "against": "ksante"
+    },
+    {
+      "pick": "pantheon",
+      "against": "ksante"
+    },
+    {
+      "pick": "singed",
+      "against": "ksante"
+    },
+    {
+      "pick": "poppy",
+      "against": "irelia"
+    },
+    {
+      "pick": "malphite",
+      "against": "irelia"
+    },
+    {
+      "pick": "jax",
+      "against": "irelia"
+    },
+    {
+      "pick": "malphite",
+      "against": "gnar"
+    },
+    {
+      "pick": "irelia",
+      "against": "gnar"
+    },
+    {
+      "pick": "sylas",
+      "against": "gnar"
+    },
+    {
+      "pick": "singed",
+      "against": "mordekaiser"
+    },
+    {
+      "pick": "singed",
+      "against": "sett"
+    },
+    {
+      "pick": "renekton",
+      "against": "sett"
+    },
+    {
+      "pick": "vayne",
+      "against": "sett"
+    },
+    {
+      "pick": "mordekaiser",
+      "against": "ornn"
+    },
+    {
+      "pick": "fiora",
+      "against": "ornn"
+    },
+    {
+      "pick": "kayle",
+      "against": "ornn"
+    },
+    {
+      "pick": "tryndamere",
+      "against": "olaf"
+    },
+    {
+      "pick": "fiora",
+      "against": "sion"
+    },
+    {
+      "pick": "gwen",
+      "against": "sion"
+    },
+    {
+      "pick": "yone",
+      "against": "dr-mundo"
+    },
+    {
+      "pick": "gwen",
+      "against": "dr-mundo"
+    },
+    {
+      "pick": "teemo",
+      "against": "volibear"
+    },
+    {
+      "pick": "jax",
+      "against": "volibear"
+    },
+    {
+      "pick": "aatrox",
+      "against": "shen"
+    },
+    {
+      "pick": "malphite",
+      "against": "pantheon"
+    },
+    {
+      "pick": "poppy",
+      "against": "pantheon"
+    },
+    {
+      "pick": "gragas",
+      "against": "pantheon"
+    },
+    {
+      "pick": "sion",
+      "against": "akali"
+    },
+    {
+      "pick": "fiora",
+      "against": "gwen"
+    },
+    {
+      "pick": "akali",
+      "against": "gwen"
+    },
+    {
+      "pick": "yone",
+      "against": "gwen"
+    },
+    {
+      "pick": "renekton",
+      "against": "riven"
+    },
+    {
+      "pick": "chogath",
+      "against": "riven"
+    },
+    {
+      "pick": "renekton",
+      "against": "yasuo"
+    },
+    {
+      "pick": "riven",
+      "against": "yasuo"
+    },
+    {
+      "pick": "pantheon",
+      "against": "yasuo"
+    },
+    {
+      "pick": "dr-mundo",
+      "against": "kennen"
+    },
+    {
+      "pick": "sion",
+      "against": "kennen"
+    },
+    {
+      "pick": "yasuo",
+      "against": "teemo"
+    },
+    {
+      "pick": "olaf",
+      "against": "teemo"
+    },
+    {
+      "pick": "dr-mundo",
+      "against": "gragas"
+    },
+    {
+      "pick": "singed",
+      "against": "gragas"
+    },
+    {
+      "pick": "garen",
+      "against": "nasus"
+    },
+    {
+      "pick": "malphite",
+      "against": "tryndamere"
+    },
+    {
+      "pick": "nasus",
+      "against": "tryndamere"
+    },
+    {
+      "pick": "fiora",
+      "against": "chogath"
+    },
+    {
+      "pick": "gwen",
+      "against": "chogath"
+    },
+    {
+      "pick": "kayle",
+      "against": "chogath"
+    },
+    {
+      "pick": "vayne",
+      "against": "singed"
+    },
+    {
+      "pick": "teemo",
+      "against": "singed"
+    },
+    {
+      "pick": "irelia",
+      "against": "kayle"
+    },
+    {
+      "pick": "jax",
+      "against": "kayle"
+    },
+    {
+      "pick": "pantheon",
+      "against": "kayle"
+    },
+    {
+      "pick": "olaf",
+      "against": "urgot"
+    },
+    {
+      "pick": "teemo",
+      "against": "urgot"
+    },
+    {
+      "pick": "malphite",
+      "against": "vayne"
+    },
+    {
+      "pick": "irelia",
+      "against": "vayne"
+    },
+    {
+      "pick": "pantheon",
+      "against": "vayne"
+    },
+    {
+      "pick": "olaf",
+      "against": "mordekaiser",
+      "note": "Олаф обычно удачно играет против Мордекайзера.",
+      "reply": "2137742260879999303"
+    }
+  ]
+}
