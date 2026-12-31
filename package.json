@@ -31,7 +31,7 @@
     "jsdom": "^31.3.0",
     "node-fetch": "^3.3.2",
     "puppeteer": "^26.3.0",
-    "three": "^0.187.0"
+    "three": "^0.188.0"
   },
   "keywords": [
     "WR",
