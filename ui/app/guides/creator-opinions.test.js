@@ -363,7 +363,7 @@ test("patch statistics count a source video only once across its opinions", () =
 
 test("creator badges include only versions with verified entries, newest first and without duplicates", () => {
   const badges = opinionPatchesByAuthor();
-  assert.deepEqual(badges.get("inq"), ["7.3h", "7.3g"]);
+  assert.deepEqual(badges.get("inq"), ["7.3i", "7.3h", "7.3g"]);
   assert.deepEqual(badges.get("kp4"), ["7.3i", "7.3g"]);
   assert.deepEqual(badges.get("kazur"), ["7.3h", "7.3g"]);
   assert.deepEqual(badges.get("personazh"), ["7.3h", "7.3g"]);
@@ -842,9 +842,9 @@ test("Smolder has one situational 7.3h opinion with the verified source", () => 
 
 test("7.3i creator opinions retain exact source dates, unique rows and champion placement", () => {
   const rows = opinionsForPatch("7.3i");
-  assert.equal(rows.length, 63);
-  assert.equal(new Set(rows.map(({ championSlug }) => championSlug)).size, 46);
-  const expected = new Map([["i-a8kSk8CO8", ["rebengga", "2026-12-24", 43]], ["duNoFkjz7nI", ["rebengga", "2026-12-23", 8]], ["FGgAGJSrPIQ", ["godiksan", "2026-12-23", 4]], ["ggp4AXHpcsg", ["kp4", "2026-12-23", 8]]]);
+  assert.equal(rows.length, 94);
+  assert.equal(new Set(rows.map(({ championSlug }) => championSlug)).size, 62);
+  const expected = new Map([["JNktSnjCDb0", ["inq", "2026-12-30", 31]], ["i-a8kSk8CO8", ["rebengga", "2026-12-24", 43]], ["duNoFkjz7nI", ["rebengga", "2026-12-23", 8]], ["FGgAGJSrPIQ", ["godiksan", "2026-12-23", 4]], ["ggp4AXHpcsg", ["kp4", "2026-12-23", 8]]]);
   const exact = new Set();
   const counts = new Map();
   for (const row of rows) {
@@ -863,5 +863,15 @@ test("7.3i creator opinions retain exact source dates, unique rows and champion 
   }
   for (const [id, [, , count]] of expected) assert.equal(counts.get(id), count);
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3i"),
-    { version: "7.3i", authors: 3, videos: 4, champions: 46, opinions: 63 });
+    { version: "7.3i", authors: 4, videos: 5, champions: 62, opinions: 94 });
+});
+
+
+test("INQ’s December 30 guide keeps individual role and ban recommendations at their original anchors", () => {
+  const entries = opinionsForPatch("7.3i").filter(({ sourceUrl }) => new URL(sourceUrl).searchParams.get("v") === "JNktSnjCDb0");
+  const expected = [["ksante",64],["shen",95],["singed",104],["riven",104],["gragas",113],["aatrox",148],["chogath",182],["jayce",189],["reksai",215],["gwen",248],["nidalee",258],["warwick",258],["rengar",272],["talon",272],["master-yi",288],["aatrox",296],["swain",343],["hwei",409],["syndra",416],["kogmaw",427],["caitlyn",457],["smolder",473],["lissandra",503],["yuumi",566],["veigar",572],["milio",572],["swain",572],["lux",572],["nocturne",602],["sylas",614],["lee-sin",621]];
+  assert.deepEqual(entries.map(({ championSlug, sourceUrl }) => [championSlug, Number(new URL(sourceUrl).searchParams.get("t").slice(0, -1))]), expected);
+  assert.ok(entries.every(row => row.author.id === "inq" && row.publishedDate === "2026-12-30" && row.publishedAt === null));
+  assert.ok(entries.every(row => opinionsForChampion(row.championSlug).some(item => item.sourceUrl === row.sourceUrl)));
+  assert.match(entries.find(row => row.championSlug === "lissandra").opinion, /ситуативным/);
 });
