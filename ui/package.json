@@ -30,8 +30,8 @@
     "jsdom": "^31.3.0"
   },
   "overrides": {
-    "minimatch@>=7 <12": "^11.0.1",
-    "glob@>=9 <15": "^15.0.14",
+    "minimatch@>=7 <12": "^11.0.31",
+    "glob@>=9 <16": "^15.0.14",
     "postcss": "^8.5.18",
     "sharp": "^0.35.5",
     "@next/eslint-plugin-next": {
