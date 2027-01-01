@@ -842,9 +842,9 @@ test("Smolder has one situational 7.3h opinion with the verified source", () => 
 
 test("7.3i creator opinions retain exact source dates, unique rows and champion placement", () => {
   const rows = opinionsForPatch("7.3i");
-  assert.equal(rows.length, 94);
-  assert.equal(new Set(rows.map(({ championSlug }) => championSlug)).size, 62);
-  const expected = new Map([["JNktSnjCDb0", ["inq", "2026-12-30", 31]], ["i-a8kSk8CO8", ["rebengga", "2026-12-24", 43]], ["duNoFkjz7nI", ["rebengga", "2026-12-23", 8]], ["FGgAGJSrPIQ", ["godiksan", "2026-12-23", 4]], ["ggp4AXHpcsg", ["kp4", "2026-12-23", 8]]]);
+  assert.equal(rows.length, 104);
+  assert.equal(new Set(rows.map(({ championSlug }) => championSlug)).size, 64);
+  const expected = new Map([["JNktSnjCDb0", ["inq", "2026-12-30", 31]], ["bQRGL2NwkEU", ["inq", "2026-12-28", 2]], ["-rI3pdzU7ZA", ["inq", "2026-12-23", 8]], ["i-a8kSk8CO8", ["rebengga", "2026-12-24", 43]], ["duNoFkjz7nI", ["rebengga", "2026-12-23", 8]], ["FGgAGJSrPIQ", ["godiksan", "2026-12-23", 4]], ["ggp4AXHpcsg", ["kp4", "2026-12-23", 8]]]);
   const exact = new Set();
   const counts = new Map();
   for (const row of rows) {
@@ -863,7 +863,7 @@ test("7.3i creator opinions retain exact source dates, unique rows and champion 
   }
   for (const [id, [, , count]] of expected) assert.equal(counts.get(id), count);
   assert.deepEqual(opinionStatsByPatch().find(({ version }) => version === "7.3i"),
-    { version: "7.3i", authors: 4, videos: 5, champions: 62, opinions: 94 });
+    { version: "7.3i", authors: 4, videos: 7, champions: 64, opinions: 104 });
 });
 
 
@@ -874,4 +874,15 @@ test("INQ’s December 30 guide keeps individual role and ban recommendations at
   assert.ok(entries.every(row => row.author.id === "inq" && row.publishedDate === "2026-12-30" && row.publishedAt === null));
   assert.ok(entries.every(row => opinionsForChampion(row.championSlug).some(item => item.sourceUrl === row.sourceUrl)));
   assert.match(entries.find(row => row.championSlug === "lissandra").opinion, /ситуативным/);
+});
+
+
+test("INQ Garen vs Renekton and patch review use exact anchors and dates", () => {
+  const expected = [["garen","bQRGL2NwkEU",1348],["renekton","bQRGL2NwkEU",178],["fizz","-rI3pdzU7ZA",94],["ezreal","-rI3pdzU7ZA",248],["kayle","-rI3pdzU7ZA",367],["milio","-rI3pdzU7ZA",409],["ziggs","-rI3pdzU7ZA",466],["seraphine","-rI3pdzU7ZA",471],["alistar","-rI3pdzU7ZA",613],["diana","-rI3pdzU7ZA",683]];
+  const sourceIds = new Set(["bQRGL2NwkEU", "-rI3pdzU7ZA"]);
+  const entries = opinionsForPatch("7.3i").filter(({ sourceUrl }) => sourceIds.has(new URL(sourceUrl).searchParams.get("v")));
+  assert.deepEqual(entries.map(({ championSlug, sourceUrl }) => [championSlug, new URL(sourceUrl).searchParams.get("v"), Number(new URL(sourceUrl).searchParams.get("t").slice(0,-1))]), expected);
+  assert.ok(entries.every(row => row.author.id === "inq" && row.publishedAt === null));
+  assert.match(entries[0].opinion, /условным контрпиком.*пережить первые уровни/);
+  assert.match(entries[1].opinion, /ранних разменах.*не рисковать дайвом/);
 });
