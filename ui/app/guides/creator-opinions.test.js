@@ -64,7 +64,7 @@ test("only the champion's verified archival opinions are shown, with exact sourc
     assert.equal(entry.opinion, opinion);
     assert.equal(entry.sourceUrl, `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`);
   }
-  assert.deepEqual(opinionsForChampion("garen").map(({ time }) => time), ["52:30", "4:54", "2:37", "1:10", "1:10"]);
+  assert.deepEqual(opinionsForChampion("garen").filter(({ patchVersion }) => patchVersion === archivePatch).map(({ time }) => time), ["52:30", "4:54", "2:37", "1:10", "1:10"]);
   const krchStream = opinionsForPatch("7.3g").filter(({ author, sourceUrl }) =>
     author.id === "kp4" && sourceUrl.includes("AUV-vjrLl3c"));
   assert.deepEqual(krchStream.map(({ championSlug, time, publishedDate }) =>
@@ -244,7 +244,7 @@ test("Rebengga’s fully reviewed December 5 Rek’Sai guide keeps five distinct
 });
 
 test("original publication dates sort newest first without inventing missing times", () => {
-  for (const version of ["7.3g", "7.3h"]) {
+  for (const version of ["7.3g", "7.3h", "7.3i"]) {
     const entries = opinionsForPatch(version);
     assert.ok(entries.every(({ publishedDate, publishedLabel }) => publishedDate && publishedLabel));
     const dates = entries.map(({ publishedDate }) => publishedDate);
@@ -270,7 +270,9 @@ test("original publication dates sort newest first without inventing missing tim
   assert.equal(short.publishedDate, "2026-11-25");
   assert.ok(short.publishedLabel);
 
-  const garen = opinionsForChampion("garen");
+  const currentGaren = opinionsForChampion("garen");
+  assert.deepEqual([currentGaren[0].patchVersion, currentGaren[0].publishedDate, currentGaren[0].time], ["7.3i", "2026-12-28", "22:28"]);
+  const garen = currentGaren.filter(({ patchVersion }) => patchVersion === archivePatch);
   assert.deepEqual(garen.map(({ author }) => author.id), ["inq", "inq", "kp4", "kazur", "rebengga"]);
   assert.ok(garen.every(({ patchVersion }) => patchVersion === "7.3g"));
   const streamOpinion = garen.find(({ sourceUrl }) => sourceUrl.includes("v=-JxMsd34i88"));
